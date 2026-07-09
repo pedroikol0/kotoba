@@ -1,0 +1,26 @@
+[
+  {
+    "kanji": "一",
+    "meanings": ["one"],
+    "onyomi": ["イチ"],
+    "kunyomi": ["ひと.つ"],
+    "strokes": 1,
+    "jlpt": "N5",
+    "radical": "一",
+    "words": [],
+    "examples": [],
+    "mnemonic": null
+  },
+  {
+    "kanji": "二",
+    "meanings": ["two"],
+    "onyomi": ["ニ"],
+    "kunyomi": ["ふた.つ"],
+    "strokes": 2,
+    "jlpt": "N5",
+    "radical": "二",
+    "words": [],
+    "examples": [],
+    "mnemonic": null
+  }
+]

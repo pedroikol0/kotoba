@@ -1,14 +1,19 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import '../models/flashcard_data.dart';
+import '../models/kanji.dart';
+import '../enums/study_rating.dart';
 
 class Flashcard extends StatefulWidget {
-  final FlashcardData data;
+  final Kanji kanji;
+  final VoidCallback? onSwipeUp;
+  final void Function(StudyRating rating)? onRate;
 
   const Flashcard({
     super.key,
-    required this.data,
+    required this.kanji,
+    this.onSwipeUp,
+    this.onRate,
   });
 
   @override
@@ -18,8 +23,8 @@ class Flashcard extends StatefulWidget {
 class _FlashcardState extends State<Flashcard>
     with SingleTickerProviderStateMixin {
   bool _isPressed = false;
+  StudyRating? _selectedRating;
   bool _flipToRight = true;
-  double _dragStartX = 0;
   bool _isFront = true;
   late final AnimationController _controller;
   late final Animation<double> _animation;
@@ -29,7 +34,7 @@ class _FlashcardState extends State<Flashcard>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 450),
+      duration: const Duration(milliseconds: 350),
     );
     _animation = Tween<double>(
       begin: 0,
@@ -51,7 +56,7 @@ class _FlashcardState extends State<Flashcard>
   void _flipCard() async {
     if (_controller.isAnimating) return;
 
-    HapticFeedback.mediumImpact(); // Physical feedback
+    HapticFeedback.mediumImpact();
 
     if (_isFront) {
       await _controller.forward();
@@ -59,24 +64,30 @@ class _FlashcardState extends State<Flashcard>
       await _controller.reverse();
     }
 
-    setState(() {
-      _isFront = !_isFront;
-    });
+    if (mounted) {
+      setState(() {
+        _isFront = !_isFront;
+      });
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onHorizontalDragStart: (details) {
-        _dragStartX = details.globalPosition.dx;
-      },
       onHorizontalDragEnd: (details) {
         final velocity = details.primaryVelocity ?? 0;
-
         if (velocity.abs() > 300) {
           _flipToRight = velocity < 0;
           _flipCard();
         }
+      },
+      onVerticalDragEnd: (details) {
+        final velocity = details.primaryVelocity ?? 0;
+        if (velocity < -300) {
+          HapticFeedback.lightImpact();
+          widget.onSwipeUp?.call();
+        }
+
       },
       onTapDown: (_) {
         HapticFeedback.selectionClick();
@@ -93,9 +104,7 @@ class _FlashcardState extends State<Flashcard>
           builder: (context, _) {
             final value = _animation.value;
             final bool isFrontVisible = value <= 0.5;
-            final double angle = _flipToRight
-                  ? value * math.pi
-                  : -value * math.pi;
+            final double angle = _flipToRight ? value * math.pi : -value * math.pi;
 
             final lift = 1.0 + (math.sin(value * math.pi) * 0.5);
 
@@ -108,7 +117,8 @@ class _FlashcardState extends State<Flashcard>
                   ? _buildCardSide(isFront: true, lift: lift)
                   : Transform(
                       alignment: Alignment.center,
-                      transform: Matrix4.identity()..rotateY(_flipToRight ?  math.pi : -math.pi),
+                      transform: Matrix4.identity()
+                        ..rotateY(_flipToRight ? math.pi : -math.pi),
                       child: _buildCardSide(isFront: false, lift: lift),
                     ),
             );
@@ -123,7 +133,7 @@ class _FlashcardState extends State<Flashcard>
       width: 340,
       height: 650,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(28), // Slightly rounder
+        borderRadius: BorderRadius.circular(28),
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
@@ -137,7 +147,7 @@ class _FlashcardState extends State<Flashcard>
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.15),
+            color: Colors.black.withValues(alpha: 0.15),
             blurRadius: 30 * lift,
             offset: Offset(0, 12 * lift),
             spreadRadius: -2,
@@ -151,14 +161,10 @@ class _FlashcardState extends State<Flashcard>
     );
   }
 
-  // =======================
-  // FRONT
-  // =======================
-
   Widget _buildFront() {
     return Center(
       child: Text(
-        widget.data.kanji,
+        widget.kanji.kanji,
         style: const TextStyle(
           fontSize: 120,
           fontWeight: FontWeight.w500,
@@ -167,41 +173,34 @@ class _FlashcardState extends State<Flashcard>
     );
   }
 
-  // =======================
-  // BACK
-  // =======================
-
   Widget _buildBack() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 12),
-        _buildKanji(),
+        _buildKanjiHeader(),
         const SizedBox(height: 18),
-        const Divider(
-          color: Colors.white24,
-          height: 40,
-          thickness: 1.1,
-        ),
-        _buildJlpt(),
+        const Divider(color: Colors.white24, height: 40, thickness: 1.1),
+        _buildJlptBadge(),
         const SizedBox(height: 18),
         _sectionTitle("MEANING"),
         _buildMeanings(),
         const Spacer(),
-        const Divider(
-          color: Colors.white24,
-          height: 40,
-          thickness: 1,
-        ),
+        const Divider(color: Colors.white24, height: 40, thickness: 1),
         _sectionTitle("READINGS"),
         _buildReadings(),
+        const SizedBox(height: 30),
+
+        _buildRatingButtons(),
       ],
+
     );
+
   }
 
-  Widget _buildKanji() {
+  Widget _buildKanjiHeader() {
     return Text(
-      widget.data.kanji,
+      widget.kanji.kanji,
       style: const TextStyle(
         fontSize: 62,
         fontWeight: FontWeight.w500,
@@ -210,18 +209,15 @@ class _FlashcardState extends State<Flashcard>
     );
   }
 
-  Widget _buildJlpt() {
+  Widget _buildJlptBadge() {
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 10,
-        vertical: 5,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
         color: Colors.white10,
         borderRadius: BorderRadius.circular(8),
       ),
       child: Text(
-        "JLPT ${widget.data.jlpt}",
+        "JLPT ${widget.kanji.jlpt}",
         style: const TextStyle(
           color: Colors.white70,
           fontSize: 13,
@@ -247,15 +243,12 @@ class _FlashcardState extends State<Flashcard>
   Widget _buildMeanings() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: widget.data.meanings.map((meaning) {
+      children: widget.kanji.meanings.map((meaning) {
         return Padding(
           padding: const EdgeInsets.only(bottom: 6),
           child: Text(
             meaning,
-            style: const TextStyle(
-              fontSize: 22,
-              color: Colors.white70,
-            ),
+            style: const TextStyle(fontSize: 22, color: Colors.white70),
           ),
         );
       }).toList(),
@@ -267,7 +260,7 @@ class _FlashcardState extends State<Flashcard>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          widget.data.onyomi.join(" ・ "),
+          widget.kanji.onyomi.join(" ・ "),
           style: const TextStyle(
             fontSize: 24,
             color: Colors.white,
@@ -276,13 +269,105 @@ class _FlashcardState extends State<Flashcard>
         ),
         const SizedBox(height: 14),
         Text(
-          widget.data.kunyomi.join(" ・ "),
-          style: const TextStyle(
-            fontSize: 24,
-            color: Colors.white,
+          widget.kanji.kunyomi.join(" ・ "),
+          style: const TextStyle(fontSize: 24, color: Colors.white),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildRatingButtons() {
+    return Row(
+      children: [
+        Expanded(
+          child: _ratingButton(
+            "HARD",
+            StudyRating.hard,
+          ),
+        ),
+
+        const SizedBox(width: 7),
+
+        Expanded(
+          child: _ratingButton(
+            "MEDIUM",
+            StudyRating.medium,
+          ),
+        ),
+
+        const SizedBox(width: 7),
+
+        Expanded(
+          child: _ratingButton(
+            "EASY",
+            StudyRating.easy,
           ),
         ),
       ],
     );
   }
+
+  Widget _ratingButton(
+      String text,
+      StudyRating rating,
+      ) {
+    return SizedBox(
+      height: 42,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(10),
+          onTap: () async {
+            HapticFeedback.mediumImpact();
+
+            setState(() {
+              _selectedRating = rating;
+            });
+
+            await Future.delayed(
+              const Duration(milliseconds: 150),
+            );
+
+            widget.onRate?.call(rating);
+
+            if (mounted) {
+              setState(() {
+                _selectedRating = null;
+              });
+            }
+
+          },
+          child: Ink(
+            decoration: BoxDecoration(
+              color: const Color(0xFF5A5A58),
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(
+                color: Colors.white10,
+                width: 1,
+              ),
+              boxShadow: const [
+                BoxShadow(
+                  color: Colors.black26,
+                  blurRadius: 3,
+                  offset: Offset(0, 1),
+                ),
+              ],
+            ),
+            child: Center(
+              child: Text(
+                text,
+                style: const TextStyle(
+                  color: Colors.white70,
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 1.4,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
+

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "594921772789",
+    "project_id": "kotoba-c9b4a",
+    "storage_bucket": "kotoba-c9b4a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:594921772789:android:318beef2f38ba76ba2d7bc",
+        "android_client_info": {
+          "package_name": "com.example.mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAg_kD034GdEo53jYFef94pMJdtYMfiBHU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
