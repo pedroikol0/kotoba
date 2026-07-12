@@ -1,20 +1,36 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
-
+import 'package:hive_flutter/hive_flutter.dart';
 import 'firebase_options.dart';
-import 'features/study/pages/flashcard_demopage.dart';
+import 'features/study/pages/level_selection_page.dart';
 
-Future<void> main() async {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
+  
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
-  runApp(
-    const MaterialApp(
+  // Initialize Hive
+  await Hive.initFlutter();
+  await Hive.openBox('study_progress');
+
+  runApp(const KotobaApp());
+}
+
+class KotobaApp extends StatelessWidget {
+  const KotobaApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Kotoba',
       debugShowCheckedModeBanner: false,
-      home: FlashcardDemoPage(),
-    ),
-  );
+      theme: ThemeData(
+        useMaterial3: true,
+        fontFamily: 'Inter',
+      ),
+      home: const LevelSelectionPage(),
+    );
+  }
 }

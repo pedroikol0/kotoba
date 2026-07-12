@@ -1,26 +1,613 @@
 [
   {
     "kanji": "一",
-    "meanings": ["one"],
-    "onyomi": ["イチ"],
-    "kunyomi": ["ひと.つ"],
+    "main_reading": "いち",
+    "meanings": ["One"],
+    "onyomi": ["イチ", "イツ"],
+    "kunyomi": ["ひと-"],
+    "radical": "一",
     "strokes": 1,
     "jlpt": "N5",
-    "radical": "一",
-    "words": [],
-    "examples": [],
-    "mnemonic": null
+    "words": [
+      { "word": "一月", "reading": "いちがつ", "meaning": "January" },
+      { "word": "一つ", "reading": "ひとつ", "meaning": "One (general counter)" },
+      { "word": "一人", "reading": "ひとり", "meaning": "One person" }
+    ],
+    "examples": [
+      { "japanese": "一から始めましょう。", "reading": "いちからはじめましょう。", "translation": "Let's start from one (the beginning)." },
+      { "japanese": "リンゴを一つください。", "reading": "りんごをひとつください。", "translation": "One apple, please." }
+    ],
+    "priority": 100,
+    "reviewCount": 0
   },
   {
     "kanji": "二",
-    "meanings": ["two"],
+    "main_reading": "に",
+    "meanings": ["Two"],
     "onyomi": ["ニ"],
-    "kunyomi": ["ふた.つ"],
+    "kunyomi": ["ふた-"],
+    "radical": "二",
     "strokes": 2,
     "jlpt": "N5",
+    "words": [
+      { "word": "二月", "reading": "にがつ", "meaning": "February" },
+      { "word": "二つ", "reading": "ふたつ", "meaning": "Two (general counter)" },
+      { "word": "二日", "reading": "ふつか", "meaning": "Second day of the month" }
+    ],
+    "examples": [
+      { "japanese": "二枚買いました。", "reading": "にまいかいました。", "translation": "I bought two (flat objects)." },
+      { "japanese": "二時に会いましょう。", "reading": "にじにあいましょう。", "translation": "Let's meet at two o'clock." }
+    ],
+    "priority": 100,
+    "reviewCount": 0
+  },
+  {
+    "kanji": "三",
+    "main_reading": "さん",
+    "meanings": ["Three"],
+    "onyomi": ["サン"],
+    "kunyomi": ["み-"],
+    "radical": "一",
+    "strokes": 3,
+    "jlpt": "N5",
+    "words": [
+      { "word": "三月", "reading": "さんがつ", "meaning": "March" },
+      { "word": "三日", "reading": "みっか", "meaning": "Third day of the month" },
+      { "word": "三つ", "reading": "みっつ", "meaning": "Three (general counter)" }
+    ],
+    "examples": [
+      { "japanese": "三日間休みます。", "reading": "みっかかんやすみます。", "translation": "I will rest for three days." }
+    ],
+    "priority": 100,
+    "reviewCount": 0
+  },
+  {
+    "kanji": "四",
+    "main_reading": "よん",
+    "meanings": ["Four"],
+    "onyomi": ["シ"],
+    "kunyomi": ["よ", "よん", "よ-つ"],
+    "radical": "囗",
+    "strokes": 5,
+    "jlpt": "N5",
+    "words": [
+      { "word": "四月", "reading": "しがつ", "meaning": "April" },
+      { "word": "四人", "reading": "よにん", "meaning": "Four people" },
+      { "word": "四日", "reading": "よっか", "meaning": "Fourth day of the month" }
+    ],
+    "examples": [
+      { "japanese": "四人で遊びに行きます。", "reading": "よにんであそびにいきます。", "translation": "Four of us will go out to play." }
+    ],
+    "priority": 100,
+    "reviewCount": 0
+  },
+  {
+    "kanji": "五",
+    "main_reading": "ご",
+    "meanings": ["Five"],
+    "onyomi": ["ゴ"],
+    "kunyomi": ["いつ-つ"],
     "radical": "二",
-    "words": [],
-    "examples": [],
-    "mnemonic": null
+    "strokes": 4,
+    "jlpt": "N5",
+    "words": [
+      { "word": "五月", "reading": "ごがつ", "meaning": "May" },
+      { "word": "五日", "reading": "いつか", "meaning": "Fifth day of the month" },
+      { "word": "五分", "reading": "ごふん", "meaning": "Five minutes" }
+    ],
+    "examples": [
+      { "japanese": "五分間待ってください。", "reading": "ごふんかんまってください。", "translation": "Please wait for five minutes." }
+    ],
+    "priority": 100,
+    "reviewCount": 0
+  },
+  {
+    "kanji": "六",
+    "main_reading": "ろく",
+    "meanings": ["Six"],
+    "onyomi": ["ロク"],
+    "kunyomi": ["む-つ"],
+    "radical": "八",
+    "strokes": 4,
+    "jlpt": "N5",
+    "words": [
+      { "word": "六月", "reading": "ろくがつ", "meaning": "June" },
+      { "word": "六日", "reading": "むいか", "meaning": "Sixth day of the month" },
+      { "word": "六本", "reading": "ろっぽん", "meaning": "Six (long objects)" }
+    ],
+    "examples": [
+      { "japanese": "ビールを六本買いました。", "reading": "びーるをろっぽんかいました。", "translation": "I bought six bottles of beer." }
+    ],
+    "priority": 100,
+    "reviewCount": 0
+  },
+  {
+    "kanji": "七",
+    "main_reading": "なな",
+    "meanings": ["Seven"],
+    "onyomi": ["シチ"],
+    "kunyomi": ["なな", "なな-つ"],
+    "radical": "一",
+    "strokes": 2,
+    "jlpt": "N5",
+    "words": [
+      { "word": "七月", "reading": "しちがつ", "meaning": "July" },
+      { "word": "七日", "reading": "なのか", "meaning": "Seventh day of the month" },
+      { "word": "七人", "reading": "しちにん", "meaning": "Seven people" }
+    ],
+    "examples": [
+      { "japanese": "七時に家を出ます。", "reading": "しちじにいえをでます。", "translation": "I leave the house at 7 o'clock." }
+    ],
+    "priority": 100,
+    "reviewCount": 0
+  },
+  {
+    "kanji": "八",
+    "main_reading": "はち",
+    "meanings": ["Eight"],
+    "onyomi": ["ハチ"],
+    "kunyomi": ["や-つ"],
+    "radical": "八",
+    "strokes": 2,
+    "jlpt": "N5",
+    "words": [
+      { "word": "八月", "reading": "はちがつ", "meaning": "August" },
+      { "word": "八日", "reading": "ようか", "meaning": "Eighth day of the month" },
+      { "word": "八百屋", "reading": "やおや", "meaning": "Greengrocer" }
+    ],
+    "examples": [
+      { "japanese": "リンゴを八つ買いました。", "reading": "りんごをやっつかいました。", "translation": "I bought eight apples." }
+    ],
+    "priority": 100,
+    "reviewCount": 0
+  },
+  {
+    "kanji": "九",
+    "main_reading": "きゅう",
+    "meanings": ["Nine"],
+    "onyomi": ["キュウ", "ク"],
+    "kunyomi": ["ここの-つ"],
+    "radical": "乙",
+    "strokes": 2,
+    "jlpt": "N5",
+    "words": [
+      { "word": "九月", "reading": "くがつ", "meaning": "September" },
+      { "word": "九日", "reading": "ここのか", "meaning": "Ninth day of the month" },
+      { "word": "九時", "reading": "くじ", "meaning": "Nine o'clock" }
+    ],
+    "examples": [
+      { "japanese": "九時に寝ます。", "reading": "くじにねます。", "translation": "I go to bed at 9." }
+    ],
+    "priority": 100,
+    "reviewCount": 0
+  },
+  {
+    "kanji": "十",
+    "main_reading": "じゅう",
+    "meanings": ["Ten"],
+    "onyomi": ["ジュウ", "ジッ"],
+    "kunyomi": ["とお"],
+    "radical": "十",
+    "strokes": 2,
+    "jlpt": "N5",
+    "words": [
+      { "word": "十月", "reading": "じゅうがつ", "meaning": "October" },
+      { "word": "十日", "reading": "とおか", "meaning": "Tenth day of the month" },
+      { "word": "十分", "reading": "じゅうぶん", "meaning": "Enough / sufficient" }
+    ],
+    "examples": [
+      { "japanese": "十日間旅行しました。", "reading": "とおかかんりょこうしました。", "translation": "I traveled for ten days." }
+    ],
+    "priority": 100,
+    "reviewCount": 0
+  },
+  {
+    "kanji": "日",
+    "main_reading": "にち / ひ",
+    "meanings": ["Day", "Sun"],
+    "onyomi": ["ニチ", "ジツ"],
+    "kunyomi": ["ひ", "-か"],
+    "radical": "日",
+    "strokes": 4,
+    "jlpt": "N5",
+    "words": [
+      { "word": "日曜日", "reading": "にちようび", "meaning": "Sunday" },
+      { "word": "日本", "reading": "にほん", "meaning": "Japan" },
+      { "word": "毎日", "reading": "まいにち", "meaning": "Every day" }
+    ],
+    "examples": [
+      { "japanese": "今日はとてもいい天気です。", "reading": "きょうはとてもいいてんきです。", "translation": "It is very good weather today." }
+    ],
+    "priority": 100,
+    "reviewCount": 0
+  },
+  {
+    "kanji": "月",
+    "main_reading": "げつ / つき",
+    "meanings": ["Month", "Moon"],
+    "onyomi": ["ゲツ", "ガツ"],
+    "kunyomi": ["つき"],
+    "radical": "月",
+    "strokes": 4,
+    "jlpt": "N5",
+    "words": [
+      { "word": "月曜日", "reading": "げつようび", "meaning": "Monday" },
+      { "word": "一月", "reading": "いちがつ", "meaning": "January" },
+      { "word": "今月", "reading": "こんげつ", "meaning": "This month" }
+    ],
+    "examples": [
+      { "japanese": "月が綺麗です。", "reading": "つきがきれいです。", "translation": "The moon is beautiful." }
+    ],
+    "priority": 100,
+    "reviewCount": 0
+  },
+  {
+    "kanji": "火",
+    "main_reading": "か / ひ",
+    "meanings": ["Fire"],
+    "onyomi": ["カ"],
+    "kunyomi": ["ひ", "ほ"],
+    "radical": "火",
+    "strokes": 4,
+    "jlpt": "N5",
+    "words": [
+      { "word": "火曜日", "reading": "かようび", "meaning": "Tuesday" },
+      { "word": "火山", "reading": "かざん", "meaning": "Volcano" },
+      { "word": "火事", "reading": "かじ", "meaning": "A fire" }
+    ],
+    "examples": [
+      { "japanese": "火を消してください。", "reading": "ひをけしてください。", "translation": "Please put out the fire." }
+    ],
+    "priority": 100,
+    "reviewCount": 0
+  },
+  {
+    "kanji": "水",
+    "main_reading": "すい / みず",
+    "meanings": ["Water"],
+    "onyomi": ["スイ"],
+    "kunyomi": ["みず"],
+    "radical": "水",
+    "strokes": 4,
+    "jlpt": "N5",
+    "words": [
+      { "word": "水曜日", "reading": "すいようび", "meaning": "Wednesday" },
+      { "word": "水道", "reading": "すいどう", "meaning": "Water supply" },
+      { "word": "水泳", "reading": "すいえい", "meaning": "Swimming" }
+    ],
+    "examples": [
+      { "japanese": "水を飲みます。", "reading": "みずをのみます。", "translation": "I drink water." }
+    ],
+    "priority": 100,
+    "reviewCount": 0
+  },
+  {
+    "kanji": "木",
+    "main_reading": "もく / き",
+    "meanings": ["Tree", "Wood"],
+    "onyomi": ["モク", "ボク"],
+    "kunyomi": ["き"],
+    "radical": "木",
+    "strokes": 4,
+    "jlpt": "N5",
+    "words": [
+      { "word": "木曜日", "reading": "もくようび", "meaning": "Thursday" },
+      { "word": "大木", "reading": "たいぼく", "meaning": "Large tree" }
+    ],
+    "examples": [
+      { "japanese": "庭に木があります。", "reading": "にわにきがあります。", "translation": "There is a tree in the garden." }
+    ],
+    "priority": 100,
+    "reviewCount": 0
+  },
+  {
+    "kanji": "金",
+    "main_reading": "きん / かね",
+    "meanings": ["Gold", "Money"],
+    "onyomi": ["キン", "コン"],
+    "kunyomi": ["かね"],
+    "radical": "金",
+    "strokes": 8,
+    "jlpt": "N5",
+    "words": [
+      { "word": "金曜日", "reading": "きんようび", "meaning": "Friday" },
+      { "word": "お金", "reading": "おかね", "meaning": "Money" },
+      { "word": "金メダル", "reading": "きんめだる", "meaning": "Gold medal" }
+    ],
+    "examples": [
+      { "japanese": "お金가ありません。", "reading": "おかねがありません。", "translation": "I don't have money." }
+    ],
+    "priority": 100,
+    "reviewCount": 0
+  },
+  {
+    "kanji": "土",
+    "main_reading": "ど / つち",
+    "meanings": ["Soil", "Earth", "Ground"],
+    "onyomi": ["ド", "ト"],
+    "kunyomi": ["つち"],
+    "radical": "土",
+    "strokes": 3,
+    "jlpt": "N5",
+    "words": [
+      { "word": "土曜日", "reading": "どようび", "meaning": "Saturday" },
+      { "word": "土地", "reading": "とち", "meaning": "Land" }
+    ],
+    "examples": [
+      { "japanese": "土を掘ります。", "reading": "つちをほります。", "translation": "I dig the ground." }
+    ],
+    "priority": 100,
+    "reviewCount": 0
+  },
+  {
+    "kanji": "山",
+    "main_reading": "さん / やま",
+    "meanings": ["Mountain"],
+    "onyomi": ["サン"],
+    "kunyomi": ["やま"],
+    "radical": "山",
+    "strokes": 3,
+    "jlpt": "N5",
+    "words": [
+      { "word": "富士山", "reading": "ふじさん", "meaning": "Mt. Fuji" },
+      { "word": "山道", "reading": "やまみち", "meaning": "Mountain path" },
+      { "word": "火山", "reading": "かざん", "meaning": "Volcano" }
+    ],
+    "examples": [
+      { "japanese": "高い山に登ります。", "reading": "たかいやまにのぼります。", "translation": "I will climb a high mountain." }
+    ],
+    "priority": 100,
+    "reviewCount": 0
+  },
+  {
+    "kanji": "川",
+    "main_reading": "せん / かわ",
+    "meanings": ["River"],
+    "onyomi": ["セン"],
+    "kunyomi": ["かわ"],
+    "radical": "巛",
+    "strokes": 3,
+    "jlpt": "N5",
+    "words": [
+      { "word": "小川", "reading": "おがわ", "meaning": "Stream" },
+      { "word": "ナイル川", "reading": "ないるがわ", "meaning": "Nile River" }
+    ],
+    "examples": [
+      { "japanese": "川で泳ぎます。", "reading": "かわでおよぎます。", "translation": "I swim in the river." }
+    ],
+    "priority": 100,
+    "reviewCount": 0
+  },
+  {
+    "kanji": "田",
+    "main_reading": "でん / た",
+    "meanings": ["Rice field"],
+    "onyomi": ["デン"],
+    "kunyomi": ["た"],
+    "radical": "田",
+    "strokes": 5,
+    "jlpt": "N5",
+    "words": [
+      { "word": "水田", "reading": "すいでん", "meaning": "Water-filled rice field" },
+      { "word": "田中さん", "reading": "たなかさん", "meaning": "Mr./Ms. Tanaka" }
+    ],
+    "examples": [
+      { "japanese": "田舎に行きます。", "reading": "いなかにいきます。", "translation": "I go to the countryside." }
+    ],
+    "priority": 100,
+    "reviewCount": 0
+  },
+  {
+    "kanji": "人",
+    "main_reading": "じん / ひと",
+    "meanings": ["Person"],
+    "onyomi": ["ジン", "ニン"],
+    "kunyomi": ["ひと"],
+    "radical": "人",
+    "strokes": 2,
+    "jlpt": "N5",
+    "words": [
+      { "word": "日本人", "reading": "にほんじん", "meaning": "Japanese person" },
+      { "word": "大人", "reading": "おとな", "meaning": "Adult" },
+      { "word": "三人", "reading": "さんにん", "meaning": "Three people" }
+    ],
+    "examples": [
+      { "japanese": "あの人は誰ですか？", "reading": "あのひとはだれですか？", "translation": "Who is that person?" }
+    ],
+    "priority": 100,
+    "reviewCount": 0
+  },
+  {
+    "kanji": "子",
+    "main_reading": "し / こ",
+    "meanings": ["Child"],
+    "onyomi": ["シ", "ス"],
+    "kunyomi": ["こ"],
+    "radical": "子",
+    "strokes": 3,
+    "jlpt": "N5",
+    "words": [
+      { "word": "子供", "reading": "こども", "meaning": "Child" },
+      { "word": "男の子", "reading": "おとこのこ", "meaning": "Boy" },
+      { "word": "女の子", "reading": "おんなのこ", "meaning": "Girl" }
+    ],
+    "examples": [
+      { "japanese": "子供が遊んでいます。", "reading": "こどもがあそんでいます。", "translation": "The child is playing." }
+    ],
+    "priority": 100,
+    "reviewCount": 0
+  },
+  {
+    "kanji": "女",
+    "main_reading": "じょ / おんな",
+    "meanings": ["Woman", "Female"],
+    "onyomi": ["ジョ", "ニョ"],
+    "kunyomi": ["おんな"],
+    "radical": "女",
+    "strokes": 3,
+    "jlpt": "N5",
+    "words": [
+      { "word": "女の子", "reading": "おんなのこ", "meaning": "Girl" },
+      { "word": "女性", "reading": "じょせい", "meaning": "Woman" }
+    ],
+    "examples": [
+      { "japanese": "あの女の人は先生です。", "reading": "あのおんなのひとはせんせいです。", "translation": "That woman is a teacher." }
+    ],
+    "priority": 100,
+    "reviewCount": 0
+  },
+  {
+    "kanji": "男",
+    "main_reading": "だん / おとco",
+    "meanings": ["Man", "Male"],
+    "onyomi": ["ダン", "ナン"],
+    "kunyomi": ["おとこ"],
+    "radical": "田",
+    "strokes": 7,
+    "jlpt": "N5",
+    "words": [
+      { "word": "男の子", "reading": "おとこのこ", "meaning": "Boy" },
+      { "word": "男性", "reading": "だんせい", "meaning": "Man" }
+    ],
+    "examples": [
+      { "japanese": "あの男の人は誰ですか？", "reading": "あのおとこのひとはだれですか？", "translation": "Who is that man?" }
+    ],
+    "priority": 100,
+    "reviewCount": 0
+  },
+  {
+    "kanji": "口",
+    "main_reading": "こう / くち",
+    "meanings": ["Mouth"],
+    "onyomi": ["コウ", "ク"],
+    "kunyomi": ["くち"],
+    "radical": "口",
+    "strokes": 3,
+    "jlpt": "N5",
+    "words": [
+      { "word": "入り口", "reading": "いりぐち", "meaning": "Entrance" },
+      { "word": "出口", "reading": "でぐち", "meaning": "Exit" },
+      { "word": "人口", "reading": "じんこう", "meaning": "Population" }
+    ],
+    "examples": [
+      { "japanese": "出口はどこですか？", "reading": "でぐちはどこですか？", "translation": "Where is the exit?" }
+    ],
+    "priority": 100,
+    "reviewCount": 0
+  },
+  {
+    "kanji": "目",
+    "main_reading": "もく / め",
+    "meanings": ["Eye"],
+    "onyomi": ["モク", "ボク"],
+    "kunyomi": ["め"],
+    "radical": "目",
+    "strokes": 5,
+    "jlpt": "N5",
+    "words": [
+      { "word": "目薬", "reading": "めぐすり", "meaning": "Eye drops" },
+      { "word": "一回目", "reading": "いっかいめ", "meaning": "The first time" }
+    ],
+    "examples": [
+      { "japanese": "目が痛いです。", "reading": "めがいたいです。", "translation": "My eyes hurt." }
+    ],
+    "priority": 100,
+    "reviewCount": 0
+  },
+  {
+    "kanji": "耳",
+    "main_reading": "じ / みみ",
+    "meanings": ["Ear"],
+    "onyomi": ["ジ"],
+    "kunyomi": ["みみ"],
+    "radical": "耳",
+    "strokes": 6,
+    "jlpt": "N5",
+    "words": [
+      { "word": "耳鼻科", "reading": "じびか", "meaning": "Otolaryngology (ENT)" }
+    ],
+    "examples": [
+      { "japanese": "耳が聞こえません。", "reading": "みみがきこえません。", "translation": "I can't hear." }
+    ],
+    "priority": 100,
+    "reviewCount": 0
+  },
+  {
+    "kanji": "手",
+    "main_reading": "しゅ / て",
+    "meanings": ["Hand"],
+    "onyomi": ["シュ"],
+    "kunyomi": ["て"],
+    "radical": "手",
+    "strokes": 4,
+    "jlpt": "N5",
+    "words": [
+      { "word": "上手", "reading": "じょうず", "meaning": "Skillful" },
+      { "word": "下手", "reading": "へた", "meaning": "Unskillful" },
+      { "word": "手紙", "reading": "てがみ", "meaning": "Letter" }
+    ],
+    "examples": [
+      { "japanese": "手を洗います。", "reading": "てをあらいます。", "translation": "I wash my hands." }
+    ],
+    "priority": 100,
+    "reviewCount": 0
+  },
+  {
+    "kanji": "足",
+    "main_reading": "そく / あし",
+    "meanings": ["Leg", "Foot", "Sufficient"],
+    "onyomi": ["ソク"],
+    "kunyomi": ["あし", "た-りる"],
+    "radical": "足",
+    "strokes": 7,
+    "jlpt": "N5",
+    "words": [
+      { "word": "遠足", "reading": "えんそく", "meaning": "Excursion" },
+      { "word": "不足", "reading": "ふそく", "meaning": "Insufficiency" }
+    ],
+    "examples": [
+      { "japanese": "足が速いです。", "reading": "あしがはやいです。", "translation": "Fast runner (feet are fast)." }
+    ],
+    "priority": 100,
+    "reviewCount": 0
+  },
+  {
+    "kanji": "大",
+    "main_reading": "だい / おお",
+    "meanings": ["Big", "Large"],
+    "onyomi": ["ダイ", "タイ"],
+    "kunyomi": ["おお-きい"],
+    "radical": "大",
+    "strokes": 3,
+    "jlpt": "N5",
+    "words": [
+      { "word": "大きい", "reading": "おおきい", "meaning": "Big" },
+      { "word": "大学", "reading": "だいがく", "meaning": "University" },
+      { "word": "大好き", "reading": "だいすき", "meaning": "Love/Very like" }
+    ],
+    "examples": [
+      { "japanese": "大きな声で話してください。", "reading": "おおきなこえではなしてください。", "translation": "Please speak in a loud voice." }
+    ],
+    "priority": 100,
+    "reviewCount": 0
+  },
+  {
+    "kanji": "小",
+    "main_reading": "しょう / ちい",
+    "meanings": ["Small", "Little"],
+    "onyomi": ["ショウ"],
+    "kunyomi": ["ちい-さい"],
+    "radical": "小",
+    "strokes": 3,
+    "jlpt": "N5",
+    "words": [
+      { "word": "小さい", "reading": "ちいさい", "meaning": "Small" },
+      { "word": "小学校", "reading": "しょうがっこう", "meaning": "Elementary school" }
+    ],
+    "examples": [
+      { "japanese": "小さい鳥がいます。", "reading": "ちいさいとりがいます。", "translation": "There is a small bird." }
+    ],
+    "priority": 100,
+    "reviewCount": 0
   }
 ]

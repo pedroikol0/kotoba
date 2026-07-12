@@ -4,7 +4,12 @@ import '../widgets/flashcard.dart';
 import '../controllers/study_controller.dart';
 
 class FlashcardDemoPage extends StatefulWidget {
-  const FlashcardDemoPage({super.key});
+  final String jlptLevel;
+
+  const FlashcardDemoPage({
+    super.key,
+    this.jlptLevel = "N5",
+  });
 
   @override
   State<FlashcardDemoPage> createState() => _FlashcardDemoPageState();
@@ -12,14 +17,14 @@ class FlashcardDemoPage extends StatefulWidget {
 
 class _FlashcardDemoPageState extends State<FlashcardDemoPage> {
   late final StudyController _controller;
+  bool _isMovingForward = true;
 
   @override
   void initState() {
     super.initState();
     _controller = StudyController(KanjiRepository());
-    
     _controller.addListener(_onControllerUpdate);
-    _controller.load("N5");
+    _controller.load(widget.jlptLevel);
   }
 
   void _onControllerUpdate() {
@@ -31,6 +36,16 @@ class _FlashcardDemoPageState extends State<FlashcardDemoPage> {
     _controller.removeListener(_onControllerUpdate);
     _controller.dispose();
     super.dispose();
+  }
+
+  void _goNext() {
+    setState(() => _isMovingForward = true);
+    _controller.next();
+  }
+
+  void _goBack() {
+    setState(() => _isMovingForward = false);
+    _controller.previous();
   }
 
   @override
@@ -46,52 +61,94 @@ class _FlashcardDemoPageState extends State<FlashcardDemoPage> {
     final currentKanji = _controller.current;
 
     if (currentKanji == null) {
-      return const Scaffold(
-        body: Center(
-          child: Text("No kanjis found"),
-        ),
+      return Scaffold(
+        appBar: AppBar(backgroundColor: Colors.transparent, elevation: 0),
+        body: const Center(child: Text("No kanjis found for this level")),
       );
     }
 
     return Scaffold(
       backgroundColor: const Color(0xFFF6F5F2),
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        title: Text(
+          "JLPT ${widget.jlptLevel}",
+          style: const TextStyle(color: Colors.grey, fontSize: 16, fontWeight: FontWeight.bold),
+        ),
+        centerTitle: true,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios_new, color: Colors.grey, size: 20),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+      ),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // AnimatedSwitcher gives a smooth transition when the Kanji changes
-            AnimatedSwitcher(
-              duration: const Duration(milliseconds: 300),
-              child: Flashcard(
-                key: ValueKey(currentKanji.kanji),
-                kanji: currentKanji,
+            Stack(
+              alignment: Alignment.center,
+              children: [
+                AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 500),
+                  switchInCurve: Curves.easeOutCubic,
+                  switchOutCurve: Curves.easeInCubic,
+                  transitionBuilder: (Widget child, Animation<double> animation) {
+                    final forwardOffset = Tween<Offset>(
+                      begin: const Offset(0.0, 1.2),
+                      end: Offset.zero,
+                    ).animate(animation);
 
-                onSwipeUp: () {
-                  _controller.next();
-                },
-                onRate: (rating) {
-                  _controller.rateCurrent(rating);
-                  _controller.next();
-                },
-              ),
+                    final backOffset = Tween<Offset>(
+                      begin: const Offset(0.0, -1.2),
+                      end: Offset.zero,
+                    ).animate(animation);
+
+                    final outForwardOffset = Tween<Offset>(
+                      begin: const Offset(0.0, -1.2),
+                      end: Offset.zero,
+                    ).animate(animation);
+
+                    final outBackOffset = Tween<Offset>(
+                      begin: const Offset(0.0, 1.2),
+                      end: Offset.zero,
+                    ).animate(animation);
+
+                    if (child.key == ValueKey(currentKanji.kanji)) {
+                      return SlideTransition(
+                        position: _isMovingForward ? forwardOffset : backOffset,
+                        child: child,
+                      );
+                    } else {
+                      return SlideTransition(
+                        position: _isMovingForward ? outForwardOffset : outBackOffset,
+                        child: child,
+                      );
+                    }
+                  },
+                  layoutBuilder: (Widget? currentChild, List<Widget> previousChildren) {
+                    return Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        ...previousChildren,
+                        if (currentChild != null) currentChild,
+                      ],
+                    );
+                  },
+                  child: Flashcard(
+                    key: ValueKey(currentKanji.kanji),
+                    kanji: currentKanji,
+                    onSwipeUp: _goNext,
+                    onSwipeDown: _goBack,
+                    onRate: (rating) {
+                      _controller.rateCurrent(rating);
+                      _goNext();
+                    },
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: 30),
-            const Text(
-              "↑ swipe up for next card",
-              style: TextStyle(
-                fontSize: 14,
-                color: Color(0xFFCDC5BF),
-                fontWeight: FontWeight.w600,
-                letterSpacing: 1.2,
-              ),
-            ),
-            Text(
-              "${_controller.currentIndex + 1} / ${_controller.totalCards}",
-              style: const TextStyle(
-                fontSize: 12,
-                color: Color(0xFFCDC5BF),
-              ),
-            ),
           ],
         ),
       ),

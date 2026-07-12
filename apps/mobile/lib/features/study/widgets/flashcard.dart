@@ -3,16 +3,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../models/kanji.dart';
 import '../enums/study_rating.dart';
+import '../pages/kanji_detail_page.dart';
 
 class Flashcard extends StatefulWidget {
   final Kanji kanji;
   final VoidCallback? onSwipeUp;
+  final VoidCallback? onSwipeDown;
   final void Function(StudyRating rating)? onRate;
 
   const Flashcard({
     super.key,
     required this.kanji,
     this.onSwipeUp,
+    this.onSwipeDown,
     this.onRate,
   });
 
@@ -23,7 +26,6 @@ class Flashcard extends StatefulWidget {
 class _FlashcardState extends State<Flashcard>
     with SingleTickerProviderStateMixin {
   bool _isPressed = false;
-  StudyRating? _selectedRating;
   bool _flipToRight = true;
   bool _isFront = true;
   late final AnimationController _controller;
@@ -86,8 +88,10 @@ class _FlashcardState extends State<Flashcard>
         if (velocity < -300) {
           HapticFeedback.lightImpact();
           widget.onSwipeUp?.call();
+        } else if (velocity > 300) {
+          HapticFeedback.lightImpact();
+          widget.onSwipeDown?.call();
         }
-
       },
       onTapDown: (_) {
         HapticFeedback.selectionClick();
@@ -105,7 +109,6 @@ class _FlashcardState extends State<Flashcard>
             final value = _animation.value;
             final bool isFrontVisible = value <= 0.5;
             final double angle = _flipToRight ? value * math.pi : -value * math.pi;
-
             final lift = 1.0 + (math.sin(value * math.pi) * 0.5);
 
             return Transform(
@@ -130,8 +133,8 @@ class _FlashcardState extends State<Flashcard>
 
   Widget _buildCardSide({required bool isFront, double lift = 1.0}) {
     return Container(
-      width: 340,
-      height: 650,
+      width: 360,
+      height: 700,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(28),
         gradient: LinearGradient(
@@ -177,8 +180,25 @@ class _FlashcardState extends State<Flashcard>
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SizedBox(height: 12),
-        _buildKanjiHeader(),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _buildKanjiHeader(),
+            IconButton(
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints(),
+              icon: const Icon(Icons.more_horiz, color: Colors.white38),
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => KanjiDetailPage(kanji: widget.kanji),
+                  ),
+                );
+              },
+            ),
+          ],
+        ),
         const SizedBox(height: 18),
         const Divider(color: Colors.white24, height: 40, thickness: 1.1),
         _buildJlptBadge(),
@@ -190,22 +210,36 @@ class _FlashcardState extends State<Flashcard>
         _sectionTitle("READINGS"),
         _buildReadings(),
         const SizedBox(height: 30),
-
         _buildRatingButtons(),
       ],
-
     );
-
   }
 
   Widget _buildKanjiHeader() {
-    return Text(
-      widget.kanji.kanji,
-      style: const TextStyle(
-        fontSize: 62,
-        fontWeight: FontWeight.w500,
-        color: Colors.white,
-      ),
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        Text(
+          widget.kanji.kanji,
+          style: const TextStyle(
+            fontSize: 62,
+            fontWeight: FontWeight.w500,
+            color: Colors.white,
+          ),
+        ),
+        const SizedBox(width: 12),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Text(
+            "(${widget.kanji.mainReading})",
+            style: const TextStyle(
+              fontSize: 24,
+              color: Colors.white38,
+              fontWeight: FontWeight.w400,
+            ),
+          ),
+        ),
+      ],
     );
   }
 
@@ -279,38 +313,16 @@ class _FlashcardState extends State<Flashcard>
   Widget _buildRatingButtons() {
     return Row(
       children: [
-        Expanded(
-          child: _ratingButton(
-            "HARD",
-            StudyRating.hard,
-          ),
-        ),
-
+        Expanded(child: _ratingButton("HARD", StudyRating.hard)),
         const SizedBox(width: 7),
-
-        Expanded(
-          child: _ratingButton(
-            "MEDIUM",
-            StudyRating.medium,
-          ),
-        ),
-
+        Expanded(child: _ratingButton("MEDIUM", StudyRating.medium)),
         const SizedBox(width: 7),
-
-        Expanded(
-          child: _ratingButton(
-            "EASY",
-            StudyRating.easy,
-          ),
-        ),
+        Expanded(child: _ratingButton("EASY", StudyRating.easy)),
       ],
     );
   }
 
-  Widget _ratingButton(
-      String text,
-      StudyRating rating,
-      ) {
+  Widget _ratingButton(String text, StudyRating rating) {
     return SizedBox(
       height: 42,
       child: Material(
@@ -319,38 +331,15 @@ class _FlashcardState extends State<Flashcard>
           borderRadius: BorderRadius.circular(10),
           onTap: () async {
             HapticFeedback.mediumImpact();
-
-            setState(() {
-              _selectedRating = rating;
-            });
-
-            await Future.delayed(
-              const Duration(milliseconds: 150),
-            );
-
             widget.onRate?.call(rating);
-
-            if (mounted) {
-              setState(() {
-                _selectedRating = null;
-              });
-            }
-
           },
           child: Ink(
             decoration: BoxDecoration(
               color: const Color(0xFF5A5A58),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                color: Colors.white10,
-                width: 1,
-              ),
+              border: Border.all(color: Colors.white10, width: 1),
               boxShadow: const [
-                BoxShadow(
-                  color: Colors.black26,
-                  blurRadius: 3,
-                  offset: Offset(0, 1),
-                ),
+                BoxShadow(color: Colors.black26, blurRadius: 3, offset: Offset(0, 1)),
               ],
             ),
             child: Center(
@@ -370,4 +359,3 @@ class _FlashcardState extends State<Flashcard>
     );
   }
 }
-
