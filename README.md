@@ -1,5 +1,11 @@
 # Kotoba
 
+
+
+https://github.com/user-attachments/assets/d03d967e-62df-44a5-b724-0da71aa6abf5
+
+
+
 Kotoba is a modern language learning platform focused on making daily study enjoyable through beautiful design and spaced repetition.
 
 ## Vision
@@ -18,4 +24,7 @@ Kotoba combines elegant design with scientifically proven memorization technique
 
 ---
 
-This project is currently under active development.
+This project is currently paused.
+
+
+
