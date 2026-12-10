@@ -9,6 +9,7 @@ import '../repositories/srs_repository.dart';
 import 'study_page.dart';
 import '../widgets/voice_picker.dart';
 import 'credits_page.dart';
+import '../widgets/kotoba_logo.dart';
 import 'kanji_detail_page.dart';
 
 class LevelSelectionPage extends StatefulWidget {
@@ -133,28 +134,7 @@ class _LevelSelectionPageState extends State<LevelSelectionPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Transform.rotate(
-          angle: -0.05,
-          child: Container(
-            width: 64,
-            height: 64,
-            alignment: Alignment.center,
-            decoration: paperDecoration(
-              color: KColors.vermilion,
-              radius: 10,
-              shadowOffset: 3,
-              borderColor: KColors.vermilion,
-            ),
-            child: Text(
-              '言',
-              style: KText.serif(
-                size: 38,
-                weight: FontWeight.w600,
-                color: KColors.card,
-              ),
-            ),
-          ),
-        ),
+        const KotobaLogo(size: 88),
         const SizedBox(height: 14),
         Text(
           'Kotoba',
