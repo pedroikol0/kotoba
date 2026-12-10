@@ -8,6 +8,7 @@ import '../repositories/kanji_repository.dart';
 import '../repositories/srs_repository.dart';
 import 'study_page.dart';
 import '../widgets/voice_picker.dart';
+import 'credits_page.dart';
 import 'kanji_detail_page.dart';
 
 class LevelSelectionPage extends StatefulWidget {
@@ -81,6 +82,24 @@ class _LevelSelectionPageState extends State<LevelSelectionPage> {
                           ),
                           label: Text(
                             'Choose voice',
+                            style: KText.serif(
+                              size: 14,
+                              color: KColors.inkSoft,
+                              style: FontStyle.italic,
+                            ),
+                          ),
+                        ),
+                      ),
+                      Center(
+                        child: TextButton(
+                          onPressed: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const CreditsPage(),
+                            ),
+                          ),
+                          child: Text(
+                            'Credits',
                             style: KText.serif(
                               size: 14,
                               color: KColors.inkSoft,
