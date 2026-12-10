@@ -1,0 +1,164 @@
+import 'package:flutter/foundation.dart';
+import 'package:kotoba_srs/kotoba_srs.dart';
+import '../models/kanji.dart';
+import '../repositories/kanji_repository.dart';
+import '../repositories/srs_repository.dart';
+
+const jlptLevels = ['N5', 'N4', 'N3', 'N2', 'N1'];
+
+/// How many brand-new kanji to start per day.
+const dailyNewLimit = 10;
+
+class _Item {
+  _Item(this.kanji, this.card);
+  final Kanji kanji;
+  final SrsCard card;
+}
+
+class _Undo {
+  _Undo(this.kanji, this.before, this.wasNew);
+  final Kanji kanji;
+  final SrsCard before;
+  final bool wasNew;
+}
+
+/// Runs one study session: due reviews first, then new kanji (up to the
+/// daily limit). Cards you miss come back later in the same session.
+class StudyController extends ChangeNotifier {
+  StudyController(
+    this._kanjiRepo,
+    this._srs, {
+    Scheduler? scheduler,
+    DateTime Function()? clock,
+    this.newPerDay = dailyNewLimit,
+  }) : _scheduler = scheduler ?? Scheduler(),
+       _clock = clock ?? DateTime.now;
+
+  final KanjiRepository _kanjiRepo;
+  final SrsRepository _srs;
+  final Scheduler _scheduler;
+  final DateTime Function() _clock;
+  final int newPerDay;
+
+  final List<_Item> _queue = [];
+  final List<_Undo> _undo = [];
+  bool _loading = true;
+  int _total = 0;
+  int _answered = 0;
+  int _newStarted = 0;
+
+  bool get isLoading => _loading;
+  bool get isFinished => !_loading && _queue.isEmpty;
+
+  /// True when the session never had anything to do.
+  bool get wasEmpty => _total == 0;
+
+  Kanji? get current => _queue.isEmpty ? null : _queue.first.kanji;
+  SrsCard? get currentCard => _queue.isEmpty ? null : _queue.first.card;
+
+  int get remaining => _queue.length;
+  int get total => _total;
+  int get answered => _answered;
+  int get newStarted => _newStarted;
+  bool get canUndo => _undo.isNotEmpty;
+
+  /// When the current card would next appear for each answer.
+  Map<Rating, Duration>? get previews =>
+      _queue.isEmpty ? null : _scheduler.preview(_queue.first.card, _clock());
+
+  /// Builds the session. [level] limits it to one JLPT level; null means
+  /// every level (the "Today" session).
+  Future<void> start({String? level}) async {
+    _loading = true;
+    _queue.clear();
+    _undo.clear();
+    _answered = 0;
+    _newStarted = 0;
+    notifyListeners();
+
+    final now = _clock();
+    final endOfToday = SrsRepository.endOfDay(now);
+    final levels = level == null ? jlptLevels : [level];
+
+    final due = <_Item>[];
+    final fresh = <_Item>[];
+    var budget = newPerDay - _srs.newToday(now);
+    if (budget < 0) budget = 0;
+
+    for (final lv in levels) {
+      final kanjis = await _kanjiRepo.loadJLPT(lv).catchError((_) => <Kanji>[]);
+      for (final k in kanjis) {
+        final card = _srs.get(k.kanji);
+        if (card.isNew) {
+          if (fresh.length < budget) fresh.add(_Item(k, card));
+        } else if (card.due != null && card.due!.isBefore(endOfToday)) {
+          due.add(_Item(k, card));
+        }
+      }
+    }
+    due.sort((a, b) => a.card.due!.compareTo(b.card.due!));
+
+    _queue
+      ..addAll(due)
+      ..addAll(fresh);
+    _total = _queue.length;
+    _loading = false;
+    notifyListeners();
+  }
+
+  /// Records an answer for the current card and moves on.
+  void rate(Rating rating) {
+    if (_queue.isEmpty) return;
+    final item = _queue.removeAt(0);
+    final now = _clock();
+    final updated = _scheduler.review(item.card, rating, now);
+
+    _srs.put(item.kanji.kanji, updated);
+    final wasNew = item.card.isNew;
+    if (wasNew) {
+      _srs.setNewToday(now, _srs.newToday(now) + 1);
+      _newStarted++;
+    }
+    _undo.add(_Undo(item.kanji, item.card, wasNew));
+    _answered++;
+
+    // A card still being learned comes back after a few others.
+    final stillLearning =
+        updated.phase == CardPhase.learning ||
+        updated.phase == CardPhase.relearning;
+    if (stillLearning) {
+      final at = _queue.length < 3 ? _queue.length : 3;
+      _queue.insert(at, _Item(item.kanji, updated));
+    }
+    notifyListeners();
+  }
+
+  /// Puts the current card at the back of the session without answering it.
+  void skip() {
+    if (_queue.length < 2) return;
+    _queue.add(_queue.removeAt(0));
+    notifyListeners();
+  }
+
+  /// Takes back the last answer.
+  void undo() {
+    if (_undo.isEmpty) return;
+    final last = _undo.removeLast();
+    final now = _clock();
+
+    _queue.removeWhere((i) => i.kanji.kanji == last.kanji.kanji);
+    if (last.wasNew) {
+      _srs.remove(last.kanji.kanji);
+      _srs.setNewToday(now, _srs.newToday(now) - 1);
+      _newStarted--;
+    } else {
+      _srs.put(last.kanji.kanji, last.before);
+    }
+    _queue.insert(0, _Item(last.kanji, last.before));
+    _answered--;
+    notifyListeners();
+  }
+
+  /// When the next card (after this session) comes due.
+  DateTime? nextDue() => _srs.nextDue(_clock());
+}
