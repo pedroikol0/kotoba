@@ -134,17 +134,8 @@ class _LevelSelectionPageState extends State<LevelSelectionPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const KotobaLogo(size: 88),
+        const KotobaLogo(size: 72),
         const SizedBox(height: 14),
-        Text(
-          'Kotoba',
-          style: KText.serif(
-            size: 44,
-            weight: FontWeight.w600,
-            letterSpacing: -1,
-            height: 1,
-          ),
-        ),
         const SizedBox(height: 8),
         Text(
           'A quiet place to learn Japanese.',
