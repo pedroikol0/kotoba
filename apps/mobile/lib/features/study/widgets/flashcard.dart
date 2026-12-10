@@ -1,12 +1,14 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import '../models/kanji.dart';
 import 'package:kotoba_srs/kotoba_srs.dart';
-import 'speak_button.dart';
-import '../pages/kanji_detail_page.dart';
 import '../../../theme/app_theme.dart';
+import '../models/kanji.dart';
+import '../pages/kanji_detail_page.dart';
+import 'speak_button.dart';
 
+/// The study card. Front: the kanji, huge and cropped by the frame. Back: a
+/// technical sheet with a tear-off strip holding the four answers.
 class Flashcard extends StatefulWidget {
   final Kanji kanji;
   final VoidCallback? onSwipeUp;
@@ -62,20 +64,13 @@ class _FlashcardState extends State<Flashcard>
 
   void _flipCard() async {
     if (_controller.isAnimating) return;
-
     HapticFeedback.mediumImpact();
-
     if (_isFront) {
       await _controller.forward();
     } else {
       await _controller.reverse();
     }
-
-    if (mounted) {
-      setState(() {
-        _isFront = !_isFront;
-      });
-    }
+    if (mounted) setState(() => _isFront = !_isFront);
   }
 
   @override
@@ -106,15 +101,14 @@ class _FlashcardState extends State<Flashcard>
         }
       },
       onTapDown: (_) {
-        HapticFeedback.selectionClick();
-        setState(() => _isPressed = true);
+        if (_isFront) setState(() => _isPressed = true);
       },
       onTapUp: (_) => setState(() => _isPressed = false),
       onTapCancel: () => setState(() => _isPressed = false),
       child: AnimatedScale(
         duration: const Duration(milliseconds: 100),
         curve: Curves.easeOut,
-        scale: _isPressed ? 0.96 : 1.0,
+        scale: _isPressed ? 0.98 : 1.0,
         child: AnimatedBuilder(
           animation: _animation,
           builder: (context, _) {
@@ -123,7 +117,6 @@ class _FlashcardState extends State<Flashcard>
             final double angle = _flipToRight
                 ? value * math.pi
                 : -value * math.pi;
-            final lift = 1.0 + (math.sin(value * math.pi) * 0.5);
 
             return Transform(
               alignment: Alignment.center,
@@ -131,12 +124,12 @@ class _FlashcardState extends State<Flashcard>
                 ..setEntry(3, 2, 0.0012)
                 ..rotateY(angle),
               child: isFrontVisible
-                  ? _buildCardSide(isFront: true, lift: lift)
+                  ? _shell(isFront: true)
                   : Transform(
                       alignment: Alignment.center,
                       transform: Matrix4.identity()
                         ..rotateY(_flipToRight ? math.pi : -math.pi),
-                      child: _buildCardSide(isFront: false, lift: lift),
+                      child: _shell(isFront: false),
                     ),
             );
           },
@@ -145,323 +138,385 @@ class _FlashcardState extends State<Flashcard>
     );
   }
 
-  Widget _buildCardSide({required bool isFront, double lift = 1.0}) {
+  /// Hard frame and shadow shared by both sides.
+  Widget _shell({required bool isFront}) {
     final size = MediaQuery.of(context).size;
-    final width = math.min(360.0, size.width - 40);
-    final height = math.min(700.0, size.height - 150);
-    final levelColor = KColors.level(widget.kanji.jlpt);
-    final backColor = Color.lerp(levelColor, KColors.card, 0.55)!;
+    final width = math.min(380.0, size.width - 48);
+    final height = math.min(680.0, size.height - 190);
 
     return Container(
       width: width,
       height: height,
+      clipBehavior: Clip.hardEdge,
       decoration: BoxDecoration(
-        color: isFront ? KColors.card : backColor,
-        borderRadius: BorderRadius.circular(kr(24)),
-        border: Border.all(color: KColors.borderColor, width: kt.border),
+        color: KColors.card,
+        border: Border.all(color: KColors.ink, width: 4),
         boxShadow: [
           BoxShadow(
-            color: KColors.shadow,
-            offset: Offset(
-              (kt.shadowOff + 2) * lift,
-              (kt.shadowOff + 2) * lift,
-            ),
+            color: KColors.ink,
+            offset: const Offset(7, 7),
             blurRadius: 0,
           ),
         ],
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(kr(16)),
-            border: Border.all(
-              color: KColors.ink.withValues(alpha: 0.10),
-              width: 1,
+      child: isFront ? _buildFront(width, height) : _buildBack(),
+    );
+  }
+
+  String get _plate {
+    final k = widget.kanji;
+    final code = (k.unicode ?? '').toUpperCase();
+    return code.isEmpty ? k.jlpt : '${k.jlpt} · U+$code';
+  }
+
+  // ───────────────────────────── front ─────────────────────────────
+
+  Widget _buildFront(double width, double height) {
+    final k = widget.kanji;
+    final glyph = width * 1.02;
+
+    return Stack(
+      children: [
+        // The kanji, bigger than the frame so the frame crops it.
+        Positioned(
+          left: -width * 0.06,
+          top: height * 0.02,
+          child: Text(
+            k.kanji,
+            style: KText.serif(size: glyph, weight: FontWeight.w700, height: 1),
+          ),
+        ),
+        // Halftone band along the bottom.
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: 120,
+          child: CustomPaint(painter: _HalftonePainter()),
+        ),
+        // Plate: level, code point and stroke count.
+        Positioned(left: 16, top: 16, child: _plateBox(_plate)),
+        Positioned(
+          left: 16,
+          bottom: 140,
+          child: _plateBox(
+            '${k.strokes} ${k.strokes == 1 ? 'STROKE' : 'STROKES'}',
+          ),
+        ),
+        if (widget.phaseLabel.isNotEmpty)
+          Positioned(
+            right: -8,
+            top: 34,
+            child: Transform.rotate(
+              angle: 0.14,
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 22,
+                  vertical: 7,
+                ),
+                color: KColors.ink,
+                child: Text(
+                  widget.phaseLabel.toUpperCase(),
+                  style: KText.mono(
+                    size: 13,
+                    weight: FontWeight.w700,
+                    color: KColors.card,
+                    letterSpacing: 3,
+                  ),
+                ),
+              ),
             ),
           ),
-          padding: const EdgeInsets.all(18),
-          child: isFront ? _buildFront(levelColor) : _buildBack(),
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 38,
+          child: Center(
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+              decoration: BoxDecoration(
+                color: KColors.card,
+                border: Border.all(color: KColors.ink, width: 3),
+              ),
+              child: Text(
+                'TAP TO REVEAL',
+                style: KText.mono(
+                  size: 12,
+                  weight: FontWeight.w700,
+                  letterSpacing: 3,
+                ),
+              ),
+            ),
+          ),
         ),
+      ],
+    );
+  }
+
+  Widget _plateBox(String text) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+    decoration: BoxDecoration(
+      color: KColors.card,
+      border: Border.all(color: KColors.ink, width: 2),
+    ),
+    child: Text(
+      text,
+      style: KText.mono(size: 11, weight: FontWeight.w500, letterSpacing: 1.5),
+    ),
+  );
+
+  // ───────────────────────────── back ─────────────────────────────
+
+  Widget _buildBack() {
+    final k = widget.kanji;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // Header bar: plate, kanji, listen, details.
+        Container(
+          padding: const EdgeInsets.fromLTRB(18, 10, 8, 10),
+          decoration: BoxDecoration(
+            border: Border(bottom: BorderSide(color: KColors.ink, width: 3)),
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  _plate,
+                  style: KText.mono(size: 11, letterSpacing: 1.5),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              Text(k.kanji, style: KText.serif(size: 30, height: 1)),
+              const SizedBox(width: 2),
+              SpeakButton(k.mainReading),
+              IconButton(
+                tooltip: 'Details and stroke order',
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+                icon: Icon(Icons.more_horiz, color: KColors.ink),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => KanjiDetailPage(kanji: k)),
+                ),
+              ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: LayoutBuilder(
+            builder: (context, c) => SingleChildScrollView(
+              physics: const ClampingScrollPhysics(),
+              padding: const EdgeInsets.fromLTRB(20, 22, 20, 18),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: c.maxHeight - 40),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      k.meanings.isEmpty ? '—' : k.meanings.first.toUpperCase(),
+                      style: KText.serif(
+                        size: 46,
+                        weight: FontWeight.w700,
+                        height: 0.98,
+                        letterSpacing: -1,
+                      ),
+                    ),
+                    if (k.meanings.length > 1) ...[
+                      const SizedBox(height: 10),
+                      Text(
+                        k.meanings.skip(1).take(4).join('  ·  '),
+                        style: KText.serif(
+                          size: 18,
+                          color: KColors.inkSoft,
+                          style: FontStyle.italic,
+                          height: 1.35,
+                        ),
+                      ),
+                    ],
+                    const SizedBox(height: 22),
+                    _spec('ON', k.onyomi.isEmpty ? '—' : k.onyomi.join(' ')),
+                    _spec('KUN', k.kunyomi.isEmpty ? '—' : k.kunyomi.join(' ')),
+                    _spec('STROKES', '${k.strokes}'),
+                    if (k.words.isNotEmpty)
+                      _spec(
+                        'WORD',
+                        '${k.words.first.word}  ${k.words.first.reading}',
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        _tearOff(),
+      ],
+    );
+  }
+
+  Widget _spec(String label, String value) {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 9),
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: KColors.ink, width: 1)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.baseline,
+        textBaseline: TextBaseline.alphabetic,
+        children: [
+          SizedBox(
+            width: 86,
+            child: Text(
+              label,
+              style: KText.mono(
+                size: 11,
+                letterSpacing: 2,
+                color: KColors.inkSoft,
+              ),
+            ),
+          ),
+          Expanded(
+            child: Text(value, style: KText.serif(size: 19, height: 1.3)),
+          ),
+        ],
       ),
     );
   }
 
-  Widget _buildFront(Color levelColor) {
-    final k = widget.kanji;
-    return Column(
+  /// Tear-off strip with the four answers, split by a dashed perforation.
+  Widget _tearOff() {
+    return Stack(
+      clipBehavior: Clip.none,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Row(
-              children: [
-                KSticker(k.jlpt, color: levelColor, size: 12),
-                if (widget.phaseLabel.isNotEmpty) ...[
-                  const SizedBox(width: 8),
-                  Text(
-                    widget.phaseLabel.toLowerCase(),
-                    style: KText.serif(
-                      size: 13,
-                      color: KColors.vermilion,
-                      style: FontStyle.italic,
-                    ),
-                  ),
+        Container(
+          padding: const EdgeInsets.fromLTRB(16, 22, 16, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                children: [
+                  Expanded(child: _answer('AGAIN', Rating.again)),
+                  const SizedBox(width: 12),
+                  Expanded(child: _answer('HARD', Rating.hard)),
                 ],
-              ],
-            ),
-            Text(
-              '${k.strokes} ${k.strokes == 1 ? 'stroke' : 'strokes'}',
-              style: KText.serif(
-                size: 13,
-                color: KColors.inkFaint,
-                style: FontStyle.italic,
               ),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  Expanded(child: _answer('GOOD', Rating.good)),
+                  const SizedBox(width: 12),
+                  Expanded(child: _answer('EASY', Rating.easy)),
+                ],
+              ),
+            ],
+          ),
+        ),
+        Positioned(
+          left: 0,
+          right: 0,
+          top: 0,
+          height: 3,
+          child: CustomPaint(painter: _PerforationPainter()),
+        ),
+        Positioned(left: -10, top: -10, child: _notch()),
+        Positioned(right: -10, top: -10, child: _notch()),
+      ],
+    );
+  }
+
+  Widget _notch() => Container(
+    width: 20,
+    height: 20,
+    decoration: BoxDecoration(
+      color: KColors.paper,
+      shape: BoxShape.circle,
+      border: Border.all(color: KColors.ink, width: 3),
+    ),
+  );
+
+  Widget _answer(String label, Rating rating) {
+    final dark = rating == Rating.again;
+    final fg = dark ? KColors.card : KColors.ink;
+    final preview = widget.previews[rating];
+    return GestureDetector(
+      onTap: () {
+        HapticFeedback.mediumImpact();
+        widget.onRate?.call(rating);
+      },
+      child: Container(
+        height: 60,
+        decoration: BoxDecoration(
+          color: dark ? KColors.ink : KColors.card,
+          border: Border.all(color: KColors.ink, width: 3),
+          boxShadow: [
+            BoxShadow(
+              color: KColors.ink,
+              offset: const Offset(3, 3),
+              blurRadius: 0,
             ),
           ],
         ),
-        Expanded(
-          child: Center(
-            child: SizedBox(
-              width: 240,
-              height: 240,
-              child: CustomPaint(
-                painter: _GuidePainter(),
-                child: Center(
-                  child: Text(
-                    k.kanji,
-                    style: KText.serif(
-                      size: 150,
-                      weight: FontWeight.w500,
-                      height: 1,
-                    ),
-                  ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              label,
+              style: KText.mono(
+                size: 12,
+                weight: FontWeight.w700,
+                letterSpacing: 2.5,
+                color: fg,
+              ),
+            ),
+            if (preview != null) ...[
+              const SizedBox(height: 3),
+              Text(
+                preview,
+                style: KText.mono(
+                  size: 12,
+                  color: dark ? KColors.card : KColors.inkSoft,
                 ),
               ),
-            ),
-          ),
-        ),
-        Text(
-          'tap to reveal  ·  swipe up skip  ·  down undo',
-          style: KText.serif(
-            size: 12,
-            color: KColors.inkFaint,
-            style: FontStyle.italic,
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildBack() {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        return SingleChildScrollView(
-          physics: const ClampingScrollPhysics(),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: constraints.maxHeight),
-            child: IntrinsicHeight(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _buildKanjiHeader(),
-                      IconButton(
-                        padding: EdgeInsets.zero,
-                        constraints: const BoxConstraints(),
-                        icon: Icon(Icons.more_horiz, color: KColors.inkSoft),
-                        onPressed: () {
-                          Navigator.of(context).push(
-                            MaterialPageRoute(
-                              builder: (_) =>
-                                  KanjiDetailPage(kanji: widget.kanji),
-                            ),
-                          );
-                        },
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  _divider(),
-                  _sectionTitle('MEANING'),
-                  const SizedBox(height: 8),
-                  _buildMeanings(),
-                  const Spacer(),
-                  _divider(),
-                  _sectionTitle('READINGS'),
-                  const SizedBox(height: 8),
-                  _buildReadings(),
-                  const SizedBox(height: 22),
-                  _buildRatingButtons(),
-                ],
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _divider() => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 14),
-    child: Divider(height: 1, color: KColors.ink.withValues(alpha: 0.14)),
-  );
-
-  Widget _buildKanjiHeader() {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.end,
-      children: [
-        Text(
-          widget.kanji.kanji,
-          style: KText.serif(size: 60, weight: FontWeight.w500, height: 1.1),
-        ),
-        const SizedBox(width: 12),
-        Padding(
-          padding: const EdgeInsets.only(bottom: 8),
-          child: Text(
-            widget.kanji.mainReading,
-            style: KText.serif(
-              size: 22,
-              color: KColors.inkSoft,
-              style: FontStyle.italic,
-            ),
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.only(bottom: 4),
-          child: SpeakButton(widget.kanji.mainReading),
-        ),
-      ],
-    );
-  }
-
-  Widget _sectionTitle(String title) {
-    return Text(title, style: KText.label());
-  }
-
-  Widget _buildMeanings() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: widget.kanji.meanings.map((meaning) {
-        return Padding(
-          padding: const EdgeInsets.only(bottom: 4),
-          child: Text(
-            meaning,
-            style: KText.serif(size: 24, weight: FontWeight.w500),
-          ),
-        );
-      }).toList(),
-    );
-  }
-
-  Widget _buildReadings() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          widget.kanji.onyomi.join(' ・ '),
-          style: KText.serif(size: 22, weight: FontWeight.w600),
-        ),
-        const SizedBox(height: 8),
-        Text(widget.kanji.kunyomi.join(' ・ '), style: KText.serif(size: 22)),
-      ],
-    );
-  }
-
-  Widget _buildRatingButtons() {
-    Widget button(Rating r, String label, Color color) =>
-        Expanded(child: _ratingButton(label, r, color));
-    return Row(
-      children: [
-        button(Rating.again, 'AGAIN', KColors.again),
-        const SizedBox(width: 6),
-        button(Rating.hard, 'HARD', KColors.hard),
-        const SizedBox(width: 6),
-        button(Rating.good, 'GOOD', KColors.good),
-        const SizedBox(width: 6),
-        button(Rating.easy, 'EASY', KColors.easy),
-      ],
-    );
-  }
-
-  Widget _ratingButton(String text, Rating rating, Color color) {
-    final preview = widget.previews[rating];
-    return SizedBox(
-      height: 54,
-      child: GestureDetector(
-        onTap: () {
-          HapticFeedback.mediumImpact();
-          widget.onRate?.call(rating);
-        },
-        child: Container(
-          decoration: BoxDecoration(
-            color: color,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: KColors.ink.withValues(alpha: 0.22),
-              width: 1.2,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: KColors.shadow,
-                offset: const Offset(2, 2),
-                blurRadius: 0,
-              ),
             ],
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(text, style: KText.label(color: KColors.ink, size: 9.5)),
-              if (preview != null) ...[
-                const SizedBox(height: 3),
-                Text(
-                  preview,
-                  style: KText.serif(
-                    size: 12,
-                    color: KColors.inkSoft,
-                    style: FontStyle.italic,
-                  ),
-                ),
-              ],
-            ],
-          ),
+          ],
         ),
       ),
     );
   }
 }
 
-/// Calligraphy-practice guide: a square with dashed cross lines.
-class _GuidePainter extends CustomPainter {
+/// Grid of black dots, like a photocopied halftone.
+class _HalftonePainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()..color = KColors.ink;
+    const step = 7.0;
+    for (double y = step / 2; y < size.height; y += step) {
+      // Dots grow toward the bottom edge.
+      final t = y / size.height;
+      final r = 0.6 + t * 2.0;
+      final offset = ((y / step).floor().isEven) ? 0.0 : step / 2;
+      for (double x = step / 2 + offset; x < size.width; x += step) {
+        canvas.drawCircle(Offset(x, y), r, paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+/// Dashed horizontal perforation line.
+class _PerforationPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = KColors.line
-      ..strokeWidth = 1.2
-      ..style = PaintingStyle.stroke;
-
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(6)),
-      paint,
-    );
-
-    const dash = 6.0, gap = 6.0;
-    final mid = Offset(size.width / 2, size.height / 2);
+      ..color = KColors.ink
+      ..strokeWidth = 3;
+    const dash = 9.0, gap = 7.0;
     for (double x = 0; x < size.width; x += dash + gap) {
       canvas.drawLine(
-        Offset(x, mid.dy),
-        Offset(math.min(x + dash, size.width), mid.dy),
-        paint,
-      );
-    }
-    for (double y = 0; y < size.height; y += dash + gap) {
-      canvas.drawLine(
-        Offset(mid.dx, y),
-        Offset(mid.dx, math.min(y + dash, size.height)),
+        Offset(x, size.height / 2),
+        Offset(math.min(x + dash, size.width), size.height / 2),
         paint,
       );
     }

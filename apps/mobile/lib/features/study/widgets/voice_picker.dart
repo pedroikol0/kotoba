@@ -7,6 +7,7 @@ Future<void> showVoicePicker(BuildContext context) {
   return showModalBottomSheet<void>(
     context: context,
     backgroundColor: KColors.card,
+    shape: Border(top: BorderSide(color: KColors.ink, width: 4)),
     isScrollControlled: true,
     builder: (_) => const _VoiceSheet(),
   );
@@ -31,22 +32,22 @@ class _VoiceSheetState extends State<_VoiceSheet> {
           maxHeight: MediaQuery.of(context).size.height * 0.7,
         ),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 22, 24, 12),
+          padding: const EdgeInsets.fromLTRB(28, 26, 28, 16),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('VOICE', style: KText.label(color: KColors.vermilion)),
+              Text('VOICE', style: KText.label(color: KColors.ink)),
               const SizedBox(height: 4),
               Text(
                 'Tap one to hear it and pick it.',
                 style: KText.serif(
-                  size: 14,
+                  size: 15,
                   color: KColors.inkSoft,
                   style: FontStyle.italic,
                 ),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
               Flexible(
                 child: FutureBuilder<List<String>>(
                   future: _voices,
@@ -85,7 +86,7 @@ class _VoiceSheetState extends State<_VoiceSheet> {
                                   )
                                 : null,
                             trailing: v == current
-                                ? Icon(Icons.check, color: KColors.vermilion)
+                                ? Icon(Icons.check, color: KColors.ink)
                                 : null,
                             onTap: () async {
                               await Speech.instance.setVoice(v);

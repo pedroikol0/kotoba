@@ -32,9 +32,9 @@ class KanjiDetailPage extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(height: 8),
+                const SizedBox(height: 12),
                 _buildHeader(),
-                const SizedBox(height: 36),
+                const SizedBox(height: 48),
                 _buildSection('MEANINGS', _buildMeanings()),
                 _buildSection('READINGS', _buildReadings()),
                 _buildSection('COMMON WORDS', _buildWords()),
@@ -52,84 +52,83 @@ class KanjiDetailPage extends StatelessWidget {
   Widget _buildHeader() {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(24),
-      decoration: paperDecoration(
-        color: Color.lerp(KColors.level(kanji.jlpt), KColors.card, 0.55)!,
-        radius: 22,
-        shadowOffset: 5,
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                kanji.kanji,
-                style: KText.serif(
-                  size: 88,
-                  weight: FontWeight.w500,
-                  height: 1,
+      decoration: paperDecoration(shadowOffset: 6),
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 22),
+              decoration: BoxDecoration(
+                border: Border(
+                  right: BorderSide(color: KColors.ink, width: 2.5),
                 ),
               ),
-              const SizedBox(height: 6),
-              Text(
-                kanji.mainReading,
-                style: KText.serif(
-                  size: 22,
-                  color: KColors.inkSoft,
-                  style: FontStyle.italic,
+              child: Center(
+                child: Text(
+                  kanji.kanji,
+                  style: KText.serif(
+                    size: 96,
+                    weight: FontWeight.w700,
+                    height: 1.1,
+                  ),
                 ),
               ),
-            ],
-          ),
-          const Spacer(),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              _buildBadge('JLPT ${kanji.jlpt}'),
-              const SizedBox(height: 12),
-              if (kanji.radical.isNotEmpty) ...[
-                _buildInfoText('Radical', kanji.radical),
-                const SizedBox(height: 4),
-              ],
-              _buildInfoText('Strokes', '${kanji.strokes}'),
-            ],
-          ),
-        ],
+            ),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    KSticker(
+                      'JLPT ${kanji.jlpt}',
+                      color: KColors.level(kanji.jlpt),
+                      size: 11,
+                    ),
+                    const SizedBox(height: 14),
+                    Text(
+                      kanji.mainReading,
+                      style: KText.serif(size: 24, weight: FontWeight.w500),
+                    ),
+                    const SizedBox(height: 8),
+                    if (kanji.radical.isNotEmpty)
+                      _buildInfoText('RADICAL', kanji.radical),
+                    _buildInfoText('STROKES', '${kanji.strokes}'),
+                    if (kanji.unicode != null)
+                      _buildInfoText(
+                        'CODE',
+                        'U+${kanji.unicode!.toUpperCase()}',
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
-    );
-  }
-
-  Widget _buildBadge(String text) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-      decoration: BoxDecoration(
-        color: KColors.card,
-        borderRadius: BorderRadius.circular(kr(20)),
-        border: Border.all(color: KColors.ink.withValues(alpha: 0.2), width: 1),
-      ),
-      child: Text(text, style: KText.label(color: KColors.ink, size: 10.5)),
     );
   }
 
   Widget _buildInfoText(String label, String value) {
-    return Text(
-      '$label  $value',
-      style: KText.serif(
-        size: 14,
-        color: KColors.inkSoft,
-        style: FontStyle.italic,
+    return Padding(
+      padding: const EdgeInsets.only(top: 4),
+      child: Row(
+        children: [
+          SizedBox(width: 74, child: Text(label, style: KText.label(size: 10))),
+          Text(value, style: KText.mono(size: 12)),
+        ],
       ),
     );
   }
 
   Widget _buildSection(String title, Widget child) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 34),
+      padding: const EdgeInsets.only(bottom: 44),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [KSectionLabel(title), const SizedBox(height: 16), child],
+        children: [KSectionLabel(title), const SizedBox(height: 22), child],
       ),
     );
   }
@@ -137,26 +136,19 @@ class KanjiDetailPage extends StatelessWidget {
   Widget _buildMeanings() {
     return Text(
       kanji.meanings.join(', '),
-      style: KText.serif(size: 24, weight: FontWeight.w500, height: 1.3),
+      style: KText.serif(size: 28, weight: FontWeight.w700, height: 1.2),
     );
   }
 
   Widget _buildReadings() {
     Widget group(String label, List<String> items, FontWeight weight) {
       return Padding(
-        padding: const EdgeInsets.only(bottom: 14),
+        padding: const EdgeInsets.only(bottom: 18),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              label,
-              style: KText.serif(
-                size: 13,
-                color: KColors.inkSoft,
-                style: FontStyle.italic,
-              ),
-            ),
-            const SizedBox(height: 4),
+            Text(label.toUpperCase(), style: KText.label(size: 10)),
+            const SizedBox(height: 6),
             Text(
               items.join(' ・ '),
               style: KText.serif(size: 21, weight: weight),
@@ -184,28 +176,24 @@ class KanjiDetailPage extends StatelessWidget {
           .map(
             (w) => Container(
               width: double.infinity,
-              margin: const EdgeInsets.only(bottom: 10),
-              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-              decoration: paperDecoration(radius: 14, shadowOffset: 2),
+              margin: const EdgeInsets.only(bottom: 14),
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+              decoration: paperDecoration(shadowOffset: 3),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Text(
                     w.word,
-                    style: KText.serif(size: 24, weight: FontWeight.w500),
+                    style: KText.serif(size: 26, weight: FontWeight.w700),
                   ),
-                  const SizedBox(width: 16),
+                  const SizedBox(width: 18),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           w.reading,
-                          style: KText.serif(
-                            size: 14,
-                            color: KColors.inkSoft,
-                            style: FontStyle.italic,
-                          ),
+                          style: KText.mono(size: 12, color: KColors.inkSoft),
                         ),
                         Text(w.meaning, style: KText.serif(size: 16)),
                       ],
@@ -227,18 +215,15 @@ class KanjiDetailPage extends StatelessWidget {
       children: kanji.examples
           .map(
             (e) => Padding(
-              padding: const EdgeInsets.only(bottom: 22),
+              padding: const EdgeInsets.only(bottom: 28),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(
-                    width: 3,
-                    height: e.reading.isEmpty ? 52 : 76,
-                    margin: const EdgeInsets.only(right: 14, top: 2),
-                    decoration: BoxDecoration(
-                      color: KColors.level(kanji.jlpt),
-                      borderRadius: BorderRadius.circular(2),
-                    ),
+                    width: 4,
+                    height: e.reading.isEmpty ? 56 : 80,
+                    margin: const EdgeInsets.only(right: 16, top: 2),
+                    color: KColors.ink,
                   ),
                   Expanded(
                     child: Column(
@@ -275,10 +260,11 @@ class KanjiDetailPage extends StatelessWidget {
                         if (e.tatoebaId != null) ...[
                           const SizedBox(height: 3),
                           Text(
-                            'Tatoeba #${e.tatoebaId}',
-                            style: KText.label(
+                            'TATOEBA #${e.tatoebaId}',
+                            style: KText.mono(
                               color: KColors.inkFaint,
-                              size: 9,
+                              size: 10,
+                              letterSpacing: 1.5,
                             ),
                           ),
                         ],
@@ -293,7 +279,7 @@ class KanjiDetailPage extends StatelessWidget {
     );
   }
 
-  /// The sentence with the kanji being studied picked out in vermilion.
+  /// The sentence with the kanji being studied bold and underlined.
   Widget _highlighted(String sentence) {
     final base = KText.serif(size: 19, height: 1.4);
     return Text.rich(
@@ -304,8 +290,9 @@ class KanjiDetailPage extends StatelessWidget {
               text: ch,
               style: ch == kanji.kanji
                   ? base.copyWith(
-                      color: KColors.vermilion,
                       fontWeight: FontWeight.w700,
+                      decoration: TextDecoration.underline,
+                      decorationThickness: 2.5,
                     )
                   : base,
             ),
@@ -327,8 +314,8 @@ class KanjiDetailPage extends StatelessWidget {
     if (kanji.strokePaths.isEmpty) return _buildStrokeOrderPlaceholder();
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(vertical: 24),
-      decoration: paperDecoration(radius: 16, shadowOffset: 3),
+      padding: const EdgeInsets.symmetric(vertical: 28),
+      decoration: paperDecoration(shadowOffset: 5),
       child: Center(
         child: StrokeOrderView(
           key: ValueKey(kanji.kanji),
@@ -343,9 +330,7 @@ class KanjiDetailPage extends StatelessWidget {
       width: double.infinity,
       height: 150,
       decoration: BoxDecoration(
-        color: KColors.card.withValues(alpha: 0.6),
-        borderRadius: BorderRadius.circular(kr(16)),
-        border: Border.all(color: KColors.borderColor, width: kt.border),
+        border: Border.all(color: KColors.ink, width: 2),
       ),
       child: Center(
         child: Column(

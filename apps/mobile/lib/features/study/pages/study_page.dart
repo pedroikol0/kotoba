@@ -81,7 +81,7 @@ class _StudyPageState extends State<StudyPage> {
           if (_c.canUndo && !_c.isFinished)
             IconButton(
               tooltip: 'Undo last answer',
-              icon: Icon(Icons.undo, color: KColors.inkSoft, size: 20),
+              icon: Icon(Icons.undo, color: KColors.ink, size: 22),
               onPressed: _undo,
             ),
         ],
@@ -146,7 +146,17 @@ class _StudyPageState extends State<StudyPage> {
             ),
           ),
         ),
-        const SizedBox(height: 24),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(0, 22, 0, 22),
+          child: Text(
+            '↑ SKIP     ↓ UNDO     ← → FLIP',
+            style: KText.mono(
+              size: 11,
+              letterSpacing: 2,
+              color: KColors.inkFaint,
+            ),
+          ),
+        ),
       ],
     );
   }
@@ -165,36 +175,29 @@ class _Progress extends StatelessWidget {
     final total = answered + remaining;
     final fraction = total == 0 ? 0.0 : answered / total;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(28, 4, 28, 12),
-      child: Column(
+      padding: const EdgeInsets.fromLTRB(28, 8, 28, 22),
+      child: Row(
         children: [
-          Container(
-            height: 6,
-            decoration: BoxDecoration(
-              color: KColors.line.withValues(alpha: 0.5),
-              borderRadius: BorderRadius.circular(3),
-            ),
-            alignment: Alignment.centerLeft,
-            child: FractionallySizedBox(
-              widthFactor: fraction.clamp(0.0, 1.0),
-              child: Container(
-                decoration: BoxDecoration(
-                  color: KColors.vermilion,
-                  borderRadius: BorderRadius.circular(3),
-                ),
+          Expanded(
+            child: Container(
+              height: 14,
+              decoration: BoxDecoration(
+                border: Border.all(color: KColors.ink, width: 2.5),
+              ),
+              alignment: Alignment.centerLeft,
+              child: FractionallySizedBox(
+                widthFactor: fraction.clamp(0.0, 1.0),
+                child: Container(color: KColors.ink),
               ),
             ),
           ),
-          const SizedBox(height: 6),
-          Align(
-            alignment: Alignment.centerRight,
-            child: Text(
-              '$remaining left',
-              style: KText.serif(
-                size: 13,
-                color: KColors.inkSoft,
-                style: FontStyle.italic,
-              ),
+          const SizedBox(width: 16),
+          Text(
+            '$remaining LEFT',
+            style: KText.mono(
+              size: 12,
+              weight: FontWeight.w700,
+              letterSpacing: 1.5,
             ),
           ),
         ],
@@ -217,74 +220,96 @@ class _Finished extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(28),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 420),
+          constraints: const BoxConstraints(maxWidth: 400),
           child: Container(
-            padding: const EdgeInsets.fromLTRB(28, 32, 28, 28),
-            decoration: paperDecoration(radius: 24, shadowOffset: 5),
+            decoration: BoxDecoration(
+              color: KColors.card,
+              border: Border.all(color: KColors.ink, width: 4),
+              boxShadow: [
+                BoxShadow(
+                  color: KColors.ink,
+                  offset: const Offset(7, 7),
+                  blurRadius: 0,
+                ),
+              ],
+            ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Transform.rotate(
-                  angle: -0.05,
-                  child: Container(
-                    width: 64,
-                    height: 64,
-                    alignment: Alignment.center,
-                    decoration: paperDecoration(
-                      color: KColors.vermilion,
-                      radius: 10,
-                      shadowOffset: 3,
-                      borderColor: KColors.vermilion,
-                    ),
-                    child: Text(
-                      empty ? '休' : '完',
-                      style: KText.serif(size: 36, color: KColors.card),
+                Container(
+                  color: KColors.ink,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 22,
+                    vertical: 12,
+                  ),
+                  child: Text(
+                    empty ? 'NOTHING DUE' : 'SESSION COMPLETE',
+                    style: KText.mono(
+                      size: 12,
+                      weight: FontWeight.w700,
+                      letterSpacing: 3,
+                      color: KColors.card,
                     ),
                   ),
                 ),
-                const SizedBox(height: 22),
-                Text(
-                  empty ? 'Nothing due.' : 'Session complete.',
-                  style: KText.serif(size: 28, weight: FontWeight.w700),
-                ),
-                const SizedBox(height: 10),
-                if (!empty)
-                  Text(
-                    '${controller.answered} answers'
-                    '${controller.newStarted > 0 ? '  ·  ${controller.newStarted} new kanji' : ''}',
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(22, 30, 22, 8),
+                  child: Text(
+                    empty ? '休' : '完',
                     style: KText.serif(
-                      size: 15,
-                      color: KColors.inkSoft,
-                      style: FontStyle.italic,
+                      size: 96,
+                      weight: FontWeight.w700,
+                      height: 1,
                     ),
-                  ),
-                const SizedBox(height: 6),
-                Text(
-                  next == null
-                      ? 'Nothing is scheduled yet.'
-                      : 'Next review ${whenLabel(next, now)}.',
-                  style: KText.serif(
-                    size: 15,
-                    color: KColors.inkSoft,
-                    style: FontStyle.italic,
                   ),
                 ),
-                const SizedBox(height: 26),
-                GestureDetector(
-                  onTap: () => Navigator.of(context).pop(),
-                  child: Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    alignment: Alignment.center,
-                    decoration: paperDecoration(
-                      color: KColors.vermilion,
-                      radius: 28,
-                      shadowOffset: 3,
-                      borderColor: KColors.vermilion,
-                    ),
-                    child: Text(
-                      'BACK TO SHELVES',
-                      style: KText.label(color: KColors.card, size: 11),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(22, 8, 22, 4),
+                  child: Column(
+                    children: [
+                      if (!empty)
+                        _row(
+                          'ANSWERS',
+                          '${controller.answered}'
+                              '${controller.newStarted > 0 ? ' · ${controller.newStarted} new' : ''}',
+                        ),
+                      _row(
+                        'NEXT',
+                        next == null
+                            ? 'nothing scheduled'
+                            : whenLabel(next, now),
+                      ),
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(22),
+                  child: GestureDetector(
+                    onTap: () => Navigator.of(context).pop(),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: KColors.ink,
+                        border: Border.all(color: KColors.ink, width: 3),
+                        boxShadow: [
+                          BoxShadow(
+                            color: KColors.inkFaint,
+                            offset: const Offset(3, 3),
+                            blurRadius: 0,
+                          ),
+                        ],
+                      ),
+                      child: Text(
+                        'BACK TO SHELVES',
+                        style: KText.mono(
+                          size: 12,
+                          weight: FontWeight.w700,
+                          letterSpacing: 3,
+                          color: KColors.card,
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -295,4 +320,27 @@ class _Finished extends StatelessWidget {
       ),
     );
   }
+
+  Widget _row(String label, String value) => Container(
+    padding: const EdgeInsets.symmetric(vertical: 11),
+    decoration: BoxDecoration(
+      border: Border(bottom: BorderSide(color: KColors.ink, width: 1)),
+    ),
+    child: Row(
+      children: [
+        SizedBox(
+          width: 100,
+          child: Text(
+            label,
+            style: KText.mono(
+              size: 11,
+              letterSpacing: 2,
+              color: KColors.inkSoft,
+            ),
+          ),
+        ),
+        Expanded(child: Text(value, style: KText.serif(size: 18))),
+      ],
+    ),
+  );
 }

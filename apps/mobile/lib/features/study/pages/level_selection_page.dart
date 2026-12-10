@@ -51,64 +51,45 @@ class _LevelSelectionPageState extends State<LevelSelectionPage> {
             Expanded(
               child: Center(
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 600),
+                  constraints: const BoxConstraints(maxWidth: 560),
                   child: ListView(
                     physics: const BouncingScrollPhysics(),
-                    padding: const EdgeInsets.fromLTRB(24, 28, 24, 48),
+                    padding: const EdgeInsets.fromLTRB(24, 40, 24, 64),
                     children: [
                       _buildHeader(),
-                      const SizedBox(height: 28),
+                      const SizedBox(height: 40),
                       const _TodayPanel(),
-                      const SizedBox(height: 24),
+                      const SizedBox(height: 32),
                       const _StatsRow(),
-                      const SizedBox(height: 28),
+                      const SizedBox(height: 40),
                       _KanjiOfTheDay(future: _data['N5']!),
-                      const SizedBox(height: 34),
-                      const KSectionLabel('CHOOSE YOUR SHELF'),
-                      const SizedBox(height: 20),
+                      const SizedBox(height: 48),
+                      const KSectionLabel('SHELVES'),
+                      const SizedBox(height: 24),
                       for (final (level, label) in _levels)
                         _LevelTile(
                           level: level,
                           label: label,
                           future: _data[level]!,
                         ),
+                      const SizedBox(height: 28),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          _FooterLink('VOICE', () => showVoicePicker(context)),
+                          const SizedBox(width: 28),
+                          _FooterLink(
+                            'CREDITS',
+                            () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const CreditsPage(),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                       const SizedBox(height: 18),
-                      Center(
-                        child: TextButton.icon(
-                          onPressed: () => showVoicePicker(context),
-                          icon: Icon(
-                            Icons.volume_up_outlined,
-                            size: 16,
-                            color: KColors.inkSoft,
-                          ),
-                          label: Text(
-                            'Choose voice',
-                            style: KText.serif(
-                              size: 14,
-                              color: KColors.inkSoft,
-                              style: FontStyle.italic,
-                            ),
-                          ),
-                        ),
-                      ),
-                      Center(
-                        child: TextButton(
-                          onPressed: () => Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => const CreditsPage(),
-                            ),
-                          ),
-                          child: Text(
-                            'Credits',
-                            style: KText.serif(
-                              size: 14,
-                              color: KColors.inkSoft,
-                              style: FontStyle.italic,
-                            ),
-                          ),
-                        ),
-                      ),
                       Center(
                         child: Text(
                           'Slow and steady.',
@@ -135,17 +116,37 @@ class _LevelSelectionPageState extends State<LevelSelectionPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const KotobaLogo(size: 72),
-        const SizedBox(height: 14),
-        const SizedBox(height: 8),
-        Text(
-          'A quiet place to learn Japanese.',
-          style: KText.serif(
-            size: 15,
-            color: KColors.inkSoft,
-            style: FontStyle.italic,
+        const SizedBox(height: 18),
+        Text('A QUIET PLACE TO LEARN JAPANESE', style: KText.label(size: 11)),
+      ],
+    );
+  }
+}
+
+class _FooterLink extends StatelessWidget {
+  final String text;
+  final VoidCallback onTap;
+  const _FooterLink(this.text, this.onTap);
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        decoration: BoxDecoration(
+          border: Border(bottom: BorderSide(color: KColors.ink, width: 2)),
+        ),
+        child: Text(
+          text,
+          style: KText.mono(
+            size: 12,
+            weight: FontWeight.w700,
+            letterSpacing: 3,
           ),
         ),
-      ],
+      ),
     );
   }
 }
@@ -160,11 +161,11 @@ class _Ticker extends StatefulWidget {
 }
 
 class _TickerState extends State<_Ticker> with SingleTickerProviderStateMixin {
-  static const _text = '言葉  •  KOTOBA  •  日本語  •  N5  •  漢字  •  毎日  •  ';
+  static const _text = '言葉  /  KOTOBA  /  日本語  /  漢字  /  毎日  /  ';
 
   late final AnimationController _anim = AnimationController(
     vsync: this,
-    duration: const Duration(seconds: 24),
+    duration: const Duration(seconds: 30),
   )..repeat();
 
   @override
@@ -175,10 +176,11 @@ class _TickerState extends State<_Ticker> with SingleTickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    final style = KText.serif(
-      size: 14,
-      color: KColors.inkSoft,
-      style: FontStyle.italic,
+    final style = KText.mono(
+      size: 12,
+      weight: FontWeight.w500,
+      letterSpacing: 2,
+      color: KColors.card,
     );
     final unit = (TextPainter(
       text: TextSpan(text: _text, style: style),
@@ -188,12 +190,8 @@ class _TickerState extends State<_Ticker> with SingleTickerProviderStateMixin {
 
     return Container(
       height: 34,
-      decoration: BoxDecoration(
-        color: KColors.card,
-        border: Border(
-          bottom: BorderSide(color: KColors.borderColor, width: kt.border),
-        ),
-      ),
+      color: KColors.ink,
+      alignment: Alignment.centerLeft,
       child: ClipRect(
         child: AnimatedBuilder(
           animation: _anim,
@@ -219,30 +217,7 @@ class _TickerState extends State<_Ticker> with SingleTickerProviderStateMixin {
   }
 }
 
-// ───────────────────────── stats ─────────────────────────
-
-class _StatsRow extends StatelessWidget {
-  const _StatsRow();
-
-  @override
-  Widget build(BuildContext context) {
-    return ValueListenableBuilder<Box>(
-      valueListenable: Hive.box('srs_cards').listenable(),
-      builder: (context, box, _) {
-        final st = SrsRepository().stats(DateTime.now());
-        return Row(
-          children: [
-            Expanded(child: _StatTile('${st.seen}', 'KANJI SEEN')),
-            const SizedBox(width: 12),
-            Expanded(child: _StatTile('${st.known}', 'KNOWN')),
-            const SizedBox(width: 12),
-            Expanded(child: _StatTile('${st.reviews}', 'REVIEWS')),
-          ],
-        );
-      },
-    );
-  }
-}
+// ───────────────────────── today ─────────────────────────
 
 /// What to do today: reviews that are due plus new kanji, in one session.
 class _TodayPanel extends StatelessWidget {
@@ -267,55 +242,109 @@ class _TodayPanel extends StatelessWidget {
         final next = srs.nextDue(now);
 
         return Container(
-          padding: const EdgeInsets.all(20),
-          decoration: paperDecoration(radius: 20, shadowOffset: 5),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('TODAY', style: KText.label(color: KColors.vermilion)),
-              const SizedBox(height: 14),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  _Count(due, 'reviews due'),
-                  const SizedBox(width: 32),
-                  _Count(newLeft, 'new kanji'),
-                ],
+          decoration: BoxDecoration(
+            border: Border.all(color: KColors.ink, width: 4),
+            boxShadow: [
+              BoxShadow(
+                color: KColors.ink,
+                offset: const Offset(7, 7),
+                blurRadius: 0,
               ),
-              const SizedBox(height: 18),
-              if (hasWork)
-                GestureDetector(
-                  onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (_) => const StudyPage()),
-                  ),
-                  child: Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.symmetric(vertical: 14),
-                    alignment: Alignment.center,
-                    decoration: paperDecoration(
-                      color: KColors.vermilion,
-                      radius: 28,
-                      shadowOffset: 3,
-                      borderColor: KColors.vermilion,
+            ],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Container(
+                color: KColors.ink,
+                padding: const EdgeInsets.fromLTRB(24, 22, 24, 26),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'TODAY',
+                      style: KText.label(color: KColors.card, size: 11),
                     ),
-                    child: Text(
-                      'START SESSION',
-                      style: KText.label(color: KColors.card, size: 11.5),
+                    const SizedBox(height: 18),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.baseline,
+                      textBaseline: TextBaseline.alphabetic,
+                      children: [
+                        Text(
+                          '$due',
+                          style: KText.serif(
+                            size: 76,
+                            weight: FontWeight.w700,
+                            color: KColors.card,
+                            height: 1,
+                          ),
+                        ),
+                        const SizedBox(width: 14),
+                        Text(
+                          '+ $newLeft',
+                          style: KText.serif(
+                            size: 40,
+                            weight: FontWeight.w700,
+                            color: KColors.card,
+                            height: 1,
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
-                )
-              else
-                Text(
-                  next == null
-                      ? 'All done for today.'
-                      : 'All done for today. Next review ${whenLabel(next, now)}.',
-                  style: KText.serif(
-                    size: 15,
-                    color: KColors.inkSoft,
-                    style: FontStyle.italic,
-                  ),
+                    const SizedBox(height: 12),
+                    Text(
+                      'REVIEWS DUE  +  NEW KANJI',
+                      style: KText.mono(
+                        size: 11,
+                        letterSpacing: 2,
+                        color: KColors.inkFaint,
+                      ),
+                    ),
+                  ],
                 ),
+              ),
+              GestureDetector(
+                onTap: hasWork
+                    ? () => Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => const StudyPage()),
+                      )
+                    : null,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 20,
+                    horizontal: 24,
+                  ),
+                  color: KColors.card,
+                  alignment: Alignment.centerLeft,
+                  child: hasWork
+                      ? Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              'START SESSION',
+                              style: KText.mono(
+                                size: 13,
+                                weight: FontWeight.w700,
+                                letterSpacing: 4,
+                              ),
+                            ),
+                            const Icon(Icons.arrow_forward, size: 20),
+                          ],
+                        )
+                      : Text(
+                          next == null
+                              ? 'ALL DONE FOR TODAY'
+                              : 'ALL DONE  ·  NEXT ${whenLabel(next, now).toUpperCase()}',
+                          style: KText.mono(
+                            size: 12,
+                            weight: FontWeight.w500,
+                            letterSpacing: 2,
+                            color: KColors.inkSoft,
+                          ),
+                        ),
+                ),
+              ),
             ],
           ),
         );
@@ -324,53 +353,57 @@ class _TodayPanel extends StatelessWidget {
   }
 }
 
-class _Count extends StatelessWidget {
-  final int value;
-  final String label;
-  const _Count(this.value, this.label);
+// ───────────────────────── stats ─────────────────────────
+
+class _StatsRow extends StatelessWidget {
+  const _StatsRow();
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          '$value',
-          style: KText.serif(size: 44, weight: FontWeight.w700, height: 1),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          label,
-          style: KText.serif(
-            size: 14,
-            color: KColors.inkSoft,
-            style: FontStyle.italic,
+    return ValueListenableBuilder<Box>(
+      valueListenable: Hive.box('srs_cards').listenable(),
+      builder: (context, box, _) {
+        final st = SrsRepository().stats(DateTime.now());
+        return Container(
+          decoration: BoxDecoration(
+            border: Border.all(color: KColors.ink, width: 2.5),
           ),
-        ),
-      ],
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: _StatCell('${st.seen}', 'SEEN')),
+                Container(width: 2.5, color: KColors.ink),
+                Expanded(child: _StatCell('${st.known}', 'KNOWN')),
+                Container(width: 2.5, color: KColors.ink),
+                Expanded(child: _StatCell('${st.reviews}', 'REVIEWS')),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }
 
-class _StatTile extends StatelessWidget {
+class _StatCell extends StatelessWidget {
   final String value;
   final String label;
-  const _StatTile(this.value, this.label);
+  const _StatCell(this.value, this.label);
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.fromLTRB(14, 14, 14, 12),
-      decoration: paperDecoration(radius: 12, shadowOffset: 3),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             value,
-            style: KText.serif(size: 30, weight: FontWeight.w700, height: 1),
+            style: KText.serif(size: 34, weight: FontWeight.w700, height: 1),
           ),
-          const SizedBox(height: 6),
-          Text(label, style: KText.label(color: KColors.ink, size: 10)),
+          const SizedBox(height: 8),
+          Text(label, style: KText.label(size: 10)),
         ],
       ),
     );
@@ -392,7 +425,6 @@ class _KanjiOfTheDay extends StatelessWidget {
         if (list == null || list.isEmpty) return const SizedBox.shrink();
         final day = DateTime.now().difference(DateTime(2024)).inDays;
         final k = list[day % list.length];
-        final tint = KColors.level(k.jlpt);
 
         return GestureDetector(
           onTap: () => Navigator.push(
@@ -400,67 +432,54 @@ class _KanjiOfTheDay extends StatelessWidget {
             MaterialPageRoute(builder: (_) => KanjiDetailPage(kanji: k)),
           ),
           child: Container(
-            decoration: paperDecoration(radius: 16, shadowOffset: 4),
+            decoration: paperDecoration(shadowOffset: 5),
             child: IntrinsicHeight(
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Container(
-                    width: 110,
+                    width: 120,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: Color.lerp(tint, KColors.card, 0.5),
-                      borderRadius: BorderRadius.horizontal(
-                        left: Radius.circular(kr(16)),
-                      ),
                       border: Border(
-                        right: BorderSide(
-                          color: KColors.borderColor,
-                          width: kt.border,
-                        ),
+                        right: BorderSide(color: KColors.ink, width: 2.5),
                       ),
                     ),
                     child: Text(
                       k.kanji,
                       style: KText.serif(
-                        size: 64,
-                        weight: FontWeight.w500,
+                        size: 72,
+                        weight: FontWeight.w700,
                         height: 1.2,
                       ),
                     ),
                   ),
                   Expanded(
                     child: Padding(
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.all(20),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
                             'KANJI OF THE DAY',
-                            style: KText.label(
-                              color: KColors.vermilion,
-                              size: 10.5,
+                            style: KText.label(size: 10),
+                          ),
+                          const SizedBox(height: 12),
+                          Text(
+                            k.meanings.take(2).join(', ').toUpperCase(),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: KText.serif(
+                              size: 24,
+                              weight: FontWeight.w700,
+                              height: 1.05,
                             ),
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            k.meanings.join(', '),
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: KText.serif(
-                              size: 22,
-                              weight: FontWeight.w600,
-                              height: 1.15,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
                             '${k.mainReading}  ·  ${k.strokes} ${k.strokes == 1 ? 'stroke' : 'strokes'}',
-                            style: KText.serif(
-                              size: 14,
-                              color: KColors.inkSoft,
-                              style: FontStyle.italic,
-                            ),
+                            style: KText.mono(size: 12, color: KColors.inkSoft),
                           ),
                         ],
                       ),
@@ -499,9 +518,9 @@ class _LevelTile extends StatelessWidget {
         final color = KColors.level(level);
 
         return Padding(
-          padding: const EdgeInsets.only(bottom: 18),
+          padding: const EdgeInsets.only(bottom: 22),
           child: Opacity(
-            opacity: list == null || ready ? 1 : 0.55,
+            opacity: list == null || ready ? 1 : 0.5,
             child: GestureDetector(
               onTap: ready
                   ? () => Navigator.push(
@@ -512,57 +531,64 @@ class _LevelTile extends StatelessWidget {
                     )
                   : null,
               child: Container(
-                padding: const EdgeInsets.all(16),
-                decoration: paperDecoration(radius: 16, shadowOffset: 4),
-                child: Row(
-                  children: [
-                    Container(
-                      width: 54,
-                      height: 54,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: color,
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: KColors.ink.withValues(alpha: 0.18),
-                          width: 1.2,
+                decoration: paperDecoration(shadowOffset: 4),
+                child: IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Container(
+                        width: 72,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: color,
+                          border: Border(
+                            right: BorderSide(color: KColors.ink, width: 2.5),
+                          ),
+                        ),
+                        child: Text(
+                          level,
+                          style: KText.mono(
+                            size: 20,
+                            weight: FontWeight.w700,
+                            letterSpacing: 1,
+                          ),
                         ),
                       ),
-                      child: Text(
-                        level,
-                        style: KText.serif(size: 19, weight: FontWeight.w700),
-                      ),
-                    ),
-                    const SizedBox(width: 16),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            label,
-                            style: KText.serif(
-                              size: 20,
-                              weight: FontWeight.w700,
-                            ),
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(20, 18, 16, 18),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                label,
+                                style: KText.serif(
+                                  size: 22,
+                                  weight: FontWeight.w700,
+                                ),
+                              ),
+                              const SizedBox(height: 12),
+                              if (ready)
+                                _Progress(list: list)
+                              else
+                                Text(
+                                  list == null ? '' : 'COMING SOON',
+                                  style: KText.label(size: 10.5),
+                                ),
+                            ],
                           ),
-                          const SizedBox(height: 6),
-                          if (ready)
-                            _Progress(list: list)
-                          else
-                            Text(
-                              list == null ? '' : 'COMING SOON',
-                              style: KText.label(size: 10.5),
-                            ),
-                        ],
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: 12),
-                    Icon(
-                      ready ? Icons.arrow_forward : Icons.lock_outline,
-                      size: 18,
-                      color: KColors.inkFaint,
-                    ),
-                  ],
+                      Padding(
+                        padding: const EdgeInsets.only(right: 18),
+                        child: Icon(
+                          ready ? Icons.arrow_forward : Icons.lock_outline,
+                          size: 20,
+                          color: KColors.ink,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -588,28 +614,24 @@ class _Progress extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
-              height: 6,
+              height: 10,
               decoration: BoxDecoration(
-                color: KColors.line.withValues(alpha: 0.5),
-                borderRadius: BorderRadius.circular(3),
+                border: Border.all(color: KColors.ink, width: 2),
               ),
-              child: fraction == 0
-                  ? null
-                  : FractionallySizedBox(
-                      alignment: Alignment.centerLeft,
-                      widthFactor: fraction.clamp(0.0, 1.0),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: KColors.vermilion,
-                          borderRadius: BorderRadius.circular(3),
-                        ),
-                      ),
-                    ),
+              alignment: Alignment.centerLeft,
+              child: FractionallySizedBox(
+                widthFactor: fraction.clamp(0.0, 1.0),
+                child: Container(color: KColors.ink),
+              ),
             ),
-            const SizedBox(height: 5),
+            const SizedBox(height: 8),
             Text(
-              '$seen / ${list.length} KANJI',
-              style: KText.label(color: KColors.ink, size: 10),
+              '$seen / ${list.length}',
+              style: KText.mono(
+                size: 11,
+                letterSpacing: 1.5,
+                color: KColors.inkSoft,
+              ),
             ),
           ],
         );

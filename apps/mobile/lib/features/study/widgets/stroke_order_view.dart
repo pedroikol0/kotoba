@@ -98,7 +98,7 @@ class _StrokePainter extends CustomPainter {
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round;
     final ink = Paint.from(ghost)..color = KColors.ink;
-    final active = Paint.from(ghost)..color = KColors.vermilion;
+    final active = Paint.from(ghost)..color = KColors.inkFaint;
 
     // faint outline of the whole character
     for (final s in strokes) {
@@ -139,7 +139,7 @@ class _StrokePainter extends CustomPainter {
         style: TextStyle(
           fontSize: 7,
           fontWeight: FontWeight.w700,
-          color: KColors.vermilion,
+          color: KColors.inkSoft,
         ),
       ),
       textDirection: ui.TextDirection.ltr,

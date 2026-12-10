@@ -37,6 +37,13 @@ class CreditsPage extends StatelessWidget {
       'fonts.google.com/specimen/Shippori+Mincho',
     ),
     _Source(
+      'Monospaced type',
+      'IBM Plex Mono',
+      'IBM Corp. and contributors.',
+      'SIL Open Font License 1.1',
+      'github.com/IBM/plex',
+    ),
+    _Source(
       'Spaced repetition',
       'FSRS',
       'The scheduling algorithm by Jarrett Ye and the open-spaced-repetition '
@@ -64,29 +71,27 @@ class CreditsPage extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 600),
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(24, 8, 24, 48),
+            padding: const EdgeInsets.fromLTRB(24, 16, 24, 64),
             children: [
               Text(
                 'Kotoba stands on open data made by other people. '
                 'Thank you to all of them.',
                 style: KText.serif(
-                  size: 17,
-                  color: KColors.inkSoft,
-                  style: FontStyle.italic,
-                  height: 1.5,
+                  size: 20,
+                  weight: FontWeight.w500,
+                  height: 1.4,
                 ),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 36),
               for (final s in _sources) _SourceCard(s),
               const SizedBox(height: 8),
               Text(
                 'Content derived from CC BY-SA sources stays under the same '
                 'licence. The app code is MIT.',
-                style: KText.serif(
-                  size: 14,
-                  color: KColors.inkFaint,
-                  style: FontStyle.italic,
-                  height: 1.5,
+                style: KText.mono(
+                  size: 11,
+                  color: KColors.inkSoft,
+                  height: 1.6,
                 ),
               ),
             ],
@@ -110,9 +115,9 @@ class _SourceCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      margin: const EdgeInsets.only(bottom: 14),
-      padding: const EdgeInsets.all(18),
-      decoration: paperDecoration(radius: 16, shadowOffset: 3),
+      margin: const EdgeInsets.only(bottom: 24),
+      padding: const EdgeInsets.all(22),
+      decoration: paperDecoration(shadowOffset: 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

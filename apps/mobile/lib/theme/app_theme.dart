@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Kotoba's visual style: "vintage modern" paper. Widgets never hard-code
+/// Kotoba's visual style: black-and-white technical print. Widgets never hard-code
 /// colours; they read them through [KColors], [KText] and [kt].
 class KTheme {
   const KTheme({
@@ -40,27 +40,27 @@ class KTheme {
 
 const paperTheme = KTheme(
   name: 'paper',
-  paper: Color(0xFFF5F1EA),
-  card: Color(0xFFFCFAF6),
-  ink: Color(0xFF1B1819),
-  inkSoft: Color(0xFF6B6466),
-  inkFaint: Color(0xFFA8A1A2),
-  line: Color(0xFFDAD3CA),
-  borderColor: Color(0xFFDAD3CA),
-  shadow: Color(0xFFCEC6BB),
-  accent: Color(0xFF6E1F2F),
-  n5: Color(0xFFE9DCDD),
-  n4: Color(0xFFDDD9D6),
-  n3: Color(0xFFD8C3C6),
-  n2: Color(0xFFC9C4C0),
-  n1: Color(0xFFB98C95),
-  again: Color(0xFFD9B3B9),
-  hard: Color(0xFFE0D6C8),
-  good: Color(0xFFD0CCC8),
-  easy: Color(0xFFBFC8C0),
-  border: 1.4,
+  paper: Color(0xFFFFFFFF),
+  card: Color(0xFFFFFFFF),
+  ink: Color(0xFF0A0A0A),
+  inkSoft: Color(0xFF555555),
+  inkFaint: Color(0xFF9B9B9B),
+  line: Color(0xFFD4D4D4),
+  borderColor: Color(0xFF0A0A0A),
+  shadow: Color(0xFF0A0A0A),
+  accent: Color(0xFF0A0A0A),
+  n5: Color(0xFFF0F0F0),
+  n4: Color(0xFFDCDCDC),
+  n3: Color(0xFFC6C6C6),
+  n2: Color(0xFFAEAEAE),
+  n1: Color(0xFF959595),
+  again: Color(0xFF0A0A0A),
+  hard: Color(0xFFFFFFFF),
+  good: Color(0xFFFFFFFF),
+  easy: Color(0xFFFFFFFF),
+  border: 2.5,
   shadowOff: 4,
-  radiusScale: 1,
+  radiusScale: 0,
 );
 
 /// The active style.
@@ -135,11 +135,30 @@ class KText {
     );
   }
 
+  /// Monospaced text for labels, numbers and technical detail.
+  static TextStyle mono({
+    double size = 12,
+    FontWeight weight = FontWeight.w400,
+    Color? color,
+    double? letterSpacing,
+    double? height,
+  }) {
+    return TextStyle(
+      fontFamily: 'PlexMono',
+      fontFamilyFallback: const ['ShipporiMincho', 'Menlo', 'Courier New', 'monospace'],
+      fontSize: size,
+      fontWeight: weight,
+      color: color ?? KColors.ink,
+      letterSpacing: letterSpacing,
+      height: height,
+    );
+  }
+
   /// Small spaced capitals used for labels.
-  static TextStyle label({Color? color, double size = 11}) => TextStyle(
-    fontSize: size,
-    fontWeight: FontWeight.w700,
-    letterSpacing: 2.4,
+  static TextStyle label({Color? color, double size = 11}) => mono(
+    size: size,
+    weight: FontWeight.w500,
+    letterSpacing: 2,
     color: color ?? KColors.inkSoft,
   );
 }
@@ -197,7 +216,7 @@ class AppTheme {
         foregroundColor: t.ink,
       ),
       progressIndicatorTheme: ProgressIndicatorThemeData(color: t.accent),
-      dividerTheme: DividerThemeData(color: t.line, thickness: 1),
+      dividerTheme: DividerThemeData(color: t.ink, thickness: 1),
     );
   }
 }
@@ -236,15 +255,15 @@ class KSectionLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Text(text, style: KText.label(color: KColors.vermilion)),
+        Text(text, style: KText.label(color: KColors.ink)),
         const SizedBox(width: 12),
-        const Expanded(child: Divider(height: 1)),
+        Expanded(child: Container(height: 2, color: KColors.ink)),
       ],
     );
   }
 }
 
-/// A small pill tag.
+/// A small square tag with a hard outline.
 class KSticker extends StatelessWidget {
   final String text;
   final Color color;
@@ -254,14 +273,18 @@ class KSticker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
         color: color,
-        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: KColors.ink, width: 2),
       ),
       child: Text(
         text,
-        style: KText.label(color: KColors.ink, size: size),
+        style: KText.mono(
+          size: size,
+          weight: FontWeight.w700,
+          letterSpacing: 1.5,
+        ),
       ),
     );
   }

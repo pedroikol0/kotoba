@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../theme/app_theme.dart';
 
 /// The Kotoba mark: a black seal with 言 and, beside it, the name with
-/// ことば in wine underneath.
+/// ことば underneath.
 class KotobaLogo extends StatelessWidget {
   final double size;
   const KotobaLogo({super.key, this.size = 64});
@@ -17,10 +17,7 @@ class KotobaLogo extends StatelessWidget {
           width: size,
           height: size,
           alignment: Alignment.center,
-          decoration: BoxDecoration(
-            color: KColors.ink,
-            borderRadius: BorderRadius.circular(size * 0.1),
-          ),
+          decoration: BoxDecoration(color: KColors.ink),
           child: Text(
             '言',
             style: KText.serif(
@@ -40,8 +37,8 @@ class KotobaLogo extends StatelessWidget {
               'Kotoba',
               style: KText.serif(
                 size: size * 0.52,
-                weight: FontWeight.w600,
-                letterSpacing: -0.5,
+                weight: FontWeight.w700,
+                letterSpacing: -1,
                 height: 1,
               ),
             ),
@@ -50,9 +47,9 @@ class KotobaLogo extends StatelessWidget {
               'ことば',
               style: KText.serif(
                 size: size * 0.2,
-                color: KColors.vermilion,
+                color: KColors.inkSoft,
                 height: 1,
-              ).copyWith(letterSpacing: size * 0.06),
+              ).copyWith(letterSpacing: size * 0.08),
             ),
           ],
         ),
