@@ -1,0 +1,366 @@
+import 'package:flutter/material.dart';
+import '../../../theme/app_theme.dart';
+import '../models/kanji.dart';
+import '../widgets/sentence_text.dart';
+import '../widgets/speak_button.dart';
+import '../widgets/tap_tip.dart';
+import '../widgets/stroke_order_view.dart';
+
+class KanjiDetailPage extends StatelessWidget {
+  final Kanji kanji;
+
+  const KanjiDetailPage({super.key, required this.kanji});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        actions: [
+          KIconButton(
+            icon: Icons.close,
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+          const SizedBox(width: 12),
+        ],
+      ),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 560),
+          child: SingleChildScrollView(
+            physics: const BouncingScrollPhysics(),
+            padding: const EdgeInsets.symmetric(horizontal: 28),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(height: 12),
+                _buildHeader(),
+                const SizedBox(height: 48),
+                _buildSection('MEANINGS', _buildMeanings()),
+                _buildSection('READINGS', _buildReadings()),
+                _buildSection('COMMON WORDS', _buildWords()),
+                _buildSection(
+                  'EXAMPLES',
+                  _buildExamples(),
+                  hint: 'Tap any kanji for its reading and meaning.',
+                ),
+                _buildSection('STROKE ORDER', _buildStrokeOrder()),
+                const SizedBox(height: 40),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHeader() {
+    return Container(
+      width: double.infinity,
+      decoration: paperDecoration(shadowOffset: 6),
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 22),
+              decoration: BoxDecoration(
+                border: Border(
+                  right: BorderSide(color: KColors.ink, width: 2.5),
+                ),
+              ),
+              child: Center(
+                child: Text(
+                  kanji.kanji,
+                  style: KText.serif(
+                    size: 96,
+                    weight: FontWeight.w700,
+                    height: 1.1,
+                  ),
+                ),
+              ),
+            ),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    KSticker(
+                      'JLPT ${kanji.jlpt}',
+                      color: KColors.level(kanji.jlpt),
+                      size: 11,
+                    ),
+                    const SizedBox(height: 14),
+                    Text(
+                      kanji.mainReading,
+                      style: KText.serif(size: 24, weight: FontWeight.w500),
+                    ),
+                    const SizedBox(height: 8),
+                    if (kanji.radical.isNotEmpty)
+                      _buildInfoText('RADICAL', kanji.radical),
+                    _buildInfoText('STROKES', '${kanji.strokes}'),
+                    if (kanji.unicode != null)
+                      _buildInfoText(
+                        'CODE',
+                        'U+${kanji.unicode!.toUpperCase()}',
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildInfoText(String label, String value) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 4),
+      child: Row(
+        children: [
+          SizedBox(width: 74, child: Text(label, style: KText.label(size: 10))),
+          Text(value, style: KText.mono(size: 12)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSection(String title, Widget child, {String? hint}) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 44),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          KSectionLabel(title),
+          if (hint != null) ...[
+            const SizedBox(height: 10),
+            Text(
+              hint,
+              style: KText.mono(
+                size: 10.5,
+                letterSpacing: 1,
+                color: KColors.inkFaint,
+              ),
+            ),
+          ],
+          const SizedBox(height: 22),
+          child,
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMeanings() {
+    return Text(
+      kanji.meanings.join(', '),
+      style: KText.serif(size: 28, weight: FontWeight.w700, height: 1.2),
+    );
+  }
+
+  Widget _buildReadings() {
+    Widget group(String label, List<String> items, FontWeight weight) {
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(label.toUpperCase(), style: KText.label(size: 10)),
+            const SizedBox(height: 6),
+            Wrap(
+              spacing: 18,
+              runSpacing: 8,
+              children: [
+                for (final r in items)
+                  ReadingChip(r, style: KText.serif(size: 22, weight: weight)),
+              ],
+            ),
+          ],
+        ),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (kanji.onyomi.isNotEmpty)
+          group("On'yomi", kanji.onyomi, FontWeight.w600),
+        if (kanji.kunyomi.isNotEmpty)
+          group("Kun'yomi", kanji.kunyomi, FontWeight.w400),
+      ],
+    );
+  }
+
+  Widget _buildWords() {
+    if (kanji.words.isEmpty) return _empty('No words listed');
+    return Column(
+      children: kanji.words
+          .map(
+            (w) => Container(
+              width: double.infinity,
+              margin: const EdgeInsets.only(bottom: 14),
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+              decoration: paperDecoration(shadowOffset: 3),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Text(
+                    w.word,
+                    style: KText.serif(size: 26, weight: FontWeight.w700),
+                  ),
+                  const SizedBox(width: 18),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        ReadingChip(
+                          w.reading,
+                          meaning: w.meaning,
+                          style: KText.serif(size: 15, color: KColors.inkSoft),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(w.meaning, style: KText.serif(size: 16)),
+                      ],
+                    ),
+                  ),
+                  SpeakButton(w.reading.isNotEmpty ? w.reading : w.word),
+                ],
+              ),
+            ),
+          )
+          .toList(),
+    );
+  }
+
+  Widget _buildExamples() {
+    if (kanji.examples.isEmpty) return _empty('No examples listed');
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: kanji.examples
+          .map(
+            (e) => Padding(
+              padding: const EdgeInsets.only(bottom: 28),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: 4,
+                    height: e.reading.isEmpty ? 56 : 80,
+                    margin: const EdgeInsets.only(right: 16, top: 2),
+                    color: KColors.ink,
+                  ),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              child: SentenceText(
+                                sentence: e.japanese,
+                                furigana: e.furigana,
+                                reading: e.reading,
+                                target: kanji.kanji,
+                              ),
+                            ),
+                            SpeakButton(e.japanese, size: 18),
+                          ],
+                        ),
+                        if (e.reading.isNotEmpty) ...[
+                          const SizedBox(height: 2),
+                          Text(
+                            e.reading,
+                            style: KText.serif(
+                              size: 13,
+                              color: KColors.inkFaint,
+                              height: 1.4,
+                            ),
+                          ),
+                        ],
+                        const SizedBox(height: 4),
+                        Text(
+                          e.translation,
+                          style: KText.serif(
+                            size: 15,
+                            color: KColors.inkSoft,
+                            height: 1.4,
+                            style: FontStyle.italic,
+                          ),
+                        ),
+                        if (e.tatoebaId != null) ...[
+                          const SizedBox(height: 3),
+                          Text(
+                            'TATOEBA #${e.tatoebaId}',
+                            style: KText.mono(
+                              color: KColors.inkFaint,
+                              size: 10,
+                              letterSpacing: 1.5,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          )
+          .toList(),
+    );
+  }
+
+  Widget _empty(String text) => Text(
+    text,
+    style: KText.serif(
+      size: 15,
+      color: KColors.inkFaint,
+      style: FontStyle.italic,
+    ),
+  );
+
+  Widget _buildStrokeOrder() {
+    if (kanji.strokePaths.isEmpty) return _buildStrokeOrderPlaceholder();
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(vertical: 28),
+      decoration: paperDecoration(shadowOffset: 5),
+      child: Center(
+        child: StrokeOrderView(
+          key: ValueKey(kanji.kanji),
+          paths: kanji.strokePaths,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildStrokeOrderPlaceholder() {
+    return Container(
+      width: double.infinity,
+      height: 150,
+      decoration: BoxDecoration(
+        border: Border.all(color: KColors.ink, width: 2),
+      ),
+      child: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.brush_outlined, color: KColors.inkFaint, size: 30),
+            const SizedBox(height: 8),
+            Text(
+              'No stroke data for this kanji',
+              style: KText.serif(
+                size: 14,
+                color: KColors.inkFaint,
+                style: FontStyle.italic,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
