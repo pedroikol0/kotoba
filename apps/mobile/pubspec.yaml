@@ -39,6 +39,8 @@ dependencies:
   cupertino_icons: ^1.0.8
   kotoba_srs:
     path: ../../packages/kotoba_srs
+  kotoba_kana:
+    path: ../../packages/kotoba_kana
   path_drawing: ^1.0.1
   flutter_tts: ^4.2.5
 

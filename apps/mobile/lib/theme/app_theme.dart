@@ -145,7 +145,12 @@ class KText {
   }) {
     return TextStyle(
       fontFamily: 'PlexMono',
-      fontFamilyFallback: const ['ShipporiMincho', 'Menlo', 'Courier New', 'monospace'],
+      fontFamilyFallback: const [
+        'ShipporiMincho',
+        'Menlo',
+        'Courier New',
+        'monospace',
+      ],
       fontSize: size,
       fontWeight: weight,
       color: color ?? KColors.ink,

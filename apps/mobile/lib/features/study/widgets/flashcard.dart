@@ -6,6 +6,7 @@ import '../../../theme/app_theme.dart';
 import '../models/kanji.dart';
 import '../pages/kanji_detail_page.dart';
 import 'speak_button.dart';
+import 'tap_tip.dart';
 
 /// The study card. Front: the kanji, huge and cropped by the frame. Back: a
 /// technical sheet with a tear-off strip holding the four answers.
@@ -173,56 +174,50 @@ class _FlashcardState extends State<Flashcard>
 
   Widget _buildFront(double width, double height) {
     final k = widget.kanji;
-    final glyph = width * 1.02;
+    // Room for the kanji: below the plates, above the halftone band.
+    final room = height - 104 - 118;
+    final glyph = math.min(width * 0.8, room * 0.96);
 
     return Stack(
       children: [
-        // The kanji, bigger than the frame so the frame crops it.
-        Positioned(
-          left: -width * 0.06,
-          top: height * 0.02,
-          child: Text(
-            k.kanji,
-            style: KText.serif(size: glyph, weight: FontWeight.w700, height: 1),
-          ),
-        ),
         // Halftone band along the bottom.
         Positioned(
           left: 0,
           right: 0,
           bottom: 0,
-          height: 120,
+          height: 118,
           child: CustomPaint(painter: _HalftonePainter()),
         ),
-        // Plate: level, code point and stroke count.
+        // The kanji, centred in the free space and drawn heavy.
+        Positioned(
+          left: 0,
+          right: 0,
+          top: 100,
+          bottom: 118,
+          child: Center(child: _BoldGlyph(k.kanji, glyph)),
+        ),
         Positioned(left: 16, top: 16, child: _plateBox(_plate)),
         Positioned(
           left: 16,
-          bottom: 140,
+          top: 52,
           child: _plateBox(
             '${k.strokes} ${k.strokes == 1 ? 'STROKE' : 'STROKES'}',
           ),
         ),
         if (widget.phaseLabel.isNotEmpty)
           Positioned(
-            right: -8,
-            top: 34,
-            child: Transform.rotate(
-              angle: 0.14,
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 22,
-                  vertical: 7,
-                ),
-                color: KColors.ink,
-                child: Text(
-                  widget.phaseLabel.toUpperCase(),
-                  style: KText.mono(
-                    size: 13,
-                    weight: FontWeight.w700,
-                    color: KColors.card,
-                    letterSpacing: 3,
-                  ),
+            right: 0,
+            top: 16,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+              color: KColors.ink,
+              child: Text(
+                widget.phaseLabel.toUpperCase(),
+                style: KText.mono(
+                  size: 13,
+                  weight: FontWeight.w700,
+                  color: KColors.card,
+                  letterSpacing: 3,
                 ),
               ),
             ),
@@ -334,13 +329,27 @@ class _FlashcardState extends State<Flashcard>
                       ),
                     ],
                     const SizedBox(height: 22),
-                    _spec('ON', k.onyomi.isEmpty ? '—' : k.onyomi.join(' ')),
-                    _spec('KUN', k.kunyomi.isEmpty ? '—' : k.kunyomi.join(' ')),
+                    _specRow('ON', _readings(k.onyomi)),
+                    _specRow('KUN', _readings(k.kunyomi)),
                     _spec('STROKES', '${k.strokes}'),
                     if (k.words.isNotEmpty)
-                      _spec(
+                      _specRow(
                         'WORD',
-                        '${k.words.first.word}  ${k.words.first.reading}',
+                        Wrap(
+                          spacing: 14,
+                          runSpacing: 6,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            Text(
+                              k.words.first.word,
+                              style: KText.serif(size: 19, height: 1.3),
+                            ),
+                            ReadingChip(
+                              k.words.first.reading,
+                              meaning: k.words.first.meaning,
+                            ),
+                          ],
+                        ),
                       ),
                   ],
                 ),
@@ -350,6 +359,45 @@ class _FlashcardState extends State<Flashcard>
         ),
         _tearOff(),
       ],
+    );
+  }
+
+  /// Each reading is its own tappable chip.
+  Widget _readings(List<String> items) {
+    if (items.isEmpty) return Text('—', style: KText.serif(size: 19));
+    return Wrap(
+      spacing: 16,
+      runSpacing: 6,
+      children: [for (final r in items) ReadingChip(r)],
+    );
+  }
+
+  Widget _specRow(String label, Widget value) {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 9),
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: KColors.ink, width: 1)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: 86,
+            child: Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(
+                label,
+                style: KText.mono(
+                  size: 11,
+                  letterSpacing: 2,
+                  color: KColors.inkSoft,
+                ),
+              ),
+            ),
+          ),
+          Expanded(child: value),
+        ],
+      ),
     );
   }
 
@@ -480,6 +528,40 @@ class _FlashcardState extends State<Flashcard>
           ],
         ),
       ),
+    );
+  }
+}
+
+/// A kanji drawn heavier than the font's boldest weight: the glyph is filled
+/// and also stroked with the same ink.
+class _BoldGlyph extends StatelessWidget {
+  final String text;
+  final double size;
+  const _BoldGlyph(this.text, this.size);
+
+  @override
+  Widget build(BuildContext context) {
+    final outline = TextStyle(
+      fontFamily: 'ShipporiMincho',
+      fontFamilyFallback: const ['Hiragino Mincho ProN', 'Yu Mincho', 'serif'],
+      fontSize: size,
+      fontWeight: FontWeight.w700,
+      height: 1,
+      foreground: Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = size * 0.035
+        ..strokeJoin = StrokeJoin.round
+        ..color = KColors.ink,
+    );
+    return Stack(
+      alignment: Alignment.center,
+      children: [
+        Text(text, style: outline),
+        Text(
+          text,
+          style: KText.serif(size: size, weight: FontWeight.w700, height: 1),
+        ),
+      ],
     );
   }
 }

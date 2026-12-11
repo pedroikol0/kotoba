@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import '../../../theme/app_theme.dart';
 import '../models/kanji.dart';
+import '../widgets/sentence_text.dart';
 import '../widgets/speak_button.dart';
+import '../widgets/tap_tip.dart';
 import '../widgets/stroke_order_view.dart';
 
 class KanjiDetailPage extends StatelessWidget {
@@ -38,7 +40,11 @@ class KanjiDetailPage extends StatelessWidget {
                 _buildSection('MEANINGS', _buildMeanings()),
                 _buildSection('READINGS', _buildReadings()),
                 _buildSection('COMMON WORDS', _buildWords()),
-                _buildSection('EXAMPLES', _buildExamples()),
+                _buildSection(
+                  'EXAMPLES',
+                  _buildExamples(),
+                  hint: 'Tap any kanji for its reading and meaning.',
+                ),
                 _buildSection('STROKE ORDER', _buildStrokeOrder()),
                 const SizedBox(height: 40),
               ],
@@ -123,12 +129,27 @@ class KanjiDetailPage extends StatelessWidget {
     );
   }
 
-  Widget _buildSection(String title, Widget child) {
+  Widget _buildSection(String title, Widget child, {String? hint}) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 44),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [KSectionLabel(title), const SizedBox(height: 22), child],
+        children: [
+          KSectionLabel(title),
+          if (hint != null) ...[
+            const SizedBox(height: 10),
+            Text(
+              hint,
+              style: KText.mono(
+                size: 10.5,
+                letterSpacing: 1,
+                color: KColors.inkFaint,
+              ),
+            ),
+          ],
+          const SizedBox(height: 22),
+          child,
+        ],
       ),
     );
   }
@@ -149,9 +170,13 @@ class KanjiDetailPage extends StatelessWidget {
           children: [
             Text(label.toUpperCase(), style: KText.label(size: 10)),
             const SizedBox(height: 6),
-            Text(
-              items.join(' ・ '),
-              style: KText.serif(size: 21, weight: weight),
+            Wrap(
+              spacing: 18,
+              runSpacing: 8,
+              children: [
+                for (final r in items)
+                  ReadingChip(r, style: KText.serif(size: 22, weight: weight)),
+              ],
             ),
           ],
         ),
@@ -191,10 +216,12 @@ class KanjiDetailPage extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                        ReadingChip(
                           w.reading,
-                          style: KText.mono(size: 12, color: KColors.inkSoft),
+                          meaning: w.meaning,
+                          style: KText.serif(size: 15, color: KColors.inkSoft),
                         ),
+                        const SizedBox(height: 4),
                         Text(w.meaning, style: KText.serif(size: 16)),
                       ],
                     ),
@@ -232,7 +259,14 @@ class KanjiDetailPage extends StatelessWidget {
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Expanded(child: _highlighted(e.japanese)),
+                            Expanded(
+                              child: SentenceText(
+                                sentence: e.japanese,
+                                furigana: e.furigana,
+                                reading: e.reading,
+                                target: kanji.kanji,
+                              ),
+                            ),
                             SpeakButton(e.japanese, size: 18),
                           ],
                         ),
@@ -276,28 +310,6 @@ class KanjiDetailPage extends StatelessWidget {
             ),
           )
           .toList(),
-    );
-  }
-
-  /// The sentence with the kanji being studied bold and underlined.
-  Widget _highlighted(String sentence) {
-    final base = KText.serif(size: 19, height: 1.4);
-    return Text.rich(
-      TextSpan(
-        children: [
-          for (final ch in sentence.characters)
-            TextSpan(
-              text: ch,
-              style: ch == kanji.kanji
-                  ? base.copyWith(
-                      fontWeight: FontWeight.w700,
-                      decoration: TextDecoration.underline,
-                      decorationThickness: 2.5,
-                    )
-                  : base,
-            ),
-        ],
-      ),
     );
   }
 
