@@ -80,6 +80,9 @@ class ModuleRepository {
     await _meta.put('modules', all);
   }
 
+  /// Forgets every quiz result (used by the test mode of the modules page).
+  Future<void> resetProgress() => _meta.delete('modules');
+
   bool isUnlocked(List<StudyModule> modules, int index) =>
       index == 0 || progress(modules[index - 1].id).passed;
 

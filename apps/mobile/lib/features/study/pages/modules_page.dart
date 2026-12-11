@@ -25,6 +25,9 @@ class _ModulesPageState extends State<ModulesPage> {
   );
   late final Future<List<StudyModule>> _modules = _repo.load();
 
+  /// Lets you open any quiz right away, to try them out.
+  bool _testMode = false;
+
   Future<void> _openQuiz(List<StudyModule> modules, int index) async {
     await Navigator.push(
       context,
@@ -34,6 +37,67 @@ class _ModulesPageState extends State<ModulesPage> {
       ),
     );
     if (mounted) setState(() {});
+  }
+
+  Widget _testToggle() {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      decoration: BoxDecoration(
+        border: Border.all(color: KColors.ink, width: 2),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => setState(() => _testMode = !_testMode),
+            child: Row(
+              children: [
+                Container(
+                  width: 24,
+                  height: 24,
+                  decoration: BoxDecoration(
+                    color: _testMode ? KColors.ink : KColors.card,
+                    border: Border.all(color: KColors.ink, width: 2.5),
+                  ),
+                  child: _testMode
+                      ? Icon(Icons.check, size: 16, color: KColors.card)
+                      : null,
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Text(
+                    'TEST MODE · OPEN EVERY QUIZ NOW',
+                    style: KText.mono(
+                      size: 11,
+                      weight: FontWeight.w700,
+                      letterSpacing: 1.5,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (_testMode) ...[
+            const SizedBox(height: 14),
+            GestureDetector(
+              onTap: () async {
+                await _repo.resetProgress();
+                if (mounted) setState(() {});
+              },
+              child: Text(
+                'RESET QUIZ RESULTS',
+                style: KText.mono(
+                  size: 11,
+                  letterSpacing: 1.5,
+                  color: KColors.inkSoft,
+                ).copyWith(decoration: TextDecoration.underline),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
   }
 
   @override
@@ -120,7 +184,9 @@ class _ModulesPageState extends State<ModulesPage> {
                             ),
                           ),
                         ),
-                        const SizedBox(height: 40),
+                        const SizedBox(height: 20),
+                        _testToggle(),
+                        const SizedBox(height: 32),
                         const KSectionLabel('MODULES'),
                         const SizedBox(height: 24),
                         for (var i = 0; i < modules.length; i++)
@@ -128,6 +194,7 @@ class _ModulesPageState extends State<ModulesPage> {
                             number: i + 1,
                             module: modules[i],
                             previous: i == 0 ? null : modules[i - 1],
+                            testMode: _testMode,
                             unlocked: _repo.isUnlocked(modules, i),
                             progress: _repo.progress(modules[i].id),
                             seen: srs.seenAmong(modules[i].kanji),
@@ -150,6 +217,7 @@ class _ModulesPageState extends State<ModulesPage> {
 class _ModuleCard extends StatelessWidget {
   const _ModuleCard({
     required this.number,
+    required this.testMode,
     required this.module,
     required this.previous,
     required this.unlocked,
@@ -160,6 +228,7 @@ class _ModuleCard extends StatelessWidget {
   });
 
   final int number;
+  final bool testMode;
   final StudyModule module;
   final StudyModule? previous;
   final bool unlocked;
@@ -171,8 +240,8 @@ class _ModuleCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final total = module.kanji.length;
-    final ready = unlocked && seen >= total;
-    final dim = !unlocked;
+    final ready = testMode || (unlocked && seen >= total);
+    final dim = !unlocked && !testMode;
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 22),
@@ -265,7 +334,7 @@ class _ModuleCard extends StatelessWidget {
   }
 
   Widget _footer(bool ready) {
-    if (!unlocked) {
+    if (!unlocked && !testMode) {
       return _note('LOCKED · PASS "${previous!.name.toUpperCase()}" FIRST');
     }
     if (!ready) {
