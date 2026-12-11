@@ -117,7 +117,7 @@ class _LevelSelectionPageState extends State<LevelSelectionPage> {
       children: [
         const KotobaLogo(size: 72),
         const SizedBox(height: 18),
-        Text('A QUIET PLACE TO LEARN JAPANESE', style: KText.label(size: 11)),
+        Text('LEARN. JAPANESE.', style: KText.label(size: 11)),
       ],
     );
   }

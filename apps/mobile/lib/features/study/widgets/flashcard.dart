@@ -142,8 +142,8 @@ class _FlashcardState extends State<Flashcard>
   /// Hard frame and shadow shared by both sides.
   Widget _shell({required bool isFront}) {
     final size = MediaQuery.of(context).size;
-    final width = math.min(380.0, size.width - 48);
-    final height = math.min(680.0, size.height - 190);
+    final width = math.min(380.0, size.width - 32);
+    final height = math.min(680.0, size.height - 170);
 
     return Container(
       width: width,
@@ -299,59 +299,67 @@ class _FlashcardState extends State<Flashcard>
         ),
         Expanded(
           child: LayoutBuilder(
-            builder: (context, c) => SingleChildScrollView(
-              physics: const ClampingScrollPhysics(),
-              padding: const EdgeInsets.fromLTRB(20, 22, 20, 18),
-              child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: c.maxHeight - 40),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      k.meanings.isEmpty ? '—' : k.meanings.first.toUpperCase(),
-                      style: KText.serif(
-                        size: 46,
-                        weight: FontWeight.w700,
-                        height: 0.98,
-                        letterSpacing: -1,
-                      ),
-                    ),
-                    if (k.meanings.length > 1) ...[
-                      const SizedBox(height: 10),
+            // Everything must fit without scrolling: on short phones the
+            // sheet is scaled down instead.
+            builder: (context, c) => Padding(
+              padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.topLeft,
+                child: SizedBox(
+                  width: c.maxWidth - 40,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
                       Text(
-                        k.meanings.skip(1).take(4).join('  ·  '),
+                        k.meanings.isEmpty
+                            ? '—'
+                            : k.meanings.first.toUpperCase(),
                         style: KText.serif(
-                          size: 18,
-                          color: KColors.inkSoft,
-                          style: FontStyle.italic,
-                          height: 1.35,
+                          size: 46,
+                          weight: FontWeight.w700,
+                          height: 0.98,
+                          letterSpacing: -1,
                         ),
                       ),
+                      if (k.meanings.length > 1) ...[
+                        const SizedBox(height: 10),
+                        Text(
+                          k.meanings.skip(1).take(4).join('  ·  '),
+                          style: KText.serif(
+                            size: 18,
+                            color: KColors.inkSoft,
+                            style: FontStyle.italic,
+                            height: 1.35,
+                          ),
+                        ),
+                      ],
+                      const SizedBox(height: 22),
+                      _specRow('ON', _readings(k.onyomi)),
+                      _specRow('KUN', _readings(k.kunyomi)),
+                      _spec('STROKES', '${k.strokes}'),
+                      if (k.words.isNotEmpty)
+                        _specRow(
+                          'WORD',
+                          Wrap(
+                            spacing: 14,
+                            runSpacing: 6,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              Text(
+                                k.words.first.word,
+                                style: KText.serif(size: 19, height: 1.3),
+                              ),
+                              ReadingChip(
+                                k.words.first.reading,
+                                meaning: k.words.first.meaning,
+                              ),
+                            ],
+                          ),
+                        ),
                     ],
-                    const SizedBox(height: 22),
-                    _specRow('ON', _readings(k.onyomi)),
-                    _specRow('KUN', _readings(k.kunyomi)),
-                    _spec('STROKES', '${k.strokes}'),
-                    if (k.words.isNotEmpty)
-                      _specRow(
-                        'WORD',
-                        Wrap(
-                          spacing: 14,
-                          runSpacing: 6,
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          children: [
-                            Text(
-                              k.words.first.word,
-                              style: KText.serif(size: 19, height: 1.3),
-                            ),
-                            ReadingChip(
-                              k.words.first.reading,
-                              meaning: k.words.first.meaning,
-                            ),
-                          ],
-                        ),
-                      ),
-                  ],
+                  ),
                 ),
               ),
             ),
