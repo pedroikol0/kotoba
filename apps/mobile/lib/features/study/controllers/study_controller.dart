@@ -1,6 +1,9 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:kotoba_srs/kotoba_srs.dart';
 import '../models/kanji.dart';
+import '../modules/module_repository.dart';
+import '../modules/study_module.dart';
 import '../repositories/kanji_repository.dart';
 import '../repositories/srs_repository.dart';
 
@@ -31,11 +34,14 @@ class StudyController extends ChangeNotifier {
     Scheduler? scheduler,
     DateTime Function()? clock,
     this.newPerDay = dailyNewLimit,
-  }) : _scheduler = scheduler ?? Scheduler(),
+    ModuleRepository? modules,
+  }) : _modules = modules ?? ModuleRepository(loadAsset: rootBundle.loadString),
+       _scheduler = scheduler ?? Scheduler(),
        _clock = clock ?? DateTime.now;
 
   final KanjiRepository _kanjiRepo;
   final SrsRepository _srs;
+  final ModuleRepository _modules;
   final Scheduler _scheduler;
   final DateTime Function() _clock;
   final int newPerDay;
@@ -46,6 +52,7 @@ class StudyController extends ChangeNotifier {
   int _total = 0;
   int _answered = 0;
   int _newStarted = 0;
+  String? _lockedNote;
 
   bool get isLoading => _loading;
   bool get isFinished => !_loading && _queue.isEmpty;
@@ -61,6 +68,9 @@ class StudyController extends ChangeNotifier {
   int get answered => _answered;
   int get newStarted => _newStarted;
   bool get canUndo => _undo.isNotEmpty;
+
+  /// Why new kanji are being held back, if they are: the module quiz to pass.
+  String? get lockedNote => _lockedNote;
 
   /// When the current card would next appear for each answer.
   Map<Rating, Duration>? get previews =>
@@ -80,6 +90,16 @@ class StudyController extends ChangeNotifier {
     final endOfToday = SrsRepository.endOfDay(now);
     final levels = level == null ? jlptLevels : [level];
 
+    final modules = await _modules.load();
+    final open = _modules.openKanji(modules);
+    final n5Done = modules.isEmpty || _modules.allPassed(modules);
+    final order = <String, int>{
+      for (final m in modules)
+        for (final k in m.kanji)
+          k: modules.indexOf(m) * 100 + m.kanji.indexOf(k),
+    };
+    _lockedNote = null;
+
     final due = <_Item>[];
     final fresh = <_Item>[];
     var budget = newPerDay - _srs.newToday(now);
@@ -87,10 +107,24 @@ class StudyController extends ChangeNotifier {
 
     for (final lv in levels) {
       final kanjis = await _kanjiRepo.loadJLPT(lv).catchError((_) => <Kanji>[]);
+      // In N5, new kanji follow the order of the modules.
+      if (lv == 'N5' && order.isNotEmpty) {
+        kanjis.sort(
+          (a, b) => (order[a.kanji] ?? 9999).compareTo(order[b.kanji] ?? 9999),
+        );
+      }
       for (final k in kanjis) {
         final card = _srs.get(k.kanji);
         if (card.isNew) {
-          if (fresh.length < budget) fresh.add(_Item(k, card));
+          // Kanji of modules whose quiz is not passed yet stay closed.
+          final locked = lv == 'N5'
+              ? order.isNotEmpty && !open.contains(k.kanji)
+              : !n5Done;
+          if (locked) {
+            _lockedNote ??= _noteFor(modules);
+          } else if (fresh.length < budget) {
+            fresh.add(_Item(k, card));
+          }
         } else if (card.due != null && card.due!.isBefore(endOfToday)) {
           due.add(_Item(k, card));
         }
@@ -104,6 +138,18 @@ class StudyController extends ChangeNotifier {
     _total = _queue.length;
     _loading = false;
     notifyListeners();
+  }
+
+  /// The quiz that is holding back new kanji, once every kanji of its module
+  /// has been learned (before that, the daily limit is the only brake).
+  String? _noteFor(List<StudyModule> modules) {
+    for (final m in modules) {
+      if (_modules.progress(m.id).passed) continue;
+      return _srs.seenAmong(m.kanji) >= m.kanji.length
+          ? 'Pass the "${m.name}" quiz to unlock more kanji.'
+          : null;
+    }
+    return null;
   }
 
   /// Records an answer for the current card and moves on.
@@ -121,6 +167,7 @@ class StudyController extends ChangeNotifier {
     }
     _undo.add(_Undo(item.kanji, item.card, wasNew));
     _answered++;
+    _srs.markStudied(now);
 
     // A card still being learned comes back after a few others.
     final stillLearning =

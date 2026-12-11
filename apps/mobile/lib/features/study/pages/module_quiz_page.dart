@@ -1,0 +1,539 @@
+import 'dart:math';
+import 'package:flutter/material.dart';
+import 'package:kotoba_kana/kotoba_kana.dart';
+import '../../../theme/app_theme.dart';
+import '../modules/module_repository.dart';
+import '../modules/quiz.dart';
+import '../modules/study_module.dart';
+import '../repositories/srs_repository.dart';
+
+/// A module's quiz: one story, six blanks, four options each.
+class ModuleQuizPage extends StatefulWidget {
+  const ModuleQuizPage({
+    super.key,
+    required this.modules,
+    required this.index,
+    required this.repo,
+  });
+
+  final List<StudyModule> modules;
+  final int index;
+  final ModuleRepository repo;
+
+  @override
+  State<ModuleQuizPage> createState() => _ModuleQuizPageState();
+}
+
+class _ModuleQuizPageState extends State<ModuleQuizPage> {
+  late StudyModule _module;
+  late int _storyIndex;
+  late Story _story;
+  late List<QuizQuestion> _questions;
+  late List<int?> _chosen;
+  int _current = 0;
+  bool _revealed = false;
+  bool _saved = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _module = widget.modules[widget.index];
+    _begin();
+  }
+
+  /// Starts a story, moving on to the next one after each attempt.
+  void _begin() {
+    final last = widget.repo.progress(_module.id).lastStory;
+    _storyIndex = (last + 1) % _module.stories.length;
+    _story = _module.stories[_storyIndex];
+    final pool = widget.repo.poolUpTo(widget.modules, widget.index);
+    _questions = buildQuiz(_story, pool, Random());
+    _chosen = List.filled(_questions.length, null);
+    _current = 0;
+    _revealed = false;
+    _saved = false;
+  }
+
+  bool get _done => _current >= _questions.length;
+
+  int get _score {
+    var n = 0;
+    for (var i = 0; i < _questions.length; i++) {
+      if (_chosen[i] == _questions[i].correct) n++;
+    }
+    return n;
+  }
+
+  void _pick(int option) {
+    if (_revealed) return;
+    setState(() {
+      _chosen[_current] = option;
+      _revealed = true;
+    });
+  }
+
+  Future<void> _next() async {
+    setState(() {
+      _current++;
+      _revealed = false;
+    });
+    if (_done && !_saved) {
+      _saved = true;
+      await widget.repo.record(_module.id, _score, _storyIndex);
+      await SrsRepository().markStudied(DateTime.now());
+      if (mounted) setState(() {});
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        iconTheme: IconThemeData(color: KColors.ink),
+        centerTitle: true,
+        title: Text(
+          'QUIZ · ${_module.name.toUpperCase()}',
+          style: KText.mono(
+            size: 12,
+            weight: FontWeight.w700,
+            letterSpacing: 2.5,
+          ),
+        ),
+      ),
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 560),
+            child: _done ? _buildResult() : _buildQuestion(),
+          ),
+        ),
+      ),
+    );
+  }
+
+  // ───────────────────────── question ─────────────────────────
+
+  Widget _buildQuestion() {
+    final q = _questions[_current];
+    final isLast = _current == _questions.length - 1;
+    return ListView(
+      key: ValueKey('question-$_current'),
+      padding: const EdgeInsets.fromLTRB(24, 8, 24, 48),
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Row(
+                children: [
+                  for (var i = 0; i < _questions.length; i++)
+                    Expanded(
+                      child: Container(
+                        height: 10,
+                        margin: EdgeInsets.only(
+                          right: i == _questions.length - 1 ? 0 : 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: i < _current
+                              ? KColors.ink
+                              : i == _current
+                              ? KColors.inkFaint
+                              : KColors.card,
+                          border: Border.all(color: KColors.ink, width: 2),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 14),
+            Text(
+              '${_current + 1}/${_questions.length}',
+              style: KText.mono(size: 12, weight: FontWeight.w700),
+            ),
+          ],
+        ),
+        const SizedBox(height: 28),
+        Text(
+          _story.title.toUpperCase(),
+          style: KText.label(size: 11, color: KColors.inkSoft),
+        ),
+        const SizedBox(height: 12),
+        _storyCard(),
+        const SizedBox(height: 32),
+        _prompt(q),
+        const SizedBox(height: 18),
+        for (var i = 0; i < q.options.length; i++) _option(q, i),
+        if (_revealed) ...[
+          const SizedBox(height: 14),
+          _button(isLast ? 'SEE RESULT' : 'NEXT', _next),
+        ],
+      ],
+    );
+  }
+
+  /// The story with the current blank highlighted. Answered blanks show their
+  /// word; blanks to come are plain.
+  Widget _storyCard() {
+    var blankNo = -1;
+    final spans = <InlineSpan>[];
+    final base = KText.serif(size: 22, height: 1.9);
+
+    for (final s in _story.segments) {
+      final b = s.blank;
+      if (b == null) {
+        spans.add(TextSpan(text: s.text, style: base));
+        continue;
+      }
+      blankNo++;
+      final isCurrent = blankNo == _current;
+      final answered = blankNo < _current || (isCurrent && _revealed);
+      final correct = _chosen[blankNo] == _questions[blankNo].correct;
+      // Kanji blanks hide their kanji until answered.
+      final shown = b.type == BlankType.kanji && !answered ? b.reading : b.word;
+
+      spans.add(
+        WidgetSpan(
+          alignment: PlaceholderAlignment.middle,
+          child: Container(
+            margin: const EdgeInsets.symmetric(horizontal: 3),
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+            decoration: BoxDecoration(
+              color: isCurrent && !answered ? KColors.ink : null,
+              border: isCurrent && !answered
+                  ? null
+                  : Border(
+                      bottom: BorderSide(
+                        color: answered && !correct
+                            ? KColors.inkFaint
+                            : KColors.ink,
+                        width: answered ? 3 : 1.5,
+                      ),
+                    ),
+            ),
+            child: Text(
+              shown + (answered && !correct ? ' ✗' : ''),
+              style: base.copyWith(
+                fontWeight: isCurrent || answered
+                    ? FontWeight.w700
+                    : FontWeight.w400,
+                color: isCurrent && !answered ? KColors.card : null,
+                decoration: answered && !correct
+                    ? TextDecoration.lineThrough
+                    : null,
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Container(
+      padding: const EdgeInsets.fromLTRB(20, 14, 20, 14),
+      decoration: paperDecoration(shadowOffset: 4, radius: 0),
+      child: Text.rich(TextSpan(children: spans)),
+    );
+  }
+
+  Widget _prompt(QuizQuestion q) {
+    final b = q.blank;
+    final (label, big, small) = switch (b.type) {
+      BlankType.reading => ('HOW IS THIS READ?', b.word, ''),
+      BlankType.kanji => ('WHICH WORD IS THIS?', b.reading, b.gloss),
+      BlankType.meaning => ('WHAT DOES THIS MEAN?', b.word, ''),
+    };
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        Text(
+          big,
+          style: KText.serif(size: 38, weight: FontWeight.w700, height: 1),
+        ),
+        const SizedBox(width: 16),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 4),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  style: KText.label(size: 11, color: KColors.inkSoft),
+                ),
+                if (small.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    '“$small”',
+                    style: KText.serif(
+                      size: 16,
+                      color: KColors.inkSoft,
+                      style: FontStyle.italic,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _option(QuizQuestion q, int i) {
+    final picked = _chosen[_current] == i;
+    final isRight = i == q.correct;
+    final show = _revealed;
+    final filled = show && isRight;
+    final wrong = show && picked && !isRight;
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: GestureDetector(
+        onTap: () => _pick(i),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+          decoration: BoxDecoration(
+            color: filled ? KColors.ink : KColors.card,
+            border: Border.all(
+              color: wrong ? KColors.inkFaint : KColors.ink,
+              width: 3,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: wrong || (show && !isRight) ? KColors.line : KColors.ink,
+                offset: const Offset(3, 3),
+                blurRadius: 0,
+              ),
+            ],
+          ),
+          child: Row(
+            children: [
+              Text(
+                String.fromCharCode(65 + i),
+                style: KText.mono(
+                  size: 12,
+                  weight: FontWeight.w700,
+                  color: filled ? KColors.card : KColors.inkSoft,
+                ),
+              ),
+              const SizedBox(width: 18),
+              Expanded(
+                child: Text(
+                  q.options[i],
+                  style:
+                      KText.serif(
+                        size: 22,
+                        weight: FontWeight.w500,
+                        color: filled
+                            ? KColors.card
+                            : wrong
+                            ? KColors.inkFaint
+                            : null,
+                        height: 1.2,
+                      ).copyWith(
+                        decoration: wrong ? TextDecoration.lineThrough : null,
+                      ),
+                ),
+              ),
+              if (show && isRight)
+                Icon(Icons.check, color: KColors.card, size: 22),
+              if (wrong) Icon(Icons.close, color: KColors.inkFaint, size: 22),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _button(String text, VoidCallback onTap, {bool outlined = false}) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 17),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: outlined ? KColors.card : KColors.ink,
+          border: Border.all(color: KColors.ink, width: 3),
+          boxShadow: [
+            BoxShadow(
+              color: outlined ? KColors.ink : KColors.inkFaint,
+              offset: const Offset(3, 3),
+              blurRadius: 0,
+            ),
+          ],
+        ),
+        child: Text(
+          text,
+          style: KText.mono(
+            size: 13,
+            weight: FontWeight.w700,
+            letterSpacing: 3,
+            color: outlined ? KColors.ink : KColors.card,
+          ),
+        ),
+      ),
+    );
+  }
+
+  // ───────────────────────── result ─────────────────────────
+
+  Widget _buildResult() {
+    final score = _score;
+    final pass = score >= widget.repo.passMark;
+    final isLastModule = widget.index == widget.modules.length - 1;
+
+    return ListView(
+      key: ValueKey('result-$_storyIndex'),
+      padding: const EdgeInsets.fromLTRB(24, 16, 24, 56),
+      children: [
+        Container(
+          decoration: paperDecoration(shadowOffset: 7, radius: 0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Container(
+                color: KColors.ink,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 22,
+                  vertical: 12,
+                ),
+                child: Text(
+                  pass ? 'MODULE PASSED' : 'NOT YET',
+                  style: KText.mono(
+                    size: 12,
+                    weight: FontWeight.w700,
+                    letterSpacing: 3,
+                    color: KColors.card,
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(22, 26, 22, 26),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      '$score',
+                      style: KText.serif(
+                        size: 88,
+                        weight: FontWeight.w700,
+                        height: 0.9,
+                      ),
+                    ),
+                    Text(
+                      ' / ${_questions.length}',
+                      style: KText.serif(size: 36, color: KColors.inkSoft),
+                    ),
+                    const Spacer(),
+                    Flexible(
+                      child: Text(
+                        pass
+                            ? isLastModule
+                                  ? 'That was the last module of this level.'
+                                  : 'The next module is open.'
+                            : 'You need ${widget.repo.passMark} to pass. Read the story below, then try again with a new one.',
+                        textAlign: TextAlign.right,
+                        style: KText.serif(
+                          size: 15,
+                          color: KColors.inkSoft,
+                          style: FontStyle.italic,
+                          height: 1.3,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 40),
+        const KSectionLabel('THE STORY'),
+        const SizedBox(height: 18),
+        Text(
+          _story.segments.map((s) => s.text ?? s.blank!.word).join(),
+          style: KText.serif(size: 22, height: 1.8),
+        ),
+        const SizedBox(height: 12),
+        Text(
+          _story.translation,
+          style: KText.serif(
+            size: 16,
+            color: KColors.inkSoft,
+            style: FontStyle.italic,
+            height: 1.5,
+          ),
+        ),
+        const SizedBox(height: 40),
+        const KSectionLabel('THE WORDS'),
+        const SizedBox(height: 18),
+        for (var i = 0; i < _questions.length; i++) _wordRow(i),
+        const SizedBox(height: 32),
+        _button(
+          pass ? 'BACK TO MODULES' : 'TRY A NEW STORY',
+          pass ? () => Navigator.pop(context) : () => setState(_begin),
+        ),
+        if (!pass) ...[
+          const SizedBox(height: 18),
+          _button(
+            'BACK TO MODULES',
+            () => Navigator.pop(context),
+            outlined: true,
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _wordRow(int i) {
+    final b = _questions[i].blank;
+    final ok = _chosen[i] == _questions[i].correct;
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: KColors.line, width: 1.5)),
+      ),
+      child: Row(
+        children: [
+          SizedBox(
+            width: 28,
+            child: Icon(
+              ok ? Icons.check : Icons.close,
+              size: 20,
+              color: ok ? KColors.ink : KColors.inkFaint,
+            ),
+          ),
+          SizedBox(
+            width: 110,
+            child: Text(
+              b.word,
+              style: KText.serif(size: 22, weight: FontWeight.w700),
+            ),
+          ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '${b.reading}  ·  ${toRomaji(b.reading)}',
+                  style: KText.serif(size: 16),
+                ),
+                Text(
+                  b.gloss,
+                  style: KText.serif(
+                    size: 14,
+                    color: KColors.inkSoft,
+                    style: FontStyle.italic,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

@@ -1,0 +1,316 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
+import 'package:hive_flutter/hive_flutter.dart';
+import '../../../theme/app_theme.dart';
+import '../modules/module_repository.dart';
+import '../modules/study_module.dart';
+import '../repositories/srs_repository.dart';
+import 'module_quiz_page.dart';
+import 'study_page.dart';
+
+/// The modules of one level. Learn a module's kanji, pass its quiz, and the
+/// next module opens.
+class ModulesPage extends StatefulWidget {
+  const ModulesPage({super.key, this.level = 'N5'});
+  final String level;
+
+  @override
+  State<ModulesPage> createState() => _ModulesPageState();
+}
+
+class _ModulesPageState extends State<ModulesPage> {
+  late final ModuleRepository _repo = ModuleRepository(
+    loadAsset: rootBundle.loadString,
+    level: widget.level,
+  );
+  late final Future<List<StudyModule>> _modules = _repo.load();
+
+  Future<void> _openQuiz(List<StudyModule> modules, int index) async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) =>
+            ModuleQuizPage(modules: modules, index: index, repo: _repo),
+      ),
+    );
+    if (mounted) setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        iconTheme: IconThemeData(color: KColors.ink),
+        centerTitle: true,
+        title: Text(
+          'JLPT ${widget.level}',
+          style: KText.mono(
+            size: 13,
+            weight: FontWeight.w700,
+            letterSpacing: 3,
+          ),
+        ),
+      ),
+      body: SafeArea(
+        child: FutureBuilder<List<StudyModule>>(
+          future: _modules,
+          builder: (context, snap) {
+            final modules = snap.data;
+            if (modules == null) {
+              return Center(
+                child: CircularProgressIndicator(color: KColors.ink),
+              );
+            }
+            return ValueListenableBuilder<Box>(
+              valueListenable: Hive.box('srs_cards').listenable(),
+              builder: (context, box, _) {
+                final srs = SrsRepository();
+                return Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 560),
+                    child: ListView(
+                      padding: const EdgeInsets.fromLTRB(24, 16, 24, 64),
+                      children: [
+                        Text(
+                          'Learn the kanji of a module, then pass its quiz to open the next one.',
+                          style: KText.serif(
+                            size: 17,
+                            color: KColors.inkSoft,
+                            style: FontStyle.italic,
+                            height: 1.4,
+                          ),
+                        ),
+                        const SizedBox(height: 28),
+                        GestureDetector(
+                          onTap: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => StudyPage(level: widget.level),
+                            ),
+                          ),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              vertical: 18,
+                              horizontal: 20,
+                            ),
+                            decoration: paperDecoration(
+                              color: KColors.ink,
+                              shadowOffset: 4,
+                              radius: 0,
+                            ),
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    'STUDY ${widget.level} KANJI',
+                                    style: KText.mono(
+                                      size: 13,
+                                      weight: FontWeight.w700,
+                                      letterSpacing: 3,
+                                      color: KColors.card,
+                                    ),
+                                  ),
+                                ),
+                                Icon(Icons.arrow_forward, color: KColors.card),
+                              ],
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 40),
+                        const KSectionLabel('MODULES'),
+                        const SizedBox(height: 24),
+                        for (var i = 0; i < modules.length; i++)
+                          _ModuleCard(
+                            number: i + 1,
+                            module: modules[i],
+                            previous: i == 0 ? null : modules[i - 1],
+                            unlocked: _repo.isUnlocked(modules, i),
+                            progress: _repo.progress(modules[i].id),
+                            seen: srs.seenAmong(modules[i].kanji),
+                            passMark: _repo.passMark,
+                            onQuiz: () => _openQuiz(modules, i),
+                          ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class _ModuleCard extends StatelessWidget {
+  const _ModuleCard({
+    required this.number,
+    required this.module,
+    required this.previous,
+    required this.unlocked,
+    required this.progress,
+    required this.seen,
+    required this.passMark,
+    required this.onQuiz,
+  });
+
+  final int number;
+  final StudyModule module;
+  final StudyModule? previous;
+  final bool unlocked;
+  final ModuleProgress progress;
+  final int seen;
+  final int passMark;
+  final VoidCallback onQuiz;
+
+  @override
+  Widget build(BuildContext context) {
+    final total = module.kanji.length;
+    final ready = unlocked && seen >= total;
+    final dim = !unlocked;
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 22),
+      child: Opacity(
+        opacity: dim ? 0.55 : 1,
+        child: Container(
+          decoration: paperDecoration(shadowOffset: 4, radius: 0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Container(
+                      width: 64,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: progress.passed ? KColors.ink : KColors.card,
+                        border: Border(
+                          right: BorderSide(color: KColors.ink, width: 2.5),
+                        ),
+                      ),
+                      child: progress.passed
+                          ? Icon(Icons.check, color: KColors.card, size: 28)
+                          : Text(
+                              number.toString().padLeft(2, '0'),
+                              style: KText.mono(
+                                size: 20,
+                                weight: FontWeight.w700,
+                              ),
+                            ),
+                    ),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(18, 16, 16, 16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              module.name,
+                              style: KText.serif(
+                                size: 22,
+                                weight: FontWeight.w700,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              module.kanji.join(' '),
+                              style: KText.serif(size: 20, height: 1.4),
+                            ),
+                            const SizedBox(height: 12),
+                            Container(
+                              height: 12,
+                              decoration: BoxDecoration(
+                                border: Border.all(
+                                  color: KColors.ink,
+                                  width: 2,
+                                ),
+                              ),
+                              alignment: Alignment.centerLeft,
+                              child: FractionallySizedBox(
+                                widthFactor: total == 0 ? 0 : seen / total,
+                                child: Container(color: KColors.ink),
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              '$seen / $total KANJI LEARNED',
+                              style: KText.mono(
+                                size: 10,
+                                letterSpacing: 1.5,
+                                color: KColors.inkSoft,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Container(height: 2.5, color: KColors.ink),
+              _footer(ready),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _footer(bool ready) {
+    if (!unlocked) {
+      return _note('LOCKED · PASS "${previous!.name.toUpperCase()}" FIRST');
+    }
+    if (!ready) {
+      final left = module.kanji.length - seen;
+      return _note('LEARN $left MORE KANJI TO UNLOCK THE QUIZ');
+    }
+    final label = progress.passed
+        ? 'PASSED ${progress.best}/6 · TRY ANOTHER STORY'
+        : progress.attempts > 0
+        ? 'BEST ${progress.best}/6 · NEED $passMark · TRY AGAIN'
+        : 'TAKE THE QUIZ · NEED $passMark/6';
+    return GestureDetector(
+      onTap: onQuiz,
+      child: Container(
+        color: progress.passed ? KColors.card : KColors.ink,
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                label,
+                style: KText.mono(
+                  size: 11,
+                  weight: FontWeight.w700,
+                  letterSpacing: 2,
+                  color: progress.passed ? KColors.ink : KColors.card,
+                ),
+              ),
+            ),
+            Icon(
+              Icons.arrow_forward,
+              size: 20,
+              color: progress.passed ? KColors.ink : KColors.card,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _note(String text) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+    child: Text(
+      text,
+      style: KText.mono(size: 11, letterSpacing: 2, color: KColors.inkSoft),
+    ),
+  );
+}

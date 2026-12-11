@@ -45,6 +45,7 @@ dependencies:
   flutter_tts: ^4.2.5
 
 dev_dependencies:
+  test: ^1.25.0
   flutter_test:
     sdk: flutter
 
@@ -68,6 +69,7 @@ flutter:
 
   assets:
     - assets/kanji/
+    - assets/modules/
     - assets/icons/
   fonts:
     - family: ShipporiMincho

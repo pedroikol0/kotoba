@@ -274,6 +274,19 @@ class _Finished extends StatelessWidget {
                           '${controller.answered}'
                               '${controller.newStarted > 0 ? ' · ${controller.newStarted} new' : ''}',
                         ),
+                      if (controller.lockedNote != null)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 14, bottom: 4),
+                          child: Text(
+                            controller.lockedNote!,
+                            style: KText.serif(
+                              size: 15,
+                              color: KColors.inkSoft,
+                              style: FontStyle.italic,
+                              height: 1.35,
+                            ),
+                          ),
+                        ),
                       _row(
                         'NEXT',
                         next == null

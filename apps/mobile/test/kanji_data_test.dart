@@ -7,7 +7,9 @@ import 'package:mobile/features/study/models/kanji.dart';
 const _levels = ['N5', 'N4', 'N3', 'N2', 'N1'];
 
 List<Kanji> _load(String level) {
-  final raw = File('assets/kanji/${level.toLowerCase()}.json').readAsStringSync();
+  final raw = File(
+    'assets/kanji/${level.toLowerCase()}.json',
+  ).readAsStringSync();
   return (jsonDecode(raw) as List)
       .map((e) => Kanji.fromJson(e as Map<String, dynamic>))
       .toList();

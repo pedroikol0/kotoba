@@ -1,0 +1,107 @@
+/// What a blank in a story asks for.
+enum BlankType {
+  /// Pick how the word is read.
+  reading,
+
+  /// Pick the kanji for a word shown in kana.
+  kanji,
+
+  /// Pick what the word means.
+  meaning,
+}
+
+class Blank {
+  const Blank({
+    required this.word,
+    required this.reading,
+    required this.gloss,
+    required this.type,
+  });
+
+  final String word;
+  final String reading;
+  final String gloss;
+  final BlankType type;
+}
+
+/// A piece of a story: plain text, or a blank to answer.
+class Segment {
+  const Segment.text(String this.text) : blank = null;
+  const Segment.blank(Blank this.blank) : text = null;
+
+  final String? text;
+  final Blank? blank;
+}
+
+class Story {
+  Story({required this.title, required this.translation, required String raw})
+    : segments = parseStory(raw);
+
+  final String title;
+  final String translation;
+  final List<Segment> segments;
+
+  List<Blank> get blanks => [
+    for (final s in segments)
+      if (s.blank != null) s.blank!,
+  ];
+}
+
+final _marker = RegExp(r'\[\[([^|\]]+)\|([^|\]]+)\|([^|\]]+)\|([rkm])\]\]');
+
+/// Splits `text [[word|reading|gloss|r]] text` into segments.
+List<Segment> parseStory(String raw) {
+  final out = <Segment>[];
+  var last = 0;
+  for (final m in _marker.allMatches(raw)) {
+    if (m.start > last) out.add(Segment.text(raw.substring(last, m.start)));
+    out.add(
+      Segment.blank(
+        Blank(
+          word: m.group(1)!,
+          reading: m.group(2)!,
+          gloss: m.group(3)!,
+          type: switch (m.group(4)) {
+            'r' => BlankType.reading,
+            'k' => BlankType.kanji,
+            _ => BlankType.meaning,
+          },
+        ),
+      ),
+    );
+    last = m.end;
+  }
+  if (last < raw.length) out.add(Segment.text(raw.substring(last)));
+  return out;
+}
+
+class StudyModule {
+  const StudyModule({
+    required this.id,
+    required this.name,
+    required this.blurb,
+    required this.kanji,
+    required this.stories,
+  });
+
+  final String id;
+  final String name;
+  final String blurb;
+  final List<String> kanji;
+  final List<Story> stories;
+
+  factory StudyModule.fromJson(Map<String, dynamic> json) => StudyModule(
+    id: json['id'] as String,
+    name: json['name'] as String,
+    blurb: json['blurb'] as String,
+    kanji: List<String>.from(json['kanji'] as List),
+    stories: [
+      for (final s in json['stories'] as List)
+        Story(
+          title: s['title'] as String,
+          translation: s['translation'] as String,
+          raw: s['text'] as String,
+        ),
+    ],
+  );
+}

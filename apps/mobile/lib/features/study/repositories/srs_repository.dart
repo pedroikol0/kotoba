@@ -98,5 +98,68 @@ class SrsRepository {
     return best;
   }
 
+  // ── Daily streak ──────────────────────────────────────────────────────
+
+  static String _isoDay(DateTime d) =>
+      '${d.year.toString().padLeft(4, '0')}-'
+      '${d.month.toString().padLeft(2, '0')}-'
+      '${d.day.toString().padLeft(2, '0')}';
+
+  Set<String> get _studyDays {
+    final v = _meta.get('study_days');
+    return v is List ? v.map((e) => e.toString()).toSet() : <String>{};
+  }
+
+  /// Counts [now] as a day on which you studied (a review or a quiz).
+  Future<void> markStudied(DateTime now) async {
+    final days = _studyDays;
+    if (!days.add(_isoDay(now))) return;
+    final sorted = days.toList()..sort();
+    // Keep about a year; nothing needs older days.
+    final kept = sorted.length > 400
+        ? sorted.sublist(sorted.length - 400)
+        : sorted;
+    await _meta.put('study_days', kept);
+  }
+
+  /// Total number of days you studied.
+  int get totalDays => _studyDays.length;
+
+  /// Whether each of the last [count] days (oldest first, ending today) was a
+  /// study day.
+  List<bool> lastDays(DateTime now, {int count = 7}) {
+    final days = _studyDays;
+    final today = DateTime(now.year, now.month, now.day);
+    return [
+      for (var i = count - 1; i >= 0; i--)
+        days.contains(
+          _isoDay(DateTime(today.year, today.month, today.day - i)),
+        ),
+    ];
+  }
+
+  /// Days in a row you studied. One missed day between two study days is
+  /// forgiven; two in a row end the streak. Today does not count against you
+  /// until it is over.
+  int streak(DateTime now) {
+    final days = _studyDays;
+    var d = DateTime(now.year, now.month, now.day);
+    bool has(DateTime x) => days.contains(_isoDay(x));
+    DateTime before(DateTime x) => DateTime(x.year, x.month, x.day - 1);
+
+    if (!has(d)) d = before(d);
+    var count = 0;
+    while (true) {
+      if (has(d)) {
+        count++;
+        d = before(d);
+      } else if (has(before(d))) {
+        d = before(d); // a single forgiven day
+      } else {
+        return count;
+      }
+    }
+  }
+
   static String _dayKey(DateTime d) => '${d.year}-${d.month}-${d.day}';
 }

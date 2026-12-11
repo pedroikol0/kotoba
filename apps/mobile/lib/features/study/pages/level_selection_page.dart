@@ -7,6 +7,7 @@ import '../format.dart';
 import '../repositories/kanji_repository.dart';
 import '../repositories/srs_repository.dart';
 import 'study_page.dart';
+import 'modules_page.dart';
 import '../widgets/voice_picker.dart';
 import 'credits_page.dart';
 import '../widgets/kotoba_logo.dart';
@@ -61,6 +62,8 @@ class _LevelSelectionPageState extends State<LevelSelectionPage> {
                       const _TodayPanel(),
                       const SizedBox(height: 32),
                       const _StatsRow(),
+                      const SizedBox(height: 20),
+                      const _StreakStrip(),
                       const SizedBox(height: 40),
                       _KanjiOfTheDay(future: _data['N5']!),
                       const SizedBox(height: 48),
@@ -386,6 +389,117 @@ class _StatsRow extends StatelessWidget {
   }
 }
 
+/// Days in a row you studied, and the last seven days as a row of stamps.
+class _StreakStrip extends StatelessWidget {
+  const _StreakStrip();
+
+  static const _names = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<Box>(
+      valueListenable: Hive.box('srs_meta').listenable(keys: ['study_days']),
+      builder: (context, box, _) {
+        final srs = SrsRepository();
+        final now = DateTime.now();
+        final streak = srs.streak(now);
+        final week = srs.lastDays(now);
+
+        return Container(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
+          decoration: BoxDecoration(
+            border: Border.all(color: KColors.ink, width: 2.5),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    '$streak',
+                    style: KText.serif(
+                      size: 34,
+                      weight: FontWeight.w700,
+                      height: 1,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 4),
+                    child: Text(
+                      streak == 1 ? 'DAY IN A ROW' : 'DAYS IN A ROW',
+                      style: KText.label(size: 10),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  for (var i = 0; i < week.length; i++)
+                    Expanded(
+                      child: Column(
+                        children: [
+                          Container(
+                            height: 30,
+                            margin: EdgeInsets.only(
+                              right: i == week.length - 1 ? 0 : 6,
+                            ),
+                            decoration: BoxDecoration(
+                              color: week[i] ? KColors.ink : KColors.card,
+                              border: Border.all(
+                                color: i == week.length - 1
+                                    ? KColors.ink
+                                    : KColors.inkFaint,
+                                width: i == week.length - 1 ? 2.5 : 1.5,
+                              ),
+                            ),
+                            alignment: Alignment.center,
+                            child: week[i]
+                                ? Icon(
+                                    Icons.check,
+                                    size: 16,
+                                    color: KColors.card,
+                                  )
+                                : null,
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            _names[now
+                                    .subtract(
+                                      Duration(days: week.length - 1 - i),
+                                    )
+                                    .weekday -
+                                1],
+                            style: KText.mono(
+                              size: 8.5,
+                              letterSpacing: 1,
+                              color: KColors.inkSoft,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Text(
+                'ONE MISSED DAY IS FORGIVEN.',
+                style: KText.mono(
+                  size: 9.5,
+                  letterSpacing: 1.5,
+                  color: KColors.inkFaint,
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
 class _StatCell extends StatelessWidget {
   final String value;
   final String label;
@@ -526,7 +640,9 @@ class _LevelTile extends StatelessWidget {
                   ? () => Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (_) => StudyPage(level: level),
+                        builder: (_) => level == 'N5'
+                            ? const ModulesPage(level: 'N5')
+                            : StudyPage(level: level),
                       ),
                     )
                   : null,
