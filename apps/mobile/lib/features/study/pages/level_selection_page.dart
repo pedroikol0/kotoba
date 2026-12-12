@@ -2,13 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import '../../../theme/app_theme.dart';
 import '../models/kanji.dart';
-import '../controllers/study_controller.dart' show dailyNewLimit;
+import '../../../l10n/locale_controller.dart';
+import '../../settings/app_settings.dart';
+import '../../settings/settings_page.dart';
 import '../format.dart';
 import '../repositories/kanji_repository.dart';
 import '../repositories/srs_repository.dart';
 import 'study_page.dart';
 import 'modules_page.dart';
-import '../widgets/voice_picker.dart';
 import 'credits_page.dart';
 import '../widgets/kotoba_logo.dart';
 import 'kanji_detail_page.dart';
@@ -21,13 +22,15 @@ class LevelSelectionPage extends StatefulWidget {
 }
 
 class _LevelSelectionPageState extends State<LevelSelectionPage> {
-  static const _levels = [
-    ('N5', 'Beginner'),
-    ('N4', 'Elementary'),
-    ('N3', 'Intermediate'),
-    ('N2', 'Pre-advanced'),
-    ('N1', 'Advanced'),
-  ];
+  static const _levels = ['N5', 'N4', 'N3', 'N2', 'N1'];
+
+  static String _levelName(String level) => switch (level) {
+    'N5' => tr.levelBeginner,
+    'N4' => tr.levelElementary,
+    'N3' => tr.levelIntermediate,
+    'N2' => tr.levelPreAdvanced,
+    _ => tr.levelAdvanced,
+  };
 
   late final Map<String, Future<List<Kanji>>> _data;
 
@@ -36,7 +39,7 @@ class _LevelSelectionPageState extends State<LevelSelectionPage> {
     super.initState();
     final repo = KanjiRepository();
     _data = {
-      for (final (level, _) in _levels)
+      for (final level in _levels)
         level: repo.loadJLPT(level).catchError((_) => <Kanji>[]),
     };
   }
@@ -67,22 +70,30 @@ class _LevelSelectionPageState extends State<LevelSelectionPage> {
                       const SizedBox(height: 40),
                       _KanjiOfTheDay(future: _data['N5']!),
                       const SizedBox(height: 48),
-                      const KSectionLabel('SHELVES'),
+                      KSectionLabel(tr.shelves.toUpperCase()),
                       const SizedBox(height: 24),
-                      for (final (level, label) in _levels)
+                      for (final level in _levels)
                         _LevelTile(
                           level: level,
-                          label: label,
+                          label: _levelName(level),
                           future: _data[level]!,
                         ),
                       const SizedBox(height: 28),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          _FooterLink('VOICE', () => showVoicePicker(context)),
+                          _FooterLink(
+                            tr.settings.toUpperCase(),
+                            () => Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const SettingsPage(),
+                              ),
+                            ),
+                          ),
                           const SizedBox(width: 28),
                           _FooterLink(
-                            'CREDITS',
+                            tr.credits.toUpperCase(),
                             () => Navigator.push(
                               context,
                               MaterialPageRoute(
@@ -95,7 +106,7 @@ class _LevelSelectionPageState extends State<LevelSelectionPage> {
                       const SizedBox(height: 18),
                       Center(
                         child: Text(
-                          'Slow and steady.',
+                          tr.slowAndSteady,
                           style: KText.serif(
                             size: 14,
                             color: KColors.inkFaint,
@@ -120,7 +131,7 @@ class _LevelSelectionPageState extends State<LevelSelectionPage> {
       children: [
         const KotobaLogo(size: 72),
         const SizedBox(height: 18),
-        Text('LEARN. JAPANESE.', style: KText.label(size: 11)),
+        Text(tr.tagline.toUpperCase(), style: KText.label(size: 11)),
       ],
     );
   }
@@ -237,10 +248,8 @@ class _TodayPanel extends StatelessWidget {
       builder: (context, _) {
         final now = DateTime.now();
         final due = srs.stats(now).dueToday;
-        final newLeft = (dailyNewLimit - srs.newToday(now)).clamp(
-          0,
-          dailyNewLimit,
-        );
+        final limit = AppSettings.instance.newPerDay;
+        final newLeft = (limit - srs.newToday(now)).clamp(0, limit);
         final hasWork = due + newLeft > 0;
         final next = srs.nextDue(now);
 
@@ -265,7 +274,7 @@ class _TodayPanel extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'TODAY',
+                      tr.today.toUpperCase(),
                       style: KText.label(color: KColors.card, size: 11),
                     ),
                     const SizedBox(height: 18),
@@ -296,7 +305,7 @@ class _TodayPanel extends StatelessWidget {
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      'REVIEWS DUE  +  NEW KANJI',
+                      tr.reviewsDueNewKanji.toUpperCase(),
                       style: KText.mono(
                         size: 11,
                         letterSpacing: 2,
@@ -325,7 +334,7 @@ class _TodayPanel extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              'START SESSION',
+                              tr.startSession.toUpperCase(),
                               style: KText.mono(
                                 size: 13,
                                 weight: FontWeight.w700,
@@ -337,8 +346,10 @@ class _TodayPanel extends StatelessWidget {
                         )
                       : Text(
                           next == null
-                              ? 'ALL DONE FOR TODAY'
-                              : 'ALL DONE  ·  NEXT ${whenLabel(next, now).toUpperCase()}',
+                              ? tr.allDoneToday.toUpperCase()
+                              : tr
+                                    .allDoneNext(whenLabel(next, now))
+                                    .toUpperCase(),
                           style: KText.mono(
                             size: 12,
                             weight: FontWeight.w500,
@@ -375,11 +386,15 @@ class _StatsRow extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Expanded(child: _StatCell('${st.seen}', 'SEEN')),
+                Expanded(child: _StatCell('${st.seen}', tr.seen.toUpperCase())),
                 Container(width: 2.5, color: KColors.ink),
-                Expanded(child: _StatCell('${st.known}', 'KNOWN')),
+                Expanded(
+                  child: _StatCell('${st.known}', tr.known.toUpperCase()),
+                ),
                 Container(width: 2.5, color: KColors.ink),
-                Expanded(child: _StatCell('${st.reviews}', 'REVIEWS')),
+                Expanded(
+                  child: _StatCell('${st.reviews}', tr.reviews.toUpperCase()),
+                ),
               ],
             ),
           ),
@@ -393,7 +408,15 @@ class _StatsRow extends StatelessWidget {
 class _StreakStrip extends StatelessWidget {
   const _StreakStrip();
 
-  static const _names = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
+  static List<String> get _names => [
+    tr.weekMon,
+    tr.weekTue,
+    tr.weekWed,
+    tr.weekThu,
+    tr.weekFri,
+    tr.weekSat,
+    tr.weekSun,
+  ].map((d) => d.toUpperCase()).toList();
 
   @override
   Widget build(BuildContext context) {
@@ -428,7 +451,7 @@ class _StreakStrip extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(bottom: 4),
                     child: Text(
-                      streak == 1 ? 'DAY IN A ROW' : 'DAYS IN A ROW',
+                      tr.daysInARow(streak).toUpperCase(),
                       style: KText.label(size: 10),
                     ),
                   ),
@@ -485,7 +508,7 @@ class _StreakStrip extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               Text(
-                'ONE MISSED DAY IS FORGIVEN.',
+                tr.missedDayForgiven.toUpperCase(),
                 style: KText.mono(
                   size: 9.5,
                   letterSpacing: 1.5,
@@ -576,7 +599,7 @@ class _KanjiOfTheDay extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            'KANJI OF THE DAY',
+                            tr.kanjiOfTheDay.toUpperCase(),
                             style: KText.label(size: 10),
                           ),
                           const SizedBox(height: 12),
@@ -592,7 +615,7 @@ class _KanjiOfTheDay extends StatelessWidget {
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            '${k.mainReading}  ·  ${k.strokes} ${k.strokes == 1 ? 'stroke' : 'strokes'}',
+                            '${k.mainReading}  ·  ${tr.strokeCount(k.strokes)}',
                             style: KText.mono(size: 12, color: KColors.inkSoft),
                           ),
                         ],
@@ -688,7 +711,9 @@ class _LevelTile extends StatelessWidget {
                                 _Progress(list: list)
                               else
                                 Text(
-                                  list == null ? '' : 'COMING SOON',
+                                  list == null
+                                      ? ''
+                                      : tr.comingSoon.toUpperCase(),
                                   style: KText.label(size: 10.5),
                                 ),
                             ],
@@ -742,7 +767,7 @@ class _Progress extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              '$seen / ${list.length}',
+              '\u200E$seen / ${list.length}\u200E',
               style: KText.mono(
                 size: 11,
                 letterSpacing: 1.5,

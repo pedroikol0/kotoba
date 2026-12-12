@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../l10n/locale_controller.dart';
+import 'rebuild.dart';
 
 /// Kotoba's visual style: black-and-white technical print. Widgets never hard-code
 /// colours; they read them through [KColors], [KText] and [kt].
@@ -26,6 +28,7 @@ class KTheme {
     required this.border,
     required this.shadowOff,
     required this.radiusScale,
+    this.dark = false,
   });
 
   final String name;
@@ -36,6 +39,7 @@ class KTheme {
   final double border; // outline thickness
   final double shadowOff; // hard shadow offset
   final double radiusScale; // multiplies every corner radius
+  final bool dark; // drives the platform's own widgets (scrollbars, dialogs)
 }
 
 const paperTheme = KTheme(
@@ -63,8 +67,61 @@ const paperTheme = KTheme(
   radiusScale: 0,
 );
 
+/// Reversed print: light ink on a near-black sheet.
+const darkTheme = KTheme(
+  name: 'dark',
+  dark: true,
+  paper: Color(0xFF111111),
+  card: Color(0xFF1B1B1B),
+  ink: Color(0xFFEDEDED),
+  inkSoft: Color(0xFFA6A6A6),
+  inkFaint: Color(0xFF6E6E6E),
+  line: Color(0xFF3A3A3A),
+  borderColor: Color(0xFFEDEDED),
+  shadow: Color(0xFFEDEDED),
+  accent: Color(0xFFEDEDED),
+  n5: Color(0xFF262626),
+  n4: Color(0xFF333333),
+  n3: Color(0xFF404040),
+  n2: Color(0xFF4F4F4F),
+  n1: Color(0xFF616161),
+  again: Color(0xFFEDEDED),
+  hard: Color(0xFF1B1B1B),
+  good: Color(0xFF1B1B1B),
+  easy: Color(0xFF1B1B1B),
+  border: 2.5,
+  shadowOff: 4,
+  radiusScale: 0,
+);
+
+/// Every style the user can pick, in the order they are listed.
+const allThemes = [paperTheme, darkTheme];
+
+KTheme themeNamed(String name) =>
+    allThemes.firstWhere((t) => t.name == name, orElse: () => paperTheme);
+
 /// The active style.
-const KTheme kt = paperTheme;
+KTheme kt = paperTheme;
+
+/// Switches the style of the running app. Colours are read from [kt] when a
+/// widget is built, so after changing it every widget is rebuilt.
+class KThemeController extends ChangeNotifier {
+  KThemeController._();
+  static final instance = KThemeController._();
+
+  /// [name] is a style name, or "system" to follow the device.
+  void select(String name) {
+    if (name == 'system') {
+      final dark =
+          WidgetsBinding.instance.platformDispatcher.platformBrightness ==
+          Brightness.dark;
+      name = dark ? darkTheme.name : paperTheme.name;
+    }
+    kt = themeNamed(name);
+    notifyListeners();
+    rebuildEverything();
+  }
+}
 
 /// Scales a corner radius to the active style.
 double kr(double v) => v * kt.radiusScale;
@@ -115,6 +172,9 @@ class KText {
     'serif',
   ];
 
+  /// Wide tracking only where the script allows it.
+  static double? _spacing(double? v) => KLocale.instance.spaced ? v : null;
+
   static TextStyle serif({
     double size = 16,
     FontWeight weight = FontWeight.w400,
@@ -129,7 +189,7 @@ class KText {
       fontSize: size,
       fontWeight: weight,
       color: color ?? KColors.ink,
-      letterSpacing: letterSpacing,
+      letterSpacing: _spacing(letterSpacing),
       height: height,
       fontStyle: style,
     );
@@ -154,7 +214,7 @@ class KText {
       fontSize: size,
       fontWeight: weight,
       color: color ?? KColors.ink,
-      letterSpacing: letterSpacing,
+      letterSpacing: _spacing(letterSpacing),
       height: height,
     );
   }
@@ -195,7 +255,7 @@ class AppTheme {
   static ThemeData build(KTheme t) {
     final scheme = ColorScheme.fromSeed(
       seedColor: t.accent,
-      brightness: Brightness.light,
+      brightness: t.dark ? Brightness.dark : Brightness.light,
     ).copyWith(surface: t.paper, primary: t.accent, onSurface: t.ink);
 
     return ThemeData(

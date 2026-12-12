@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:kotoba_srs/kotoba_srs.dart';
 import '../../../theme/app_theme.dart';
+import '../../../l10n/locale_controller.dart';
+import '../../settings/app_settings.dart';
 import '../controllers/study_controller.dart';
 import '../format.dart';
 import '../models/kanji.dart';
 import '../repositories/kanji_repository.dart';
 import '../repositories/srs_repository.dart';
+import '../speech.dart';
 import '../widgets/flashcard.dart';
 
 /// A study session. [level] limits it to one JLPT level; null is "Today":
@@ -22,6 +25,7 @@ class StudyPage extends StatefulWidget {
 class _StudyPageState extends State<StudyPage> {
   late final StudyController _c;
   bool _forward = true;
+  final _prefs = AppSettings.instance;
 
   @override
   void initState() {
@@ -58,10 +62,10 @@ class _StudyPageState extends State<StudyPage> {
   }
 
   String _phaseLabel(CardPhase p) => switch (p) {
-    CardPhase.newCard => 'new',
-    CardPhase.learning => 'learning',
-    CardPhase.review => 'review',
-    CardPhase.relearning => 'relearning',
+    CardPhase.newCard => tr.phaseNew,
+    CardPhase.learning => tr.phaseLearning,
+    CardPhase.review => tr.phaseReview,
+    CardPhase.relearning => tr.phaseRelearning,
   };
 
   @override
@@ -70,7 +74,8 @@ class _StudyPageState extends State<StudyPage> {
       backgroundColor: Colors.transparent,
       appBar: AppBar(
         title: Text(
-          widget.level == null ? 'TODAY' : 'JLPT ${widget.level}',
+          (widget.level == null ? tr.today : tr.jlptLevel(widget.level!))
+              .toUpperCase(),
           style: KText.label(color: KColors.ink, size: 13),
         ),
         leading: KIconButton(
@@ -80,7 +85,7 @@ class _StudyPageState extends State<StudyPage> {
         actions: [
           if (_c.canUndo && !_c.isFinished)
             IconButton(
-              tooltip: 'Undo last answer',
+              tooltip: tr.undoLastAnswer,
               icon: Icon(Icons.undo, color: KColors.ink, size: 22),
               onPressed: _undo,
             ),
@@ -99,7 +104,12 @@ class _StudyPageState extends State<StudyPage> {
         ),
       );
     }
-    if (_c.isFinished) return _Finished(controller: _c);
+    if (_c.isFinished) {
+      return _Finished(
+        controller: _c,
+        onRetry: () => _c.start(level: widget.level),
+      );
+    }
 
     final kanji = _c.current!;
     final card = _c.currentCard!;
@@ -135,10 +145,17 @@ class _StudyPageState extends State<StudyPage> {
                 key: ValueKey(_cardKey(kanji, card)),
                 kanji: kanji,
                 phaseLabel: _phaseLabel(card.phase),
-                previews: {
-                  for (final e in previews.entries)
-                    e.key: shortDuration(e.value),
-                },
+                previews: _prefs.showIntervals
+                    ? {
+                        for (final e in previews.entries)
+                          e.key: shortDuration(e.value),
+                      }
+                    : const {},
+                haptics: _prefs.haptics,
+                reduceMotion: _prefs.reduceMotion,
+                onRevealed: _prefs.autoPlay
+                    ? () => Speech.instance.speak(kanji.mainReading)
+                    : null,
                 onSwipeUp: _skip,
                 onSwipeDown: _c.canUndo ? _undo : null,
                 onRate: _rate,
@@ -149,7 +166,7 @@ class _StudyPageState extends State<StudyPage> {
         Padding(
           padding: const EdgeInsets.fromLTRB(0, 22, 0, 22),
           child: Text(
-            '↑ SKIP     ↓ UNDO     ← → FLIP',
+            _prefs.showHints ? tr.gestureHint.toUpperCase() : '',
             style: KText.mono(
               size: 11,
               letterSpacing: 2,
@@ -193,7 +210,7 @@ class _Progress extends StatelessWidget {
           ),
           const SizedBox(width: 16),
           Text(
-            '$remaining LEFT',
+            tr.remainingLeft(remaining).toUpperCase(),
             style: KText.mono(
               size: 12,
               weight: FontWeight.w700,
@@ -208,13 +225,15 @@ class _Progress extends StatelessWidget {
 
 class _Finished extends StatelessWidget {
   final StudyController controller;
-  const _Finished({required this.controller});
+  final VoidCallback onRetry;
+  const _Finished({required this.controller, required this.onRetry});
 
   @override
   Widget build(BuildContext context) {
     final now = DateTime.now();
     final next = controller.nextDue();
     final empty = controller.wasEmpty;
+    final failed = controller.loadFailed;
 
     return Center(
       child: Padding(
@@ -244,7 +263,12 @@ class _Finished extends StatelessWidget {
                     vertical: 12,
                   ),
                   child: Text(
-                    empty ? 'NOTHING DUE' : 'SESSION COMPLETE',
+                    (failed
+                            ? tr.loadErrorTitle
+                            : empty
+                            ? tr.nothingDue
+                            : tr.sessionComplete)
+                        .toUpperCase(),
                     style: KText.mono(
                       size: 12,
                       weight: FontWeight.w700,
@@ -256,7 +280,11 @@ class _Finished extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(22, 30, 22, 8),
                   child: Text(
-                    empty ? '休' : '完',
+                    failed
+                        ? '!'
+                        : empty
+                        ? '休'
+                        : '完',
                     style: KText.serif(
                       size: 96,
                       weight: FontWeight.w700,
@@ -268,38 +296,53 @@ class _Finished extends StatelessWidget {
                   padding: const EdgeInsets.fromLTRB(22, 8, 22, 4),
                   child: Column(
                     children: [
-                      if (!empty)
-                        _row(
-                          'ANSWERS',
-                          '${controller.answered}'
-                              '${controller.newStarted > 0 ? ' · ${controller.newStarted} new' : ''}',
-                        ),
-                      if (controller.lockedNote != null)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 14, bottom: 4),
-                          child: Text(
-                            controller.lockedNote!,
-                            style: KText.serif(
-                              size: 15,
-                              color: KColors.inkSoft,
-                              style: FontStyle.italic,
-                              height: 1.35,
+                      if (failed)
+                        Text(
+                          tr.loadErrorBody,
+                          textAlign: TextAlign.center,
+                          style: KText.serif(
+                            size: 15,
+                            color: KColors.inkSoft,
+                            style: FontStyle.italic,
+                            height: 1.35,
+                          ),
+                        )
+                      else ...[
+                        if (!empty)
+                          _row(
+                            tr.answersLabel.toUpperCase(),
+                            tr.answeredSummary(
+                              controller.answered,
+                              controller.newStarted,
                             ),
                           ),
+                        if (controller.lockedNote != null)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 14, bottom: 4),
+                            child: Text(
+                              controller.lockedNote!,
+                              style: KText.serif(
+                                size: 15,
+                                color: KColors.inkSoft,
+                                style: FontStyle.italic,
+                                height: 1.35,
+                              ),
+                            ),
+                          ),
+                        _row(
+                          tr.nextLabel.toUpperCase(),
+                          next == null
+                              ? tr.nothingScheduled
+                              : whenLabel(next, now),
                         ),
-                      _row(
-                        'NEXT',
-                        next == null
-                            ? 'nothing scheduled'
-                            : whenLabel(next, now),
-                      ),
+                      ],
                     ],
                   ),
                 ),
                 Padding(
                   padding: const EdgeInsets.all(22),
                   child: GestureDetector(
-                    onTap: () => Navigator.of(context).pop(),
+                    onTap: failed ? onRetry : () => Navigator.of(context).pop(),
                     child: Container(
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       alignment: Alignment.center,
@@ -315,7 +358,7 @@ class _Finished extends StatelessWidget {
                         ],
                       ),
                       child: Text(
-                        'BACK TO SHELVES',
+                        (failed ? tr.tryAgain : tr.backToShelves).toUpperCase(),
                         style: KText.mono(
                           size: 12,
                           weight: FontWeight.w700,

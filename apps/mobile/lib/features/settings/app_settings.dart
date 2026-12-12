@@ -1,0 +1,129 @@
+import 'package:flutter/foundation.dart';
+import 'package:hive/hive.dart';
+
+/// In what order a session shows its cards.
+enum SessionOrder {
+  /// Reviews first, then new kanji.
+  dueFirst('Reviews first'),
+
+  /// New kanji first, while you are fresh.
+  newFirst('New first'),
+
+  /// New kanji spread evenly between the reviews.
+  mixed('Mixed');
+
+  const SessionOrder(this.label);
+  final String label;
+}
+
+/// The user's preferences, kept on the device. Every value has a default, so
+/// a fresh install works without ever opening the settings.
+class AppSettings extends ChangeNotifier {
+  AppSettings(this._box);
+
+  static AppSettings? _instance;
+
+  /// The settings of the running app.
+  static AppSettings get instance =>
+      _instance ??= AppSettings(Hive.box('srs_meta'));
+
+  final Box _box;
+
+  static const newPerDayOptions = [3, 5, 10, 15, 20, 30, 50];
+
+  /// 0 means no limit.
+  static const maxReviewOptions = [0, 25, 50, 100, 200];
+  static const retentionOptions = [0.80, 0.85, 0.90, 0.95];
+  static const learningStepOptions = [1, 5, 10, 30];
+
+  T _get<T>(String key, T fallback) {
+    final v = _box.get('s.$key');
+    return v is T ? v : fallback;
+  }
+
+  Future<void> _set(String key, Object value) async {
+    await _box.put('s.$key', value);
+    notifyListeners();
+  }
+
+  // ── study ─────────────────────────────────────────────────────────────
+
+  /// New kanji to start per day.
+  int get newPerDay => _get('newPerDay', 10);
+  Future<void> setNewPerDay(int v) => _set('newPerDay', v);
+
+  /// Most reviews per session; 0 for no limit. Reviews left out stay due.
+  int get maxReviews => _get('maxReviews', 0);
+  Future<void> setMaxReviews(int v) => _set('maxReviews', v);
+
+  SessionOrder get order {
+    final name = _get<String>('order', SessionOrder.dueFirst.name);
+    return SessionOrder.values.firstWhere(
+      (o) => o.name == name,
+      orElse: () => SessionOrder.dueFirst,
+    );
+  }
+
+  Future<void> setOrder(SessionOrder v) => _set('order', v.name);
+
+  /// The share of cards you want to remember when they come back. Higher
+  /// means more reviews for longer memory.
+  double get retention => _get('retention', 0.90);
+  Future<void> setRetention(double v) => _set('retention', v);
+
+  /// Minutes before a card you missed comes back.
+  int get learningStep => _get('learningStep', 10);
+  Future<void> setLearningStep(int v) => _set('learningStep', v);
+
+  // ── look ──────────────────────────────────────────────────────────────
+
+  static const textScaleOptions = [0.9, 1.0, 1.15, 1.3];
+
+  /// "paper", "dark" or "system" (follow the device).
+  String get themeName {
+    final v = _get('theme', 'paper');
+    return v == 'dark' || v == 'system' ? v : 'paper';
+  }
+
+  Future<void> setThemeName(String v) => _set('theme', v);
+
+  /// "system" or a language code.
+  String get language => _get('language', 'system');
+  Future<void> setLanguage(String v) => _set('language', v);
+
+  /// Multiplies the size of every text.
+  double get textScale {
+    final v = _get<double>('textScale', 1.0);
+    return textScaleOptions.contains(v) ? v : 1.0;
+  }
+
+  Future<void> setTextScale(double v) => _set('textScale', v);
+
+  // ── card ──────────────────────────────────────────────────────────────
+
+  /// Read the reading aloud when the card is turned over.
+  bool get autoPlay => _get('autoPlay', false);
+  Future<void> setAutoPlay(bool v) => _set('autoPlay', v);
+
+  /// Show "10m / 1d / 4d / 14d" under the answer buttons.
+  bool get showIntervals => _get('showIntervals', true);
+  Future<void> setShowIntervals(bool v) => _set('showIntervals', v);
+
+  /// Show the "↑ skip ↓ undo" hint under the card.
+  bool get showHints => _get('showHints', true);
+  Future<void> setShowHints(bool v) => _set('showHints', v);
+
+  bool get haptics => _get('haptics', true);
+  Future<void> setHaptics(bool v) => _set('haptics', v);
+
+  /// Turn the card over without the flip animation.
+  bool get reduceMotion => _get('reduceMotion', false);
+  Future<void> setReduceMotion(bool v) => _set('reduceMotion', v);
+
+  /// Restores every preference to its default.
+  Future<void> reset() async {
+    final keys = _box.keys.where((k) => k.toString().startsWith('s.')).toList();
+    await _box.deleteAll(keys);
+    notifyListeners();
+  }
+}

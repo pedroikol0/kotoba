@@ -1,10 +1,13 @@
 import 'dart:math' as math;
+import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:kotoba_srs/kotoba_srs.dart';
+import '../../../l10n/locale_controller.dart';
 import '../../../theme/app_theme.dart';
 import '../models/kanji.dart';
 import '../pages/kanji_detail_page.dart';
+import 'card_parts.dart';
 import 'speak_button.dart';
 import 'tap_tip.dart';
 
@@ -22,6 +25,15 @@ class Flashcard extends StatefulWidget {
   /// 'NEW', 'LEARNING', 'REVIEW' ...
   final String phaseLabel;
 
+  /// Vibrate on taps and swipes.
+  final bool haptics;
+
+  /// Turn over instantly instead of animating the flip.
+  final bool reduceMotion;
+
+  /// Called when the answer side has been shown.
+  final VoidCallback? onRevealed;
+
   const Flashcard({
     super.key,
     required this.kanji,
@@ -30,6 +42,9 @@ class Flashcard extends StatefulWidget {
     this.onRate,
     this.previews = const {},
     this.phaseLabel = '',
+    this.haptics = true,
+    this.reduceMotion = false,
+    this.onRevealed,
   });
 
   @override
@@ -49,7 +64,9 @@ class _FlashcardState extends State<Flashcard>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 350),
+      duration: widget.reduceMotion
+          ? const Duration(milliseconds: 1)
+          : const Duration(milliseconds: 350),
     );
     _animation = Tween<double>(
       begin: 0,
@@ -65,75 +82,100 @@ class _FlashcardState extends State<Flashcard>
 
   void _flipCard() async {
     if (_controller.isAnimating) return;
-    HapticFeedback.mediumImpact();
+    _buzz(heavy: true);
     if (_isFront) {
       await _controller.forward();
     } else {
       await _controller.reverse();
     }
-    if (mounted) setState(() => _isFront = !_isFront);
+    if (!mounted) return;
+    setState(() => _isFront = !_isFront);
+    if (!_isFront) widget.onRevealed?.call();
+  }
+
+  void _buzz({bool heavy = false}) {
+    if (!widget.haptics) return;
+    heavy ? HapticFeedback.mediumImpact() : HapticFeedback.lightImpact();
+  }
+
+  void _reveal() {
+    if (_isFront) {
+      _flipToRight = true;
+      _flipCard();
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onHorizontalDragEnd: (details) {
-        final velocity = details.primaryVelocity ?? 0;
-        if (velocity.abs() > 300) {
-          _flipToRight = velocity < 0;
-          _flipCard();
-        }
+    return Semantics(
+      container: true,
+      label: _isFront ? tr.cardFrontLabel(widget.kanji.kanji) : null,
+      onTap: _isFront ? _reveal : null,
+      customSemanticsActions: {
+        if (widget.onSwipeUp != null)
+          CustomSemanticsAction(label: tr.skipCard): widget.onSwipeUp!,
+        if (widget.onSwipeDown != null)
+          CustomSemanticsAction(label: tr.undoAnswer): widget.onSwipeDown!,
       },
-      onVerticalDragEnd: (details) {
-        final velocity = details.primaryVelocity ?? 0;
-        if (velocity < -300) {
-          HapticFeedback.lightImpact();
-          widget.onSwipeUp?.call();
-        } else if (velocity > 300) {
-          HapticFeedback.lightImpact();
-          widget.onSwipeDown?.call();
-        }
-      },
-      onTap: () {
-        // A tap reveals the answer (swiping sideways also works).
-        if (_isFront) {
-          _flipToRight = true;
-          _flipCard();
-        }
-      },
-      onTapDown: (_) {
-        if (_isFront) setState(() => _isPressed = true);
-      },
-      onTapUp: (_) => setState(() => _isPressed = false),
-      onTapCancel: () => setState(() => _isPressed = false),
-      child: AnimatedScale(
-        duration: const Duration(milliseconds: 100),
-        curve: Curves.easeOut,
-        scale: _isPressed ? 0.98 : 1.0,
-        child: AnimatedBuilder(
-          animation: _animation,
-          builder: (context, _) {
-            final value = _animation.value;
-            final bool isFrontVisible = value <= 0.5;
-            final double angle = _flipToRight
-                ? value * math.pi
-                : -value * math.pi;
+      child: GestureDetector(
+        onHorizontalDragEnd: (details) {
+          final velocity = details.primaryVelocity ?? 0;
+          if (velocity.abs() > 300) {
+            _flipToRight = velocity < 0;
+            _flipCard();
+          }
+        },
+        onVerticalDragEnd: (details) {
+          final velocity = details.primaryVelocity ?? 0;
+          if (velocity < -300) {
+            _buzz();
+            widget.onSwipeUp?.call();
+          } else if (velocity > 300) {
+            _buzz();
+            widget.onSwipeDown?.call();
+          }
+        },
+        onTap: () {
+          // A tap reveals the answer (swiping sideways also works).
+          if (_isFront) {
+            _flipToRight = true;
+            _flipCard();
+          }
+        },
+        onTapDown: (_) {
+          if (_isFront) setState(() => _isPressed = true);
+        },
+        onTapUp: (_) => setState(() => _isPressed = false),
+        onTapCancel: () => setState(() => _isPressed = false),
+        child: AnimatedScale(
+          duration: const Duration(milliseconds: 100),
+          curve: Curves.easeOut,
+          scale: _isPressed ? 0.98 : 1.0,
+          child: AnimatedBuilder(
+            animation: _animation,
+            builder: (context, _) {
+              final value = _animation.value;
+              final bool isFrontVisible = value <= 0.5;
+              final double angle = _flipToRight
+                  ? value * math.pi
+                  : -value * math.pi;
 
-            return Transform(
-              alignment: Alignment.center,
-              transform: Matrix4.identity()
-                ..setEntry(3, 2, 0.0012)
-                ..rotateY(angle),
-              child: isFrontVisible
-                  ? _shell(isFront: true)
-                  : Transform(
-                      alignment: Alignment.center,
-                      transform: Matrix4.identity()
-                        ..rotateY(_flipToRight ? math.pi : -math.pi),
-                      child: _shell(isFront: false),
-                    ),
-            );
-          },
+              return Transform(
+                alignment: Alignment.center,
+                transform: Matrix4.identity()
+                  ..setEntry(3, 2, 0.0012)
+                  ..rotateY(angle),
+                child: isFrontVisible
+                    ? _shell(isFront: true)
+                    : Transform(
+                        alignment: Alignment.center,
+                        transform: Matrix4.identity()
+                          ..rotateY(_flipToRight ? math.pi : -math.pi),
+                        child: _shell(isFront: false),
+                      ),
+              );
+            },
+          ),
         ),
       ),
     );
@@ -143,7 +185,7 @@ class _FlashcardState extends State<Flashcard>
   Widget _shell({required bool isFront}) {
     final size = MediaQuery.of(context).size;
     final width = math.min(380.0, size.width - 32);
-    final height = math.min(680.0, size.height - 170);
+    final height = _cardHeight;
 
     return Container(
       width: width,
@@ -164,6 +206,16 @@ class _FlashcardState extends State<Flashcard>
     );
   }
 
+  /// Height of the tear-off strip: the back's answer area, so the perforation
+  /// sits at the same height on both sides of the card.
+  double get _stripHeight => _compact ? 126.0 : 170.0;
+
+  /// Same sizes as [_shell]; short phones get a slimmer tear-off strip so the
+  /// sheet above it keeps room to read.
+  double get _cardHeight =>
+      math.min(680.0, MediaQuery.of(context).size.height - 170);
+  bool get _compact => _cardHeight < 560;
+
   String get _plate {
     final k = widget.kanji;
     final code = (k.unicode ?? '').toUpperCase();
@@ -174,8 +226,8 @@ class _FlashcardState extends State<Flashcard>
 
   Widget _buildFront(double width, double height) {
     final k = widget.kanji;
-    // Room for the kanji: below the plates, above the halftone band.
-    final room = height - 104 - 118;
+    // Room for the kanji: below the plates, above the tear-off strip.
+    final room = height - 104 - _stripHeight;
     final glyph = math.min(width * 0.8, room * 0.96);
 
     return Stack(
@@ -185,28 +237,34 @@ class _FlashcardState extends State<Flashcard>
           left: 0,
           right: 0,
           bottom: 0,
-          height: 118,
-          child: CustomPaint(painter: _HalftonePainter()),
+          height: _stripHeight,
+          child: const HalftoneBand(),
+        ),
+        // The same perforation as on the back, so the card reads as one
+        // object: the strip below it is where the answers are torn off.
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: _stripHeight - perforationHeight / 2,
+          child: const PerforationLine(),
         ),
         // The kanji, centred in the free space and drawn heavy.
         Positioned(
           left: 0,
           right: 0,
           top: 100,
-          bottom: 118,
-          child: Center(child: _BoldGlyph(k.kanji, glyph)),
+          bottom: _stripHeight + 8,
+          child: Center(child: BoldGlyph(k.kanji, glyph)),
         ),
-        Positioned(left: 16, top: 16, child: _plateBox(_plate)),
-        Positioned(
-          left: 16,
+        PositionedDirectional(start: 16, top: 16, child: PlateBox(_plate)),
+        PositionedDirectional(
+          start: 16,
           top: 52,
-          child: _plateBox(
-            '${k.strokes} ${k.strokes == 1 ? 'STROKE' : 'STROKES'}',
-          ),
+          child: PlateBox(tr.strokeCount(k.strokes).toUpperCase()),
         ),
         if (widget.phaseLabel.isNotEmpty)
-          Positioned(
-            right: 0,
+          PositionedDirectional(
+            end: 0,
             top: 16,
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
@@ -225,7 +283,7 @@ class _FlashcardState extends State<Flashcard>
         Positioned(
           left: 0,
           right: 0,
-          bottom: 38,
+          bottom: (_stripHeight - 36) / 2,
           child: Center(
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
@@ -234,7 +292,7 @@ class _FlashcardState extends State<Flashcard>
                 border: Border.all(color: KColors.ink, width: 3),
               ),
               child: Text(
-                'TAP TO REVEAL',
+                tr.tapToReveal.toUpperCase(),
                 style: KText.mono(
                   size: 12,
                   weight: FontWeight.w700,
@@ -247,18 +305,6 @@ class _FlashcardState extends State<Flashcard>
       ],
     );
   }
-
-  Widget _plateBox(String text) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-    decoration: BoxDecoration(
-      color: KColors.card,
-      border: Border.all(color: KColors.ink, width: 2),
-    ),
-    child: Text(
-      text,
-      style: KText.mono(size: 11, weight: FontWeight.w500, letterSpacing: 1.5),
-    ),
-  );
 
   // ───────────────────────────── back ─────────────────────────────
 
@@ -286,7 +332,7 @@ class _FlashcardState extends State<Flashcard>
               const SizedBox(width: 2),
               SpeakButton(k.mainReading),
               IconButton(
-                tooltip: 'Details and stroke order',
+                tooltip: tr.detailsAndStrokeOrder,
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
                 icon: Icon(Icons.more_horiz, color: KColors.ink),
@@ -336,12 +382,12 @@ class _FlashcardState extends State<Flashcard>
                         ),
                       ],
                       const SizedBox(height: 22),
-                      _specRow('ON', _readings(k.onyomi)),
-                      _specRow('KUN', _readings(k.kunyomi)),
-                      _spec('STROKES', '${k.strokes}'),
+                      _specRow(tr.labelOn.toUpperCase(), _readings(k.onyomi)),
+                      _specRow(tr.labelKun.toUpperCase(), _readings(k.kunyomi)),
+                      _spec(tr.strokesLabel.toUpperCase(), '${k.strokes}'),
                       if (k.words.isNotEmpty)
                         _specRow(
-                          'WORD',
+                          tr.wordLabel.toUpperCase(),
                           Wrap(
                             spacing: 14,
                             runSpacing: 6,
@@ -444,174 +490,104 @@ class _FlashcardState extends State<Flashcard>
       clipBehavior: Clip.none,
       children: [
         Container(
-          padding: const EdgeInsets.fromLTRB(16, 22, 16, 16),
+          padding: EdgeInsets.fromLTRB(
+            16,
+            _compact ? 16 : 22,
+            16,
+            _compact ? 10 : 16,
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Row(
                 children: [
-                  Expanded(child: _answer('AGAIN', Rating.again)),
+                  Expanded(
+                    child: _answer(tr.ratingAgain.toUpperCase(), Rating.again),
+                  ),
                   const SizedBox(width: 12),
-                  Expanded(child: _answer('HARD', Rating.hard)),
+                  Expanded(
+                    child: _answer(tr.ratingHard.toUpperCase(), Rating.hard),
+                  ),
                 ],
               ),
-              const SizedBox(height: 12),
+              SizedBox(height: _compact ? 8 : 12),
               Row(
                 children: [
-                  Expanded(child: _answer('GOOD', Rating.good)),
+                  Expanded(
+                    child: _answer(tr.ratingGood.toUpperCase(), Rating.good),
+                  ),
                   const SizedBox(width: 12),
-                  Expanded(child: _answer('EASY', Rating.easy)),
+                  Expanded(
+                    child: _answer(tr.ratingEasy.toUpperCase(), Rating.easy),
+                  ),
                 ],
               ),
             ],
           ),
         ),
-        Positioned(
+        const Positioned(
           left: 0,
           right: 0,
-          top: 0,
-          height: 3,
-          child: CustomPaint(painter: _PerforationPainter()),
+          top: -perforationHeight / 2,
+          child: PerforationLine(),
         ),
-        Positioned(left: -10, top: -10, child: _notch()),
-        Positioned(right: -10, top: -10, child: _notch()),
       ],
     );
   }
-
-  Widget _notch() => Container(
-    width: 20,
-    height: 20,
-    decoration: BoxDecoration(
-      color: KColors.paper,
-      shape: BoxShape.circle,
-      border: Border.all(color: KColors.ink, width: 3),
-    ),
-  );
 
   Widget _answer(String label, Rating rating) {
     final dark = rating == Rating.again;
     final fg = dark ? KColors.card : KColors.ink;
     final preview = widget.previews[rating];
-    return GestureDetector(
-      onTap: () {
-        HapticFeedback.mediumImpact();
-        widget.onRate?.call(rating);
-      },
-      child: Container(
-        height: 60,
-        decoration: BoxDecoration(
-          color: dark ? KColors.ink : KColors.card,
-          border: Border.all(color: KColors.ink, width: 3),
-          boxShadow: [
-            BoxShadow(
-              color: KColors.ink,
-              offset: const Offset(3, 3),
-              blurRadius: 0,
-            ),
-          ],
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              label,
-              style: KText.mono(
-                size: 12,
-                weight: FontWeight.w700,
-                letterSpacing: 2.5,
-                color: fg,
-              ),
-            ),
-            if (preview != null) ...[
-              const SizedBox(height: 3),
-              Text(
-                preview,
-                style: KText.mono(
-                  size: 12,
-                  color: dark ? KColors.card : KColors.inkSoft,
-                ),
+    return Semantics(
+      button: true,
+      excludeSemantics: true,
+      label: preview == null ? label : '$label, $preview',
+      onTap: () => widget.onRate?.call(rating),
+      child: GestureDetector(
+        onTap: () {
+          _buzz(heavy: true);
+          widget.onRate?.call(rating);
+        },
+        child: Container(
+          height: _compact ? 46 : 60,
+          decoration: BoxDecoration(
+            color: dark ? KColors.ink : KColors.card,
+            border: Border.all(color: KColors.ink, width: 3),
+            boxShadow: [
+              BoxShadow(
+                color: KColors.ink,
+                offset: const Offset(3, 3),
+                blurRadius: 0,
               ),
             ],
-          ],
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                label,
+                style: KText.mono(
+                  size: 12,
+                  weight: FontWeight.w700,
+                  letterSpacing: 2.5,
+                  color: fg,
+                ),
+              ),
+              if (preview != null) ...[
+                const SizedBox(height: 3),
+                Text(
+                  preview,
+                  style: KText.mono(
+                    size: 12,
+                    color: dark ? KColors.card : KColors.inkSoft,
+                  ),
+                ),
+              ],
+            ],
+          ),
         ),
       ),
     );
   }
-}
-
-/// A kanji drawn heavier than the font's boldest weight: the glyph is filled
-/// and also stroked with the same ink.
-class _BoldGlyph extends StatelessWidget {
-  final String text;
-  final double size;
-  const _BoldGlyph(this.text, this.size);
-
-  @override
-  Widget build(BuildContext context) {
-    final outline = TextStyle(
-      fontFamily: 'ShipporiMincho',
-      fontFamilyFallback: const ['Hiragino Mincho ProN', 'Yu Mincho', 'serif'],
-      fontSize: size,
-      fontWeight: FontWeight.w700,
-      height: 1,
-      foreground: Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = size * 0.035
-        ..strokeJoin = StrokeJoin.round
-        ..color = KColors.ink,
-    );
-    return Stack(
-      alignment: Alignment.center,
-      children: [
-        Text(text, style: outline),
-        Text(
-          text,
-          style: KText.serif(size: size, weight: FontWeight.w700, height: 1),
-        ),
-      ],
-    );
-  }
-}
-
-/// Grid of black dots, like a photocopied halftone.
-class _HalftonePainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = KColors.ink;
-    const step = 7.0;
-    for (double y = step / 2; y < size.height; y += step) {
-      // Dots grow toward the bottom edge.
-      final t = y / size.height;
-      final r = 0.6 + t * 2.0;
-      final offset = ((y / step).floor().isEven) ? 0.0 : step / 2;
-      for (double x = step / 2 + offset; x < size.width; x += step) {
-        canvas.drawCircle(Offset(x, y), r, paint);
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
-/// Dashed horizontal perforation line.
-class _PerforationPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = KColors.ink
-      ..strokeWidth = 3;
-    const dash = 9.0, gap = 7.0;
-    for (double x = 0; x < size.width; x += dash + gap) {
-      canvas.drawLine(
-        Offset(x, size.height / 2),
-        Offset(math.min(x + dash, size.width), size.height / 2),
-        paint,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

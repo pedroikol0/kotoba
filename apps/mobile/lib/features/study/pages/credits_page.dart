@@ -1,53 +1,51 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/locale_controller.dart';
 import '../../../theme/app_theme.dart';
 
 /// Attribution for the open data Kotoba is built on. These licences require it.
 class CreditsPage extends StatelessWidget {
   const CreditsPage({super.key});
 
-  static const _sources = [
+  static List<_Source> get _sources => [
     _Source(
-      'Kanji and words',
+      tr.creditKanjiWords,
       'KANJIDIC2 and JMdict',
-      'Electronic Dictionary Research and Development Group, served through '
-          'kanjiapi.dev.',
+      tr.creditKanjiWordsBody,
       'CC BY-SA 4.0',
       'edrdg.org/edrdg/licence.html',
     ),
     _Source(
-      'Stroke order',
+      tr.creditStrokeOrder,
       'KanjiVG',
-      'Ulrich Apel and contributors.',
+      tr.creditStrokeBody,
       'CC BY-SA 3.0',
       'kanjivg.tagaini.net',
     ),
     _Source(
-      'Example sentences',
+      tr.creditSentences,
       'Tatoeba',
-      'Sentences and translations written by Tatoeba contributors. Each '
-          'sentence shows its Tatoeba number.',
+      tr.creditSentencesBody,
       'CC BY 2.0 FR',
       'tatoeba.org',
     ),
     _Source(
-      'Typeface',
+      tr.creditTypeface,
       'Shippori Mincho',
-      'Fontworks Inc. and contributors.',
+      tr.creditTypefaceBody,
       'SIL Open Font License 1.1',
       'fonts.google.com/specimen/Shippori+Mincho',
     ),
     _Source(
-      'Monospaced type',
+      tr.creditMono,
       'IBM Plex Mono',
-      'IBM Corp. and contributors.',
+      tr.creditMonoBody,
       'SIL Open Font License 1.1',
       'github.com/IBM/plex',
     ),
     _Source(
-      'Spaced repetition',
+      tr.creditSrs,
       'FSRS',
-      'The scheduling algorithm by Jarrett Ye and the open-spaced-repetition '
-          'project, reimplemented here from its published description.',
+      tr.creditSrsBody,
       'MIT',
       'github.com/open-spaced-repetition',
     ),
@@ -59,7 +57,7 @@ class CreditsPage extends StatelessWidget {
       backgroundColor: Colors.transparent,
       appBar: AppBar(
         title: Text(
-          'CREDITS',
+          tr.credits.toUpperCase(),
           style: KText.label(color: KColors.ink, size: 13),
         ),
         leading: KIconButton(
@@ -74,8 +72,7 @@ class CreditsPage extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(24, 16, 24, 64),
             children: [
               Text(
-                'Kotoba stands on open data made by other people. '
-                'Thank you to all of them.',
+                tr.creditsIntro,
                 style: KText.serif(
                   size: 20,
                   weight: FontWeight.w500,
@@ -86,8 +83,7 @@ class CreditsPage extends StatelessWidget {
               for (final s in _sources) _SourceCard(s),
               const SizedBox(height: 8),
               Text(
-                'Content derived from CC BY-SA sources stays under the same '
-                'licence. The app code is MIT.',
+                tr.creditsLicenceNote,
                 style: KText.mono(
                   size: 11,
                   color: KColors.inkSoft,

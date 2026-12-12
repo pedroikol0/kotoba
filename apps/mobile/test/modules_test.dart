@@ -121,7 +121,15 @@ void main() {
       expect(srs.streak(today), 3);
       await srs.markStudied(day(6)); // days 4 and 5 missed: breaks
       expect(srs.streak(today), 3);
-      expect(srs.lastDays(today), [true, false, false, true, false, true, true]);
+      expect(srs.lastDays(today), [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+      ]);
       expect(srs.totalDays, 4);
     });
 

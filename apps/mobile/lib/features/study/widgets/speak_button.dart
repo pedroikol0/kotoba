@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/locale_controller.dart';
 import '../../../theme/app_theme.dart';
 import '../speech.dart';
 
@@ -11,7 +12,7 @@ class SpeakButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return IconButton(
-      tooltip: 'Listen',
+      tooltip: tr.listen,
       padding: EdgeInsets.zero,
       constraints: BoxConstraints(minWidth: size + 12, minHeight: size + 12),
       icon: Icon(

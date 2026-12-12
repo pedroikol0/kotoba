@@ -1,0 +1,764 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Hindi (`hi`).
+class AppLocalizationsHi extends AppLocalizations {
+  AppLocalizationsHi([String locale = 'hi']) : super(locale);
+
+  @override
+  String get levelBeginner => 'शुरुआती';
+
+  @override
+  String get levelElementary => 'प्रारंभिक';
+
+  @override
+  String get levelIntermediate => 'मध्यम';
+
+  @override
+  String get levelPreAdvanced => 'उन्नत से पहले';
+
+  @override
+  String get levelAdvanced => 'उन्नत';
+
+  @override
+  String get shelves => 'अलमारियाँ';
+
+  @override
+  String get settings => 'सेटिंग्स';
+
+  @override
+  String get credits => 'श्रेय';
+
+  @override
+  String get slowAndSteady => 'धीरे-धीरे, लगातार।';
+
+  @override
+  String get tagline => 'सीखें। जापानी।';
+
+  @override
+  String get today => 'आज';
+
+  @override
+  String get reviewsDueNewKanji => 'दोहराव बाकी  +  नए कांजी';
+
+  @override
+  String get startSession => 'सत्र शुरू करें';
+
+  @override
+  String get allDoneToday => 'आज का काम पूरा';
+
+  @override
+  String allDoneNext(String when) {
+    return 'पूरा  ·  अगला $when';
+  }
+
+  @override
+  String get seen => 'देखे';
+
+  @override
+  String get known => 'याद';
+
+  @override
+  String get reviews => 'दोहराव';
+
+  @override
+  String get weekMon => 'सोम';
+
+  @override
+  String get weekTue => 'मंगल';
+
+  @override
+  String get weekWed => 'बुध';
+
+  @override
+  String get weekThu => 'गुरु';
+
+  @override
+  String get weekFri => 'शुक्र';
+
+  @override
+  String get weekSat => 'शनि';
+
+  @override
+  String get weekSun => 'रवि';
+
+  @override
+  String daysInARow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'दिन लगातार',
+      one: 'दिन लगातार',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get missedDayForgiven => 'एक दिन छूटना माफ़ है।';
+
+  @override
+  String get kanjiOfTheDay => 'आज का कांजी';
+
+  @override
+  String strokeCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n स्ट्रोक',
+      one: '1 स्ट्रोक',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get comingSoon => 'जल्द आ रहा है';
+
+  @override
+  String jlptLevel(String level) {
+    return 'JLPT $level';
+  }
+
+  @override
+  String get undoLastAnswer => 'पिछला उत्तर वापस लें';
+
+  @override
+  String get gestureHint => '↑ छोड़ें     ↓ वापस     ← → पलटें';
+
+  @override
+  String get phaseNew => 'नया';
+
+  @override
+  String get phaseLearning => 'सीख रहे';
+
+  @override
+  String get phaseReview => 'दोहराव';
+
+  @override
+  String get phaseRelearning => 'फिर से सीख रहे';
+
+  @override
+  String get nothingDue => 'कुछ बाकी नहीं';
+
+  @override
+  String get sessionComplete => 'सत्र पूरा';
+
+  @override
+  String get answersLabel => 'उत्तर';
+
+  @override
+  String answeredSummary(int n, int newCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      newCount,
+      locale: localeName,
+      other: ' · $newCount नए',
+      zero: '',
+    );
+    return '$n$_temp0';
+  }
+
+  @override
+  String get nextLabel => 'अगला';
+
+  @override
+  String get nothingScheduled => 'कुछ तय नहीं';
+
+  @override
+  String get backToShelves => 'अलमारियों पर लौटें';
+
+  @override
+  String remainingLeft(int n) {
+    return '$n बाकी';
+  }
+
+  @override
+  String lockedPassQuiz(String name) {
+    return 'और कांजी खोलने के लिए “$name” क्विज़ पास करें।';
+  }
+
+  @override
+  String get tapToReveal => 'पलटने के लिए छुएँ';
+
+  @override
+  String get detailsAndStrokeOrder => 'विवरण और स्ट्रोक क्रम';
+
+  @override
+  String get labelOn => 'ऑन';
+
+  @override
+  String get labelKun => 'कुन';
+
+  @override
+  String get strokesLabel => 'स्ट्रोक';
+
+  @override
+  String get wordLabel => 'शब्द';
+
+  @override
+  String get ratingAgain => 'फिर से';
+
+  @override
+  String get ratingHard => 'कठिन';
+
+  @override
+  String get ratingGood => 'अच्छा';
+
+  @override
+  String get ratingEasy => 'आसान';
+
+  @override
+  String get listen => 'सुनें';
+
+  @override
+  String get flipCard => 'कार्ड पलटें';
+
+  @override
+  String get skipCard => 'कार्ड छोड़ें';
+
+  @override
+  String get undoAnswer => 'वापस';
+
+  @override
+  String cardFrontLabel(String kanji) {
+    return '$kanji का कार्ड। उत्तर देखने के लिए दो बार छुएँ।';
+  }
+
+  @override
+  String durMinutes(String n) {
+    return '$n मिनट';
+  }
+
+  @override
+  String durHours(String n) {
+    return '$n घंटे';
+  }
+
+  @override
+  String durDays(String n) {
+    return '$n दिन';
+  }
+
+  @override
+  String durMonths(String n) {
+    return '$n माह';
+  }
+
+  @override
+  String durYears(String n) {
+    return '$n वर्ष';
+  }
+
+  @override
+  String get whenNow => 'अभी';
+
+  @override
+  String whenInMinutes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n मिनट में',
+      one: '1 मिनट में',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String whenTodayAt(String time) {
+    return 'आज $time बजे';
+  }
+
+  @override
+  String get whenTomorrow => 'कल';
+
+  @override
+  String whenInDays(int n) {
+    return '$n दिन में';
+  }
+
+  @override
+  String get sectionMeanings => 'अर्थ';
+
+  @override
+  String get sectionReadings => 'उच्चारण';
+
+  @override
+  String get sectionCommonWords => 'आम शब्द';
+
+  @override
+  String get sectionExamples => 'उदाहरण';
+
+  @override
+  String get tapKanjiHint =>
+      'किसी भी कांजी को छूकर उसका उच्चारण और अर्थ देखें।';
+
+  @override
+  String get sectionStrokeOrder => 'स्ट्रोक क्रम';
+
+  @override
+  String get infoRadical => 'मूलांश';
+
+  @override
+  String get infoCode => 'कोड';
+
+  @override
+  String get onyomi => 'ऑन\'योमी';
+
+  @override
+  String get kunyomi => 'कुन\'योमी';
+
+  @override
+  String get noWords => 'कोई शब्द सूचीबद्ध नहीं';
+
+  @override
+  String get noExamples => 'कोई उदाहरण सूचीबद्ध नहीं';
+
+  @override
+  String get noStrokeData => 'इस कांजी के लिए स्ट्रोक डेटा नहीं है';
+
+  @override
+  String tatoebaNumber(String id) {
+    return 'Tatoeba #$id';
+  }
+
+  @override
+  String get replay => 'दोबारा चलाएँ';
+
+  @override
+  String get romaji => 'रोमाजी';
+
+  @override
+  String get meaningLabel => 'अर्थ';
+
+  @override
+  String get usualReadings => 'आम उच्चारण';
+
+  @override
+  String readAsPartOf(String word) {
+    return '$word के भाग के रूप में पढ़ा जाता है';
+  }
+
+  @override
+  String get noDataForKanji => 'इस कांजी के लिए कोई डेटा नहीं।';
+
+  @override
+  String get modulesTitle => 'मॉड्यूल';
+
+  @override
+  String get modulesBlurb =>
+      'किसी मॉड्यूल के कांजी सीखें, फिर अगला खोलने के लिए उसका क्विज़ पास करें।';
+
+  @override
+  String get testModeBanner => 'टेस्ट मोड · अभी सभी क्विज़ खोलें';
+
+  @override
+  String get resetQuizResults => 'क्विज़ परिणाम रीसेट करें';
+
+  @override
+  String studyLevelKanji(String level) {
+    return '$level कांजी सीखें';
+  }
+
+  @override
+  String kanjiLearned(int seen, int total) {
+    return '$seen / $total कांजी सीखे';
+  }
+
+  @override
+  String lockedPassFirst(String name) {
+    return 'बंद · पहले “$name” पास करें';
+  }
+
+  @override
+  String learnMoreToUnlock(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'क्विज़ खोलने के लिए $n और कांजी सीखें',
+      one: 'क्विज़ खोलने के लिए 1 और कांजी सीखें',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String quizPassed(int best) {
+    return 'पास $best/6 · दूसरी कहानी आज़माएँ';
+  }
+
+  @override
+  String quizBest(int best, int need) {
+    return 'सर्वश्रेष्ठ $best/6 · चाहिए $need · फिर आज़माएँ';
+  }
+
+  @override
+  String quizTake(int need) {
+    return 'क्विज़ दें · चाहिए $need/6';
+  }
+
+  @override
+  String quizTitle(String name) {
+    return 'क्विज़ · $name';
+  }
+
+  @override
+  String get seeResult => 'परिणाम देखें';
+
+  @override
+  String get questionRead => 'इसे कैसे पढ़ते हैं?';
+
+  @override
+  String get questionWord => 'यह कौन-सा शब्द है?';
+
+  @override
+  String get questionMeaning => 'इसका क्या अर्थ है?';
+
+  @override
+  String get modulePassed => 'मॉड्यूल पास';
+
+  @override
+  String get notYet => 'अभी नहीं';
+
+  @override
+  String get lastModuleOfLevel => 'यह इस स्तर का आखिरी मॉड्यूल था।';
+
+  @override
+  String get nextModuleOpen => 'अगला मॉड्यूल खुल गया है।';
+
+  @override
+  String needToPass(int n) {
+    return 'पास होने के लिए $n चाहिए। नीचे की कहानी पढ़ें, फिर नई कहानी से दोबारा कोशिश करें।';
+  }
+
+  @override
+  String get theStory => 'कहानी';
+
+  @override
+  String get theWords => 'शब्द';
+
+  @override
+  String get backToModules => 'मॉड्यूल पर लौटें';
+
+  @override
+  String get tryNewStory => 'नई कहानी आज़माएँ';
+
+  @override
+  String get creditsIntro =>
+      'Kotoba दूसरों के बनाए खुले डेटा पर टिका है। उन सभी का धन्यवाद।';
+
+  @override
+  String get creditsLicenceNote =>
+      'CC BY-SA स्रोतों से बनी सामग्री उसी लाइसेंस में रहती है। ऐप का कोड MIT है।';
+
+  @override
+  String get creditKanjiWords => 'कांजी और शब्द';
+
+  @override
+  String get creditKanjiWordsBody =>
+      'Electronic Dictionary Research and Development Group, kanjiapi.dev के माध्यम से।';
+
+  @override
+  String get creditStrokeOrder => 'स्ट्रोक क्रम';
+
+  @override
+  String get creditStrokeBody => 'Ulrich Apel और योगदानकर्ता।';
+
+  @override
+  String get creditSentences => 'उदाहरण वाक्य';
+
+  @override
+  String get creditSentencesBody =>
+      'वाक्य और अनुवाद Tatoeba के योगदानकर्ताओं ने लिखे हैं। हर वाक्य पर उसका Tatoeba नंबर दिखता है।';
+
+  @override
+  String get creditTypeface => 'टाइपफेस';
+
+  @override
+  String get creditTypefaceBody => 'Fontworks Inc. और योगदानकर्ता।';
+
+  @override
+  String get creditMono => 'मोनोस्पेस्ड फ़ॉन्ट';
+
+  @override
+  String get creditMonoBody => 'IBM Corp. और योगदानकर्ता।';
+
+  @override
+  String get creditSrs => 'अंतराल पर दोहराव';
+
+  @override
+  String get creditSrsBody =>
+      'Jarrett Ye और open-spaced-repetition परियोजना का शेड्यूलिंग एल्गोरिद्म, उसके प्रकाशित विवरण से यहाँ दोबारा लागू किया गया।';
+
+  @override
+  String get voiceTitle => 'आवाज़';
+
+  @override
+  String get voiceHint => 'सुनने और चुनने के लिए किसी एक को छुएँ।';
+
+  @override
+  String get noJapaneseVoices => 'इस डिवाइस पर कोई जापानी आवाज़ नहीं मिली।';
+
+  @override
+  String get onlineVoice => 'ऑनलाइन आवाज़';
+
+  @override
+  String get voiceAutomatic => 'स्वचालित';
+
+  @override
+  String get loadErrorTitle => 'कांजी लोड नहीं हो सके';
+
+  @override
+  String get loadErrorBody =>
+      'अध्ययन डेटा पढ़ते समय कुछ गड़बड़ हुई। फिर कोशिश करें; यदि बार-बार हो तो ऐप बंद करके दोबारा खोलें।';
+
+  @override
+  String get tryAgain => 'फिर कोशिश करें';
+
+  @override
+  String get sectionLook => 'रूप';
+
+  @override
+  String get sectionStudy => 'अध्ययन';
+
+  @override
+  String get sectionCard => 'कार्ड';
+
+  @override
+  String get sectionData => 'आपका डेटा';
+
+  @override
+  String get sectionAbout => 'परिचय';
+
+  @override
+  String get language => 'भाषा';
+
+  @override
+  String get languageHint =>
+      'बटन और मेनू की भाषा। कांजी के अर्थ, कहानियाँ और उदाहरण अंग्रेज़ी में ही रहते हैं।';
+
+  @override
+  String get languageSystem => 'सिस्टम';
+
+  @override
+  String get theme => 'थीम';
+
+  @override
+  String get themePaper => 'पेपर';
+
+  @override
+  String get themeDark => 'डार्क';
+
+  @override
+  String get themeSystem => 'सिस्टम';
+
+  @override
+  String get themeHintPaper => 'सफ़ेद कागज़ पर काली स्याही।';
+
+  @override
+  String get themeHintDark =>
+      'गहरी शीट पर हल्की स्याही, रात में आँखों के लिए आरामदायक।';
+
+  @override
+  String get themeHintSystem =>
+      'आपके डिवाइस के अनुसार: दिन में पेपर, रात में डार्क।';
+
+  @override
+  String get textSize => 'टेक्स्ट का आकार';
+
+  @override
+  String get textSizeHint => 'ऐप के सारे टेक्स्ट को बड़ा या छोटा करें।';
+
+  @override
+  String get sizeSmall => 'छोटा';
+
+  @override
+  String get sizeNormal => 'सामान्य';
+
+  @override
+  String get sizeLarge => 'बड़ा';
+
+  @override
+  String get sizeHuge => 'बहुत बड़ा';
+
+  @override
+  String get newPerDay => 'प्रतिदिन नए कांजी';
+
+  @override
+  String get newPerDayHint => 'आप हर दिन कितने कांजी शुरू करते हैं।';
+
+  @override
+  String get reviewsPerSession => 'प्रति सत्र दोहराव';
+
+  @override
+  String get reviewsPerSessionHint =>
+      'लंबी कतार को सीमित करता है। जो बचता है वह अगली बार के लिए बाकी रहता है।';
+
+  @override
+  String get limitAll => 'सभी';
+
+  @override
+  String get cardOrder => 'कार्ड का क्रम';
+
+  @override
+  String get cardOrderHint => 'सत्र किससे शुरू होता है।';
+
+  @override
+  String get orderDueFirst => 'पहले दोहराव';
+
+  @override
+  String get orderNewFirst => 'पहले नए';
+
+  @override
+  String get orderMixed => 'मिश्रित';
+
+  @override
+  String get targetMemory => 'लक्ष्य स्मृति';
+
+  @override
+  String get targetMemoryHigh =>
+      'लगभग सब याद रहेगा, पर दोहराव बहुत ज़्यादा होंगे।';
+
+  @override
+  String get targetMemoryMid => 'संतुलित: अनुशंसित सेटिंग।';
+
+  @override
+  String get targetMemoryLow => 'कम दोहराव; थोड़ा ज़्यादा भूलेंगे।';
+
+  @override
+  String get missedReturns => 'गलत कार्ड कितनी देर में लौटे';
+
+  @override
+  String get missedReturnsHint => 'गलत कार्ड के दोबारा आने से पहले के मिनट।';
+
+  @override
+  String get autoPlay => 'पलटते ही पढ़कर सुनाएँ';
+
+  @override
+  String get autoPlayHint => 'कार्ड पलटते ही उच्चारण सुनाता है।';
+
+  @override
+  String get showIntervals => 'अगला दोहराव समय दिखाएँ';
+
+  @override
+  String get showIntervalsHint => 'हर उत्तर के नीचे 10 मिनट / 1 दिन / 4 दिन।';
+
+  @override
+  String get gestureHints => 'जेस्चर संकेत';
+
+  @override
+  String get gestureHintsHint =>
+      'कार्ड के नीचे छोड़ें / वापस / पलटें की याद दिलाने वाली पंक्ति।';
+
+  @override
+  String get vibration => 'कंपन';
+
+  @override
+  String get vibrationHint => 'छूने और स्वाइप करने पर हल्का कंपन।';
+
+  @override
+  String get reduceMotion => 'गति कम करें';
+
+  @override
+  String get reduceMotionHint => 'कार्ड तुरंत पलटता है।';
+
+  @override
+  String get choose => 'चुनें';
+
+  @override
+  String get copy => 'कॉपी';
+
+  @override
+  String get paste => 'पेस्ट';
+
+  @override
+  String get reset => 'रीसेट';
+
+  @override
+  String get erase => 'मिटाएँ';
+
+  @override
+  String get cancel => 'रद्द करें';
+
+  @override
+  String get restore => 'पुनर्स्थापित करें';
+
+  @override
+  String get copyBackup => 'बैकअप कॉपी करें';
+
+  @override
+  String get copyBackupHint =>
+      'आपकी सारी प्रगति टेक्स्ट के रूप में क्लिपबोर्ड पर रखता है।';
+
+  @override
+  String get restoreBackup => 'बैकअप पुनर्स्थापित करें';
+
+  @override
+  String get restoreBackupHint =>
+      'आपकी प्रगति को कॉपी किए गए बैकअप से बदल देता है।';
+
+  @override
+  String get resetSettings => 'सेटिंग्स रीसेट करें';
+
+  @override
+  String get resetSettingsHint => 'डिफ़ॉल्ट पर वापस। प्रगति सुरक्षित रहती है।';
+
+  @override
+  String get eraseProgress => 'सारी प्रगति मिटाएँ';
+
+  @override
+  String get eraseProgressHint =>
+      'हर कार्ड, लगातार दिन और क्विज़ परिणाम हटा देता है।';
+
+  @override
+  String get backupCopied =>
+      'बैकअप कॉपी हो गया। इसे किसी सुरक्षित जगह पेस्ट करें।';
+
+  @override
+  String get noBackupOnClipboard => 'क्लिपबोर्ड में कोई Kotoba बैकअप नहीं है।';
+
+  @override
+  String get restoreTitle => 'यह बैकअप पुनर्स्थापित करें?';
+
+  @override
+  String get restoreBody => 'आपकी वर्तमान प्रगति बदल दी जाएगी।';
+
+  @override
+  String restoredCards(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n कार्ड पुनर्स्थापित हुए।',
+      one: '1 कार्ड पुनर्स्थापित हुआ।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get resetSettingsTitle => 'सेटिंग्स रीसेट करें?';
+
+  @override
+  String get resetSettingsBody => 'हर विकल्प अपने डिफ़ॉल्ट पर लौट जाएगा।';
+
+  @override
+  String get settingsWereReset => 'सेटिंग्स रीसेट हो गईं।';
+
+  @override
+  String get eraseTitle => 'सारी प्रगति मिटाएँ?';
+
+  @override
+  String get eraseBody =>
+      'इसे वापस नहीं किया जा सकता। वापस चाहिए तो पहले बैकअप कॉपी करें।';
+
+  @override
+  String get progressErased => 'प्रगति मिटा दी गई।';
+
+  @override
+  String get designAssets => 'डिज़ाइन एसेट्स';
+
+  @override
+  String get designAssetsHint =>
+      'कलाकृतियों के लिए लोगो, रंग और कार्ड के हिस्से।';
+
+  @override
+  String get open => 'खोलें';
+}

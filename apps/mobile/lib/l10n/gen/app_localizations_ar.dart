@@ -1,0 +1,758 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Arabic (`ar`).
+class AppLocalizationsAr extends AppLocalizations {
+  AppLocalizationsAr([String locale = 'ar']) : super(locale);
+
+  @override
+  String get levelBeginner => 'مبتدئ';
+
+  @override
+  String get levelElementary => 'أساسي';
+
+  @override
+  String get levelIntermediate => 'متوسط';
+
+  @override
+  String get levelPreAdvanced => 'قبل المتقدم';
+
+  @override
+  String get levelAdvanced => 'متقدم';
+
+  @override
+  String get shelves => 'الرفوف';
+
+  @override
+  String get settings => 'الإعدادات';
+
+  @override
+  String get credits => 'الشكر والتقدير';
+
+  @override
+  String get slowAndSteady => 'ببطء وثبات.';
+
+  @override
+  String get tagline => 'تعلّم. اليابانية.';
+
+  @override
+  String get today => 'اليوم';
+
+  @override
+  String get reviewsDueNewKanji => 'مراجعات مستحقة  +  كانجي جديد';
+
+  @override
+  String get startSession => 'ابدأ الجلسة';
+
+  @override
+  String get allDoneToday => 'انتهيت لهذا اليوم';
+
+  @override
+  String allDoneNext(String when) {
+    return 'اكتمل  ·  التالي $when';
+  }
+
+  @override
+  String get seen => 'المُشاهد';
+
+  @override
+  String get known => 'المعروف';
+
+  @override
+  String get reviews => 'المراجعات';
+
+  @override
+  String get weekMon => 'اثنين';
+
+  @override
+  String get weekTue => 'ثلاثاء';
+
+  @override
+  String get weekWed => 'أربعاء';
+
+  @override
+  String get weekThu => 'خميس';
+
+  @override
+  String get weekFri => 'جمعة';
+
+  @override
+  String get weekSat => 'سبت';
+
+  @override
+  String get weekSun => 'أحد';
+
+  @override
+  String daysInARow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'أيام متتالية',
+      one: 'يوم متتالٍ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get missedDayForgiven => 'يُسمح بتفويت يوم واحد.';
+
+  @override
+  String get kanjiOfTheDay => 'كانجي اليوم';
+
+  @override
+  String strokeCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n ضربات',
+      one: 'ضربة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get comingSoon => 'قريبًا';
+
+  @override
+  String jlptLevel(String level) {
+    return 'JLPT $level';
+  }
+
+  @override
+  String get undoLastAnswer => 'تراجع عن آخر إجابة';
+
+  @override
+  String get gestureHint => '↑ تخطٍّ     ↓ تراجع     ← → اقلب';
+
+  @override
+  String get phaseNew => 'جديدة';
+
+  @override
+  String get phaseLearning => 'قيد التعلّم';
+
+  @override
+  String get phaseReview => 'مراجعة';
+
+  @override
+  String get phaseRelearning => 'إعادة تعلّم';
+
+  @override
+  String get nothingDue => 'لا شيء مستحق';
+
+  @override
+  String get sessionComplete => 'اكتملت الجلسة';
+
+  @override
+  String get answersLabel => 'الإجابات';
+
+  @override
+  String answeredSummary(int n, int newCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      newCount,
+      locale: localeName,
+      other: ' · $newCount جديدة',
+      zero: '',
+    );
+    return '$n$_temp0';
+  }
+
+  @override
+  String get nextLabel => 'التالي';
+
+  @override
+  String get nothingScheduled => 'لا شيء مجدول';
+
+  @override
+  String get backToShelves => 'العودة إلى الرفوف';
+
+  @override
+  String remainingLeft(int n) {
+    return 'المتبقي $n';
+  }
+
+  @override
+  String lockedPassQuiz(String name) {
+    return 'اجتز اختبار «$name» لفتح المزيد من الكانجي.';
+  }
+
+  @override
+  String get tapToReveal => 'المس للكشف';
+
+  @override
+  String get detailsAndStrokeOrder => 'التفاصيل وترتيب الضربات';
+
+  @override
+  String get labelOn => 'أون';
+
+  @override
+  String get labelKun => 'كون';
+
+  @override
+  String get strokesLabel => 'الضربات';
+
+  @override
+  String get wordLabel => 'كلمة';
+
+  @override
+  String get ratingAgain => 'مجددًا';
+
+  @override
+  String get ratingHard => 'صعب';
+
+  @override
+  String get ratingGood => 'جيد';
+
+  @override
+  String get ratingEasy => 'سهل';
+
+  @override
+  String get listen => 'استمع';
+
+  @override
+  String get flipCard => 'اقلب البطاقة';
+
+  @override
+  String get skipCard => 'تخطَّ البطاقة';
+
+  @override
+  String get undoAnswer => 'تراجع';
+
+  @override
+  String cardFrontLabel(String kanji) {
+    return 'بطاقة $kanji. انقر مرتين لإظهار الإجابة.';
+  }
+
+  @override
+  String durMinutes(String n) {
+    return '$n د';
+  }
+
+  @override
+  String durHours(String n) {
+    return '$n س';
+  }
+
+  @override
+  String durDays(String n) {
+    return '$n ي';
+  }
+
+  @override
+  String durMonths(String n) {
+    return '$n ش';
+  }
+
+  @override
+  String durYears(String n) {
+    return '$n سنة';
+  }
+
+  @override
+  String get whenNow => 'الآن';
+
+  @override
+  String whenInMinutes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'بعد $n دقائق',
+      one: 'بعد دقيقة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String whenTodayAt(String time) {
+    return 'اليوم الساعة $time';
+  }
+
+  @override
+  String get whenTomorrow => 'غدًا';
+
+  @override
+  String whenInDays(int n) {
+    return 'بعد $n أيام';
+  }
+
+  @override
+  String get sectionMeanings => 'المعاني';
+
+  @override
+  String get sectionReadings => 'القراءات';
+
+  @override
+  String get sectionCommonWords => 'كلمات شائعة';
+
+  @override
+  String get sectionExamples => 'أمثلة';
+
+  @override
+  String get tapKanjiHint => 'المس أي كانجي لرؤية قراءته ومعناه.';
+
+  @override
+  String get sectionStrokeOrder => 'ترتيب الضربات';
+
+  @override
+  String get infoRadical => 'الجذر';
+
+  @override
+  String get infoCode => 'الرمز';
+
+  @override
+  String get onyomi => 'أون يومي';
+
+  @override
+  String get kunyomi => 'كون يومي';
+
+  @override
+  String get noWords => 'لا توجد كلمات';
+
+  @override
+  String get noExamples => 'لا توجد أمثلة';
+
+  @override
+  String get noStrokeData => 'لا توجد بيانات ضربات لهذا الكانجي';
+
+  @override
+  String tatoebaNumber(String id) {
+    return 'Tatoeba #$id';
+  }
+
+  @override
+  String get replay => 'إعادة';
+
+  @override
+  String get romaji => 'الروماجي';
+
+  @override
+  String get meaningLabel => 'المعنى';
+
+  @override
+  String get usualReadings => 'القراءات المعتادة';
+
+  @override
+  String readAsPartOf(String word) {
+    return 'يُقرأ كجزء من $word';
+  }
+
+  @override
+  String get noDataForKanji => 'لا توجد بيانات لهذا الكانجي.';
+
+  @override
+  String get modulesTitle => 'الوحدات';
+
+  @override
+  String get modulesBlurb =>
+      'تعلّم كانجي وحدة ما، ثم اجتز اختبارها لفتح التالية.';
+
+  @override
+  String get testModeBanner => 'وضع الاختبار · افتح كل الاختبارات الآن';
+
+  @override
+  String get resetQuizResults => 'إعادة ضبط نتائج الاختبارات';
+
+  @override
+  String studyLevelKanji(String level) {
+    return 'ادرس كانجي $level';
+  }
+
+  @override
+  String kanjiLearned(int seen, int total) {
+    return 'تم تعلّم $seen / $total كانجي';
+  }
+
+  @override
+  String lockedPassFirst(String name) {
+    return 'مغلق · اجتز «$name» أولًا';
+  }
+
+  @override
+  String learnMoreToUnlock(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'تعلّم $n كانجي أخرى لفتح الاختبار',
+      one: 'تعلّم كانجي واحدًا آخر لفتح الاختبار',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String quizPassed(int best) {
+    return 'نجحت $best/6 · جرّب قصة أخرى';
+  }
+
+  @override
+  String quizBest(int best, int need) {
+    return 'الأفضل $best/6 · المطلوب $need · حاول مجددًا';
+  }
+
+  @override
+  String quizTake(int need) {
+    return 'ابدأ الاختبار · المطلوب $need/6';
+  }
+
+  @override
+  String quizTitle(String name) {
+    return 'اختبار · $name';
+  }
+
+  @override
+  String get seeResult => 'عرض النتيجة';
+
+  @override
+  String get questionRead => 'كيف تُقرأ هذه؟';
+
+  @override
+  String get questionWord => 'ما هذه الكلمة؟';
+
+  @override
+  String get questionMeaning => 'ماذا تعني هذه؟';
+
+  @override
+  String get modulePassed => 'اجتزت الوحدة';
+
+  @override
+  String get notYet => 'ليس بعد';
+
+  @override
+  String get lastModuleOfLevel => 'كانت تلك آخر وحدة في هذا المستوى.';
+
+  @override
+  String get nextModuleOpen => 'الوحدة التالية مفتوحة.';
+
+  @override
+  String needToPass(int n) {
+    return 'تحتاج إلى $n للنجاح. اقرأ القصة أدناه ثم أعد المحاولة بقصة جديدة.';
+  }
+
+  @override
+  String get theStory => 'القصة';
+
+  @override
+  String get theWords => 'الكلمات';
+
+  @override
+  String get backToModules => 'العودة إلى الوحدات';
+
+  @override
+  String get tryNewStory => 'جرّب قصة جديدة';
+
+  @override
+  String get creditsIntro =>
+      'يقوم كوتوبا على بيانات مفتوحة صنعها آخرون. شكرًا لهم جميعًا.';
+
+  @override
+  String get creditsLicenceNote =>
+      'يبقى المحتوى المشتق من مصادر CC BY-SA بالترخيص نفسه. شيفرة التطبيق بترخيص MIT.';
+
+  @override
+  String get creditKanjiWords => 'الكانجي والكلمات';
+
+  @override
+  String get creditKanjiWordsBody =>
+      'Electronic Dictionary Research and Development Group، عبر kanjiapi.dev.';
+
+  @override
+  String get creditStrokeOrder => 'ترتيب الضربات';
+
+  @override
+  String get creditStrokeBody => 'أولريش آبل والمساهمون.';
+
+  @override
+  String get creditSentences => 'جمل الأمثلة';
+
+  @override
+  String get creditSentencesBody =>
+      'الجمل وترجماتها كتبها مساهمو Tatoeba. تعرض كل جملة رقمها في Tatoeba.';
+
+  @override
+  String get creditTypeface => 'الخط';
+
+  @override
+  String get creditTypefaceBody => 'Fontworks Inc. والمساهمون.';
+
+  @override
+  String get creditMono => 'الخط أحادي المسافة';
+
+  @override
+  String get creditMonoBody => 'IBM Corp. والمساهمون.';
+
+  @override
+  String get creditSrs => 'التكرار المتباعد';
+
+  @override
+  String get creditSrsBody =>
+      'خوارزمية الجدولة من تأليف جاريت يي ومشروع open-spaced-repetition، أُعيد تنفيذها هنا اعتمادًا على وصفها المنشور.';
+
+  @override
+  String get voiceTitle => 'الصوت';
+
+  @override
+  String get voiceHint => 'المس واحدًا للاستماع إليه واختياره.';
+
+  @override
+  String get noJapaneseVoices => 'لم يُعثر على أصوات يابانية في هذا الجهاز.';
+
+  @override
+  String get onlineVoice => 'صوت عبر الإنترنت';
+
+  @override
+  String get voiceAutomatic => 'تلقائي';
+
+  @override
+  String get loadErrorTitle => 'تعذّر تحميل الكانجي';
+
+  @override
+  String get loadErrorBody =>
+      'حدث خطأ أثناء قراءة بيانات الدراسة. حاول مجددًا؛ وإن تكرر ذلك فأغلق التطبيق وافتحه من جديد.';
+
+  @override
+  String get tryAgain => 'حاول مجددًا';
+
+  @override
+  String get sectionLook => 'المظهر';
+
+  @override
+  String get sectionStudy => 'الدراسة';
+
+  @override
+  String get sectionCard => 'البطاقة';
+
+  @override
+  String get sectionData => 'بياناتك';
+
+  @override
+  String get sectionAbout => 'حول';
+
+  @override
+  String get language => 'اللغة';
+
+  @override
+  String get languageHint =>
+      'لغة الأزرار والقوائم. تبقى معاني الكانجي والقصص وجمل الأمثلة بالإنجليزية.';
+
+  @override
+  String get languageSystem => 'النظام';
+
+  @override
+  String get theme => 'السمة';
+
+  @override
+  String get themePaper => 'ورقي';
+
+  @override
+  String get themeDark => 'داكن';
+
+  @override
+  String get themeSystem => 'النظام';
+
+  @override
+  String get themeHintPaper => 'حبر أسود على ورق أبيض.';
+
+  @override
+  String get themeHintDark => 'حبر فاتح على ورقة داكنة، مريح للعينين ليلًا.';
+
+  @override
+  String get themeHintSystem => 'يتبع جهازك: ورقي نهارًا وداكن ليلًا.';
+
+  @override
+  String get textSize => 'حجم النص';
+
+  @override
+  String get textSizeHint => 'يكبّر أو يصغّر كل النصوص في التطبيق.';
+
+  @override
+  String get sizeSmall => 'صغير';
+
+  @override
+  String get sizeNormal => 'عادي';
+
+  @override
+  String get sizeLarge => 'كبير';
+
+  @override
+  String get sizeHuge => 'ضخم';
+
+  @override
+  String get newPerDay => 'كانجي جديد يوميًا';
+
+  @override
+  String get newPerDayHint => 'عدد الكانجي التي تبدأها كل يوم.';
+
+  @override
+  String get reviewsPerSession => 'المراجعات في كل جلسة';
+
+  @override
+  String get reviewsPerSessionHint =>
+      'يحدّ من الكومة الطويلة. ما يتبقى يظل مستحقًا للمرة القادمة.';
+
+  @override
+  String get limitAll => 'الكل';
+
+  @override
+  String get cardOrder => 'ترتيب البطاقات';
+
+  @override
+  String get cardOrderHint => 'بماذا تبدأ الجلسة.';
+
+  @override
+  String get orderDueFirst => 'المراجعات أولًا';
+
+  @override
+  String get orderNewFirst => 'الجديد أولًا';
+
+  @override
+  String get orderMixed => 'مختلط';
+
+  @override
+  String get targetMemory => 'هدف التذكّر';
+
+  @override
+  String get targetMemoryHigh =>
+      'ستتذكر تقريبًا كل شيء، مع مراجعات أكثر بكثير.';
+
+  @override
+  String get targetMemoryMid => 'متوازن: الإعداد الموصى به.';
+
+  @override
+  String get targetMemoryLow => 'مراجعات أقل؛ وستنسى أكثر قليلًا.';
+
+  @override
+  String get missedReturns => 'تعود البطاقة الخاطئة بعد';
+
+  @override
+  String get missedReturnsHint => 'عدد الدقائق قبل أن تعود بطاقة أخطأت فيها.';
+
+  @override
+  String get autoPlay => 'القراءة بصوت عالٍ عند الكشف';
+
+  @override
+  String get autoPlayHint => 'يشغّل القراءة عند قلب البطاقة.';
+
+  @override
+  String get showIntervals => 'إظهار موعد المراجعة التالية';
+
+  @override
+  String get showIntervalsHint => 'المدد 10 د / 1 ي / 4 ي أسفل كل إجابة.';
+
+  @override
+  String get gestureHints => 'تلميحات الإيماءات';
+
+  @override
+  String get gestureHintsHint => 'تذكير التخطي / التراجع / القلب أسفل البطاقة.';
+
+  @override
+  String get vibration => 'الاهتزاز';
+
+  @override
+  String get vibrationHint => 'اهتزاز خفيف عند اللمس والسحب.';
+
+  @override
+  String get reduceMotion => 'تقليل الحركة';
+
+  @override
+  String get reduceMotionHint => 'يقلب البطاقة فورًا.';
+
+  @override
+  String get choose => 'اختر';
+
+  @override
+  String get copy => 'انسخ';
+
+  @override
+  String get paste => 'الصق';
+
+  @override
+  String get reset => 'إعادة ضبط';
+
+  @override
+  String get erase => 'امسح';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get restore => 'استعادة';
+
+  @override
+  String get copyBackup => 'نسخ نسخة احتياطية';
+
+  @override
+  String get copyBackupHint => 'يضع كل تقدمك في الحافظة كنص.';
+
+  @override
+  String get restoreBackup => 'استعادة نسخة احتياطية';
+
+  @override
+  String get restoreBackupHint => 'يستبدل تقدمك بنسخة احتياطية منسوخة.';
+
+  @override
+  String get resetSettings => 'إعادة ضبط الإعدادات';
+
+  @override
+  String get resetSettingsHint => 'العودة إلى الافتراضي. يبقى تقدمك محفوظًا.';
+
+  @override
+  String get eraseProgress => 'مسح كل التقدم';
+
+  @override
+  String get eraseProgressHint =>
+      'يحذف كل البطاقات والتتابع ونتائج الاختبارات.';
+
+  @override
+  String get backupCopied => 'تم نسخ النسخة الاحتياطية. الصقها في مكان آمن.';
+
+  @override
+  String get noBackupOnClipboard =>
+      'لا توجد نسخة احتياطية من كوتوبا في الحافظة.';
+
+  @override
+  String get restoreTitle => 'استعادة هذه النسخة؟';
+
+  @override
+  String get restoreBody => 'سيتم استبدال تقدمك الحالي.';
+
+  @override
+  String restoredCards(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'تمت استعادة $n بطاقات.',
+      one: 'تمت استعادة بطاقة واحدة.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get resetSettingsTitle => 'إعادة ضبط الإعدادات؟';
+
+  @override
+  String get resetSettingsBody => 'ستعود كل الخيارات إلى قيمها الافتراضية.';
+
+  @override
+  String get settingsWereReset => 'تمت إعادة ضبط الإعدادات.';
+
+  @override
+  String get eraseTitle => 'مسح كل التقدم؟';
+
+  @override
+  String get eraseBody =>
+      'لا يمكن التراجع عن هذا. انسخ نسخة احتياطية أولًا إن كنت قد تحتاجها.';
+
+  @override
+  String get progressErased => 'تم مسح التقدم.';
+
+  @override
+  String get designAssets => 'موارد التصميم';
+
+  @override
+  String get designAssetsHint =>
+      'الشعار والألوان وأجزاء البطاقة للأعمال الفنية.';
+
+  @override
+  String get open => 'افتح';
+}

@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:kotoba_kana/kotoba_kana.dart';
+import '../../../l10n/locale_controller.dart';
 import '../../../theme/app_theme.dart';
 import '../modules/module_repository.dart';
 import '../modules/quiz.dart';
@@ -96,7 +97,7 @@ class _ModuleQuizPageState extends State<ModuleQuizPage> {
         iconTheme: IconThemeData(color: KColors.ink),
         centerTitle: true,
         title: Text(
-          'QUIZ · ${_module.name.toUpperCase()}',
+          tr.quizTitle(_module.name).toUpperCase(),
           style: KText.mono(
             size: 12,
             weight: FontWeight.w700,
@@ -169,7 +170,7 @@ class _ModuleQuizPageState extends State<ModuleQuizPage> {
         for (var i = 0; i < q.options.length; i++) _option(q, i),
         if (_revealed) ...[
           const SizedBox(height: 14),
-          _button(isLast ? 'SEE RESULT' : 'NEXT', _next),
+          _button((isLast ? tr.seeResult : tr.nextLabel).toUpperCase(), _next),
         ],
       ],
     );
@@ -241,9 +242,9 @@ class _ModuleQuizPageState extends State<ModuleQuizPage> {
   Widget _prompt(QuizQuestion q) {
     final b = q.blank;
     final (label, big, small) = switch (b.type) {
-      BlankType.reading => ('HOW IS THIS READ?', b.word, ''),
-      BlankType.kanji => ('WHICH WORD IS THIS?', b.reading, b.gloss),
-      BlankType.meaning => ('WHAT DOES THIS MEAN?', b.word, ''),
+      BlankType.reading => (tr.questionRead.toUpperCase(), b.word, ''),
+      BlankType.kanji => (tr.questionWord.toUpperCase(), b.reading, b.gloss),
+      BlankType.meaning => (tr.questionMeaning.toUpperCase(), b.word, ''),
     };
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
@@ -401,7 +402,7 @@ class _ModuleQuizPageState extends State<ModuleQuizPage> {
                   vertical: 12,
                 ),
                 child: Text(
-                  pass ? 'MODULE PASSED' : 'NOT YET',
+                  (pass ? tr.modulePassed : tr.notYet).toUpperCase(),
                   style: KText.mono(
                     size: 12,
                     weight: FontWeight.w700,
@@ -432,9 +433,9 @@ class _ModuleQuizPageState extends State<ModuleQuizPage> {
                       child: Text(
                         pass
                             ? isLastModule
-                                  ? 'That was the last module of this level.'
-                                  : 'The next module is open.'
-                            : 'You need ${widget.repo.passMark} to pass. Read the story below, then try again with a new one.',
+                                  ? tr.lastModuleOfLevel
+                                  : tr.nextModuleOpen
+                            : tr.needToPass(widget.repo.passMark),
                         textAlign: TextAlign.right,
                         style: KText.serif(
                           size: 15,
@@ -451,7 +452,7 @@ class _ModuleQuizPageState extends State<ModuleQuizPage> {
           ),
         ),
         const SizedBox(height: 40),
-        const KSectionLabel('THE STORY'),
+        KSectionLabel(tr.theStory.toUpperCase()),
         const SizedBox(height: 18),
         Text(
           _story.segments.map((s) => s.text ?? s.blank!.word).join(),
@@ -468,18 +469,18 @@ class _ModuleQuizPageState extends State<ModuleQuizPage> {
           ),
         ),
         const SizedBox(height: 40),
-        const KSectionLabel('THE WORDS'),
+        KSectionLabel(tr.theWords.toUpperCase()),
         const SizedBox(height: 18),
         for (var i = 0; i < _questions.length; i++) _wordRow(i),
         const SizedBox(height: 32),
         _button(
-          pass ? 'BACK TO MODULES' : 'TRY A NEW STORY',
+          (pass ? tr.backToModules : tr.tryNewStory).toUpperCase(),
           pass ? () => Navigator.pop(context) : () => setState(_begin),
         ),
         if (!pass) ...[
           const SizedBox(height: 18),
           _button(
-            'BACK TO MODULES',
+            tr.backToModules.toUpperCase(),
             () => Navigator.pop(context),
             outlined: true,
           ),

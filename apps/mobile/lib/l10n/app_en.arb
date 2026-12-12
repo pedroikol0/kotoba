@@ -1,0 +1,422 @@
+{
+  "@@locale": "en",
+  "levelBeginner": "Beginner",
+  "levelElementary": "Elementary",
+  "levelIntermediate": "Intermediate",
+  "levelPreAdvanced": "Pre-advanced",
+  "levelAdvanced": "Advanced",
+  "shelves": "Shelves",
+  "settings": "Settings",
+  "credits": "Credits",
+  "slowAndSteady": "Slow and steady.",
+  "tagline": "Learn. Japanese.",
+  "today": "Today",
+  "reviewsDueNewKanji": "Reviews due  +  new kanji",
+  "startSession": "Start session",
+  "allDoneToday": "All done for today",
+  "allDoneNext": "All done  ·  next {when}",
+  "@allDoneNext": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "seen": "Seen",
+  "known": "Known",
+  "reviews": "Reviews",
+  "weekMon": "Mon",
+  "weekTue": "Tue",
+  "weekWed": "Wed",
+  "weekThu": "Thu",
+  "weekFri": "Fri",
+  "weekSat": "Sat",
+  "weekSun": "Sun",
+  "daysInARow": "{count, plural, =1{Day in a row} other{Days in a row}}",
+  "@daysInARow": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "missedDayForgiven": "One missed day is forgiven.",
+  "kanjiOfTheDay": "Kanji of the day",
+  "strokeCount": "{n, plural, =1{1 stroke} other{{n} strokes}}",
+  "@strokeCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "comingSoon": "Coming soon",
+  "jlptLevel": "JLPT {level}",
+  "@jlptLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "undoLastAnswer": "Undo last answer",
+  "gestureHint": "↑ skip     ↓ undo     ← → flip",
+  "phaseNew": "New",
+  "phaseLearning": "Learning",
+  "phaseReview": "Review",
+  "phaseRelearning": "Relearning",
+  "nothingDue": "Nothing due",
+  "sessionComplete": "Session complete",
+  "answersLabel": "Answers",
+  "answeredSummary": "{n}{newCount, plural, =0{} other{ · {newCount} new}}",
+  "@answeredSummary": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "newCount": {
+        "type": "int"
+      }
+    }
+  },
+  "nextLabel": "Next",
+  "nothingScheduled": "nothing scheduled",
+  "backToShelves": "Back to shelves",
+  "remainingLeft": "{n} left",
+  "@remainingLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "lockedPassQuiz": "Pass the \"{name}\" quiz to unlock more kanji.",
+  "@lockedPassQuiz": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tapToReveal": "Tap to reveal",
+  "detailsAndStrokeOrder": "Details and stroke order",
+  "labelOn": "On",
+  "labelKun": "Kun",
+  "strokesLabel": "Strokes",
+  "wordLabel": "Word",
+  "ratingAgain": "Again",
+  "ratingHard": "Hard",
+  "ratingGood": "Good",
+  "ratingEasy": "Easy",
+  "listen": "Listen",
+  "flipCard": "Flip card",
+  "skipCard": "Skip card",
+  "undoAnswer": "Undo",
+  "cardFrontLabel": "Card for {kanji}. Double tap to reveal the answer.",
+  "@cardFrontLabel": {
+    "placeholders": {
+      "kanji": {
+        "type": "String"
+      }
+    }
+  },
+  "durMinutes": "{n}m",
+  "@durMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "durHours": "{n}h",
+  "@durHours": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "durDays": "{n}d",
+  "@durDays": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "durMonths": "{n}mo",
+  "@durMonths": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "durYears": "{n}y",
+  "@durYears": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "whenNow": "now",
+  "whenInMinutes": "{n, plural, =1{in 1 minute} other{in {n} minutes}}",
+  "@whenInMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "whenTodayAt": "today at {time}",
+  "@whenTodayAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "whenTomorrow": "tomorrow",
+  "whenInDays": "in {n} days",
+  "@whenInDays": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "sectionMeanings": "Meanings",
+  "sectionReadings": "Readings",
+  "sectionCommonWords": "Common words",
+  "sectionExamples": "Examples",
+  "tapKanjiHint": "Tap any kanji for its reading and meaning.",
+  "sectionStrokeOrder": "Stroke order",
+  "infoRadical": "Radical",
+  "infoCode": "Code",
+  "onyomi": "On'yomi",
+  "kunyomi": "Kun'yomi",
+  "noWords": "No words listed",
+  "noExamples": "No examples listed",
+  "noStrokeData": "No stroke data for this kanji",
+  "tatoebaNumber": "Tatoeba #{id}",
+  "@tatoebaNumber": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "replay": "Replay",
+  "romaji": "Romaji",
+  "meaningLabel": "Meaning",
+  "usualReadings": "Usual readings",
+  "readAsPartOf": "read as part of {word}",
+  "@readAsPartOf": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "noDataForKanji": "No data for this kanji.",
+  "modulesTitle": "Modules",
+  "modulesBlurb": "Learn the kanji of a module, then pass its quiz to open the next one.",
+  "testModeBanner": "Test mode · open every quiz now",
+  "resetQuizResults": "Reset quiz results",
+  "studyLevelKanji": "Study {level} kanji",
+  "@studyLevelKanji": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "kanjiLearned": "{seen} / {total} kanji learned",
+  "@kanjiLearned": {
+    "placeholders": {
+      "seen": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "lockedPassFirst": "Locked · pass \"{name}\" first",
+  "@lockedPassFirst": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "learnMoreToUnlock": "{n, plural, =1{Learn 1 more kanji to unlock the quiz} other{Learn {n} more kanji to unlock the quiz}}",
+  "@learnMoreToUnlock": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "quizPassed": "Passed {best}/6 · try another story",
+  "@quizPassed": {
+    "placeholders": {
+      "best": {
+        "type": "int"
+      }
+    }
+  },
+  "quizBest": "Best {best}/6 · need {need} · try again",
+  "@quizBest": {
+    "placeholders": {
+      "best": {
+        "type": "int"
+      },
+      "need": {
+        "type": "int"
+      }
+    }
+  },
+  "quizTake": "Take the quiz · need {need}/6",
+  "@quizTake": {
+    "placeholders": {
+      "need": {
+        "type": "int"
+      }
+    }
+  },
+  "quizTitle": "Quiz · {name}",
+  "@quizTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seeResult": "See result",
+  "questionRead": "How is this read?",
+  "questionWord": "Which word is this?",
+  "questionMeaning": "What does this mean?",
+  "modulePassed": "Module passed",
+  "notYet": "Not yet",
+  "lastModuleOfLevel": "That was the last module of this level.",
+  "nextModuleOpen": "The next module is open.",
+  "needToPass": "You need {n} to pass. Read the story below, then try again with a new one.",
+  "@needToPass": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "theStory": "The story",
+  "theWords": "The words",
+  "backToModules": "Back to modules",
+  "tryNewStory": "Try a new story",
+  "creditsIntro": "Kotoba stands on open data made by other people. Thank you to all of them.",
+  "creditsLicenceNote": "Content derived from CC BY-SA sources stays under the same licence. The app code is MIT.",
+  "creditKanjiWords": "Kanji and words",
+  "creditKanjiWordsBody": "Electronic Dictionary Research and Development Group, served through kanjiapi.dev.",
+  "creditStrokeOrder": "Stroke order",
+  "creditStrokeBody": "Ulrich Apel and contributors.",
+  "creditSentences": "Example sentences",
+  "creditSentencesBody": "Sentences and translations written by Tatoeba contributors. Each sentence shows its Tatoeba number.",
+  "creditTypeface": "Typeface",
+  "creditTypefaceBody": "Fontworks Inc. and contributors.",
+  "creditMono": "Monospaced type",
+  "creditMonoBody": "IBM Corp. and contributors.",
+  "creditSrs": "Spaced repetition",
+  "creditSrsBody": "The scheduling algorithm by Jarrett Ye and the open-spaced-repetition project, reimplemented here from its published description.",
+  "voiceTitle": "Voice",
+  "voiceHint": "Tap one to hear it and pick it.",
+  "noJapaneseVoices": "No Japanese voices found on this device.",
+  "onlineVoice": "online voice",
+  "voiceAutomatic": "Automatic",
+  "loadErrorTitle": "Couldn't load the kanji",
+  "loadErrorBody": "Something went wrong reading the study data. Try again; if it keeps happening, close the app and open it again.",
+  "tryAgain": "Try again",
+  "sectionLook": "Look",
+  "sectionStudy": "Study",
+  "sectionCard": "Card",
+  "sectionData": "Your data",
+  "sectionAbout": "About",
+  "language": "Language",
+  "languageHint": "Buttons and menus. Kanji meanings, stories and example sentences stay in English.",
+  "languageSystem": "System",
+  "theme": "Theme",
+  "themePaper": "Paper",
+  "themeDark": "Dark",
+  "themeSystem": "System",
+  "themeHintPaper": "Black ink on white paper.",
+  "themeHintDark": "Light ink on a dark sheet, easy on the eyes at night.",
+  "themeHintSystem": "Follows your device: paper by day, dark at night.",
+  "textSize": "Text size",
+  "textSizeHint": "Makes every text in the app larger or smaller.",
+  "sizeSmall": "Small",
+  "sizeNormal": "Normal",
+  "sizeLarge": "Large",
+  "sizeHuge": "Huge",
+  "newPerDay": "New kanji per day",
+  "newPerDayHint": "How many kanji you start each day.",
+  "reviewsPerSession": "Reviews per session",
+  "reviewsPerSessionHint": "Caps a long pile. What is left stays due for next time.",
+  "limitAll": "All",
+  "cardOrder": "Card order",
+  "cardOrderHint": "What a session starts with.",
+  "orderDueFirst": "Reviews first",
+  "orderNewFirst": "New first",
+  "orderMixed": "Mixed",
+  "targetMemory": "Target memory",
+  "targetMemoryHigh": "Remember almost everything, with many more reviews.",
+  "targetMemoryMid": "Balanced: the recommended setting.",
+  "targetMemoryLow": "Fewer reviews; you will forget a bit more.",
+  "missedReturns": "Missed card returns in",
+  "missedReturnsHint": "Minutes before a card you got wrong comes back.",
+  "autoPlay": "Read aloud on reveal",
+  "autoPlayHint": "Plays the reading when you turn the card over.",
+  "showIntervals": "Show next review time",
+  "showIntervalsHint": "The 10m / 1d / 4d under each answer.",
+  "gestureHints": "Gesture hints",
+  "gestureHintsHint": "The skip / undo / flip reminder under the card.",
+  "vibration": "Vibration",
+  "vibrationHint": "A small buzz on taps and swipes.",
+  "reduceMotion": "Reduce motion",
+  "reduceMotionHint": "Turns the card over instantly.",
+  "choose": "Choose",
+  "copy": "Copy",
+  "paste": "Paste",
+  "reset": "Reset",
+  "erase": "Erase",
+  "cancel": "Cancel",
+  "restore": "Restore",
+  "copyBackup": "Copy backup",
+  "copyBackupHint": "Puts all your progress on the clipboard as text.",
+  "restoreBackup": "Restore backup",
+  "restoreBackupHint": "Replaces your progress with a copied backup.",
+  "resetSettings": "Reset settings",
+  "resetSettingsHint": "Back to the defaults. Progress is kept.",
+  "eraseProgress": "Erase all progress",
+  "eraseProgressHint": "Deletes every card, the streak and quiz results.",
+  "backupCopied": "Backup copied. Paste it somewhere safe.",
+  "noBackupOnClipboard": "The clipboard has no Kotoba backup.",
+  "restoreTitle": "Restore this backup?",
+  "restoreBody": "Your current progress will be replaced.",
+  "restoredCards": "{n, plural, =1{Restored 1 card.} other{Restored {n} cards.}}",
+  "@restoredCards": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "resetSettingsTitle": "Reset settings?",
+  "resetSettingsBody": "Every option goes back to its default.",
+  "settingsWereReset": "Settings reset.",
+  "eraseTitle": "Erase all progress?",
+  "eraseBody": "This cannot be undone. Copy a backup first if you might want it back.",
+  "progressErased": "Progress erased.",
+  "designAssets": "Design assets",
+  "designAssetsHint": "Logo, colours and card pieces for artwork.",
+  "open": "Open"
+}
