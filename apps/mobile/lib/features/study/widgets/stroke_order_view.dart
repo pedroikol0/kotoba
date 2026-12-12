@@ -1,5 +1,6 @@
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
+import '../../../l10n/locale_controller.dart';
 import 'package:path_drawing/path_drawing.dart';
 import '../../../theme/app_theme.dart';
 
@@ -62,7 +63,7 @@ class _StrokeOrderViewState extends State<StrokeOrderView>
                 Icon(Icons.replay, size: 16, color: KColors.ink),
                 const SizedBox(width: 6),
                 Text(
-                  'REPLAY',
+                  tr.replay.toUpperCase(),
                   style: KText.label(color: KColors.ink, size: 10.5),
                 ),
               ],

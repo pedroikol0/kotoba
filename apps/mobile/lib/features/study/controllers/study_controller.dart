@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:kotoba_srs/kotoba_srs.dart';
+import '../../../l10n/locale_controller.dart';
+import '../../settings/app_settings.dart';
 import '../models/kanji.dart';
 import '../modules/module_repository.dart';
 import '../modules/study_module.dart';
@@ -8,9 +10,6 @@ import '../repositories/kanji_repository.dart';
 import '../repositories/srs_repository.dart';
 
 const jlptLevels = ['N5', 'N4', 'N3', 'N2', 'N1'];
-
-/// How many brand-new kanji to start per day.
-const dailyNewLimit = 10;
 
 class _Item {
   _Item(this.kanji, this.card);
@@ -33,18 +32,32 @@ class StudyController extends ChangeNotifier {
     this._srs, {
     Scheduler? scheduler,
     DateTime Function()? clock,
-    this.newPerDay = dailyNewLimit,
+    int? newPerDay,
+    AppSettings? settings,
     ModuleRepository? modules,
   }) : _modules = modules ?? ModuleRepository(loadAsset: rootBundle.loadString),
-       _scheduler = scheduler ?? Scheduler(),
-       _clock = clock ?? DateTime.now;
+       _settings = settings ?? AppSettings.instance,
+       _injectedScheduler = scheduler,
+       _newPerDayOverride = newPerDay,
+       _clock = clock ?? DateTime.now {
+    _scheduler = scheduler ?? _fromSettings();
+  }
 
   final KanjiRepository _kanjiRepo;
   final SrsRepository _srs;
   final ModuleRepository _modules;
-  final Scheduler _scheduler;
+  final AppSettings _settings;
+  final Scheduler? _injectedScheduler;
+  final int? _newPerDayOverride;
+  late Scheduler _scheduler;
   final DateTime Function() _clock;
-  final int newPerDay;
+
+  int get newPerDay => _newPerDayOverride ?? _settings.newPerDay;
+
+  Scheduler _fromSettings() => Scheduler(
+    desiredRetention: _settings.retention,
+    learningStep: Duration(minutes: _settings.learningStep),
+  );
 
   final List<_Item> _queue = [];
   final List<_Undo> _undo = [];
@@ -52,7 +65,11 @@ class StudyController extends ChangeNotifier {
   int _total = 0;
   int _answered = 0;
   int _newStarted = 0;
-  String? _lockedNote;
+  String? _lockedModule;
+  bool _loadFailed = false;
+
+  /// The kanji files could not be read (not the same as "nothing due").
+  bool get loadFailed => _loadFailed;
 
   bool get isLoading => _loading;
   bool get isFinished => !_loading && _queue.isEmpty;
@@ -70,7 +87,8 @@ class StudyController extends ChangeNotifier {
   bool get canUndo => _undo.isNotEmpty;
 
   /// Why new kanji are being held back, if they are: the module quiz to pass.
-  String? get lockedNote => _lockedNote;
+  String? get lockedNote =>
+      _lockedModule == null ? null : tr.lockedPassQuiz(_lockedModule!);
 
   /// When the current card would next appear for each answer.
   Map<Rating, Duration>? get previews =>
@@ -80,6 +98,8 @@ class StudyController extends ChangeNotifier {
   /// every level (the "Today" session).
   Future<void> start({String? level}) async {
     _loading = true;
+    // Preferences may have changed since the last session.
+    _scheduler = _injectedScheduler ?? _fromSettings();
     _queue.clear();
     _undo.clear();
     _answered = 0;
@@ -98,7 +118,8 @@ class StudyController extends ChangeNotifier {
         for (final k in m.kanji)
           k: modules.indexOf(m) * 100 + m.kanji.indexOf(k),
     };
-    _lockedNote = null;
+    _lockedModule = null;
+    _loadFailed = false;
 
     final due = <_Item>[];
     final fresh = <_Item>[];
@@ -106,7 +127,13 @@ class StudyController extends ChangeNotifier {
     if (budget < 0) budget = 0;
 
     for (final lv in levels) {
-      final kanjis = await _kanjiRepo.loadJLPT(lv).catchError((_) => <Kanji>[]);
+      List<Kanji> kanjis;
+      try {
+        kanjis = await _kanjiRepo.loadJLPT(lv);
+      } catch (_) {
+        _loadFailed = true;
+        continue;
+      }
       // In N5, new kanji follow the order of the modules.
       if (lv == 'N5' && order.isNotEmpty) {
         kanjis.sort(
@@ -121,7 +148,7 @@ class StudyController extends ChangeNotifier {
               ? order.isNotEmpty && !open.contains(k.kanji)
               : !n5Done;
           if (locked) {
-            _lockedNote ??= _noteFor(modules);
+            _lockedModule ??= _noteFor(modules);
           } else if (fresh.length < budget) {
             fresh.add(_Item(k, card));
           }
@@ -132,12 +159,33 @@ class StudyController extends ChangeNotifier {
     }
     due.sort((a, b) => a.card.due!.compareTo(b.card.due!));
 
-    _queue
-      ..addAll(due)
-      ..addAll(fresh);
+    final cap = _settings.maxReviews;
+    final reviews = cap > 0 && due.length > cap ? due.sublist(0, cap) : due;
+    _queue.addAll(switch (_settings.order) {
+      SessionOrder.dueFirst => [...reviews, ...fresh],
+      SessionOrder.newFirst => [...fresh, ...reviews],
+      SessionOrder.mixed => _mix(reviews, fresh),
+    });
     _total = _queue.length;
     _loading = false;
     notifyListeners();
+  }
+
+  /// Spreads [fresh] evenly through [reviews], keeping each list's order.
+  static List<_Item> _mix(List<_Item> reviews, List<_Item> fresh) {
+    if (fresh.isEmpty || reviews.isEmpty) return [...reviews, ...fresh];
+    final out = <_Item>[];
+    final step = (reviews.length + fresh.length) / fresh.length;
+    var r = 0, f = 0;
+    for (var i = 0; i < reviews.length + fresh.length; i++) {
+      final wantNew = f < fresh.length && i >= (f * step + step / 2).floor();
+      if ((wantNew || r >= reviews.length) && f < fresh.length) {
+        out.add(fresh[f++]);
+      } else {
+        out.add(reviews[r++]);
+      }
+    }
+    return out;
   }
 
   /// The quiz that is holding back new kanji, once every kanji of its module
@@ -145,9 +193,7 @@ class StudyController extends ChangeNotifier {
   String? _noteFor(List<StudyModule> modules) {
     for (final m in modules) {
       if (_modules.progress(m.id).passed) continue;
-      return _srs.seenAmong(m.kanji) >= m.kanji.length
-          ? 'Pass the "${m.name}" quiz to unlock more kanji.'
-          : null;
+      return _srs.seenAmong(m.kanji) >= m.kanji.length ? m.name : null;
     }
     return null;
   }

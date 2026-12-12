@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/locale_controller.dart';
 import '../../../theme/app_theme.dart';
 import '../speech.dart';
 
@@ -37,10 +38,13 @@ class _VoiceSheetState extends State<_VoiceSheet> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('VOICE', style: KText.label(color: KColors.ink)),
+              Text(
+                tr.voiceTitle.toUpperCase(),
+                style: KText.label(color: KColors.ink),
+              ),
               const SizedBox(height: 4),
               Text(
-                'Tap one to hear it and pick it.',
+                tr.voiceHint,
                 style: KText.serif(
                   size: 15,
                   color: KColors.inkSoft,
@@ -63,7 +67,7 @@ class _VoiceSheetState extends State<_VoiceSheet> {
                       return Padding(
                         padding: const EdgeInsets.all(12),
                         child: Text(
-                          'No Japanese voices found on this device.',
+                          tr.noJapaneseVoices,
                           style: KText.serif(size: 15),
                         ),
                       );
@@ -77,7 +81,7 @@ class _VoiceSheetState extends State<_VoiceSheet> {
                             title: Text(v, style: KText.serif(size: 17)),
                             subtitle: v.startsWith('Google')
                                 ? Text(
-                                    'online voice',
+                                    tr.onlineVoice,
                                     style: KText.serif(
                                       size: 12,
                                       color: KColors.inkFaint,

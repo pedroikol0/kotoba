@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/locale_controller.dart';
 import 'package:kotoba_kana/kotoba_kana.dart';
 import '../../../theme/app_theme.dart';
 import '../models/kanji.dart';
@@ -164,31 +165,30 @@ class KanjiTip extends StatelessWidget {
         if (r != null && r.word != null) ...[
           const SizedBox(height: 8),
           Text(
-            'read as part of ${r.word}',
+            tr.readAsPartOf(r.word!),
             style: light.copyWith(fontSize: 13, fontStyle: FontStyle.italic),
           ),
         ],
         if (k != null) ...[
           const SizedBox(height: 12),
-          tipLabel('MEANING'),
+          tipLabel(tr.meaningLabel.toUpperCase()),
           const SizedBox(height: 4),
           Text(k.meanings.take(3).join(', '), style: light),
           const SizedBox(height: 12),
-          tipLabel('USUAL READINGS'),
+          tipLabel(tr.usualReadings.toUpperCase()),
           const SizedBox(height: 4),
           if (k.onyomi.isNotEmpty)
             Text(
-              'ON  ${k.onyomi.join(' ')}',
+              '${tr.labelOn.toUpperCase()}  ${k.onyomi.join(' ')}',
               style: light.copyWith(fontSize: 14),
             ),
           if (k.kunyomi.isNotEmpty)
             Text(
-              'KUN  ${k.kunyomi.join(' ')}',
+              '${tr.labelKun.toUpperCase()}  ${k.kunyomi.join(' ')}',
               style: light.copyWith(fontSize: 14),
             ),
         ],
-        if (r == null && k == null)
-          Text('No data for this kanji.', style: light),
+        if (r == null && k == null) Text(tr.noDataForKanji, style: light),
       ],
     );
   }

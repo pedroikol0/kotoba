@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/locale_controller.dart';
 import 'package:kotoba_kana/kotoba_kana.dart';
 import '../../../theme/app_theme.dart';
 
@@ -132,7 +133,7 @@ class RomajiTip extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        tipLabel('ROMAJI'),
+        tipLabel(tr.romaji.toUpperCase()),
         const SizedBox(height: 6),
         Text(
           toRomaji(reading),

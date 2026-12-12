@@ -5,7 +5,19 @@ import 'package:flutter/services.dart';
 import '../models/kanji.dart';
 
 class KanjiRepository {
+  // The files are big (several MB); parse each one once per run. A failed
+  // load is not kept, so trying again works.
+  static final _cache = <String, List<Kanji>>{};
+
   Future<List<Kanji>> loadJLPT(String level) async {
+    final cached = _cache[level];
+    if (cached != null) return List.of(cached);
+    final loaded = await _load(level);
+    _cache[level] = loaded;
+    return List.of(loaded);
+  }
+
+  Future<List<Kanji>> _load(String level) async {
     try {
       final path = 'assets/kanji/${level.toLowerCase()}.json';
       debugPrint("Loading Kanjis from: $path");

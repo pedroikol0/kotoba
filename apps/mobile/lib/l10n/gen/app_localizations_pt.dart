@@ -1,0 +1,764 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Portuguese (`pt`).
+class AppLocalizationsPt extends AppLocalizations {
+  AppLocalizationsPt([String locale = 'pt']) : super(locale);
+
+  @override
+  String get levelBeginner => 'Iniciante';
+
+  @override
+  String get levelElementary => 'Elementar';
+
+  @override
+  String get levelIntermediate => 'Intermediário';
+
+  @override
+  String get levelPreAdvanced => 'Pré-avançado';
+
+  @override
+  String get levelAdvanced => 'Avançado';
+
+  @override
+  String get shelves => 'Estantes';
+
+  @override
+  String get settings => 'Configurações';
+
+  @override
+  String get credits => 'Créditos';
+
+  @override
+  String get slowAndSteady => 'Devagar e sempre.';
+
+  @override
+  String get tagline => 'Aprenda. Japonês.';
+
+  @override
+  String get today => 'Hoje';
+
+  @override
+  String get reviewsDueNewKanji => 'Revisões pendentes  +  kanji novos';
+
+  @override
+  String get startSession => 'Iniciar sessão';
+
+  @override
+  String get allDoneToday => 'Tudo feito por hoje';
+
+  @override
+  String allDoneNext(String when) {
+    return 'Tudo feito  ·  próxima $when';
+  }
+
+  @override
+  String get seen => 'Vistos';
+
+  @override
+  String get known => 'Sabidos';
+
+  @override
+  String get reviews => 'Revisões';
+
+  @override
+  String get weekMon => 'seg';
+
+  @override
+  String get weekTue => 'ter';
+
+  @override
+  String get weekWed => 'qua';
+
+  @override
+  String get weekThu => 'qui';
+
+  @override
+  String get weekFri => 'sex';
+
+  @override
+  String get weekSat => 'sáb';
+
+  @override
+  String get weekSun => 'dom';
+
+  @override
+  String daysInARow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Dias seguidos',
+      one: 'Dia seguido',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get missedDayForgiven => 'Um dia perdido é perdoado.';
+
+  @override
+  String get kanjiOfTheDay => 'Kanji do dia';
+
+  @override
+  String strokeCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n traços',
+      one: '1 traço',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get comingSoon => 'Em breve';
+
+  @override
+  String jlptLevel(String level) {
+    return 'JLPT $level';
+  }
+
+  @override
+  String get undoLastAnswer => 'Desfazer última resposta';
+
+  @override
+  String get gestureHint => '↑ pular     ↓ desfazer     ← → virar';
+
+  @override
+  String get phaseNew => 'Nova';
+
+  @override
+  String get phaseLearning => 'Aprendendo';
+
+  @override
+  String get phaseReview => 'Revisão';
+
+  @override
+  String get phaseRelearning => 'Reaprendendo';
+
+  @override
+  String get nothingDue => 'Nada pendente';
+
+  @override
+  String get sessionComplete => 'Sessão concluída';
+
+  @override
+  String get answersLabel => 'Respostas';
+
+  @override
+  String answeredSummary(int n, int newCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      newCount,
+      locale: localeName,
+      other: ' · $newCount novas',
+      one: ' · 1 nova',
+      zero: '',
+    );
+    return '$n$_temp0';
+  }
+
+  @override
+  String get nextLabel => 'Próxima';
+
+  @override
+  String get nothingScheduled => 'nada agendado';
+
+  @override
+  String get backToShelves => 'Voltar às estantes';
+
+  @override
+  String remainingLeft(int n) {
+    return '$n restantes';
+  }
+
+  @override
+  String lockedPassQuiz(String name) {
+    return 'Passe no quiz «$name» para liberar mais kanji.';
+  }
+
+  @override
+  String get tapToReveal => 'Toque para revelar';
+
+  @override
+  String get detailsAndStrokeOrder => 'Detalhes e ordem dos traços';
+
+  @override
+  String get labelOn => 'On';
+
+  @override
+  String get labelKun => 'Kun';
+
+  @override
+  String get strokesLabel => 'Traços';
+
+  @override
+  String get wordLabel => 'Palavra';
+
+  @override
+  String get ratingAgain => 'De novo';
+
+  @override
+  String get ratingHard => 'Difícil';
+
+  @override
+  String get ratingGood => 'Bom';
+
+  @override
+  String get ratingEasy => 'Fácil';
+
+  @override
+  String get listen => 'Ouvir';
+
+  @override
+  String get flipCard => 'Virar cartão';
+
+  @override
+  String get skipCard => 'Pular cartão';
+
+  @override
+  String get undoAnswer => 'Desfazer';
+
+  @override
+  String cardFrontLabel(String kanji) {
+    return 'Cartão de $kanji. Toque duas vezes para revelar a resposta.';
+  }
+
+  @override
+  String durMinutes(String n) {
+    return '$n min';
+  }
+
+  @override
+  String durHours(String n) {
+    return '$n h';
+  }
+
+  @override
+  String durDays(String n) {
+    return '$n d';
+  }
+
+  @override
+  String durMonths(String n) {
+    return '$n m';
+  }
+
+  @override
+  String durYears(String n) {
+    return '$n a';
+  }
+
+  @override
+  String get whenNow => 'agora';
+
+  @override
+  String whenInMinutes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'em $n minutos',
+      one: 'em 1 minuto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String whenTodayAt(String time) {
+    return 'hoje às $time';
+  }
+
+  @override
+  String get whenTomorrow => 'amanhã';
+
+  @override
+  String whenInDays(int n) {
+    return 'em $n dias';
+  }
+
+  @override
+  String get sectionMeanings => 'Significados';
+
+  @override
+  String get sectionReadings => 'Leituras';
+
+  @override
+  String get sectionCommonWords => 'Palavras comuns';
+
+  @override
+  String get sectionExamples => 'Exemplos';
+
+  @override
+  String get tapKanjiHint =>
+      'Toque em qualquer kanji para ver a leitura e o significado.';
+
+  @override
+  String get sectionStrokeOrder => 'Ordem dos traços';
+
+  @override
+  String get infoRadical => 'Radical';
+
+  @override
+  String get infoCode => 'Código';
+
+  @override
+  String get onyomi => 'On\'yomi';
+
+  @override
+  String get kunyomi => 'Kun\'yomi';
+
+  @override
+  String get noWords => 'Nenhuma palavra listada';
+
+  @override
+  String get noExamples => 'Nenhum exemplo listado';
+
+  @override
+  String get noStrokeData => 'Sem dados de traços para este kanji';
+
+  @override
+  String tatoebaNumber(String id) {
+    return 'Tatoeba #$id';
+  }
+
+  @override
+  String get replay => 'Repetir';
+
+  @override
+  String get romaji => 'Romaji';
+
+  @override
+  String get meaningLabel => 'Significado';
+
+  @override
+  String get usualReadings => 'Leituras comuns';
+
+  @override
+  String readAsPartOf(String word) {
+    return 'lido como parte de $word';
+  }
+
+  @override
+  String get noDataForKanji => 'Sem dados para este kanji.';
+
+  @override
+  String get modulesTitle => 'Módulos';
+
+  @override
+  String get modulesBlurb =>
+      'Aprenda os kanji de um módulo e passe no quiz para abrir o próximo.';
+
+  @override
+  String get testModeBanner => 'Modo de teste · abrir todos os quizzes agora';
+
+  @override
+  String get resetQuizResults => 'Zerar resultados dos quizzes';
+
+  @override
+  String studyLevelKanji(String level) {
+    return 'Estudar kanji $level';
+  }
+
+  @override
+  String kanjiLearned(int seen, int total) {
+    return '$seen / $total kanji aprendidos';
+  }
+
+  @override
+  String lockedPassFirst(String name) {
+    return 'Bloqueado · passe em «$name» primeiro';
+  }
+
+  @override
+  String learnMoreToUnlock(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Aprenda mais $n kanji para liberar o quiz',
+      one: 'Aprenda mais 1 kanji para liberar o quiz',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String quizPassed(int best) {
+    return 'Aprovado $best/6 · tente outra história';
+  }
+
+  @override
+  String quizBest(int best, int need) {
+    return 'Melhor $best/6 · precisa de $need · tente de novo';
+  }
+
+  @override
+  String quizTake(int need) {
+    return 'Fazer o quiz · precisa de $need/6';
+  }
+
+  @override
+  String quizTitle(String name) {
+    return 'Quiz · $name';
+  }
+
+  @override
+  String get seeResult => 'Ver resultado';
+
+  @override
+  String get questionRead => 'Como se lê isto?';
+
+  @override
+  String get questionWord => 'Que palavra é esta?';
+
+  @override
+  String get questionMeaning => 'O que isto significa?';
+
+  @override
+  String get modulePassed => 'Módulo concluído';
+
+  @override
+  String get notYet => 'Ainda não';
+
+  @override
+  String get lastModuleOfLevel => 'Esse foi o último módulo deste nível.';
+
+  @override
+  String get nextModuleOpen => 'O próximo módulo foi aberto.';
+
+  @override
+  String needToPass(int n) {
+    return 'Você precisa de $n para passar. Leia a história abaixo e tente de novo com uma nova.';
+  }
+
+  @override
+  String get theStory => 'A história';
+
+  @override
+  String get theWords => 'As palavras';
+
+  @override
+  String get backToModules => 'Voltar aos módulos';
+
+  @override
+  String get tryNewStory => 'Tentar uma nova história';
+
+  @override
+  String get creditsIntro =>
+      'O Kotoba se apoia em dados abertos feitos por outras pessoas. Obrigado a todas elas.';
+
+  @override
+  String get creditsLicenceNote =>
+      'O conteúdo derivado de fontes CC BY-SA mantém a mesma licença. O código do app é MIT.';
+
+  @override
+  String get creditKanjiWords => 'Kanji e palavras';
+
+  @override
+  String get creditKanjiWordsBody =>
+      'Electronic Dictionary Research and Development Group, servido por meio do kanjiapi.dev.';
+
+  @override
+  String get creditStrokeOrder => 'Ordem dos traços';
+
+  @override
+  String get creditStrokeBody => 'Ulrich Apel e colaboradores.';
+
+  @override
+  String get creditSentences => 'Frases de exemplo';
+
+  @override
+  String get creditSentencesBody =>
+      'Frases e traduções escritas por colaboradores do Tatoeba. Cada frase mostra seu número no Tatoeba.';
+
+  @override
+  String get creditTypeface => 'Tipografia';
+
+  @override
+  String get creditTypefaceBody => 'Fontworks Inc. e colaboradores.';
+
+  @override
+  String get creditMono => 'Fonte monoespaçada';
+
+  @override
+  String get creditMonoBody => 'IBM Corp. e colaboradores.';
+
+  @override
+  String get creditSrs => 'Repetição espaçada';
+
+  @override
+  String get creditSrsBody =>
+      'O algoritmo de agendamento de Jarrett Ye e do projeto open-spaced-repetition, reimplementado aqui a partir da descrição publicada.';
+
+  @override
+  String get voiceTitle => 'Voz';
+
+  @override
+  String get voiceHint => 'Toque em uma para ouvir e escolher.';
+
+  @override
+  String get noJapaneseVoices =>
+      'Nenhuma voz japonesa encontrada neste dispositivo.';
+
+  @override
+  String get onlineVoice => 'voz online';
+
+  @override
+  String get voiceAutomatic => 'Automática';
+
+  @override
+  String get loadErrorTitle => 'Não foi possível carregar os kanji';
+
+  @override
+  String get loadErrorBody =>
+      'Algo deu errado ao ler os dados de estudo. Tente de novo; se continuar, feche o app e abra novamente.';
+
+  @override
+  String get tryAgain => 'Tentar de novo';
+
+  @override
+  String get sectionLook => 'Aparência';
+
+  @override
+  String get sectionStudy => 'Estudo';
+
+  @override
+  String get sectionCard => 'Cartão';
+
+  @override
+  String get sectionData => 'Seus dados';
+
+  @override
+  String get sectionAbout => 'Sobre';
+
+  @override
+  String get language => 'Idioma';
+
+  @override
+  String get languageHint =>
+      'Botões e menus. Os significados, histórias e frases de exemplo continuam em inglês.';
+
+  @override
+  String get languageSystem => 'Sistema';
+
+  @override
+  String get theme => 'Tema';
+
+  @override
+  String get themePaper => 'Papel';
+
+  @override
+  String get themeDark => 'Escuro';
+
+  @override
+  String get themeSystem => 'Sistema';
+
+  @override
+  String get themeHintPaper => 'Tinta preta em papel branco.';
+
+  @override
+  String get themeHintDark =>
+      'Tinta clara em folha escura, confortável para os olhos à noite.';
+
+  @override
+  String get themeHintSystem =>
+      'Segue seu dispositivo: papel de dia, escuro à noite.';
+
+  @override
+  String get textSize => 'Tamanho do texto';
+
+  @override
+  String get textSizeHint => 'Aumenta ou diminui todos os textos do app.';
+
+  @override
+  String get sizeSmall => 'Pequeno';
+
+  @override
+  String get sizeNormal => 'Normal';
+
+  @override
+  String get sizeLarge => 'Grande';
+
+  @override
+  String get sizeHuge => 'Enorme';
+
+  @override
+  String get newPerDay => 'Kanji novos por dia';
+
+  @override
+  String get newPerDayHint => 'Quantos kanji você começa a cada dia.';
+
+  @override
+  String get reviewsPerSession => 'Revisões por sessão';
+
+  @override
+  String get reviewsPerSessionHint =>
+      'Limita uma pilha longa. O que sobra continua pendente para a próxima vez.';
+
+  @override
+  String get limitAll => 'Todas';
+
+  @override
+  String get cardOrder => 'Ordem dos cartões';
+
+  @override
+  String get cardOrderHint => 'Com o que a sessão começa.';
+
+  @override
+  String get orderDueFirst => 'Revisões primeiro';
+
+  @override
+  String get orderNewFirst => 'Novos primeiro';
+
+  @override
+  String get orderMixed => 'Misturado';
+
+  @override
+  String get targetMemory => 'Memória-alvo';
+
+  @override
+  String get targetMemoryHigh => 'Lembra quase tudo, com muito mais revisões.';
+
+  @override
+  String get targetMemoryMid => 'Equilibrado: a configuração recomendada.';
+
+  @override
+  String get targetMemoryLow => 'Menos revisões; você esquecerá um pouco mais.';
+
+  @override
+  String get missedReturns => 'Cartão errado volta em';
+
+  @override
+  String get missedReturnsHint => 'Minutos antes de um cartão errado voltar.';
+
+  @override
+  String get autoPlay => 'Ler em voz alta ao revelar';
+
+  @override
+  String get autoPlayHint => 'Toca a leitura ao virar o cartão.';
+
+  @override
+  String get showIntervals => 'Mostrar próxima revisão';
+
+  @override
+  String get showIntervalsHint => 'Os 10 min / 1 d / 4 d sob cada resposta.';
+
+  @override
+  String get gestureHints => 'Dicas de gestos';
+
+  @override
+  String get gestureHintsHint =>
+      'O lembrete de pular / desfazer / virar sob o cartão.';
+
+  @override
+  String get vibration => 'Vibração';
+
+  @override
+  String get vibrationHint => 'Uma leve vibração ao tocar e deslizar.';
+
+  @override
+  String get reduceMotion => 'Reduzir movimento';
+
+  @override
+  String get reduceMotionHint => 'Vira o cartão instantaneamente.';
+
+  @override
+  String get choose => 'Escolher';
+
+  @override
+  String get copy => 'Copiar';
+
+  @override
+  String get paste => 'Colar';
+
+  @override
+  String get reset => 'Redefinir';
+
+  @override
+  String get erase => 'Apagar';
+
+  @override
+  String get cancel => 'Cancelar';
+
+  @override
+  String get restore => 'Restaurar';
+
+  @override
+  String get copyBackup => 'Copiar backup';
+
+  @override
+  String get copyBackupHint =>
+      'Coloca todo o seu progresso na área de transferência como texto.';
+
+  @override
+  String get restoreBackup => 'Restaurar backup';
+
+  @override
+  String get restoreBackupHint =>
+      'Substitui seu progresso por um backup copiado.';
+
+  @override
+  String get resetSettings => 'Redefinir configurações';
+
+  @override
+  String get resetSettingsHint => 'Volta ao padrão. O progresso é mantido.';
+
+  @override
+  String get eraseProgress => 'Apagar todo o progresso';
+
+  @override
+  String get eraseProgressHint =>
+      'Apaga todos os cartões, a sequência e os resultados dos quizzes.';
+
+  @override
+  String get backupCopied => 'Backup copiado. Cole em um lugar seguro.';
+
+  @override
+  String get noBackupOnClipboard =>
+      'A área de transferência não tem um backup do Kotoba.';
+
+  @override
+  String get restoreTitle => 'Restaurar este backup?';
+
+  @override
+  String get restoreBody => 'Seu progresso atual será substituído.';
+
+  @override
+  String restoredCards(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n cartões restaurados.',
+      one: '1 cartão restaurado.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get resetSettingsTitle => 'Redefinir configurações?';
+
+  @override
+  String get resetSettingsBody => 'Cada opção volta ao padrão.';
+
+  @override
+  String get settingsWereReset => 'Configurações redefinidas.';
+
+  @override
+  String get eraseTitle => 'Apagar todo o progresso?';
+
+  @override
+  String get eraseBody =>
+      'Isso não pode ser desfeito. Copie um backup antes, se talvez queira recuperar.';
+
+  @override
+  String get progressErased => 'Progresso apagado.';
+
+  @override
+  String get designAssets => 'Recursos de design';
+
+  @override
+  String get designAssetsHint => 'Logo, cores e peças do cartão para artes.';
+
+  @override
+  String get open => 'Abrir';
+}

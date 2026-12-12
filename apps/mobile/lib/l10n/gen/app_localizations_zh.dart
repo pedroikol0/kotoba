@@ -1,0 +1,737 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Chinese (`zh`).
+class AppLocalizationsZh extends AppLocalizations {
+  AppLocalizationsZh([String locale = 'zh']) : super(locale);
+
+  @override
+  String get levelBeginner => '入门';
+
+  @override
+  String get levelElementary => '初级';
+
+  @override
+  String get levelIntermediate => '中级';
+
+  @override
+  String get levelPreAdvanced => '中高级';
+
+  @override
+  String get levelAdvanced => '高级';
+
+  @override
+  String get shelves => '书架';
+
+  @override
+  String get settings => '设置';
+
+  @override
+  String get credits => '致谢';
+
+  @override
+  String get slowAndSteady => '慢慢来，稳稳走。';
+
+  @override
+  String get tagline => '学习日语。';
+
+  @override
+  String get today => '今天';
+
+  @override
+  String get reviewsDueNewKanji => '待复习  +  新汉字';
+
+  @override
+  String get startSession => '开始学习';
+
+  @override
+  String get allDoneToday => '今天已完成';
+
+  @override
+  String allDoneNext(String when) {
+    return '已完成  ·  下次$when';
+  }
+
+  @override
+  String get seen => '已见';
+
+  @override
+  String get known => '已掌握';
+
+  @override
+  String get reviews => '复习次数';
+
+  @override
+  String get weekMon => '周一';
+
+  @override
+  String get weekTue => '周二';
+
+  @override
+  String get weekWed => '周三';
+
+  @override
+  String get weekThu => '周四';
+
+  @override
+  String get weekFri => '周五';
+
+  @override
+  String get weekSat => '周六';
+
+  @override
+  String get weekSun => '周日';
+
+  @override
+  String daysInARow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '连续天数',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get missedDayForgiven => '漏掉一天不算中断。';
+
+  @override
+  String get kanjiOfTheDay => '今日汉字';
+
+  @override
+  String strokeCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(n, locale: localeName, other: '$n画');
+    return '$_temp0';
+  }
+
+  @override
+  String get comingSoon => '即将推出';
+
+  @override
+  String jlptLevel(String level) {
+    return 'JLPT $level';
+  }
+
+  @override
+  String get undoLastAnswer => '撤销上一个答案';
+
+  @override
+  String get gestureHint => '↑ 跳过     ↓ 撤销     ← → 翻面';
+
+  @override
+  String get phaseNew => '新';
+
+  @override
+  String get phaseLearning => '学习中';
+
+  @override
+  String get phaseReview => '复习';
+
+  @override
+  String get phaseRelearning => '重学';
+
+  @override
+  String get nothingDue => '没有待办';
+
+  @override
+  String get sessionComplete => '学习完成';
+
+  @override
+  String get answersLabel => '回答';
+
+  @override
+  String answeredSummary(int n, int newCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      newCount,
+      locale: localeName,
+      other: ' · 新增 $newCount',
+      zero: '',
+    );
+    return '$n$_temp0';
+  }
+
+  @override
+  String get nextLabel => '下一次';
+
+  @override
+  String get nothingScheduled => '暂无安排';
+
+  @override
+  String get backToShelves => '返回书架';
+
+  @override
+  String remainingLeft(int n) {
+    return '剩余 $n';
+  }
+
+  @override
+  String lockedPassQuiz(String name) {
+    return '通过“$name”测验即可解锁更多汉字。';
+  }
+
+  @override
+  String get tapToReveal => '点按翻面';
+
+  @override
+  String get detailsAndStrokeOrder => '详情与笔顺';
+
+  @override
+  String get labelOn => '音读';
+
+  @override
+  String get labelKun => '训读';
+
+  @override
+  String get strokesLabel => '笔画';
+
+  @override
+  String get wordLabel => '词语';
+
+  @override
+  String get ratingAgain => '重来';
+
+  @override
+  String get ratingHard => '困难';
+
+  @override
+  String get ratingGood => '良好';
+
+  @override
+  String get ratingEasy => '简单';
+
+  @override
+  String get listen => '收听';
+
+  @override
+  String get flipCard => '翻转卡片';
+
+  @override
+  String get skipCard => '跳过卡片';
+
+  @override
+  String get undoAnswer => '撤销';
+
+  @override
+  String cardFrontLabel(String kanji) {
+    return '$kanji 的卡片。双击查看答案。';
+  }
+
+  @override
+  String durMinutes(String n) {
+    return '$n分';
+  }
+
+  @override
+  String durHours(String n) {
+    return '$n小时';
+  }
+
+  @override
+  String durDays(String n) {
+    return '$n天';
+  }
+
+  @override
+  String durMonths(String n) {
+    return '$n个月';
+  }
+
+  @override
+  String durYears(String n) {
+    return '$n年';
+  }
+
+  @override
+  String get whenNow => '现在';
+
+  @override
+  String whenInMinutes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n 分钟后',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String whenTodayAt(String time) {
+    return '今天 $time';
+  }
+
+  @override
+  String get whenTomorrow => '明天';
+
+  @override
+  String whenInDays(int n) {
+    return '$n 天后';
+  }
+
+  @override
+  String get sectionMeanings => '含义';
+
+  @override
+  String get sectionReadings => '读音';
+
+  @override
+  String get sectionCommonWords => '常用词';
+
+  @override
+  String get sectionExamples => '例句';
+
+  @override
+  String get tapKanjiHint => '点按任意汉字查看读音和含义。';
+
+  @override
+  String get sectionStrokeOrder => '笔顺';
+
+  @override
+  String get infoRadical => '部首';
+
+  @override
+  String get infoCode => '编码';
+
+  @override
+  String get onyomi => '音读';
+
+  @override
+  String get kunyomi => '训读';
+
+  @override
+  String get noWords => '暂无词语';
+
+  @override
+  String get noExamples => '暂无例句';
+
+  @override
+  String get noStrokeData => '此汉字暂无笔顺数据';
+
+  @override
+  String tatoebaNumber(String id) {
+    return 'Tatoeba #$id';
+  }
+
+  @override
+  String get replay => '重播';
+
+  @override
+  String get romaji => '罗马字';
+
+  @override
+  String get meaningLabel => '含义';
+
+  @override
+  String get usualReadings => '常见读音';
+
+  @override
+  String readAsPartOf(String word) {
+    return '在 $word 中的读法';
+  }
+
+  @override
+  String get noDataForKanji => '此汉字暂无数据。';
+
+  @override
+  String get modulesTitle => '模块';
+
+  @override
+  String get modulesBlurb => '学完一个模块的汉字，通过测验即可开启下一个模块。';
+
+  @override
+  String get testModeBanner => '测试模式 · 立即开放所有测验';
+
+  @override
+  String get resetQuizResults => '重置测验结果';
+
+  @override
+  String studyLevelKanji(String level) {
+    return '学习 $level 汉字';
+  }
+
+  @override
+  String kanjiLearned(int seen, int total) {
+    return '已学 $seen / $total 个汉字';
+  }
+
+  @override
+  String lockedPassFirst(String name) {
+    return '已锁定 · 请先通过“$name”';
+  }
+
+  @override
+  String learnMoreToUnlock(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '再学 $n 个汉字即可解锁测验',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String quizPassed(int best) {
+    return '已通过 $best/6 · 换个故事再试';
+  }
+
+  @override
+  String quizBest(int best, int need) {
+    return '最高 $best/6 · 需要 $need · 再试一次';
+  }
+
+  @override
+  String quizTake(int need) {
+    return '参加测验 · 需要 $need/6';
+  }
+
+  @override
+  String quizTitle(String name) {
+    return '测验 · $name';
+  }
+
+  @override
+  String get seeResult => '查看结果';
+
+  @override
+  String get questionRead => '这个怎么读？';
+
+  @override
+  String get questionWord => '这是哪个词？';
+
+  @override
+  String get questionMeaning => '这是什么意思？';
+
+  @override
+  String get modulePassed => '模块已通过';
+
+  @override
+  String get notYet => '还没通过';
+
+  @override
+  String get lastModuleOfLevel => '这是本级别的最后一个模块。';
+
+  @override
+  String get nextModuleOpen => '下一个模块已开启。';
+
+  @override
+  String needToPass(int n) {
+    return '需要答对 $n 题才能通过。读读下面的故事，再用新故事重试。';
+  }
+
+  @override
+  String get theStory => '故事';
+
+  @override
+  String get theWords => '词语';
+
+  @override
+  String get backToModules => '返回模块';
+
+  @override
+  String get tryNewStory => '换个新故事';
+
+  @override
+  String get creditsIntro => 'Kotoba 建立在他人创作的开放数据之上，感谢每一位贡献者。';
+
+  @override
+  String get creditsLicenceNote => '源自 CC BY-SA 来源的内容沿用相同许可。应用代码采用 MIT 许可。';
+
+  @override
+  String get creditKanjiWords => '汉字与词语';
+
+  @override
+  String get creditKanjiWordsBody =>
+      'Electronic Dictionary Research and Development Group，通过 kanjiapi.dev 提供。';
+
+  @override
+  String get creditStrokeOrder => '笔顺';
+
+  @override
+  String get creditStrokeBody => 'Ulrich Apel 及贡献者。';
+
+  @override
+  String get creditSentences => '例句';
+
+  @override
+  String get creditSentencesBody => '句子与译文由 Tatoeba 贡献者撰写。每个句子都标有其 Tatoeba 编号。';
+
+  @override
+  String get creditTypeface => '字体';
+
+  @override
+  String get creditTypefaceBody => 'Fontworks Inc. 及贡献者。';
+
+  @override
+  String get creditMono => '等宽字体';
+
+  @override
+  String get creditMonoBody => 'IBM Corp. 及贡献者。';
+
+  @override
+  String get creditSrs => '间隔重复';
+
+  @override
+  String get creditSrsBody =>
+      'Jarrett Ye 与 open-spaced-repetition 项目的调度算法，依据其公开说明在此重新实现。';
+
+  @override
+  String get voiceTitle => '语音';
+
+  @override
+  String get voiceHint => '点按即可试听并选择。';
+
+  @override
+  String get noJapaneseVoices => '此设备上没有找到日语语音。';
+
+  @override
+  String get onlineVoice => '在线语音';
+
+  @override
+  String get voiceAutomatic => '自动';
+
+  @override
+  String get loadErrorTitle => '无法加载汉字';
+
+  @override
+  String get loadErrorBody => '读取学习数据时出了问题。请重试；如果仍然出现，请关闭应用后重新打开。';
+
+  @override
+  String get tryAgain => '重试';
+
+  @override
+  String get sectionLook => '外观';
+
+  @override
+  String get sectionStudy => '学习';
+
+  @override
+  String get sectionCard => '卡片';
+
+  @override
+  String get sectionData => '你的数据';
+
+  @override
+  String get sectionAbout => '关于';
+
+  @override
+  String get language => '语言';
+
+  @override
+  String get languageHint => '按钮和菜单的语言。汉字释义、故事和例句保持英文。';
+
+  @override
+  String get languageSystem => '跟随系统';
+
+  @override
+  String get theme => '主题';
+
+  @override
+  String get themePaper => '纸张';
+
+  @override
+  String get themeDark => '深色';
+
+  @override
+  String get themeSystem => '跟随系统';
+
+  @override
+  String get themeHintPaper => '白纸黑字。';
+
+  @override
+  String get themeHintDark => '深色底上的浅色墨迹，夜间更护眼。';
+
+  @override
+  String get themeHintSystem => '跟随设备：白天纸张，夜间深色。';
+
+  @override
+  String get textSize => '文字大小';
+
+  @override
+  String get textSizeHint => '放大或缩小应用中的所有文字。';
+
+  @override
+  String get sizeSmall => '小';
+
+  @override
+  String get sizeNormal => '标准';
+
+  @override
+  String get sizeLarge => '大';
+
+  @override
+  String get sizeHuge => '特大';
+
+  @override
+  String get newPerDay => '每日新汉字';
+
+  @override
+  String get newPerDayHint => '每天开始学习多少个汉字。';
+
+  @override
+  String get reviewsPerSession => '每次复习数量';
+
+  @override
+  String get reviewsPerSessionHint => '限制过长的队列，剩下的留到下次。';
+
+  @override
+  String get limitAll => '全部';
+
+  @override
+  String get cardOrder => '卡片顺序';
+
+  @override
+  String get cardOrderHint => '每次学习从什么开始。';
+
+  @override
+  String get orderDueFirst => '先复习';
+
+  @override
+  String get orderNewFirst => '先学新的';
+
+  @override
+  String get orderMixed => '混合';
+
+  @override
+  String get targetMemory => '目标记忆率';
+
+  @override
+  String get targetMemoryHigh => '几乎全部记住，但复习会多很多。';
+
+  @override
+  String get targetMemoryMid => '均衡：推荐设置。';
+
+  @override
+  String get targetMemoryLow => '复习更少，但会多忘一些。';
+
+  @override
+  String get missedReturns => '答错的卡片多久后重现';
+
+  @override
+  String get missedReturnsHint => '答错的卡片再次出现前的分钟数。';
+
+  @override
+  String get autoPlay => '翻面时朗读';
+
+  @override
+  String get autoPlayHint => '翻开卡片时播放读音。';
+
+  @override
+  String get showIntervals => '显示下次复习时间';
+
+  @override
+  String get showIntervalsHint => '每个答案下方的 10分 / 1天 / 4天。';
+
+  @override
+  String get gestureHints => '手势提示';
+
+  @override
+  String get gestureHintsHint => '卡片下方的跳过 / 撤销 / 翻面提示。';
+
+  @override
+  String get vibration => '振动';
+
+  @override
+  String get vibrationHint => '点按和滑动时轻微振动。';
+
+  @override
+  String get reduceMotion => '减少动画';
+
+  @override
+  String get reduceMotionHint => '立即翻转卡片，无动画。';
+
+  @override
+  String get choose => '选择';
+
+  @override
+  String get copy => '复制';
+
+  @override
+  String get paste => '粘贴';
+
+  @override
+  String get reset => '重置';
+
+  @override
+  String get erase => '清除';
+
+  @override
+  String get cancel => '取消';
+
+  @override
+  String get restore => '恢复';
+
+  @override
+  String get copyBackup => '复制备份';
+
+  @override
+  String get copyBackupHint => '将全部进度以文本形式放入剪贴板。';
+
+  @override
+  String get restoreBackup => '恢复备份';
+
+  @override
+  String get restoreBackupHint => '用已复制的备份替换当前进度。';
+
+  @override
+  String get resetSettings => '重置设置';
+
+  @override
+  String get resetSettingsHint => '恢复默认值，进度保留。';
+
+  @override
+  String get eraseProgress => '清除全部进度';
+
+  @override
+  String get eraseProgressHint => '删除所有卡片、连续天数和测验结果。';
+
+  @override
+  String get backupCopied => '备份已复制，请粘贴保存到安全的地方。';
+
+  @override
+  String get noBackupOnClipboard => '剪贴板中没有 Kotoba 备份。';
+
+  @override
+  String get restoreTitle => '恢复此备份？';
+
+  @override
+  String get restoreBody => '当前进度将被替换。';
+
+  @override
+  String restoredCards(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '已恢复 $n 张卡片。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get resetSettingsTitle => '重置设置？';
+
+  @override
+  String get resetSettingsBody => '所有选项都会恢复默认值。';
+
+  @override
+  String get settingsWereReset => '设置已重置。';
+
+  @override
+  String get eraseTitle => '清除全部进度？';
+
+  @override
+  String get eraseBody => '此操作无法撤销。如果以后可能需要，请先复制备份。';
+
+  @override
+  String get progressErased => '进度已清除。';
+
+  @override
+  String get designAssets => '设计素材';
+
+  @override
+  String get designAssetsHint => '用于制作图稿的标志、颜色和卡片元素。';
+
+  @override
+  String get open => '打开';
+}

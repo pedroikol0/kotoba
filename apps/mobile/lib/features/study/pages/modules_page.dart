@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:hive_flutter/hive_flutter.dart';
+import '../../../l10n/locale_controller.dart';
 import '../../../theme/app_theme.dart';
 import '../modules/module_repository.dart';
 import '../modules/study_module.dart';
@@ -67,7 +68,7 @@ class _ModulesPageState extends State<ModulesPage> {
                 const SizedBox(width: 14),
                 Expanded(
                   child: Text(
-                    'TEST MODE · OPEN EVERY QUIZ NOW',
+                    tr.testModeBanner.toUpperCase(),
                     style: KText.mono(
                       size: 11,
                       weight: FontWeight.w700,
@@ -86,7 +87,7 @@ class _ModulesPageState extends State<ModulesPage> {
                 if (mounted) setState(() {});
               },
               child: Text(
-                'RESET QUIZ RESULTS',
+                tr.resetQuizResults.toUpperCase(),
                 style: KText.mono(
                   size: 11,
                   letterSpacing: 1.5,
@@ -111,7 +112,7 @@ class _ModulesPageState extends State<ModulesPage> {
         iconTheme: IconThemeData(color: KColors.ink),
         centerTitle: true,
         title: Text(
-          'JLPT ${widget.level}',
+          tr.jlptLevel(widget.level).toUpperCase(),
           style: KText.mono(
             size: 13,
             weight: FontWeight.w700,
@@ -140,7 +141,7 @@ class _ModulesPageState extends State<ModulesPage> {
                       padding: const EdgeInsets.fromLTRB(24, 16, 24, 64),
                       children: [
                         Text(
-                          'Learn the kanji of a module, then pass its quiz to open the next one.',
+                          tr.modulesBlurb,
                           style: KText.serif(
                             size: 17,
                             color: KColors.inkSoft,
@@ -170,7 +171,9 @@ class _ModulesPageState extends State<ModulesPage> {
                               children: [
                                 Expanded(
                                   child: Text(
-                                    'STUDY ${widget.level} KANJI',
+                                    tr
+                                        .studyLevelKanji(widget.level)
+                                        .toUpperCase(),
                                     style: KText.mono(
                                       size: 13,
                                       weight: FontWeight.w700,
@@ -187,7 +190,7 @@ class _ModulesPageState extends State<ModulesPage> {
                         const SizedBox(height: 20),
                         _testToggle(),
                         const SizedBox(height: 32),
-                        const KSectionLabel('MODULES'),
+                        KSectionLabel(tr.modulesTitle.toUpperCase()),
                         const SizedBox(height: 24),
                         for (var i = 0; i < modules.length; i++)
                           _ModuleCard(
@@ -310,7 +313,7 @@ class _ModuleCard extends StatelessWidget {
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              '$seen / $total KANJI LEARNED',
+                              tr.kanjiLearned(seen, total).toUpperCase(),
                               style: KText.mono(
                                 size: 10,
                                 letterSpacing: 1.5,
@@ -335,17 +338,17 @@ class _ModuleCard extends StatelessWidget {
 
   Widget _footer(bool ready) {
     if (!unlocked && !testMode) {
-      return _note('LOCKED · PASS "${previous!.name.toUpperCase()}" FIRST');
+      return _note(tr.lockedPassFirst(previous!.name).toUpperCase());
     }
     if (!ready) {
       final left = module.kanji.length - seen;
-      return _note('LEARN $left MORE KANJI TO UNLOCK THE QUIZ');
+      return _note(tr.learnMoreToUnlock(left).toUpperCase());
     }
     final label = progress.passed
-        ? 'PASSED ${progress.best}/6 · TRY ANOTHER STORY'
+        ? tr.quizPassed(progress.best).toUpperCase()
         : progress.attempts > 0
-        ? 'BEST ${progress.best}/6 · NEED $passMark · TRY AGAIN'
-        : 'TAKE THE QUIZ · NEED $passMark/6';
+        ? tr.quizBest(progress.best, passMark).toUpperCase()
+        : tr.quizTake(passMark).toUpperCase();
     return GestureDetector(
       onTap: onQuiz,
       child: Container(

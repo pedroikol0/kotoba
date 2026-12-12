@@ -1,0 +1,762 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get levelBeginner => 'Beginner';
+
+  @override
+  String get levelElementary => 'Elementary';
+
+  @override
+  String get levelIntermediate => 'Intermediate';
+
+  @override
+  String get levelPreAdvanced => 'Pre-advanced';
+
+  @override
+  String get levelAdvanced => 'Advanced';
+
+  @override
+  String get shelves => 'Shelves';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get credits => 'Credits';
+
+  @override
+  String get slowAndSteady => 'Slow and steady.';
+
+  @override
+  String get tagline => 'Learn. Japanese.';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get reviewsDueNewKanji => 'Reviews due  +  new kanji';
+
+  @override
+  String get startSession => 'Start session';
+
+  @override
+  String get allDoneToday => 'All done for today';
+
+  @override
+  String allDoneNext(String when) {
+    return 'All done  ·  next $when';
+  }
+
+  @override
+  String get seen => 'Seen';
+
+  @override
+  String get known => 'Known';
+
+  @override
+  String get reviews => 'Reviews';
+
+  @override
+  String get weekMon => 'Mon';
+
+  @override
+  String get weekTue => 'Tue';
+
+  @override
+  String get weekWed => 'Wed';
+
+  @override
+  String get weekThu => 'Thu';
+
+  @override
+  String get weekFri => 'Fri';
+
+  @override
+  String get weekSat => 'Sat';
+
+  @override
+  String get weekSun => 'Sun';
+
+  @override
+  String daysInARow(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Days in a row',
+      one: 'Day in a row',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get missedDayForgiven => 'One missed day is forgiven.';
+
+  @override
+  String get kanjiOfTheDay => 'Kanji of the day';
+
+  @override
+  String strokeCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n strokes',
+      one: '1 stroke',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get comingSoon => 'Coming soon';
+
+  @override
+  String jlptLevel(String level) {
+    return 'JLPT $level';
+  }
+
+  @override
+  String get undoLastAnswer => 'Undo last answer';
+
+  @override
+  String get gestureHint => '↑ skip     ↓ undo     ← → flip';
+
+  @override
+  String get phaseNew => 'New';
+
+  @override
+  String get phaseLearning => 'Learning';
+
+  @override
+  String get phaseReview => 'Review';
+
+  @override
+  String get phaseRelearning => 'Relearning';
+
+  @override
+  String get nothingDue => 'Nothing due';
+
+  @override
+  String get sessionComplete => 'Session complete';
+
+  @override
+  String get answersLabel => 'Answers';
+
+  @override
+  String answeredSummary(int n, int newCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      newCount,
+      locale: localeName,
+      other: ' · $newCount new',
+      zero: '',
+    );
+    return '$n$_temp0';
+  }
+
+  @override
+  String get nextLabel => 'Next';
+
+  @override
+  String get nothingScheduled => 'nothing scheduled';
+
+  @override
+  String get backToShelves => 'Back to shelves';
+
+  @override
+  String remainingLeft(int n) {
+    return '$n left';
+  }
+
+  @override
+  String lockedPassQuiz(String name) {
+    return 'Pass the \"$name\" quiz to unlock more kanji.';
+  }
+
+  @override
+  String get tapToReveal => 'Tap to reveal';
+
+  @override
+  String get detailsAndStrokeOrder => 'Details and stroke order';
+
+  @override
+  String get labelOn => 'On';
+
+  @override
+  String get labelKun => 'Kun';
+
+  @override
+  String get strokesLabel => 'Strokes';
+
+  @override
+  String get wordLabel => 'Word';
+
+  @override
+  String get ratingAgain => 'Again';
+
+  @override
+  String get ratingHard => 'Hard';
+
+  @override
+  String get ratingGood => 'Good';
+
+  @override
+  String get ratingEasy => 'Easy';
+
+  @override
+  String get listen => 'Listen';
+
+  @override
+  String get flipCard => 'Flip card';
+
+  @override
+  String get skipCard => 'Skip card';
+
+  @override
+  String get undoAnswer => 'Undo';
+
+  @override
+  String cardFrontLabel(String kanji) {
+    return 'Card for $kanji. Double tap to reveal the answer.';
+  }
+
+  @override
+  String durMinutes(String n) {
+    return '${n}m';
+  }
+
+  @override
+  String durHours(String n) {
+    return '${n}h';
+  }
+
+  @override
+  String durDays(String n) {
+    return '${n}d';
+  }
+
+  @override
+  String durMonths(String n) {
+    return '${n}mo';
+  }
+
+  @override
+  String durYears(String n) {
+    return '${n}y';
+  }
+
+  @override
+  String get whenNow => 'now';
+
+  @override
+  String whenInMinutes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'in $n minutes',
+      one: 'in 1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String whenTodayAt(String time) {
+    return 'today at $time';
+  }
+
+  @override
+  String get whenTomorrow => 'tomorrow';
+
+  @override
+  String whenInDays(int n) {
+    return 'in $n days';
+  }
+
+  @override
+  String get sectionMeanings => 'Meanings';
+
+  @override
+  String get sectionReadings => 'Readings';
+
+  @override
+  String get sectionCommonWords => 'Common words';
+
+  @override
+  String get sectionExamples => 'Examples';
+
+  @override
+  String get tapKanjiHint => 'Tap any kanji for its reading and meaning.';
+
+  @override
+  String get sectionStrokeOrder => 'Stroke order';
+
+  @override
+  String get infoRadical => 'Radical';
+
+  @override
+  String get infoCode => 'Code';
+
+  @override
+  String get onyomi => 'On\'yomi';
+
+  @override
+  String get kunyomi => 'Kun\'yomi';
+
+  @override
+  String get noWords => 'No words listed';
+
+  @override
+  String get noExamples => 'No examples listed';
+
+  @override
+  String get noStrokeData => 'No stroke data for this kanji';
+
+  @override
+  String tatoebaNumber(String id) {
+    return 'Tatoeba #$id';
+  }
+
+  @override
+  String get replay => 'Replay';
+
+  @override
+  String get romaji => 'Romaji';
+
+  @override
+  String get meaningLabel => 'Meaning';
+
+  @override
+  String get usualReadings => 'Usual readings';
+
+  @override
+  String readAsPartOf(String word) {
+    return 'read as part of $word';
+  }
+
+  @override
+  String get noDataForKanji => 'No data for this kanji.';
+
+  @override
+  String get modulesTitle => 'Modules';
+
+  @override
+  String get modulesBlurb =>
+      'Learn the kanji of a module, then pass its quiz to open the next one.';
+
+  @override
+  String get testModeBanner => 'Test mode · open every quiz now';
+
+  @override
+  String get resetQuizResults => 'Reset quiz results';
+
+  @override
+  String studyLevelKanji(String level) {
+    return 'Study $level kanji';
+  }
+
+  @override
+  String kanjiLearned(int seen, int total) {
+    return '$seen / $total kanji learned';
+  }
+
+  @override
+  String lockedPassFirst(String name) {
+    return 'Locked · pass \"$name\" first';
+  }
+
+  @override
+  String learnMoreToUnlock(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Learn $n more kanji to unlock the quiz',
+      one: 'Learn 1 more kanji to unlock the quiz',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String quizPassed(int best) {
+    return 'Passed $best/6 · try another story';
+  }
+
+  @override
+  String quizBest(int best, int need) {
+    return 'Best $best/6 · need $need · try again';
+  }
+
+  @override
+  String quizTake(int need) {
+    return 'Take the quiz · need $need/6';
+  }
+
+  @override
+  String quizTitle(String name) {
+    return 'Quiz · $name';
+  }
+
+  @override
+  String get seeResult => 'See result';
+
+  @override
+  String get questionRead => 'How is this read?';
+
+  @override
+  String get questionWord => 'Which word is this?';
+
+  @override
+  String get questionMeaning => 'What does this mean?';
+
+  @override
+  String get modulePassed => 'Module passed';
+
+  @override
+  String get notYet => 'Not yet';
+
+  @override
+  String get lastModuleOfLevel => 'That was the last module of this level.';
+
+  @override
+  String get nextModuleOpen => 'The next module is open.';
+
+  @override
+  String needToPass(int n) {
+    return 'You need $n to pass. Read the story below, then try again with a new one.';
+  }
+
+  @override
+  String get theStory => 'The story';
+
+  @override
+  String get theWords => 'The words';
+
+  @override
+  String get backToModules => 'Back to modules';
+
+  @override
+  String get tryNewStory => 'Try a new story';
+
+  @override
+  String get creditsIntro =>
+      'Kotoba stands on open data made by other people. Thank you to all of them.';
+
+  @override
+  String get creditsLicenceNote =>
+      'Content derived from CC BY-SA sources stays under the same licence. The app code is MIT.';
+
+  @override
+  String get creditKanjiWords => 'Kanji and words';
+
+  @override
+  String get creditKanjiWordsBody =>
+      'Electronic Dictionary Research and Development Group, served through kanjiapi.dev.';
+
+  @override
+  String get creditStrokeOrder => 'Stroke order';
+
+  @override
+  String get creditStrokeBody => 'Ulrich Apel and contributors.';
+
+  @override
+  String get creditSentences => 'Example sentences';
+
+  @override
+  String get creditSentencesBody =>
+      'Sentences and translations written by Tatoeba contributors. Each sentence shows its Tatoeba number.';
+
+  @override
+  String get creditTypeface => 'Typeface';
+
+  @override
+  String get creditTypefaceBody => 'Fontworks Inc. and contributors.';
+
+  @override
+  String get creditMono => 'Monospaced type';
+
+  @override
+  String get creditMonoBody => 'IBM Corp. and contributors.';
+
+  @override
+  String get creditSrs => 'Spaced repetition';
+
+  @override
+  String get creditSrsBody =>
+      'The scheduling algorithm by Jarrett Ye and the open-spaced-repetition project, reimplemented here from its published description.';
+
+  @override
+  String get voiceTitle => 'Voice';
+
+  @override
+  String get voiceHint => 'Tap one to hear it and pick it.';
+
+  @override
+  String get noJapaneseVoices => 'No Japanese voices found on this device.';
+
+  @override
+  String get onlineVoice => 'online voice';
+
+  @override
+  String get voiceAutomatic => 'Automatic';
+
+  @override
+  String get loadErrorTitle => 'Couldn\'t load the kanji';
+
+  @override
+  String get loadErrorBody =>
+      'Something went wrong reading the study data. Try again; if it keeps happening, close the app and open it again.';
+
+  @override
+  String get tryAgain => 'Try again';
+
+  @override
+  String get sectionLook => 'Look';
+
+  @override
+  String get sectionStudy => 'Study';
+
+  @override
+  String get sectionCard => 'Card';
+
+  @override
+  String get sectionData => 'Your data';
+
+  @override
+  String get sectionAbout => 'About';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get languageHint =>
+      'Buttons and menus. Kanji meanings, stories and example sentences stay in English.';
+
+  @override
+  String get languageSystem => 'System';
+
+  @override
+  String get theme => 'Theme';
+
+  @override
+  String get themePaper => 'Paper';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get themeHintPaper => 'Black ink on white paper.';
+
+  @override
+  String get themeHintDark =>
+      'Light ink on a dark sheet, easy on the eyes at night.';
+
+  @override
+  String get themeHintSystem =>
+      'Follows your device: paper by day, dark at night.';
+
+  @override
+  String get textSize => 'Text size';
+
+  @override
+  String get textSizeHint => 'Makes every text in the app larger or smaller.';
+
+  @override
+  String get sizeSmall => 'Small';
+
+  @override
+  String get sizeNormal => 'Normal';
+
+  @override
+  String get sizeLarge => 'Large';
+
+  @override
+  String get sizeHuge => 'Huge';
+
+  @override
+  String get newPerDay => 'New kanji per day';
+
+  @override
+  String get newPerDayHint => 'How many kanji you start each day.';
+
+  @override
+  String get reviewsPerSession => 'Reviews per session';
+
+  @override
+  String get reviewsPerSessionHint =>
+      'Caps a long pile. What is left stays due for next time.';
+
+  @override
+  String get limitAll => 'All';
+
+  @override
+  String get cardOrder => 'Card order';
+
+  @override
+  String get cardOrderHint => 'What a session starts with.';
+
+  @override
+  String get orderDueFirst => 'Reviews first';
+
+  @override
+  String get orderNewFirst => 'New first';
+
+  @override
+  String get orderMixed => 'Mixed';
+
+  @override
+  String get targetMemory => 'Target memory';
+
+  @override
+  String get targetMemoryHigh =>
+      'Remember almost everything, with many more reviews.';
+
+  @override
+  String get targetMemoryMid => 'Balanced: the recommended setting.';
+
+  @override
+  String get targetMemoryLow => 'Fewer reviews; you will forget a bit more.';
+
+  @override
+  String get missedReturns => 'Missed card returns in';
+
+  @override
+  String get missedReturnsHint =>
+      'Minutes before a card you got wrong comes back.';
+
+  @override
+  String get autoPlay => 'Read aloud on reveal';
+
+  @override
+  String get autoPlayHint => 'Plays the reading when you turn the card over.';
+
+  @override
+  String get showIntervals => 'Show next review time';
+
+  @override
+  String get showIntervalsHint => 'The 10m / 1d / 4d under each answer.';
+
+  @override
+  String get gestureHints => 'Gesture hints';
+
+  @override
+  String get gestureHintsHint =>
+      'The skip / undo / flip reminder under the card.';
+
+  @override
+  String get vibration => 'Vibration';
+
+  @override
+  String get vibrationHint => 'A small buzz on taps and swipes.';
+
+  @override
+  String get reduceMotion => 'Reduce motion';
+
+  @override
+  String get reduceMotionHint => 'Turns the card over instantly.';
+
+  @override
+  String get choose => 'Choose';
+
+  @override
+  String get copy => 'Copy';
+
+  @override
+  String get paste => 'Paste';
+
+  @override
+  String get reset => 'Reset';
+
+  @override
+  String get erase => 'Erase';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get restore => 'Restore';
+
+  @override
+  String get copyBackup => 'Copy backup';
+
+  @override
+  String get copyBackupHint =>
+      'Puts all your progress on the clipboard as text.';
+
+  @override
+  String get restoreBackup => 'Restore backup';
+
+  @override
+  String get restoreBackupHint =>
+      'Replaces your progress with a copied backup.';
+
+  @override
+  String get resetSettings => 'Reset settings';
+
+  @override
+  String get resetSettingsHint => 'Back to the defaults. Progress is kept.';
+
+  @override
+  String get eraseProgress => 'Erase all progress';
+
+  @override
+  String get eraseProgressHint =>
+      'Deletes every card, the streak and quiz results.';
+
+  @override
+  String get backupCopied => 'Backup copied. Paste it somewhere safe.';
+
+  @override
+  String get noBackupOnClipboard => 'The clipboard has no Kotoba backup.';
+
+  @override
+  String get restoreTitle => 'Restore this backup?';
+
+  @override
+  String get restoreBody => 'Your current progress will be replaced.';
+
+  @override
+  String restoredCards(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Restored $n cards.',
+      one: 'Restored 1 card.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get resetSettingsTitle => 'Reset settings?';
+
+  @override
+  String get resetSettingsBody => 'Every option goes back to its default.';
+
+  @override
+  String get settingsWereReset => 'Settings reset.';
+
+  @override
+  String get eraseTitle => 'Erase all progress?';
+
+  @override
+  String get eraseBody =>
+      'This cannot be undone. Copy a backup first if you might want it back.';
+
+  @override
+  String get progressErased => 'Progress erased.';
+
+  @override
+  String get designAssets => 'Design assets';
+
+  @override
+  String get designAssetsHint => 'Logo, colours and card pieces for artwork.';
+
+  @override
+  String get open => 'Open';
+}

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../l10n/locale_controller.dart';
 import '../../../theme/app_theme.dart';
 import '../models/kanji.dart';
 import '../widgets/sentence_text.dart';
@@ -37,15 +38,27 @@ class KanjiDetailPage extends StatelessWidget {
                 const SizedBox(height: 12),
                 _buildHeader(),
                 const SizedBox(height: 48),
-                _buildSection('MEANINGS', _buildMeanings()),
-                _buildSection('READINGS', _buildReadings()),
-                _buildSection('COMMON WORDS', _buildWords()),
                 _buildSection(
-                  'EXAMPLES',
-                  _buildExamples(),
-                  hint: 'Tap any kanji for its reading and meaning.',
+                  tr.sectionMeanings.toUpperCase(),
+                  _buildMeanings(),
                 ),
-                _buildSection('STROKE ORDER', _buildStrokeOrder()),
+                _buildSection(
+                  tr.sectionReadings.toUpperCase(),
+                  _buildReadings(),
+                ),
+                _buildSection(
+                  tr.sectionCommonWords.toUpperCase(),
+                  _buildWords(),
+                ),
+                _buildSection(
+                  tr.sectionExamples.toUpperCase(),
+                  _buildExamples(),
+                  hint: tr.tapKanjiHint,
+                ),
+                _buildSection(
+                  tr.sectionStrokeOrder.toUpperCase(),
+                  _buildStrokeOrder(),
+                ),
                 const SizedBox(height: 40),
               ],
             ),
@@ -89,7 +102,7 @@ class KanjiDetailPage extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     KSticker(
-                      'JLPT ${kanji.jlpt}',
+                      tr.jlptLevel(kanji.jlpt),
                       color: KColors.level(kanji.jlpt),
                       size: 11,
                     ),
@@ -100,11 +113,17 @@ class KanjiDetailPage extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
                     if (kanji.radical.isNotEmpty)
-                      _buildInfoText('RADICAL', kanji.radical),
-                    _buildInfoText('STROKES', '${kanji.strokes}'),
+                      _buildInfoText(
+                        tr.infoRadical.toUpperCase(),
+                        kanji.radical,
+                      ),
+                    _buildInfoText(
+                      tr.strokesLabel.toUpperCase(),
+                      '${kanji.strokes}',
+                    ),
                     if (kanji.unicode != null)
                       _buildInfoText(
-                        'CODE',
+                        tr.infoCode.toUpperCase(),
                         'U+${kanji.unicode!.toUpperCase()}',
                       ),
                   ],
@@ -187,15 +206,15 @@ class KanjiDetailPage extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (kanji.onyomi.isNotEmpty)
-          group("On'yomi", kanji.onyomi, FontWeight.w600),
+          group(tr.onyomi, kanji.onyomi, FontWeight.w600),
         if (kanji.kunyomi.isNotEmpty)
-          group("Kun'yomi", kanji.kunyomi, FontWeight.w400),
+          group(tr.kunyomi, kanji.kunyomi, FontWeight.w400),
       ],
     );
   }
 
   Widget _buildWords() {
-    if (kanji.words.isEmpty) return _empty('No words listed');
+    if (kanji.words.isEmpty) return _empty(tr.noWords);
     return Column(
       children: kanji.words
           .map(
@@ -236,7 +255,7 @@ class KanjiDetailPage extends StatelessWidget {
   }
 
   Widget _buildExamples() {
-    if (kanji.examples.isEmpty) return _empty('No examples listed');
+    if (kanji.examples.isEmpty) return _empty(tr.noExamples);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: kanji.examples
@@ -294,7 +313,7 @@ class KanjiDetailPage extends StatelessWidget {
                         if (e.tatoebaId != null) ...[
                           const SizedBox(height: 3),
                           Text(
-                            'TATOEBA #${e.tatoebaId}',
+                            tr.tatoebaNumber('${e.tatoebaId}').toUpperCase(),
                             style: KText.mono(
                               color: KColors.inkFaint,
                               size: 10,
@@ -351,7 +370,7 @@ class KanjiDetailPage extends StatelessWidget {
             Icon(Icons.brush_outlined, color: KColors.inkFaint, size: 30),
             const SizedBox(height: 8),
             Text(
-              'No stroke data for this kanji',
+              tr.noStrokeData,
               style: KText.serif(
                 size: 14,
                 color: KColors.inkFaint,
