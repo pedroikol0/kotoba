@@ -14,6 +14,22 @@ import 'card_parts.dart';
 import 'speak_button.dart';
 import 'tap_tip.dart';
 
+/// Lets the keyboard reach the card that is on screen.
+class FlashcardController {
+  _FlashcardState? _card;
+
+  /// Whether the answer side is showing.
+  bool get answerShown => _card != null && !_card!._isFront;
+
+  /// Turns the card over.
+  void flip() {
+    final card = _card;
+    if (card == null) return;
+    card._flipToRight = true;
+    card._flipCard();
+  }
+}
+
 /// The study card. Front: the kanji, huge and cropped by the frame. Back: a
 /// technical sheet with a tear-off strip holding the four answers.
 class Flashcard extends StatefulWidget {
@@ -37,6 +53,8 @@ class Flashcard extends StatefulWidget {
   /// Called when the answer side has been shown.
   final VoidCallback? onRevealed;
 
+  final FlashcardController? controller;
+
   const Flashcard({
     super.key,
     required this.kanji,
@@ -48,6 +66,7 @@ class Flashcard extends StatefulWidget {
     this.haptics = true,
     this.reduceMotion = false,
     this.onRevealed,
+    this.controller,
   });
 
   @override
@@ -65,6 +84,8 @@ class _FlashcardState extends State<Flashcard>
   @override
   void initState() {
     super.initState();
+    // The newest card is the one on screen.
+    widget.controller?._card = this;
     _controller = AnimationController(
       vsync: this,
       duration: widget.reduceMotion
@@ -79,6 +100,7 @@ class _FlashcardState extends State<Flashcard>
 
   @override
   void dispose() {
+    if (widget.controller?._card == this) widget.controller!._card = null;
     _controller.dispose();
     super.dispose();
   }
@@ -184,6 +206,8 @@ class _FlashcardState extends State<Flashcard>
     );
   }
 
+  static const _shadow = 7.0;
+
   /// Hard frame and shadow shared by both sides.
   Widget _shell({required bool isFront}) {
     final size = MediaQuery.of(context).size;
@@ -200,15 +224,28 @@ class _FlashcardState extends State<Flashcard>
         boxShadow: [
           BoxShadow(
             color: KColors.ink,
-            offset: const Offset(7, 7),
+            offset: const Offset(_shadow, _shadow),
             blurRadius: 0,
           ),
         ],
       ),
       child: isFront ? _buildFront(width, height) : _buildBack(),
     );
+    // The card clips what it holds, so the right notch, which reaches into the
+    // shadow, is painted over it from here.
+    final punched = Stack(
+      clipBehavior: Clip.none,
+      children: [
+        card,
+        Positioned(
+          right: -_shadow,
+          bottom: cardFrameWidth + _stripHeight - perforationHeight / 2,
+          child: const ShadowNotch(_shadow),
+        ),
+      ],
+    );
     // Below its smallest drawable size the card shrinks as a whole.
-    return FittedBox(fit: BoxFit.scaleDown, child: card);
+    return FittedBox(fit: BoxFit.scaleDown, child: punched);
   }
 
   /// Height of the tear-off strip: the back's answer area, so the perforation

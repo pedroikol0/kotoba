@@ -3,6 +3,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:kotoba_kana/kotoba_kana.dart';
 import '../../l10n/locale_controller.dart';
 import '../../theme/app_theme.dart';
+import '../study/widgets/ticket.dart';
 import 'kana_game_page.dart';
 import 'kana_progress.dart';
 import 'kana_widgets.dart';
@@ -45,7 +46,7 @@ class _KanaLearnPageState extends State<KanaLearnPage> {
               builder: (context, box, _) {
                 final progress = KanaProgress(box);
                 return ListView(
-                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 48),
+                  padding: const EdgeInsets.fromLTRB(20, 12, 22, 48),
                   children: [
                     KanaScriptTabs(
                       value: _script,
@@ -81,7 +82,7 @@ class _KanaLearnPageState extends State<KanaLearnPage> {
     final sounds = kana.map((g) => g.romaji).join('  ');
     final fg = done ? KColors.card : KColors.ink;
     return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.only(bottom: 12),
       child: Semantics(
         button: true,
         label: '$sounds, $known/${kana.length}',
@@ -96,10 +97,7 @@ class _KanaLearnPageState extends State<KanaLearnPage> {
           ),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            decoration: BoxDecoration(
-              color: done ? KColors.ink : KColors.card,
-              border: Border.all(color: KColors.ink, width: 2),
-            ),
+            decoration: framed(filled: done),
             // Sounds read left to right in every language.
             child: Row(
               textDirection: TextDirection.ltr,

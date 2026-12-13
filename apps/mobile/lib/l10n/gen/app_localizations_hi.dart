@@ -908,4 +908,161 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get tapWordsHint => 'अर्थ देखने के लिए किसी भी शब्द पर टैप करें।';
+
+  @override
+  String get undoRestore => 'पिछली पुनर्स्थापना रद्द करें';
+
+  @override
+  String get undoRestoreHint => 'पुनर्स्थापना से पहले की प्रगति वापस लाता है।';
+
+  @override
+  String get undoRestoreBody => 'पुनर्स्थापना के बाद जो पढ़ा है वह मिट जाएगा।';
+
+  @override
+  String get undoRestoreDone => 'आपकी पिछली प्रगति वापस आ गई है।';
+
+  @override
+  String takeQuiz(String name) {
+    return 'क्विज़ दें: $name';
+  }
+
+  @override
+  String get finishN5First => 'N5 पूरा करें या परीक्षा दें';
+
+  @override
+  String levelLockedNote(String level) {
+    return '$level के नए कांजी खोलने के लिए N5 के सभी क्विज़ पास करें।';
+  }
+
+  @override
+  String get newLimitReached => 'आज के नए कांजी आप शुरू कर चुके हैं।';
+
+  @override
+  String get kanaFont => 'काना फ़ॉन्ट';
+
+  @override
+  String get kanaFontHint => 'हिरागाना और काताकाना का आकार।';
+
+  @override
+  String get kanaFontDigital => 'डिजिटल';
+
+  @override
+  String get kanaFontBrush => 'ब्रश';
+
+  @override
+  String get creditKana => 'काना फ़ॉन्ट';
+
+  @override
+  String get creditKanaBody =>
+      'हिरागाना और काताकाना के लिए, M+ FONTS परियोजना का।';
+
+  @override
+  String get alreadyKnow => 'यह मुझे आता है';
+
+  @override
+  String learnMore(int n) {
+    return '$n और सीखें';
+  }
+
+  @override
+  String get heavyDayNote =>
+      'एक दिन के लिए ये बहुत नए कांजी हैं: दोहराव जमा हो जाएगा।';
+
+  @override
+  String examEntry(String level) {
+    return 'मुझे $level आता है: परीक्षा दें';
+  }
+
+  @override
+  String examTitle(String level) {
+    return '$level स्तर परीक्षा';
+  }
+
+  @override
+  String get examIntro =>
+      '35 प्रश्न, लगभग 15 से 20 मिनट। पास होने के लिए कुल 80% और हर भाग में कम से कम आधे सही चाहिए। पिछले प्रश्न पर नहीं लौट सकते।';
+
+  @override
+  String get examStart => 'परीक्षा शुरू करें';
+
+  @override
+  String get examSecReading => 'पढ़ना';
+
+  @override
+  String get examSecWriting => 'लिखना';
+
+  @override
+  String get examSecContext => 'वाक्य में शब्द';
+
+  @override
+  String get examSecPassage => 'छोटे पाठ';
+
+  @override
+  String get examAskReading => 'रेखांकित शब्द कैसे पढ़ा जाता है?';
+
+  @override
+  String get examAskWriting => 'रेखांकित शब्द कैसे लिखा जाता है?';
+
+  @override
+  String get examAskContext => 'कौन-सा शब्द वाक्य पूरा करता है?';
+
+  @override
+  String get examAskPassage => 'पढ़ें और उत्तर दें।';
+
+  @override
+  String get examNext => 'अगला';
+
+  @override
+  String get examFinish => 'समाप्त';
+
+  @override
+  String get examPassed => 'आप पास हो गए!';
+
+  @override
+  String examPassedBody(String level) {
+    return 'अगला स्तर खुल गया है। $level तक के कांजी ज्ञात माने जाएंगे और धीरे-धीरे दोहराव में लौटेंगे; जो गलत हुए वे सिखाए जाएंगे।';
+  }
+
+  @override
+  String get examFailed => 'इस बार नहीं';
+
+  @override
+  String examRetry(String when) {
+    return 'आप $when फिर कोशिश कर सकते हैं।';
+  }
+
+  @override
+  String get examWeak => 'अभ्यास के लिए मॉड्यूल';
+
+  @override
+  String get examLeaveTitle => 'परीक्षा छोड़ें?';
+
+  @override
+  String get examLeaveBody => 'आपके उत्तर मिट जाएंगे।';
+
+  @override
+  String get examLeave => 'छोड़ें';
+
+  @override
+  String examCooldown(String when) {
+    return 'स्तर परीक्षा $when फिर उपलब्ध होगी।';
+  }
+
+  @override
+  String skipTitle(String level) {
+    return 'सीधे $level पर जाएँ';
+  }
+
+  @override
+  String skipBody(String level) {
+    return '$level तक सब आता है? उसकी परीक्षा दें। पास होने पर वे कांजी ज्ञात माने जाएंगे और अगला स्तर आपका होगा।';
+  }
+
+  @override
+  String skipExam(String level) {
+    return '$level की परीक्षा दें';
+  }
+
+  @override
+  String get examWeakKanji => 'अभ्यास के लिए कांजी';
 }

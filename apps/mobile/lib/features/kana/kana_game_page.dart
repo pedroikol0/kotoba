@@ -6,6 +6,8 @@ import '../../l10n/locale_controller.dart';
 import '../../theme/app_theme.dart';
 import '../settings/app_settings.dart';
 import '../study/speech.dart';
+import '../study/widgets/card_parts.dart';
+import '../study/widgets/ticket.dart';
 import 'kana_progress.dart';
 import 'kana_widgets.dart';
 
@@ -201,39 +203,57 @@ class _KanaGamePageState extends State<KanaGamePage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          '${_card + 1} / ${kana.length}',
-          textAlign: TextAlign.center,
-          textDirection: TextDirection.ltr,
-          style: KText.mono(size: 12, color: KColors.inkSoft),
-        ),
-        const SizedBox(height: 16),
-        Center(
-          child: Semantics(
-            button: true,
-            label: '${g.char} ${g.romaji}',
-            excludeSemantics: true,
-            child: GestureDetector(
-              onTap: () => Speech.instance.speak(g.char),
-              child: KanaSeal(g.char, size: 180),
+        Semantics(
+          button: true,
+          label: '${g.char} ${g.romaji}',
+          excludeSemantics: true,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => Speech.instance.speak(g.char),
+            child: Ticket(
+              body: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 6),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        Stamp('\u200E${_card + 1} / ${kana.length}\u200E'),
+                        Icon(Icons.volume_up, color: KColors.ink),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    Center(child: BoldGlyph(g.char, 130)),
+                    const SizedBox(height: 10),
+                  ],
+                ),
+              ),
+              stub: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                child: Column(
+                  children: [
+                    Text(
+                      g.romaji,
+                      textDirection: TextDirection.ltr,
+                      style: KText.mono(size: 30, weight: FontWeight.w700),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      tr.kanaStudyHint,
+                      textAlign: TextAlign.center,
+                      style: KText.serif(
+                        size: 14,
+                        color: KColors.inkSoft,
+                        style: FontStyle.italic,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
-          ),
-        ),
-        const SizedBox(height: 14),
-        Text(
-          g.romaji,
-          textAlign: TextAlign.center,
-          textDirection: TextDirection.ltr,
-          style: KText.mono(size: 30, weight: FontWeight.w700),
-        ),
-        const SizedBox(height: 10),
-        Text(
-          tr.kanaStudyHint,
-          textAlign: TextAlign.center,
-          style: KText.serif(
-            size: 14,
-            color: KColors.inkSoft,
-            style: FontStyle.italic,
           ),
         ),
         const SizedBox(height: 28),
@@ -262,41 +282,16 @@ class _KanaGamePageState extends State<KanaGamePage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            for (final s in KanaScript.values)
-              Semantics(
-                button: true,
-                selected: _scripts.contains(s),
-                label: scriptName(s),
-                excludeSemantics: true,
-                child: GestureDetector(
-                  onTap: () => setState(
-                    () => _scripts.contains(s)
-                        ? _scripts.remove(s)
-                        : _scripts.add(s),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 14),
-                    child: Column(
-                      children: [
-                        KanaSeal(
-                          s == KanaScript.hiragana ? 'あ' : 'ア',
-                          size: 104,
-                          filled: _scripts.contains(s),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          scriptName(s).toUpperCase(),
-                          style: KText.label(size: 10, color: KColors.ink),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-          ],
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final s in KanaScript.values) ...[
+                if (s != KanaScript.values.first) const SizedBox(width: 18),
+                Expanded(child: _scriptCard(s)),
+              ],
+            ],
+          ),
         ),
         const SizedBox(height: 28),
         KanaButton(
@@ -345,8 +340,61 @@ class _KanaGamePageState extends State<KanaGamePage> {
     );
   }
 
-  Widget _buildCountdown() =>
-      Center(child: Text('$_count', style: KText.serif(size: 160, height: 1)));
+  /// A script to include or leave out, shaped like a shelf on the home page.
+  Widget _scriptCard(KanaScript s) {
+    final on = _scripts.contains(s);
+    return Semantics(
+      button: true,
+      selected: on,
+      label: scriptName(s),
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => setState(() => on ? _scripts.remove(s) : _scripts.add(s)),
+        child: Ticket(
+          shadow: 5,
+          body: Padding(
+            padding: const EdgeInsets.fromLTRB(10, 10, 10, 2),
+            child: Column(
+              children: [
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: Icon(
+                    on ? Icons.check_box : Icons.check_box_outline_blank,
+                    size: 22,
+                    color: KColors.ink,
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: BoldGlyph(s == KanaScript.hiragana ? 'あ' : 'ア', 58),
+                ),
+              ],
+            ),
+          ),
+          stub: Padding(
+            padding: const EdgeInsets.fromLTRB(8, 0, 8, 10),
+            child: Center(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Stamp(scriptName(s), filled: on),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCountdown() => Center(
+    child: Container(
+      width: 200,
+      height: 200,
+      alignment: Alignment.center,
+      decoration: framed(width: cardFrameWidth, shadow: 6),
+      child: BoldGlyph('$_count', 130),
+    ),
+  );
 
   Widget _buildPlay() {
     final g = _round.current!;
@@ -372,11 +420,15 @@ class _KanaGamePageState extends State<KanaGamePage> {
           ],
         ),
         const SizedBox(height: 8),
-        LinearProgressIndicator(
-          value: done / _round.total,
-          minHeight: 6,
-          color: KColors.ink,
-          backgroundColor: KColors.line,
+        Container(
+          height: 14,
+          alignment: AlignmentDirectional.centerStart,
+          decoration: framed(width: 2.5, shadow: 3),
+          child: FractionallySizedBox(
+            widthFactor: done / _round.total,
+            heightFactor: 1,
+            child: ColoredBox(color: KColors.ink),
+          ),
         ),
         const SizedBox(height: 20),
         // Turns to ink while the last mistake is shown.
@@ -385,9 +437,10 @@ class _KanaGamePageState extends State<KanaGamePage> {
             width: 180,
             height: 180,
             alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: miss == null ? KColors.card : KColors.ink,
-              border: Border.all(color: KColors.ink, width: 4),
+            decoration: framed(
+              filled: miss != null,
+              width: cardFrameWidth,
+              shadow: 6,
             ),
             child: Text(
               g.char,
@@ -446,8 +499,10 @@ class _KanaGamePageState extends State<KanaGamePage> {
             crossAxisCount: 3,
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            mainAxisSpacing: 10,
-            crossAxisSpacing: 10,
+            mainAxisSpacing: 12,
+            crossAxisSpacing: 12,
+            // Room for the shadows of the last row and column.
+            padding: const EdgeInsets.only(right: 4, bottom: 4),
             childAspectRatio: 1.9,
             children: [
               for (final c in _choices)
@@ -463,52 +518,64 @@ class _KanaGamePageState extends State<KanaGamePage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Center(child: KanaSeal(missed.isEmpty ? '完' : '了', size: 96)),
-        const SizedBox(height: 18),
-        if (!_isDrill)
-          Text(
-            stopwatchLabel(_time),
-            textAlign: TextAlign.center,
-            textDirection: TextDirection.ltr,
-            style: KText.serif(size: 64, weight: FontWeight.w700),
+        Ticket(
+          body: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 18, 16, 8),
+            child: Column(
+              children: [
+                BoldGlyph(missed.isEmpty ? '完' : '了', 88),
+                if (!_isDrill) ...[
+                  const SizedBox(height: 10),
+                  Text(
+                    stopwatchLabel(_time),
+                    textDirection: TextDirection.ltr,
+                    style: KText.serif(size: 56, weight: FontWeight.w700),
+                  ),
+                ],
+                if (_newRecord) ...[
+                  const SizedBox(height: 6),
+                  Stamp(tr.kanaNewRecord, filled: true),
+                ],
+              ],
+            ),
           ),
-        if (_newRecord)
-          Text(
-            tr.kanaNewRecord.toUpperCase(),
-            textAlign: TextAlign.center,
-            style: KText.label(color: KColors.ink, size: 13),
-          ),
-        const SizedBox(height: 8),
-        Text(
-          tr.kanaMistakes(_round.mistakes),
-          textAlign: TextAlign.center,
-          style: KText.mono(size: 13, color: KColors.inkSoft),
-        ),
-        if (missed.isNotEmpty) ...[
-          const SizedBox(height: 18),
-          Wrap(
-            alignment: WrapAlignment.center,
-            textDirection: TextDirection.ltr,
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final g in missed)
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 6,
-                  ),
-                  decoration: BoxDecoration(
-                    border: Border.all(color: KColors.ink, width: 1.5),
-                  ),
-                  child: Text(
-                    '${g.char} ${g.romaji}',
-                    style: KText.serif(size: 17),
-                  ),
+          stub: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  tr.kanaMistakes(_round.mistakes),
+                  textAlign: TextAlign.center,
+                  style: KText.mono(size: 13, color: KColors.inkSoft),
                 ),
-            ],
+                if (missed.isNotEmpty) ...[
+                  const SizedBox(height: 14),
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    textDirection: TextDirection.ltr,
+                    spacing: 10,
+                    runSpacing: 10,
+                    children: [
+                      for (final g in missed)
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 6,
+                          ),
+                          decoration: framed(width: 2, shadow: 3),
+                          child: Text(
+                            '${g.char} ${g.romaji}',
+                            style: KText.serif(size: 17),
+                          ),
+                        ),
+                    ],
+                  ),
+                ],
+              ],
+            ),
           ),
-        ],
+        ),
         const SizedBox(height: 28),
         if (widget.next.isNotEmpty) ...[
           KanaButton(

@@ -5,23 +5,23 @@ import '../../../l10n/locale_controller.dart';
 import '../../settings/app_settings.dart';
 import '../models/kanji.dart';
 import '../modules/module_repository.dart';
+import '../modules/session_planner.dart';
 import '../modules/study_module.dart';
 import '../repositories/kanji_repository.dart';
 import '../repositories/srs_repository.dart';
 
 const jlptLevels = ['N5', 'N4', 'N3', 'N2', 'N1'];
 
-class _Item {
-  _Item(this.kanji, this.card);
-  final Kanji kanji;
-  final SrsCard card;
-}
-
 class _Undo {
-  _Undo(this.kanji, this.before, this.wasNew);
+  _Undo(this.kanji, this.before, {this.counted = false, this.added = const []});
   final Kanji kanji;
   final SrsCard before;
-  final bool wasNew;
+
+  /// The answer used up one of today's new kanji.
+  final bool counted;
+
+  /// Kanji the answer brought into the session.
+  final List<String> added;
 }
 
 /// Runs one study session: due reviews first, then new kanji (up to the
@@ -59,13 +59,15 @@ class StudyController extends ChangeNotifier {
     learningStep: Duration(minutes: _settings.learningStep),
   );
 
-  final List<_Item> _queue = [];
+  final List<PlanItem> _queue = [];
   final List<_Undo> _undo = [];
   bool _loading = true;
   int _total = 0;
   int _answered = 0;
   int _newStarted = 0;
-  String? _lockedModule;
+  SessionPlan _plan = const SessionPlan();
+  List<StudyModule> _moduleList = const [];
+  String? _level;
   bool _loadFailed = false;
 
   /// The kanji files could not be read (not the same as "nothing due").
@@ -86,9 +88,42 @@ class StudyController extends ChangeNotifier {
   int get newStarted => _newStarted;
   bool get canUndo => _undo.isNotEmpty;
 
-  /// Why new kanji are being held back, if they are: the module quiz to pass.
-  String? get lockedNote =>
-      _lockedModule == null ? null : tr.lockedPassQuiz(_lockedModule!);
+  /// Why new kanji are being held back, if they are.
+  String? get lockedNote => switch (_plan.quizIndex) {
+    final i? => tr.lockedPassQuiz(_moduleList[i].name),
+    _ => _plan.levelLocked ? tr.levelLockedNote(_level!) : null,
+  };
+
+  /// The quiz that is holding back new kanji: its index in [modules].
+  int? get quizIndex => _plan.quizIndex;
+  List<StudyModule> get modules => _moduleList;
+  ModuleRepository get moduleRepo => _modules;
+  Map<String, List<Kanji>> _kanji = const {};
+
+  SessionPlan _planNow() => planSession(
+    kanji: _kanji,
+    modules: _moduleList,
+    repo: _modules,
+    srs: _srs,
+    newPerDay: newPerDay,
+    maxReviews: _settings.maxReviews,
+    now: _clock(),
+  );
+
+  /// Today's limit is what keeps the next kanji back, so there is something
+  /// to "learn more" of.
+  bool get canLearnMore => !_loading && _planNow().limitReached;
+
+  bool get heavyDay => _srs.heavyDay(_clock(), newPerDay: newPerDay);
+
+  /// Allows a few more new kanji today and starts a session with them.
+  Future<void> learnMore() async {
+    await _srs.learnMore(_clock(), newPerDay: newPerDay);
+    await start(level: _level);
+  }
+
+  /// There are new kanji left, but today's limit is used up.
+  bool get limitReached => _plan.limitReached;
 
   /// When the current card would next appear for each answer.
   Map<Rating, Duration>? get previews =>
@@ -106,65 +141,25 @@ class StudyController extends ChangeNotifier {
     _newStarted = 0;
     notifyListeners();
 
-    final now = _clock();
-    final endOfToday = SrsRepository.endOfDay(now);
-    final levels = level == null ? jlptLevels : [level];
-
-    final modules = await _modules.load();
-    final open = _modules.openKanji(modules);
-    final n5Done = modules.isEmpty || _modules.allPassed(modules);
-    final order = <String, int>{
-      for (final m in modules)
-        for (final k in m.kanji)
-          k: modules.indexOf(m) * 100 + m.kanji.indexOf(k),
-    };
-    _lockedModule = null;
+    _level = level;
+    _moduleList = await _modules.load();
     _loadFailed = false;
 
-    final due = <_Item>[];
-    final fresh = <_Item>[];
-    var budget = newPerDay - _srs.newToday(now);
-    if (budget < 0) budget = 0;
-
-    for (final lv in levels) {
-      List<Kanji> kanjis;
+    final kanji = <String, List<Kanji>>{};
+    for (final lv in level == null ? jlptLevels : [level]) {
       try {
-        kanjis = await _kanjiRepo.loadJLPT(lv);
+        kanji[lv] = await _kanjiRepo.loadJLPT(lv);
       } catch (_) {
         _loadFailed = true;
-        continue;
-      }
-      // In N5, new kanji follow the order of the modules.
-      if (lv == 'N5' && order.isNotEmpty) {
-        kanjis.sort(
-          (a, b) => (order[a.kanji] ?? 9999).compareTo(order[b.kanji] ?? 9999),
-        );
-      }
-      for (final k in kanjis) {
-        final card = _srs.get(k.kanji);
-        if (card.isNew) {
-          // Kanji of modules whose quiz is not passed yet stay closed.
-          final locked = lv == 'N5'
-              ? order.isNotEmpty && !open.contains(k.kanji)
-              : !n5Done;
-          if (locked) {
-            _lockedModule ??= _noteFor(modules);
-          } else if (fresh.length < budget) {
-            fresh.add(_Item(k, card));
-          }
-        } else if (card.due != null && card.due!.isBefore(endOfToday)) {
-          due.add(_Item(k, card));
-        }
+        kanji[lv] = const [];
       }
     }
-    due.sort((a, b) => a.card.due!.compareTo(b.card.due!));
-
-    final cap = _settings.maxReviews;
-    final reviews = cap > 0 && due.length > cap ? due.sublist(0, cap) : due;
+    _kanji = kanji;
+    _plan = _planNow();
     _queue.addAll(switch (_settings.order) {
-      SessionOrder.dueFirst => [...reviews, ...fresh],
-      SessionOrder.newFirst => [...fresh, ...reviews],
-      SessionOrder.mixed => _mix(reviews, fresh),
+      SessionOrder.dueFirst => [..._plan.reviews, ..._plan.fresh],
+      SessionOrder.newFirst => [..._plan.fresh, ..._plan.reviews],
+      SessionOrder.mixed => _mix(_plan.reviews, _plan.fresh),
     });
     _total = _queue.length;
     _loading = false;
@@ -172,9 +167,9 @@ class StudyController extends ChangeNotifier {
   }
 
   /// Spreads [fresh] evenly through [reviews], keeping each list's order.
-  static List<_Item> _mix(List<_Item> reviews, List<_Item> fresh) {
+  static List<PlanItem> _mix(List<PlanItem> reviews, List<PlanItem> fresh) {
     if (fresh.isEmpty || reviews.isEmpty) return [...reviews, ...fresh];
-    final out = <_Item>[];
+    final out = <PlanItem>[];
     final step = (reviews.length + fresh.length) / fresh.length;
     var r = 0, f = 0;
     for (var i = 0; i < reviews.length + fresh.length; i++) {
@@ -188,19 +183,16 @@ class StudyController extends ChangeNotifier {
     return out;
   }
 
-  /// The quiz that is holding back new kanji, once every kanji of its module
-  /// has been learned (before that, the daily limit is the only brake).
-  String? _noteFor(List<StudyModule> modules) {
-    for (final m in modules) {
-      if (_modules.progress(m.id).passed) continue;
-      return _srs.seenAmong(m.kanji) >= m.kanji.length ? m.name : null;
-    }
-    return null;
-  }
-
-  /// Records an answer for the current card and moves on.
-  void rate(Rating rating) {
+  /// Records an answer for the current card and moves on. Pass the [kanji]
+  /// and [card] the person was looking at: an answer for a card that is no
+  /// longer the current one (a second tap while it leaves the screen) is
+  /// ignored. Both are needed: all new cards are alike, and a missed kanji
+  /// can come back at once.
+  void rate(Rating rating, {String? kanji, SrsCard? card}) {
     if (_queue.isEmpty) return;
+    final first = _queue.first;
+    if (kanji != null && kanji != first.kanji.kanji) return;
+    if (card != null && !identical(card, first.card)) return;
     final item = _queue.removeAt(0);
     final now = _clock();
     final updated = _scheduler.review(item.card, rating, now);
@@ -211,7 +203,7 @@ class StudyController extends ChangeNotifier {
       _srs.setNewToday(now, _srs.newToday(now) + 1);
       _newStarted++;
     }
-    _undo.add(_Undo(item.kanji, item.card, wasNew));
+    _undo.add(_Undo(item.kanji, item.card, counted: wasNew));
     _answered++;
     _srs.markStudied(now);
 
@@ -221,8 +213,51 @@ class StudyController extends ChangeNotifier {
         updated.phase == CardPhase.relearning;
     if (stillLearning) {
       final at = _queue.length < 3 ? _queue.length : 3;
-      _queue.insert(at, _Item(item.kanji, updated));
+      _queue.insert(at, PlanItem(item.kanji, updated));
     }
+    notifyListeners();
+  }
+
+  /// How long before a kanji you said you knew is checked.
+  static const knownInterval = Duration(days: 30);
+
+  /// Sets the current new kanji aside as one you already know: it does not
+  /// use up today's limit, another takes its place, and it comes back in a
+  /// month to make sure. [kanji] and [card] work as in [rate].
+  void markKnown({String? kanji, SrsCard? card}) {
+    if (_queue.isEmpty) return;
+    final first = _queue.first;
+    if (!first.card.isNew) return;
+    if (kanji != null && kanji != first.kanji.kanji) return;
+    if (card != null && !identical(card, first.card)) return;
+    final item = _queue.removeAt(0);
+    final now = _clock();
+    _srs.put(
+      item.kanji.kanji,
+      _scheduler
+          .review(item.card, Rating.easy, now)
+          .copyWith(
+            stability: knownInterval.inDays.toDouble(),
+            due: now.add(knownInterval),
+          ),
+    );
+    _srs.markStudied(now);
+
+    final queued = {for (final i in _queue) i.kanji.kanji};
+    final added = [
+      for (final i in _planNow().fresh)
+        if (!queued.contains(i.kanji.kanji)) i,
+    ];
+    _queue.addAll(added);
+    _total += added.length;
+    _undo.add(
+      _Undo(
+        item.kanji,
+        item.card,
+        added: [for (final i in added) i.kanji.kanji],
+      ),
+    );
+    _answered++;
     notifyListeners();
   }
 
@@ -239,15 +274,22 @@ class StudyController extends ChangeNotifier {
     final last = _undo.removeLast();
     final now = _clock();
 
-    _queue.removeWhere((i) => i.kanji.kanji == last.kanji.kanji);
-    if (last.wasNew) {
+    _queue.removeWhere(
+      (i) =>
+          i.kanji.kanji == last.kanji.kanji ||
+          last.added.contains(i.kanji.kanji),
+    );
+    _total -= last.added.length;
+    if (last.before.isNew) {
       _srs.remove(last.kanji.kanji);
-      _srs.setNewToday(now, _srs.newToday(now) - 1);
-      _newStarted--;
     } else {
       _srs.put(last.kanji.kanji, last.before);
     }
-    _queue.insert(0, _Item(last.kanji, last.before));
+    if (last.counted) {
+      _srs.setNewToday(now, _srs.newToday(now) - 1);
+      _newStarted--;
+    }
+    _queue.insert(0, PlanItem(last.kanji, last.before));
     _answered--;
     notifyListeners();
   }

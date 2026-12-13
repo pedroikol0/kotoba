@@ -14,12 +14,17 @@ class NativeSpeech {
   /// Set once a server voice fails, so the rest of the run stays offline.
   var _online = true;
   var _last = '';
+  var _missing = false;
 
   Future<void> _init() async {
     try {
       await _useGoogleEngine();
       await _tts.setLanguage('ja-JP');
       await _pickVoice();
+      // Some engines list no voices and still speak: ask about the language.
+      if (_japanese.isEmpty) {
+        _missing = await _tts.isLanguageAvailable('ja-JP') == false;
+      }
       await _tts.setSpeechRate(0.5); // slightly slower than normal
       await _tts.setVolume(1.0);
       await _tts.setPitch(1.0);
@@ -91,21 +96,26 @@ class NativeSpeech {
   }
 
   /// Speaks [text] in Japanese, replacing anything already being spoken.
-  Future<void> speak(String text) async {
-    if (text.trim().isEmpty) return;
+  Future<bool> speak(String text) async {
     try {
       await (_ready ??= _init());
+      if (_missing) {
+        _ready = null; // a voice may be installed before the next try
+        _missing = false;
+        return false;
+      }
       _last = text;
       await _tts.speak(text);
     } catch (e) {
       debugPrint('TTS failed: $e');
     }
+    return true;
   }
 }
 
 final _impl = NativeSpeech();
 
-Future<void> speakImpl(String text, {String? voice}) => _impl.speak(text);
+Future<bool> speakImpl(String text, {String? voice}) => _impl.speak(text);
 
 /// Voice choice is only offered in the browser for now.
 Future<List<String>> voicesImpl() async => [];

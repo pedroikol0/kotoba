@@ -51,7 +51,7 @@ class KanjiDetailPage extends StatelessWidget {
                 ),
                 _buildSection(
                   tr.sectionCommonWords.toUpperCase(),
-                  _buildWords(),
+                  _buildWords(context),
                 ),
                 _buildSection(
                   tr.sectionExamples.toUpperCase(),
@@ -238,7 +238,7 @@ class KanjiDetailPage extends StatelessWidget {
     );
   }
 
-  Widget _buildWords() {
+  Widget _buildWords(BuildContext context) {
     if (kanji.words.isEmpty) return _empty(tr.noWords);
     return Column(
       children: kanji.words
@@ -251,9 +251,19 @@ class KanjiDetailPage extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Text(
-                    w.word,
-                    style: KText.serif(size: 26, weight: FontWeight.w700),
+                  // Shrinks before it can push the buttons off a small
+                  // phone with large text.
+                  ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxWidth: MediaQuery.sizeOf(context).width * 0.28,
+                    ),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        w.word,
+                        style: KText.serif(size: 26, weight: FontWeight.w700),
+                      ),
+                    ),
                   ),
                   const SizedBox(width: 18),
                   Expanded(

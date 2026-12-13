@@ -160,8 +160,27 @@ class KColors {
   }
 }
 
+/// Whether kana are drawn with the plain digital face instead of the brush
+/// one. Read through [KText].
+bool kanaDigital = true;
+
+/// Switches the kana face of the running app.
+void selectKanaFont(String name) {
+  kanaDigital = name != 'mincho';
+  rebuildEverything();
+}
+
 class KText {
   KText._();
+
+  /// The main face for Japanese and prose. The digital face has kana only, so
+  /// every other character comes from the next one in [fallback].
+  static String get family => kanaDigital ? 'KanaDigital' : 'ShipporiMincho';
+
+  static List<String> get fallback => [
+    if (kanaDigital) 'ShipporiMincho',
+    ..._fallback,
+  ];
 
   static const _fallback = [
     'Georgia',
@@ -184,8 +203,8 @@ class KText {
     FontStyle? style,
   }) {
     return TextStyle(
-      fontFamily: 'ShipporiMincho',
-      fontFamilyFallback: _fallback,
+      fontFamily: family,
+      fontFamilyFallback: fallback,
       fontSize: size,
       fontWeight: weight,
       color: color ?? KColors.ink,
@@ -205,7 +224,8 @@ class KText {
   }) {
     return TextStyle(
       fontFamily: 'PlexMono',
-      fontFamilyFallback: const [
+      fontFamilyFallback: [
+        if (kanaDigital) 'KanaDigital',
         'ShipporiMincho',
         'Menlo',
         'Courier New',
@@ -262,15 +282,8 @@ class AppTheme {
       useMaterial3: true,
       colorScheme: scheme,
       scaffoldBackgroundColor: Colors.transparent,
-      fontFamily: 'ShipporiMincho',
-      fontFamilyFallback: const [
-        'Georgia',
-        'Hiragino Mincho ProN',
-        'Yu Mincho',
-        'Noto Serif CJK JP',
-        'Noto Serif JP',
-        'serif',
-      ],
+      fontFamily: KText.family,
+      fontFamilyFallback: KText.fallback,
       splashFactory: NoSplash.splashFactory,
       highlightColor: Colors.transparent,
       appBarTheme: AppBarTheme(

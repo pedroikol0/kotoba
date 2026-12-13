@@ -1,5 +1,6 @@
 import 'package:hive/hive.dart';
 import 'package:kotoba_kana/kotoba_kana.dart';
+import '../../core/safe_read.dart';
 
 /// What you have learned of the kana. Kept with the rest of the progress, so
 /// backup, restore and erase cover it.
@@ -13,10 +14,13 @@ class KanaProgress {
   /// Right answers in a row needed for a kana to count as known.
   static const mastered = 3;
 
-  Map<String, int> get _streaks => {
-    for (final e in (_box.get(masteryKey) as Map? ?? const {}).entries)
-      '${e.key}': (e.value as num).toInt(),
-  };
+  Map<String, int> get _streaks {
+    final v = _box.get(masteryKey);
+    return {
+      if (v is Map)
+        for (final e in v.entries) '${e.key}': readInt(e.value) ?? 0,
+    };
+  }
 
   int streak(String char) => _streaks[char] ?? 0;
 
@@ -46,7 +50,7 @@ class KanaProgress {
   }
 
   Duration? best(String key) {
-    final ms = _box.get(key) as int?;
+    final ms = readInt(_box.get(key));
     return ms == null ? null : Duration(milliseconds: ms);
   }
 

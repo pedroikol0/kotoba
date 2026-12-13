@@ -905,4 +905,163 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tapWordsHint => 'Tap any word to see what it means.';
+
+  @override
+  String get undoRestore => 'Undo last restore';
+
+  @override
+  String get undoRestoreHint =>
+      'Brings back the progress you had before restoring.';
+
+  @override
+  String get undoRestoreBody =>
+      'Anything studied since the restore will be lost.';
+
+  @override
+  String get undoRestoreDone => 'Your earlier progress is back.';
+
+  @override
+  String takeQuiz(String name) {
+    return 'Take the quiz: $name';
+  }
+
+  @override
+  String get finishN5First => 'Finish N5 or take the exam';
+
+  @override
+  String levelLockedNote(String level) {
+    return 'Pass every N5 quiz to open new $level kanji.';
+  }
+
+  @override
+  String get newLimitReached => 'You have already started today\'s new kanji.';
+
+  @override
+  String get kanaFont => 'Kana typeface';
+
+  @override
+  String get kanaFontHint => 'The shapes of hiragana and katakana.';
+
+  @override
+  String get kanaFontDigital => 'Digital';
+
+  @override
+  String get kanaFontBrush => 'Brush';
+
+  @override
+  String get creditKana => 'Kana typeface';
+
+  @override
+  String get creditKanaBody =>
+      'Used for hiragana and katakana, by the M+ FONTS project.';
+
+  @override
+  String get alreadyKnow => 'I already know this one';
+
+  @override
+  String learnMore(int n) {
+    return 'Learn $n more';
+  }
+
+  @override
+  String get heavyDayNote =>
+      'That is a lot of new kanji for one day: the reviews will pile up.';
+
+  @override
+  String examEntry(String level) {
+    return 'I already know $level: take the exam';
+  }
+
+  @override
+  String examTitle(String level) {
+    return '$level level exam';
+  }
+
+  @override
+  String get examIntro =>
+      '35 questions, about 15 to 20 minutes. To pass you need 80% overall and at least half of each part. You cannot go back to a question.';
+
+  @override
+  String get examStart => 'Start the exam';
+
+  @override
+  String get examSecReading => 'Reading';
+
+  @override
+  String get examSecWriting => 'Writing';
+
+  @override
+  String get examSecContext => 'Words in context';
+
+  @override
+  String get examSecPassage => 'Short texts';
+
+  @override
+  String get examAskReading => 'How is the underlined word read?';
+
+  @override
+  String get examAskWriting => 'How is the underlined word written?';
+
+  @override
+  String get examAskContext => 'Which word completes the sentence?';
+
+  @override
+  String get examAskPassage => 'Read and answer.';
+
+  @override
+  String get examNext => 'Next';
+
+  @override
+  String get examFinish => 'Finish';
+
+  @override
+  String get examPassed => 'You passed!';
+
+  @override
+  String examPassedBody(String level) {
+    return 'The next level is open. The kanji up to $level count as known and will come back for review little by little; the ones you missed will be taught.';
+  }
+
+  @override
+  String get examFailed => 'Not this time';
+
+  @override
+  String examRetry(String when) {
+    return 'You can try again $when.';
+  }
+
+  @override
+  String get examWeak => 'Modules to work on';
+
+  @override
+  String get examLeaveTitle => 'Leave the exam?';
+
+  @override
+  String get examLeaveBody => 'Your answers will be lost.';
+
+  @override
+  String get examLeave => 'Leave';
+
+  @override
+  String examCooldown(String when) {
+    return 'Level exam available again $when.';
+  }
+
+  @override
+  String skipTitle(String level) {
+    return 'Skip to $level';
+  }
+
+  @override
+  String skipBody(String level) {
+    return 'Already know everything up to $level? Take its exam. If you pass, those kanji count as known and the next level is yours.';
+  }
+
+  @override
+  String skipExam(String level) {
+    return 'Take the $level exam';
+  }
+
+  @override
+  String get examWeakKanji => 'Kanji to review';
 }

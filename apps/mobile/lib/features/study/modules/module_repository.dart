@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:hive/hive.dart';
+import '../../../core/safe_read.dart';
 import 'study_module.dart';
 
 /// How well a module's quiz went.
@@ -59,9 +60,9 @@ class ModuleRepository {
     if (v is! Map) return const ModuleProgress();
     return ModuleProgress(
       passed: v['passed'] == true,
-      best: v['best'] as int? ?? 0,
-      attempts: v['attempts'] as int? ?? 0,
-      lastStory: v['last'] as int? ?? -1,
+      best: readInt(v['best']) ?? 0,
+      attempts: readInt(v['attempts']) ?? 0,
+      lastStory: readInt(v['last']) ?? -1,
     );
   }
 
@@ -76,6 +77,22 @@ class ModuleRepository {
       'best': score > old.best ? score : old.best,
       'attempts': old.attempts + 1,
       'last': storyIndex,
+    };
+    await _meta.put('modules', all);
+  }
+
+  /// Counts a module as passed without its quiz (the level exam).
+  Future<void> markPassed(String moduleId) async {
+    final old = progress(moduleId);
+    if (old.passed) return;
+    final all = Map<dynamic, dynamic>.from(
+      _meta.get('modules') is Map ? _meta.get('modules') as Map : {},
+    );
+    all[moduleId] = {
+      'passed': true,
+      'best': old.best,
+      'attempts': old.attempts,
+      'last': old.lastStory,
     };
     await _meta.put('modules', all);
   }

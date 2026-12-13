@@ -1,5 +1,6 @@
 import 'package:hive/hive.dart';
 import 'package:kotoba_srs/kotoba_srs.dart';
+import '../../../core/safe_read.dart';
 
 /// Aggregate numbers for the home screen.
 class SrsStats {
@@ -53,13 +54,39 @@ class SrsRepository {
 
   /// How many brand-new kanji were started today.
   int newToday(DateTime now) => _meta.get('new_day') == _dayKey(now)
-      ? (_meta.get('new_count') as int? ?? 0)
+      ? (readInt(_meta.get('new_count')) ?? 0)
       : 0;
 
-  Future<void> setNewToday(DateTime now, int count) async {
-    await _meta.put('new_day', _dayKey(now));
-    await _meta.put('new_count', count < 0 ? 0 : count);
+  Future<void> setNewToday(DateTime now, int count) =>
+      // One write: the day and its count never get out of step.
+      _meta.putAll({
+        'new_day': _dayKey(now),
+        'new_count': count < 0 ? 0 : count,
+      });
+
+  /// How many kanji you asked for today on top of the daily limit.
+  int bonusToday(DateTime now) => _meta.get('bonus_day') == _dayKey(now)
+      ? (readInt(_meta.get('bonus_count')) ?? 0)
+      : 0;
+
+  /// How many kanji one "learn more" adds.
+  static const extraBatch = 5;
+
+  /// Allows [extraBatch] more new kanji today, whatever the limit was.
+  Future<void> learnMore(DateTime now, {required int newPerDay}) {
+    // Count from what was really started, or a limit lowered during the day
+    // would swallow the extra ones.
+    final over = newToday(now) - newPerDay;
+    final bonus = bonusToday(now);
+    return _meta.putAll({
+      'bonus_day': _dayKey(now),
+      'bonus_count': (over > bonus ? over : bonus) + extraBatch,
+    });
   }
+
+  /// Whether adding more today is likely to pile up reviews.
+  bool heavyDay(DateTime now, {required int newPerDay}) =>
+      newToday(now) >= 2 * newPerDay || stats(now).dueToday >= 50;
 
   /// Number of the given kanji that have been reviewed at least once.
   int seenAmong(Iterable<String> kanji) =>
@@ -114,12 +141,9 @@ class SrsRepository {
   Future<void> markStudied(DateTime now) async {
     final days = _studyDays;
     if (!days.add(_isoDay(now))) return;
-    final sorted = days.toList()..sort();
-    // Keep about a year; nothing needs older days.
-    final kept = sorted.length > 400
-        ? sorted.sublist(sorted.length - 400)
-        : sorted;
-    await _meta.put('study_days', kept);
+    // Every day is kept: the total counts them all, and even ten years of
+    // dates is only a few dozen kilobytes.
+    await _meta.put('study_days', days.toList()..sort());
   }
 
   /// Total number of days you studied.

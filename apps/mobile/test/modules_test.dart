@@ -133,6 +133,14 @@ void main() {
       expect(srs.totalDays, 4);
     });
 
+    test('the total counts every day, past a year too', () async {
+      final srs = SrsRepository(cards: meta, meta: meta);
+      for (var i = 0; i < 451; i++) {
+        await srs.markStudied(DateTime(2025, 1, 1 + i));
+      }
+      expect(srs.totalDays, 451);
+    });
+
     test('today not studied yet does not break yesterday\'s streak', () async {
       final srs = SrsRepository(cards: meta, meta: meta);
       await srs.markStudied(DateTime(2026, 5, 9));

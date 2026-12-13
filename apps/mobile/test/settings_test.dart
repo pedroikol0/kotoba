@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:ui';
 
@@ -38,6 +39,12 @@ void main() {
       expect(s.showHints, isTrue);
       expect(s.haptics, isTrue);
       expect(s.reduceMotion, isFalse);
+    });
+
+    test('kana use the digital face unless the brush one is chosen', () async {
+      expect(AppSettings(meta).kanaFont, 'digital');
+      await AppSettings(meta).setKanaFont('mincho');
+      expect(AppSettings(meta).kanaFont, 'mincho');
     });
 
     test('values are kept and listeners are told', () async {
@@ -185,6 +192,69 @@ void main() {
         expect(() => backup.import(bad), throwsFormatException, reason: bad);
       }
       expect(cards.containsKey('日'), isTrue);
+    });
+
+    test('a damaged backup is refused and changes nothing', () async {
+      await SrsRepository(cards: cards, meta: meta).put('日', card);
+      final backup = ProgressBackup(cards: cards, meta: meta);
+      String wrap({Object? aCard, Map<String, Object?>? someMeta}) =>
+          jsonEncode({
+            'kotoba': 1,
+            'cards': {'月': aCard ?? card.toJson()},
+            'meta': someMeta ?? {},
+          });
+
+      for (final bad in [
+        wrap(aCard: 'x'),
+        wrap(aCard: {...card.toJson(), 'reps': 'x'}),
+        wrap(aCard: {...card.toJson(), 'phase': 'sideways'}),
+        wrap(someMeta: {'new_count': '3'}),
+        wrap(someMeta: {'study_days': 'monday'}),
+        wrap(
+          someMeta: {
+            'modules': {'n5-1': true},
+          },
+        ),
+        wrap(
+          someMeta: {
+            'kana_mastery': {'あ': 'x'},
+          },
+        ),
+        wrap(someMeta: {'kana_best_h_tap': 'fast'}),
+      ]) {
+        expect(() => backup.import(bad), throwsFormatException, reason: bad);
+      }
+      expect(cards.keys, ['日']);
+      expect(backup.canUndoRestore, isFalse);
+    });
+
+    test('a restore can be undone', () async {
+      final srs = SrsRepository(cards: cards, meta: meta);
+      await srs.put('月', card);
+      final backup = ProgressBackup(cards: cards, meta: meta);
+      final old = backup.export();
+
+      await srs.remove('月');
+      await srs.put('火', card);
+      await srs.markStudied(DateTime(2026, 3, 1));
+      await backup.import(old);
+      expect(cards.keys, ['月']);
+      expect(srs.totalDays, 0);
+      expect(backup.canUndoRestore, isTrue);
+      expect(backup.export(), isNot(contains(ProgressBackup.beforeKey)));
+
+      await backup.undoRestore();
+      expect(cards.keys, ['火']);
+      expect(srs.totalDays, 1);
+      expect(backup.canUndoRestore, isFalse);
+    });
+
+    test('erase also drops the copy kept by a restore', () async {
+      await SrsRepository(cards: cards, meta: meta).put('日', card);
+      final backup = ProgressBackup(cards: cards, meta: meta);
+      await backup.import(backup.export());
+      await backup.erase();
+      expect(backup.canUndoRestore, isFalse);
     });
 
     test('erase clears progress and keeps preferences', () async {

@@ -902,4 +902,161 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tapWordsHint => 'اضغط على أي كلمة لمعرفة معناها.';
+
+  @override
+  String get undoRestore => 'التراجع عن آخر استعادة';
+
+  @override
+  String get undoRestoreHint => 'يعيد التقدم الذي كان لديك قبل الاستعادة.';
+
+  @override
+  String get undoRestoreBody => 'سيضيع ما درسته بعد الاستعادة.';
+
+  @override
+  String get undoRestoreDone => 'عاد تقدمك السابق.';
+
+  @override
+  String takeQuiz(String name) {
+    return 'خض الاختبار: $name';
+  }
+
+  @override
+  String get finishN5First => 'أكمل N5 أو خض الاختبار';
+
+  @override
+  String levelLockedNote(String level) {
+    return 'اجتز كل اختبارات N5 لفتح كانجي $level الجديدة.';
+  }
+
+  @override
+  String get newLimitReached => 'لقد بدأت كانجي اليوم الجديدة بالفعل.';
+
+  @override
+  String get kanaFont => 'خط الكانا';
+
+  @override
+  String get kanaFontHint => 'شكل حروف الهيراغانا والكاتاكانا.';
+
+  @override
+  String get kanaFontDigital => 'رقمي';
+
+  @override
+  String get kanaFontBrush => 'فرشاة';
+
+  @override
+  String get creditKana => 'خط الكانا';
+
+  @override
+  String get creditKanaBody =>
+      'يُستخدم للهيراغانا والكاتاكانا، من مشروع M+ FONTS.';
+
+  @override
+  String get alreadyKnow => 'أعرف هذا';
+
+  @override
+  String learnMore(int n) {
+    return 'تعلّم $n أخرى';
+  }
+
+  @override
+  String get heavyDayNote =>
+      'هذا كثير من الكانجي الجديدة في يوم واحد: ستتراكم المراجعات.';
+
+  @override
+  String examEntry(String level) {
+    return 'أعرف $level: خض الاختبار';
+  }
+
+  @override
+  String examTitle(String level) {
+    return 'اختبار المستوى $level';
+  }
+
+  @override
+  String get examIntro =>
+      '35 سؤالاً، من 15 إلى 20 دقيقة تقريباً. للنجاح تحتاج إلى 80% إجمالاً ونصف كل قسم على الأقل. لا يمكن العودة إلى سؤال.';
+
+  @override
+  String get examStart => 'ابدأ الاختبار';
+
+  @override
+  String get examSecReading => 'القراءة';
+
+  @override
+  String get examSecWriting => 'الكتابة';
+
+  @override
+  String get examSecContext => 'الكلمات في السياق';
+
+  @override
+  String get examSecPassage => 'نصوص قصيرة';
+
+  @override
+  String get examAskReading => 'كيف تُقرأ الكلمة المسطّرة؟';
+
+  @override
+  String get examAskWriting => 'كيف تُكتب الكلمة المسطّرة؟';
+
+  @override
+  String get examAskContext => 'أي كلمة تكمل الجملة؟';
+
+  @override
+  String get examAskPassage => 'اقرأ وأجب.';
+
+  @override
+  String get examNext => 'التالي';
+
+  @override
+  String get examFinish => 'إنهاء';
+
+  @override
+  String get examPassed => 'لقد نجحت!';
+
+  @override
+  String examPassedBody(String level) {
+    return 'المستوى التالي مفتوح. تُعدّ الكانجي حتى $level معروفة وستعود للمراجعة تدريجياً، أما التي أخطأت فيها فستتعلمها.';
+  }
+
+  @override
+  String get examFailed => 'ليس هذه المرة';
+
+  @override
+  String examRetry(String when) {
+    return 'يمكنك المحاولة مجدداً $when.';
+  }
+
+  @override
+  String get examWeak => 'وحدات تحتاج إلى تقوية';
+
+  @override
+  String get examLeaveTitle => 'الخروج من الاختبار؟';
+
+  @override
+  String get examLeaveBody => 'ستفقد إجاباتك.';
+
+  @override
+  String get examLeave => 'خروج';
+
+  @override
+  String examCooldown(String when) {
+    return 'يعود اختبار المستوى $when.';
+  }
+
+  @override
+  String skipTitle(String level) {
+    return 'انتقل مباشرة إلى $level';
+  }
+
+  @override
+  String skipBody(String level) {
+    return 'هل تعرف كل ما حتى $level؟ خض اختباره. إذا نجحت تُعدّ تلك الكانجي معروفة ويصبح المستوى التالي لك.';
+  }
+
+  @override
+  String skipExam(String level) {
+    return 'خض اختبار $level';
+  }
+
+  @override
+  String get examWeakKanji => 'كانجي تحتاج إلى مراجعة';
 }

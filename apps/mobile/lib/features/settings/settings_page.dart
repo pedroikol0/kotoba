@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import '../../l10n/locale_controller.dart';
 import '../../theme/app_theme.dart';
 import '../study/pages/assets_page.dart';
@@ -68,6 +69,19 @@ class SettingsPage extends StatelessWidget {
                     onChanged: (name) async {
                       await s.setThemeName(name);
                       KThemeController.instance.select(name);
+                    },
+                  ),
+                  _Choice<String>(
+                    title: tr.kanaFont,
+                    hint: tr.kanaFontHint,
+                    value: s.kanaFont,
+                    options: [
+                      ('digital', tr.kanaFontDigital),
+                      ('mincho', tr.kanaFontBrush),
+                    ],
+                    onChanged: (name) async {
+                      await s.setKanaFont(name);
+                      selectKanaFont(name);
                     },
                   ),
                   _Choice<double>(
@@ -190,6 +204,28 @@ class SettingsPage extends StatelessWidget {
                     label: tr.paste,
                     onTap: () => _restore(context),
                   ),
+                  ValueListenableBuilder<Box>(
+                    valueListenable: Hive.box(
+                      'srs_meta',
+                    ).listenable(keys: [ProgressBackup.beforeKey]),
+                    builder: (context, _, _) => ProgressBackup().canUndoRestore
+                        ? _Action(
+                            title: tr.undoRestore,
+                            hint: tr.undoRestoreHint,
+                            label: tr.undoAnswer,
+                            onTap: () => _confirm(
+                              context,
+                              title: tr.undoRestore,
+                              body: tr.undoRestoreBody,
+                              action: tr.undoAnswer,
+                              run: () async {
+                                await ProgressBackup().undoRestore();
+                                return tr.undoRestoreDone;
+                              },
+                            ),
+                          )
+                        : const SizedBox.shrink(),
+                  ),
                   _Action(
                     title: tr.resetSettings,
                     hint: tr.resetSettingsHint,
@@ -204,6 +240,7 @@ class SettingsPage extends StatelessWidget {
                         // Back to the default language and look as well.
                         KLocale.instance.select(s.language);
                         KThemeController.instance.select(s.themeName);
+                        selectKanaFont(s.kanaFont);
                         return tr.settingsWereReset;
                       },
                     ),

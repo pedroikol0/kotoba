@@ -36,6 +36,13 @@ class CreditsPage extends StatelessWidget {
       'fonts.google.com/specimen/Shippori+Mincho',
     ),
     _Source(
+      tr.creditKana,
+      'M PLUS 1 Code',
+      tr.creditKanaBody,
+      'SIL Open Font License 1.1',
+      'github.com/coz-m/MPLUS_FONTS',
+    ),
+    _Source(
       tr.creditMono,
       'IBM Plex Mono',
       tr.creditMonoBody,

@@ -19,7 +19,8 @@ void main() {
   });
 
   group('first review of a new card', () {
-    test('again keeps it in learning and brings it back in the same session', () {
+    test('again keeps it in learning and brings it back in the same session',
+        () {
       final c = s.review(const SrsCard.fresh(), Rating.again, t0);
       expect(c.phase, CardPhase.learning);
       expect(c.due, t0.add(const Duration(minutes: 10)));
@@ -65,7 +66,8 @@ void main() {
       expect(p[Rating.good]!, lessThan(p[Rating.easy]!));
     });
 
-    test('again is a lapse: relearning, shorter stability, back in 10 minutes', () {
+    test('again is a lapse: relearning, shorter stability, back in 10 minutes',
+        () {
       final c = learned();
       final lapsed = s.review(c, Rating.again, c.due!);
       expect(lapsed.phase, CardPhase.relearning);
@@ -82,10 +84,13 @@ void main() {
       expect(back.due!.difference(lapsed.due!).inDays, greaterThanOrEqualTo(1));
     });
 
-    test('a late, harder-to-recall success is rewarded more than an early one', () {
+    test('a late, harder-to-recall success is rewarded more than an early one',
+        () {
       final c = learned();
-      final early = s.review(c, Rating.good, c.due!.subtract(const Duration(days: 2)));
-      final late = s.review(c, Rating.good, c.due!.add(const Duration(days: 10)));
+      final early =
+          s.review(c, Rating.good, c.due!.subtract(const Duration(days: 2)));
+      final late =
+          s.review(c, Rating.good, c.due!.add(const Duration(days: 10)));
       expect(late.stability, greaterThan(early.stability));
     });
 
@@ -106,7 +111,8 @@ void main() {
   });
 
   group('over a whole learning history', () {
-    test('answering good every time spaces reviews further and further apart', () {
+    test('answering good every time spaces reviews further and further apart',
+        () {
       var c = const SrsCard.fresh();
       var now = t0;
       var previous = Duration.zero;
@@ -171,5 +177,31 @@ void main() {
       expect(c.isNew, isTrue);
       expect(c.due, isNull);
     });
+  });
+
+  test('a stored value of the wrong type is read as missing', () {
+    final card = SrsCard.fromJson(const {
+      'phase': 'review',
+      'stability': 'x',
+      'due': 'soon',
+      'lastReview': 9000000000000000000,
+      'reps': 'x',
+      'lapses': double.infinity,
+    });
+    expect(card.phase, CardPhase.review);
+    expect(card.stability, 0);
+    expect(card.due, isNull);
+    expect(card.lastReview, isNull);
+    expect(card.reps, 0);
+    expect(card.lapses, 0);
+  });
+
+  test('isValidJson accepts what toJson writes and nothing looser', () {
+    final good = const SrsCard.fresh().toJson();
+    expect(SrsCard.isValidJson(good), isTrue);
+    expect(SrsCard.isValidJson(null), isFalse);
+    expect(SrsCard.isValidJson({...good, 'reps': -1}), isFalse);
+    expect(SrsCard.isValidJson({...good, 'due': 1.5}), isFalse);
+    expect(SrsCard.isValidJson({...good, 'phase': 'x'}), isFalse);
   });
 }

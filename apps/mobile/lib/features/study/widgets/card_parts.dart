@@ -17,6 +17,9 @@ const perforationHeight = _notchRadius * 2;
 /// Place it so its middle sits on the line, over a card whose inner area is
 /// as wide as this widget; the notches reach out to the outer edge of the
 /// frame ([cardFrameWidth] on each side).
+///
+/// A card with a hard shadow to its right must give its [shadow] width, and
+/// stack a [ShadowNotch] over its right notch.
 class PerforationLine extends StatelessWidget {
   const PerforationLine({super.key});
 
@@ -66,6 +69,62 @@ class _PerforationPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => true;
+}
+
+/// The right notch of a card that casts a hard shadow. Where the frame and the
+/// shadow run together they read as one thick edge, so the notch is outlined
+/// just as thick, and opens through it to the paper.
+///
+/// It is [perforationHeight] tall and [width] wide, placed with its left side
+/// [width] - [shadow] inside the card and its middle on the perforation.
+class ShadowNotch extends StatelessWidget {
+  const ShadowNotch(this.shadow, {super.key});
+
+  final double shadow;
+
+  static double widthFor(double shadow) =>
+      _notchRadius + cardFrameWidth + shadow;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: widthFor(shadow),
+    height: perforationHeight,
+    child: CustomPaint(painter: _ShadowNotchPainter(shadow)),
+  );
+}
+
+class _ShadowNotchPainter extends CustomPainter {
+  _ShadowNotchPainter(this.shadow);
+
+  final double shadow;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final y = size.height / 2;
+    // The outer edge of the frame, where the notch is centred.
+    final edge = size.width - shadow;
+    canvas.clipRect(Offset.zero & size);
+
+    canvas.drawCircle(
+      Offset(edge, y),
+      _notchRadius,
+      Paint()..color = KColors.ink,
+    );
+
+    // The hole: a smaller disc moved right until the ink left of it is as
+    // wide as frame and shadow together, then straight out past the shadow.
+    const radius = _notchRadius - 3;
+    final centre = edge - _notchRadius + cardFrameWidth + shadow + radius;
+    final paper = Paint()..color = KColors.paper;
+    canvas.drawCircle(Offset(centre, y), radius, paper);
+    canvas.drawRect(
+      Rect.fromLTRB(centre, y - radius, size.width, y + radius),
+      paper,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _ShadowNotchPainter old) => true;
 }
 
 /// Grid of black dots, like a photocopied halftone; dots grow toward the
@@ -126,8 +185,8 @@ class BoldGlyph extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final outline = TextStyle(
-      fontFamily: 'ShipporiMincho',
-      fontFamilyFallback: const ['Hiragino Mincho ProN', 'Yu Mincho', 'serif'],
+      fontFamily: KText.family,
+      fontFamilyFallback: KText.fallback,
       fontSize: size,
       fontWeight: FontWeight.w700,
       height: 1,

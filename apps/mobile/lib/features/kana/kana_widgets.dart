@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:kotoba_kana/kotoba_kana.dart';
 import '../../l10n/locale_controller.dart';
 import '../../theme/app_theme.dart';
+import '../study/widgets/ticket.dart';
 
 /// A square-cornered ink button, filled when [filled].
 class KanaButton extends StatelessWidget {
@@ -30,13 +31,12 @@ class KanaButton extends StatelessWidget {
         child: Container(
           alignment: Alignment.center,
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
-          decoration: BoxDecoration(
-            color: filled ? KColors.ink : KColors.card,
-            border: Border.all(
-              color: off ? KColors.inkFaint : KColors.ink,
-              width: 2.5,
-            ),
-          ),
+          decoration: off
+              ? BoxDecoration(
+                  color: KColors.card,
+                  border: Border.all(color: KColors.inkFaint, width: 3),
+                )
+              : framed(filled: filled),
           child: Text(
             label,
             textAlign: TextAlign.center,
@@ -51,40 +51,6 @@ class KanaButton extends StatelessWidget {
                   : KColors.ink,
             ),
           ),
-        ),
-      ),
-    );
-  }
-}
-
-/// A round seal with one kana in it: the mark of the kana dojo, set apart from
-/// the square cards of the kanji side of the app.
-class KanaSeal extends StatelessWidget {
-  final String char;
-  final bool filled;
-  final double size;
-
-  const KanaSeal(this.char, {super.key, this.filled = false, this.size = 64});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: filled ? KColors.ink : KColors.paper,
-        border: Border.all(color: KColors.ink, width: 2.5),
-      ),
-      child: Text(
-        char,
-        textScaler: TextScaler.noScaling,
-        style: KText.serif(
-          size: size * 0.52,
-          weight: FontWeight.w700,
-          color: filled ? KColors.paper : KColors.ink,
-          height: 1.1,
         ),
       ),
     );
