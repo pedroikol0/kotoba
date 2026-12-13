@@ -1,3 +1,7 @@
+import '../../notebook/word_sheet.dart';
+import '../../notebook/story_text.dart';
+import '../../notebook/notebook_repository.dart';
+import '../../notebook/glossary.dart';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:kotoba_kana/kotoba_kana.dart';
@@ -164,6 +168,7 @@ class _ModuleQuizPageState extends State<ModuleQuizPage> {
         ),
         const SizedBox(height: 12),
         _storyCard(),
+        const TapWordsHint(),
         const SizedBox(height: 32),
         _prompt(q),
         const SizedBox(height: 18),
@@ -176,9 +181,29 @@ class _ModuleQuizPageState extends State<ModuleQuizPage> {
     );
   }
 
+  /// Whether a plain word would give away a blank still to be answered.
+  bool _givesAway(String word) {
+    final blanks = _story.blanks;
+    for (var i = _revealed ? _current + 1 : _current; i < blanks.length; i++) {
+      final b = blanks[i];
+      if (word == b.reading) return true;
+      if (word.runes.any((r) => r >= 0x4E00 && b.word.runes.contains(r))) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   /// The story with the current blank highlighted. Answered blanks show their
-  /// word; blanks to come are plain.
-  Widget _storyCard() {
+  /// word; blanks to come are plain. Words can be tapped for their meaning,
+  /// except the ones still being asked.
+  Widget _storyCard() => Container(
+    padding: const EdgeInsets.fromLTRB(20, 14, 20, 14),
+    decoration: paperDecoration(shadowOffset: 4, radius: 0),
+    child: WordText(builder: _storySpans),
+  );
+
+  List<InlineSpan> _storySpans(WordSpans words) {
     var blankNo = -1;
     final spans = <InlineSpan>[];
     final base = KText.serif(size: 22, height: 1.9);
@@ -186,7 +211,12 @@ class _ModuleQuizPageState extends State<ModuleQuizPage> {
     for (final s in _story.segments) {
       final b = s.blank;
       if (b == null) {
-        spans.add(TextSpan(text: s.text, style: base));
+        if (s.words.isEmpty) spans.add(TextSpan(text: s.text, style: base));
+        for (final w in s.words) {
+          spans.addAll(
+            words(w, base, source: _module.name, enabled: !_givesAway(w)),
+          );
+        }
         continue;
       }
       blankNo++;
@@ -199,45 +229,54 @@ class _ModuleQuizPageState extends State<ModuleQuizPage> {
       spans.add(
         WidgetSpan(
           alignment: PlaceholderAlignment.middle,
-          child: Container(
-            margin: const EdgeInsets.symmetric(horizontal: 3),
-            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-            decoration: BoxDecoration(
-              color: isCurrent && !answered ? KColors.ink : null,
-              border: isCurrent && !answered
-                  ? null
-                  : Border(
-                      bottom: BorderSide(
-                        color: answered && !correct
-                            ? KColors.inkFaint
-                            : KColors.ink,
-                        width: answered ? 3 : 1.5,
+          child: GestureDetector(
+            onTap: answered ? () => _openBlank(b) : null,
+            child: Container(
+              margin: const EdgeInsets.symmetric(horizontal: 3),
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+              decoration: BoxDecoration(
+                color: isCurrent && !answered ? KColors.ink : null,
+                border: isCurrent && !answered
+                    ? null
+                    : Border(
+                        bottom: BorderSide(
+                          color: answered && !correct
+                              ? KColors.inkFaint
+                              : KColors.ink,
+                          width: answered ? 3 : 1.5,
+                        ),
                       ),
-                    ),
-            ),
-            child: Text(
-              shown + (answered && !correct ? ' ✗' : ''),
-              style: base.copyWith(
-                fontWeight: isCurrent || answered
-                    ? FontWeight.w700
-                    : FontWeight.w400,
-                color: isCurrent && !answered ? KColors.card : null,
-                decoration: answered && !correct
-                    ? TextDecoration.lineThrough
-                    : null,
+              ),
+              child: Text(
+                shown + (answered && !correct ? ' ✗' : ''),
+                style: base.copyWith(
+                  height: 1.4,
+                  fontWeight: isCurrent || answered
+                      ? FontWeight.w700
+                      : FontWeight.w400,
+                  color: isCurrent && !answered ? KColors.card : null,
+                  decoration: answered && !correct
+                      ? TextDecoration.lineThrough
+                      : null,
+                ),
               ),
             ),
           ),
         ),
       );
     }
-
-    return Container(
-      padding: const EdgeInsets.fromLTRB(20, 14, 20, 14),
-      decoration: paperDecoration(shadowOffset: 4, radius: 0),
-      child: Text.rich(TextSpan(children: spans)),
-    );
+    return spans;
   }
+
+  void _openBlank(Blank b) => showWordSheet(
+    context,
+    SavedWord(
+      word: b.word,
+      reading: b.reading,
+      meaning: b.gloss,
+      source: _module.name,
+    ),
+  );
 
   Widget _prompt(QuizQuestion q) {
     final b = q.blank;
@@ -454,11 +493,28 @@ class _ModuleQuizPageState extends State<ModuleQuizPage> {
         const SizedBox(height: 40),
         KSectionLabel(tr.theStory.toUpperCase()),
         const SizedBox(height: 18),
-        Text(
-          _story.segments.map((s) => s.text ?? s.blank!.word).join(),
-          style: KText.serif(size: 22, height: 1.8),
+        WordText(
+          builder: (words) {
+            final style = KText.serif(size: 22, height: 1.8);
+            return [
+              for (final s in _story.segments)
+                if (s.blank case final b?)
+                  ...words(
+                    b.word,
+                    style,
+                    reading: b.reading,
+                    source: _module.name,
+                  )
+                else if (s.words.isEmpty)
+                  TextSpan(text: s.text, style: style)
+                else
+                  for (final w in s.words)
+                    ...words(w, style, source: _module.name),
+            ];
+          },
         ),
-        const SizedBox(height: 12),
+        const TapWordsHint(),
+        const SizedBox(height: 16),
         Text(
           _story.translation,
           style: KText.serif(
@@ -492,48 +548,53 @@ class _ModuleQuizPageState extends State<ModuleQuizPage> {
   Widget _wordRow(int i) {
     final b = _questions[i].blank;
     final ok = _chosen[i] == _questions[i].correct;
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 12),
-      decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: KColors.line, width: 1.5)),
-      ),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 28,
-            child: Icon(
-              ok ? Icons.check : Icons.close,
-              size: 20,
-              color: ok ? KColors.ink : KColors.inkFaint,
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => _openBlank(b),
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        decoration: BoxDecoration(
+          border: Border(bottom: BorderSide(color: KColors.line, width: 1.5)),
+        ),
+        child: Row(
+          children: [
+            SizedBox(
+              width: 28,
+              child: Icon(
+                ok ? Icons.check : Icons.close,
+                size: 20,
+                color: ok ? KColors.ink : KColors.inkFaint,
+              ),
             ),
-          ),
-          SizedBox(
-            width: 110,
-            child: Text(
-              b.word,
-              style: KText.serif(size: 22, weight: FontWeight.w700),
+            SizedBox(
+              width: 110,
+              child: Text(
+                b.word,
+                style: KText.serif(size: 22, weight: FontWeight.w700),
+              ),
             ),
-          ),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  '${b.reading}  ·  ${toRomaji(b.reading)}',
-                  style: KText.serif(size: 16),
-                ),
-                Text(
-                  b.gloss,
-                  style: KText.serif(
-                    size: 14,
-                    color: KColors.inkSoft,
-                    style: FontStyle.italic,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '${b.reading}  ·  ${toRomaji(b.reading)}',
+                    style: KText.serif(size: 16),
                   ),
-                ),
-              ],
+                  Text(
+                    Glossary.of(b.word, b.reading)?.meaning ?? b.gloss,
+                    style: KText.serif(
+                      size: 14,
+                      color: KColors.inkSoft,
+                      style: FontStyle.italic,
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+            Icon(Icons.bookmark_border, size: 18, color: KColors.inkSoft),
+          ],
+        ),
       ),
     );
   }

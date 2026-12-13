@@ -342,7 +342,7 @@
   "sectionData": "Your data",
   "sectionAbout": "About",
   "language": "Language",
-  "languageHint": "Buttons and menus. Kanji meanings, stories and example sentences stay in English.",
+  "languageHint": "Buttons, menus and kanji meanings. Words, stories and examples stay in English, as do some meanings above N5.",
   "languageSystem": "System",
   "theme": "Theme",
   "themePaper": "Paper",
@@ -418,5 +418,78 @@
   "progressErased": "Progress erased.",
   "designAssets": "Design assets",
   "designAssetsHint": "Logo, colours and card pieces for artwork.",
-  "open": "Open"
+  "open": "Open",
+  "kanaDojo": "Kana dojo",
+  "kanaOptional": "optional",
+  "kanaMastered": "{seen}/{total} known",
+  "@kanaMastered": {
+    "placeholders": {
+      "seen": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "hiragana": "Hiragana",
+  "katakana": "Katakana",
+  "kanaDakuten": "Include dakuten (が ぱ)",
+  "timeAttack": "Time attack",
+  "timeAttackBlurb": "Every kana, as fast as you can. A mistake costs 5 seconds.",
+  "kanaChartHint": "Tap a kana to hear it. ▶ practises a row.",
+  "kanaPracticeRow": "Practise row",
+  "kanaStudyHint": "Tap the circle to hear it.",
+  "kanaStart": "Start",
+  "kanaTap": "Tap",
+  "kanaType": "Type",
+  "kanaTypeHint": "type the reading",
+  "kanaPickOne": "Pick at least one.",
+  "kanaNoBest": "No record yet.",
+  "kanaBest": "Best: {time}",
+  "@kanaBest": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "kanaLeft": "{n} left",
+  "@kanaLeft": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kanaPenalty": "+5s",
+  "kanaNewRecord": "New record",
+  "kanaMistakes": "{n, plural, =0{No mistakes} =1{1 mistake} other{{n} mistakes}}",
+  "@kanaMistakes": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "kanaPlayAgain": "Play again",
+  "kanaBackToDojo": "Back to dojo",
+  "kanaLearn": "Learn",
+  "kanaLearnBlurb": "One line at a time: see it, hear it, then practise.",
+  "kanaLearnHint": "The kana stay hidden until you open a lesson.",
+  "kanaShowTable": "Show the kana table",
+  "kanaHideTable": "Hide the table",
+  "kanaNext": "Next",
+  "kanaPrevious": "Previous",
+  "kanaPractise": "Practise",
+  "kanaNextRow": "Next line",
+  "onDefinition": "The reading that came from Chinese. Mostly used when kanji are joined into one word. Written here in katakana.",
+  "kunDefinition": "The native Japanese reading. Mostly used when the kanji stands alone or is followed by hiragana. Written here in hiragana.",
+  "notebook": "Notebook",
+  "saveWord": "Save to notebook",
+  "savedRemove": "Saved — remove",
+  "removeWord": "Remove",
+  "notebookEmpty": "No words yet. Tap an word in a story, or the bookmark next to a word, to keep it here.",
+  "newKanji": "New kanji",
+  "tapWordsHint": "Tap any word to see what it means."
 }

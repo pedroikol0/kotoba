@@ -1,3 +1,6 @@
+import '../../notebook/save_word_button.dart';
+import '../../notebook/notebook_repository.dart';
+import '../repositories/kanji_meanings.dart';
 import 'dart:math' as math;
 import 'package:flutter/semantics.dart' show CustomSemanticsAction;
 import 'package:flutter/material.dart';
@@ -187,7 +190,7 @@ class _FlashcardState extends State<Flashcard>
     final width = math.min(380.0, size.width - 32);
     final height = _cardHeight;
 
-    return Container(
+    final card = Container(
       width: width,
       height: height,
       clipBehavior: Clip.hardEdge,
@@ -204,6 +207,8 @@ class _FlashcardState extends State<Flashcard>
       ),
       child: isFront ? _buildFront(width, height) : _buildBack(),
     );
+    // Below its smallest drawable size the card shrinks as a whole.
+    return FittedBox(fit: BoxFit.scaleDown, child: card);
   }
 
   /// Height of the tear-off strip: the back's answer area, so the perforation
@@ -213,7 +218,7 @@ class _FlashcardState extends State<Flashcard>
   /// Same sizes as [_shell]; short phones get a slimmer tear-off strip so the
   /// sheet above it keeps room to read.
   double get _cardHeight =>
-      math.min(680.0, MediaQuery.of(context).size.height - 170);
+      (MediaQuery.of(context).size.height - 170).clamp(420.0, 680.0);
   bool get _compact => _cardHeight < 560;
 
   String get _plate {
@@ -359,9 +364,9 @@ class _FlashcardState extends State<Flashcard>
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        k.meanings.isEmpty
+                        k.localMeanings.isEmpty
                             ? '—'
-                            : k.meanings.first.toUpperCase(),
+                            : k.localMeanings.first.toUpperCase(),
                         style: KText.serif(
                           size: 46,
                           weight: FontWeight.w700,
@@ -369,10 +374,10 @@ class _FlashcardState extends State<Flashcard>
                           letterSpacing: -1,
                         ),
                       ),
-                      if (k.meanings.length > 1) ...[
+                      if (k.localMeanings.length > 1) ...[
                         const SizedBox(height: 10),
                         Text(
-                          k.meanings.skip(1).take(4).join('  ·  '),
+                          k.localMeanings.skip(1).take(4).join('  ·  '),
                           style: KText.serif(
                             size: 18,
                             color: KColors.inkSoft,
@@ -382,8 +387,16 @@ class _FlashcardState extends State<Flashcard>
                         ),
                       ],
                       const SizedBox(height: 22),
-                      _specRow(tr.labelOn.toUpperCase(), _readings(k.onyomi)),
-                      _specRow(tr.labelKun.toUpperCase(), _readings(k.kunyomi)),
+                      _specRow(
+                        tr.labelOn.toUpperCase(),
+                        _readings(k.onyomi),
+                        help: tr.onDefinition,
+                      ),
+                      _specRow(
+                        tr.labelKun.toUpperCase(),
+                        _readings(k.kunyomi),
+                        help: tr.kunDefinition,
+                      ),
                       _spec(tr.strokesLabel.toUpperCase(), '${k.strokes}'),
                       if (k.words.isNotEmpty)
                         _specRow(
@@ -400,6 +413,14 @@ class _FlashcardState extends State<Flashcard>
                               ReadingChip(
                                 k.words.first.reading,
                                 meaning: k.words.first.meaning,
+                              ),
+                              SaveWordButton(
+                                SavedWord(
+                                  word: k.words.first.word,
+                                  reading: k.words.first.reading,
+                                  meaning: k.words.first.meaning,
+                                  source: k.kanji,
+                                ),
                               ),
                             ],
                           ),
@@ -426,7 +447,8 @@ class _FlashcardState extends State<Flashcard>
     );
   }
 
-  Widget _specRow(String label, Widget value) {
+  /// [help] explains the label: it is underlined and shows it on a tap.
+  Widget _specRow(String label, Widget value, {String? help}) {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 9),
       decoration: BoxDecoration(
@@ -439,12 +461,22 @@ class _FlashcardState extends State<Flashcard>
             width: 86,
             child: Padding(
               padding: const EdgeInsets.only(top: 6),
-              child: Text(
-                label,
-                style: KText.mono(
-                  size: 11,
-                  letterSpacing: 2,
-                  color: KColors.inkSoft,
+              child: _helpFor(
+                help,
+                Text(
+                  label,
+                  style:
+                      KText.mono(
+                        size: 11,
+                        letterSpacing: 2,
+                        color: KColors.inkSoft,
+                      ).copyWith(
+                        decoration: help == null
+                            ? null
+                            : TextDecoration.underline,
+                        decorationStyle: TextDecorationStyle.dotted,
+                        decorationColor: KColors.inkSoft,
+                      ),
                 ),
               ),
             ),
@@ -454,6 +486,19 @@ class _FlashcardState extends State<Flashcard>
       ),
     );
   }
+
+  Widget _helpFor(String? help, Widget child) => help == null
+      ? child
+      : Tooltip(
+          message: help,
+          triggerMode: TooltipTriggerMode.tap,
+          showDuration: const Duration(seconds: 8),
+          margin: const EdgeInsets.symmetric(horizontal: 28),
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(color: KColors.ink),
+          textStyle: KText.serif(size: 14, color: KColors.card, height: 1.4),
+          child: child,
+        );
 
   Widget _spec(String label, String value) {
     return Container(
@@ -562,29 +607,32 @@ class _FlashcardState extends State<Flashcard>
               ),
             ],
           ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                label,
-                style: KText.mono(
-                  size: 12,
-                  weight: FontWeight.w700,
-                  letterSpacing: 2.5,
-                  color: fg,
-                ),
-              ),
-              if (preview != null) ...[
-                const SizedBox(height: 3),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
                 Text(
-                  preview,
+                  label,
                   style: KText.mono(
                     size: 12,
-                    color: dark ? KColors.card : KColors.inkSoft,
+                    weight: FontWeight.w700,
+                    letterSpacing: 2.5,
+                    color: fg,
                   ),
                 ),
+                if (preview != null) ...[
+                  const SizedBox(height: 3),
+                  Text(
+                    preview,
+                    style: KText.mono(
+                      size: 12,
+                      color: dark ? KColors.card : KColors.inkSoft,
+                    ),
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
         ),
       ),

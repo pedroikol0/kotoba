@@ -115,6 +115,8 @@ class _StudyPageState extends State<StudyPage> {
     final card = _c.currentCard!;
     final previews = _c.previews!;
 
+    // A phone on its side has little height to spare.
+    final short = MediaQuery.sizeOf(context).height < 500;
     return Column(
       children: [
         _Progress(answered: _c.answered, remaining: _c.remaining),
@@ -164,9 +166,9 @@ class _StudyPageState extends State<StudyPage> {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(0, 22, 0, 22),
+          padding: EdgeInsets.symmetric(vertical: short ? 6 : 22),
           child: Text(
-            _prefs.showHints ? tr.gestureHint.toUpperCase() : '',
+            _prefs.showHints && !short ? tr.gestureHint.toUpperCase() : '',
             style: KText.mono(
               size: 11,
               letterSpacing: 2,
@@ -236,7 +238,7 @@ class _Finished extends StatelessWidget {
     final failed = controller.loadFailed;
 
     return Center(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(28),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 400),

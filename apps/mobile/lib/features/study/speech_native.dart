@@ -1,35 +1,57 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
+import 'voice_choice.dart';
 
 /// Phone/desktop implementation (flutter_tts).
 class NativeSpeech {
+  static const _googleEngine = 'com.google.android.tts';
+
   final FlutterTts _tts = FlutterTts();
   Future<void>? _ready;
+  List<Map<dynamic, dynamic>> _japanese = const [];
+  Map<dynamic, dynamic>? _voice;
+
+  /// Set once a server voice fails, so the rest of the run stays offline.
+  var _online = true;
+  var _last = '';
 
   Future<void> _init() async {
     try {
+      await _useGoogleEngine();
       await _tts.setLanguage('ja-JP');
       await _pickVoice();
       await _tts.setSpeechRate(0.5); // slightly slower than normal
       await _tts.setVolume(1.0);
       await _tts.setPitch(1.0);
+      _tts.setErrorHandler((_) => _fallBack());
     } catch (e) {
       debugPrint('TTS init failed: $e');
     }
   }
 
-  /// Chrome's default ja-JP voice can be a network ("Google ...") voice that
-  /// stays silent offline. Prefer a voice installed on the device.
+  /// Android can have several speech engines; Google's may not be the default.
+  Future<void> _useGoogleEngine() async {
+    if (defaultTargetPlatform != TargetPlatform.android) return;
+    try {
+      final engines = (await _tts.getEngines as List?) ?? [];
+      if (engines.contains(_googleEngine)) {
+        await _tts.setEngine(_googleEngine);
+      }
+    } catch (e) {
+      debugPrint('TTS engine selection failed: $e');
+    }
+  }
+
   Future<void> _pickVoice() async {
     try {
-      // Browsers load voices asynchronously: wait briefly for them.
+      // Voices can load asynchronously: wait briefly for them.
       List<dynamic> voices = [];
       for (var i = 0; i < 10; i++) {
         voices = (await _tts.getVoices as List?) ?? [];
         if (voices.isNotEmpty) break;
         await Future<void>.delayed(const Duration(milliseconds: 200));
       }
-      final ja = voices
+      _japanese = voices
           .whereType<Map>()
           .where(
             (v) => '${v['locale']}'
@@ -38,22 +60,33 @@ class NativeSpeech {
                 .startsWith('ja'),
           )
           .toList();
-      if (ja.isEmpty) return;
-      Map pick = ja.firstWhere(
-        (v) =>
-            '${v['name']}'.contains('Kyoko') ||
-            '${v['name']}'.contains('Otoya'),
-        orElse: () => ja.firstWhere(
-          (v) => !'${v['name']}'.startsWith('Google'),
-          orElse: () => ja.first,
-        ),
-      );
-      await _tts.setVoice({
-        'name': '${pick['name']}',
-        'locale': '${pick['locale']}',
-      });
+      await _apply();
     } catch (e) {
       debugPrint('TTS voice selection failed: $e');
+    }
+  }
+
+  Future<void> _apply() async {
+    final pick = preferredVoice(_japanese, online: _online);
+    _voice = pick;
+    if (pick == null) return;
+    await _tts.setVoice({
+      'name': '${pick['name']}',
+      'locale': '${pick['locale']}',
+    });
+  }
+
+  /// A server voice stays silent without a connection: switch to a voice on
+  /// the device and say it again.
+  Future<void> _fallBack() async {
+    final voice = _voice;
+    if (!_online || voice == null || !needsNetwork(voice)) return;
+    _online = false;
+    try {
+      await _apply();
+      await _tts.speak(_last);
+    } catch (e) {
+      debugPrint('TTS fallback failed: $e');
     }
   }
 
@@ -62,6 +95,7 @@ class NativeSpeech {
     if (text.trim().isEmpty) return;
     try {
       await (_ready ??= _init());
+      _last = text;
       await _tts.speak(text);
     } catch (e) {
       debugPrint('TTS failed: $e');

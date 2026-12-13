@@ -167,15 +167,41 @@ def is_kanji(ch):
     return "一" <= ch <= "鿿" or ch == "々"
 
 
+HERE = pathlib.Path(__file__).parent
+LANGS = ["en", "pt", "es", "zh", "hi", "ar"]
+
+
+def rows(name):
+    text = (HERE / "content/curated" / name).read_text(encoding="utf-8")
+    return [l for l in text.splitlines() if l and not l.startswith("#")]
+
+
+def glossary(errors):
+    """(word, reading) -> meanings; the first line of a pair wins."""
+    out = {}
+    for line in rows("glossary.txt"):
+        cells = line.split("|")
+        if len(cells) != 2 + len(LANGS) or not all(cells):
+            errors.append(f"glossary: bad line {line}")
+            continue
+        out.setdefault((cells[0], cells[1]), dict(zip(LANGS, cells[2:])))
+    return out
+
+
 def main():
     allowed = set()
     out = []
     errors = []
+    splits = iter(rows("story_words.txt"))
+    words = glossary(errors)
+    known = {w for w, _ in words}
+    used = set()
     for mid, name, blurb, kanji in MODULES:
         allowed.update(kanji)
         stories = STORIES[mid]
         if len(stories) != 5:
             errors.append(f"{mid}: {len(stories)} stories, expected 5")
+        split = []
         for i, (title, text, trans) in enumerate(stories, 1):
             blanks = BLANK.findall(text)
             if len(blanks) != 6:
@@ -186,12 +212,28 @@ def main():
                     errors.append(f"{mid} #{i}: kanji {ch} is not unlocked yet")
             if "[[" in BLANK.sub("", text):
                 errors.append(f"{mid} #{i}: malformed marker")
+            tokens = next(splits, "").split()
+            if "".join(tokens) != BLANK.sub(lambda m: f"[{m.group(1)}]", text):
+                errors.append(f"{mid} #{i}: story_words.txt does not match")
+            for tok in tokens:
+                if tok[0] == "[" or tok in "。、":
+                    continue
+                if tok not in known:
+                    errors.append(f"{mid} #{i}: no glossary entry for {tok}")
+                used.update(k for k in words if k[0] == tok)
+            split.append(tokens)
             for word, reading, gloss, t in blanks:
+                if (word, reading) not in words:
+                    errors.append(f"{mid} #{i}: no glossary entry for {word}")
+                used.add((word, reading))
                 if t == "k" and word in reading:
                     errors.append(f"{mid} #{i}: kanji blank {word} has no kanji")
         out.append({
             "id": mid, "name": name, "blurb": blurb, "kanji": list(kanji),
-            "stories": [{"title": t, "text": x, "translation": y} for t, x, y in stories],
+            "stories": [
+                {"title": t, "text": x, "translation": y,
+                 "words": [w for w in line if w[0] != "["]}
+                for (t, x, y), line in zip(stories, split)],
         })
     n5 = set(
         c for c in json.dumps(json.load(open(
@@ -208,6 +250,10 @@ def main():
         raise SystemExit(1)
     dest = pathlib.Path(__file__).parent.parent / "apps/mobile/assets/modules/n5.json"
     dest.write_text(json.dumps({"level": "N5", "passMark": 5, "modules": out}, ensure_ascii=False, indent=1), encoding="utf-8")
+    (dest.parent / "n5_glossary.json").write_text(json.dumps(
+        [[w, r, m] for (w, r), m in words.items() if (w, r) in used],
+        ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"ok: {len(used)} words")
     print(f"ok: {len(out)} modules, {sum(len(m['stories']) for m in out)} stories -> {dest}")
 
 

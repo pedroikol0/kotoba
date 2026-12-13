@@ -22,6 +22,18 @@ extension type _Utterance._(JSObject _) implements JSObject {
   external set voice(_Voice v);
 }
 
+@JS('navigator.onLine')
+external bool get _online;
+
+String? _googleJapanese(List<_Voice> all) {
+  for (final v in all) {
+    if (v.lang.toLowerCase().startsWith('ja') && v.name.startsWith('Google')) {
+      return v.name;
+    }
+  }
+  return null;
+}
+
 /// Names of the Japanese voices the browser offers.
 Future<List<String>> voicesImpl() async {
   // Browsers load voices lazily: retry for a moment.
@@ -51,12 +63,12 @@ Future<void> speakImpl(String text, {String? voice}) async {
   final u = _Utterance(text)
     ..lang = 'ja-JP'
     ..rate = 0.85;
-  if (voice != null) {
-    for (final v in _synth.getVoices().toDart) {
-      if (v.name == voice) {
-        u.voice = v;
-        break;
-      }
+  final all = _synth.getVoices().toDart;
+  final wanted = voice ?? (_online ? _googleJapanese(all) : null);
+  for (final v in all) {
+    if (v.name == wanted) {
+      u.voice = v;
+      break;
     }
   }
   _synth.cancel();
