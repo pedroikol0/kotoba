@@ -81,6 +81,22 @@ class ModuleRepository {
     await _meta.put('modules', all);
   }
 
+  /// Counts a module as passed without its quiz (the level exam).
+  Future<void> markPassed(String moduleId) async {
+    final old = progress(moduleId);
+    if (old.passed) return;
+    final all = Map<dynamic, dynamic>.from(
+      _meta.get('modules') is Map ? _meta.get('modules') as Map : {},
+    );
+    all[moduleId] = {
+      'passed': true,
+      'best': old.best,
+      'attempts': old.attempts,
+      'last': old.lastStory,
+    };
+    await _meta.put('modules', all);
+  }
+
   /// Forgets every quiz result (used by the test mode of the modules page).
   Future<void> resetProgress() => _meta.delete('modules');
 

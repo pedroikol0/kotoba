@@ -1665,6 +1665,246 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your earlier progress is back.'**
   String get undoRestoreDone;
+
+  /// No description provided for @takeQuiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the quiz: {name}'**
+  String takeQuiz(String name);
+
+  /// No description provided for @finishN5First.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish N5 or take the exam'**
+  String get finishN5First;
+
+  /// No description provided for @levelLockedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass every N5 quiz to open new {level} kanji.'**
+  String levelLockedNote(String level);
+
+  /// No description provided for @newLimitReached.
+  ///
+  /// In en, this message translates to:
+  /// **'You have already started today\'s new kanji.'**
+  String get newLimitReached;
+
+  /// No description provided for @kanaFont.
+  ///
+  /// In en, this message translates to:
+  /// **'Kana typeface'**
+  String get kanaFont;
+
+  /// No description provided for @kanaFontHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The shapes of hiragana and katakana.'**
+  String get kanaFontHint;
+
+  /// No description provided for @kanaFontDigital.
+  ///
+  /// In en, this message translates to:
+  /// **'Digital'**
+  String get kanaFontDigital;
+
+  /// No description provided for @kanaFontBrush.
+  ///
+  /// In en, this message translates to:
+  /// **'Brush'**
+  String get kanaFontBrush;
+
+  /// No description provided for @creditKana.
+  ///
+  /// In en, this message translates to:
+  /// **'Kana typeface'**
+  String get creditKana;
+
+  /// No description provided for @creditKanaBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Used for hiragana and katakana, by the M+ FONTS project.'**
+  String get creditKanaBody;
+
+  /// No description provided for @alreadyKnow.
+  ///
+  /// In en, this message translates to:
+  /// **'I already know this one'**
+  String get alreadyKnow;
+
+  /// No description provided for @learnMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn {n} more'**
+  String learnMore(int n);
+
+  /// No description provided for @heavyDayNote.
+  ///
+  /// In en, this message translates to:
+  /// **'That is a lot of new kanji for one day: the reviews will pile up.'**
+  String get heavyDayNote;
+
+  /// No description provided for @examEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'I already know {level}: take the exam'**
+  String examEntry(String level);
+
+  /// No description provided for @examTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{level} level exam'**
+  String examTitle(String level);
+
+  /// No description provided for @examIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'35 questions, about 15 to 20 minutes. To pass you need 80% overall and at least half of each part. You cannot go back to a question.'**
+  String get examIntro;
+
+  /// No description provided for @examStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the exam'**
+  String get examStart;
+
+  /// No description provided for @examSecReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading'**
+  String get examSecReading;
+
+  /// No description provided for @examSecWriting.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing'**
+  String get examSecWriting;
+
+  /// No description provided for @examSecContext.
+  ///
+  /// In en, this message translates to:
+  /// **'Words in context'**
+  String get examSecContext;
+
+  /// No description provided for @examSecPassage.
+  ///
+  /// In en, this message translates to:
+  /// **'Short texts'**
+  String get examSecPassage;
+
+  /// No description provided for @examAskReading.
+  ///
+  /// In en, this message translates to:
+  /// **'How is the underlined word read?'**
+  String get examAskReading;
+
+  /// No description provided for @examAskWriting.
+  ///
+  /// In en, this message translates to:
+  /// **'How is the underlined word written?'**
+  String get examAskWriting;
+
+  /// No description provided for @examAskContext.
+  ///
+  /// In en, this message translates to:
+  /// **'Which word completes the sentence?'**
+  String get examAskContext;
+
+  /// No description provided for @examAskPassage.
+  ///
+  /// In en, this message translates to:
+  /// **'Read and answer.'**
+  String get examAskPassage;
+
+  /// No description provided for @examNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get examNext;
+
+  /// No description provided for @examFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get examFinish;
+
+  /// No description provided for @examPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'You passed!'**
+  String get examPassed;
+
+  /// No description provided for @examPassedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The next level is open. The kanji up to {level} count as known and will come back for review little by little; the ones you missed will be taught.'**
+  String examPassedBody(String level);
+
+  /// No description provided for @examFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not this time'**
+  String get examFailed;
+
+  /// No description provided for @examRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'You can try again {when}.'**
+  String examRetry(String when);
+
+  /// No description provided for @examWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Modules to work on'**
+  String get examWeak;
+
+  /// No description provided for @examLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the exam?'**
+  String get examLeaveTitle;
+
+  /// No description provided for @examLeaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers will be lost.'**
+  String get examLeaveBody;
+
+  /// No description provided for @examLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get examLeave;
+
+  /// No description provided for @examCooldown.
+  ///
+  /// In en, this message translates to:
+  /// **'Level exam available again {when}.'**
+  String examCooldown(String when);
+
+  /// No description provided for @skipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip to {level}'**
+  String skipTitle(String level);
+
+  /// No description provided for @skipBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Already know everything up to {level}? Take its exam. If you pass, those kanji count as known and the next level is yours.'**
+  String skipBody(String level);
+
+  /// No description provided for @skipExam.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the {level} exam'**
+  String skipExam(String level);
+
+  /// No description provided for @examWeakKanji.
+  ///
+  /// In en, this message translates to:
+  /// **'Kanji to review'**
+  String get examWeakKanji;
 }
 
 class _AppLocalizationsDelegate

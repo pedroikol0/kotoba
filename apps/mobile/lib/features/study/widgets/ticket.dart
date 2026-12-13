@@ -29,11 +29,45 @@ class Ticket extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         body,
-        if (stub case final stub?) ...[const PerforationLine(), stub],
+        if (stub case final stub?) ...[
+          Stack(
+            clipBehavior: Clip.none,
+            children: [
+              const PerforationLine(),
+              Positioned(
+                // The line stops inside the frame.
+                right: -(cardFrameWidth + shadow),
+                top: 0,
+                child: ShadowNotch(shadow),
+              ),
+            ],
+          ),
+          stub,
+        ],
       ],
     ),
   );
 }
+
+/// The frame of the smaller pieces that sit beside tickets: heavy rule and
+/// hard shadow, black when [filled].
+BoxDecoration framed({
+  bool filled = false,
+  double width = 3,
+  double shadow = 4,
+  Color? color,
+}) => BoxDecoration(
+  color: color ?? (filled ? KColors.ink : KColors.card),
+  border: Border.all(color: KColors.ink, width: width),
+  boxShadow: [
+    if (shadow > 0)
+      BoxShadow(
+        color: KColors.ink,
+        offset: Offset(shadow, shadow),
+        blurRadius: 0,
+      ),
+  ],
+);
 
 /// A stamped label, black when [filled].
 class Stamp extends StatelessWidget {

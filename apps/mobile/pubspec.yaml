@@ -74,8 +74,13 @@ flutter:
   assets:
     - assets/kanji/
     - assets/modules/
+    - assets/exams/
     - assets/meanings/
   fonts:
+    # Kana only (M PLUS 1 Code); everything else falls back to the other fonts.
+    - family: KanaDigital
+      fonts:
+        - asset: assets/fonts/MPlus1Code-Kana.ttf
     - family: ShipporiMincho
       fonts:
         - asset: assets/fonts/ShipporiMincho-Regular.ttf

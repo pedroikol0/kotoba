@@ -20,7 +20,14 @@ class SpeakButton extends StatelessWidget {
         size: size,
         color: KColors.vermilion,
       ),
-      onPressed: () => Speech.instance.speak(text),
+      onPressed: () async {
+        final messenger = ScaffoldMessenger.maybeOf(context);
+        if (!await Speech.instance.speak(text)) {
+          messenger
+            ?..clearSnackBars()
+            ..showSnackBar(SnackBar(content: Text(tr.noJapaneseVoices)));
+        }
+      },
     );
   }
 }

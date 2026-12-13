@@ -59,7 +59,7 @@ Future<List<String>> voicesImpl() async {
 
 /// Browser implementation: the Web Speech API called directly (the extra
 /// volume/pitch options of flutter_tts made Chrome play silently).
-Future<void> speakImpl(String text, {String? voice}) async {
+Future<bool> speakImpl(String text, {String? voice}) async {
   final u = _Utterance(text)
     ..lang = 'ja-JP'
     ..rate = 0.85;
@@ -73,4 +73,6 @@ Future<void> speakImpl(String text, {String? voice}) async {
   }
   _synth.cancel();
   _synth.speak(u);
+  // An empty list means the voices are not loaded yet, not that none exist.
+  return all.isEmpty || all.any((v) => v.lang.toLowerCase().startsWith('ja'));
 }

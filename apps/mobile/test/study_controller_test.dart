@@ -233,4 +233,64 @@ void main() {
     expect(c.isLoading, isFalse);
     expect(modules.progress('m1').best, 0);
   });
+
+  test(
+    'a kanji already known leaves the limit and another takes its place',
+    () async {
+      final c = controller(newPerDay: 1);
+      await c.start();
+      c.markKnown(kanji: 'a', card: c.currentCard);
+
+      expect(c.current!.kanji, 'b');
+      expect(c.newStarted, 0);
+      expect(srs.newToday(now), 0);
+      final known = srs.get('a');
+      expect(known.phase, CardPhase.review);
+      expect(known.due, now.add(StudyController.knownInterval));
+
+      c.undo();
+      expect(order(c), ['a']);
+      expect(cards.containsKey('a'), isFalse);
+    },
+  );
+
+  test('only a new kanji can be marked as known', () async {
+    await srs.put('a', review(const Duration(days: -1)));
+    final c = controller(newPerDay: 0);
+    await c.start();
+    c.markKnown();
+    expect(c.answered, 0);
+    expect(c.current!.kanji, 'a');
+  });
+
+  test('knowing a whole module leads to its quiz', () async {
+    final c = controller();
+    await c.start();
+    c.markKnown();
+    c.markKnown();
+    expect(c.isFinished, isTrue);
+    await c.start();
+    expect(c.quizIndex, 0);
+  });
+
+  test('learn more goes past the daily limit, for that day only', () async {
+    final c = controller(newPerDay: 1);
+    await c.start();
+    c.rate(Rating.easy);
+    expect(c.canLearnMore, isTrue);
+
+    await c.learnMore();
+    expect(order(c), ['b']);
+    c.rate(Rating.easy);
+    expect(c.canLearnMore, isFalse, reason: 'the module is used up');
+
+    now = now.add(const Duration(days: 1));
+    expect(srs.bonusToday(now), 0);
+  });
+
+  test('a limit lowered during the day does not swallow the extra', () async {
+    await srs.setNewToday(now, 10);
+    await srs.learnMore(now, newPerDay: 3);
+    expect(3 + srs.bonusToday(now) - srs.newToday(now), 5);
+  });
 }

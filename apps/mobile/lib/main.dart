@@ -23,6 +23,7 @@ void main() async {
         : Locale(KLocale.instance.choice),
   );
   KThemeController.instance.select(settings.themeName);
+  kanaDigital = settings.kanaFont == 'digital';
 
   runApp(const KotobaApp());
 }
@@ -88,7 +89,12 @@ class _KotobaAppState extends State<KotobaApp> with WidgetsBindingObserver {
           KLocale.instance.resolved = Localizations.localeOf(context);
           return MediaQuery(
             data: MediaQuery.of(context).copyWith(
-              textScaler: TextScaler.linear(AppSettings.instance.textScale),
+              textScaler: TextScaler.linear(
+                AppSettings.effectiveTextScale(
+                  MediaQuery.textScalerOf(context).scale(14) / 14,
+                  AppSettings.instance.textScale,
+                ),
+              ),
             ),
             child: KBackground(child: child!),
           );

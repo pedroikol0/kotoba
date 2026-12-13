@@ -925,4 +925,149 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get undoRestoreDone => 'Se recuperó tu progreso anterior.';
+
+  @override
+  String takeQuiz(String name) {
+    return 'Hacer el quiz: $name';
+  }
+
+  @override
+  String get finishN5First => 'Termina N5 o haz el examen';
+
+  @override
+  String levelLockedNote(String level) {
+    return 'Aprueba todos los quizzes de N5 para abrir kanji nuevos de $level.';
+  }
+
+  @override
+  String get newLimitReached => 'Ya empezaste los kanji nuevos de hoy.';
+
+  @override
+  String get kanaFont => 'Fuente de los kana';
+
+  @override
+  String get kanaFontHint => 'El trazo del hiragana y el katakana.';
+
+  @override
+  String get kanaFontDigital => 'Digital';
+
+  @override
+  String get kanaFontBrush => 'Pincel';
+
+  @override
+  String get creditKana => 'Fuente de los kana';
+
+  @override
+  String get creditKanaBody =>
+      'Usada en hiragana y katakana, del proyecto M+ FONTS.';
+
+  @override
+  String get alreadyKnow => 'Este ya lo sé';
+
+  @override
+  String learnMore(int n) {
+    return 'Aprender $n más';
+  }
+
+  @override
+  String get heavyDayNote =>
+      'Ya son muchos kanji nuevos para un día: se acumularán los repasos.';
+
+  @override
+  String examEntry(String level) {
+    return 'Ya sé $level: hacer el examen';
+  }
+
+  @override
+  String examTitle(String level) {
+    return 'Examen de nivel $level';
+  }
+
+  @override
+  String get examIntro =>
+      '35 preguntas, de 15 a 20 minutos. Para aprobar necesitas 80% en total y al menos la mitad de cada parte. No se puede volver a una pregunta.';
+
+  @override
+  String get examStart => 'Empezar el examen';
+
+  @override
+  String get examSecReading => 'Lectura';
+
+  @override
+  String get examSecWriting => 'Escritura';
+
+  @override
+  String get examSecContext => 'Palabras en contexto';
+
+  @override
+  String get examSecPassage => 'Textos cortos';
+
+  @override
+  String get examAskReading => '¿Cómo se lee la palabra subrayada?';
+
+  @override
+  String get examAskWriting => '¿Cómo se escribe la palabra subrayada?';
+
+  @override
+  String get examAskContext => '¿Qué palabra completa la frase?';
+
+  @override
+  String get examAskPassage => 'Lee y responde.';
+
+  @override
+  String get examNext => 'Siguiente';
+
+  @override
+  String get examFinish => 'Terminar';
+
+  @override
+  String get examPassed => '¡Aprobaste!';
+
+  @override
+  String examPassedBody(String level) {
+    return 'El siguiente nivel está abierto. Los kanji hasta $level cuentan como sabidos y volverán a repaso poco a poco; los que fallaste se enseñarán.';
+  }
+
+  @override
+  String get examFailed => 'Todavía no';
+
+  @override
+  String examRetry(String when) {
+    return 'Puedes intentarlo de nuevo $when.';
+  }
+
+  @override
+  String get examWeak => 'Módulos para reforzar';
+
+  @override
+  String get examLeaveTitle => '¿Salir del examen?';
+
+  @override
+  String get examLeaveBody => 'Se perderán tus respuestas.';
+
+  @override
+  String get examLeave => 'Salir';
+
+  @override
+  String examCooldown(String when) {
+    return 'El examen de nivel vuelve $when.';
+  }
+
+  @override
+  String skipTitle(String level) {
+    return 'Ir directo a $level';
+  }
+
+  @override
+  String skipBody(String level) {
+    return '¿Ya sabes todo hasta $level? Haz su examen. Si apruebas, esos kanji cuentan como sabidos y el siguiente nivel es tuyo.';
+  }
+
+  @override
+  String skipExam(String level) {
+    return 'Hacer el examen de $level';
+  }
+
+  @override
+  String get examWeakKanji => 'Kanji para reforzar';
 }

@@ -4,6 +4,8 @@ import 'package:kotoba_kana/kotoba_kana.dart';
 import '../../l10n/locale_controller.dart';
 import '../../theme/app_theme.dart';
 import '../study/speech.dart';
+import '../study/widgets/card_parts.dart';
+import '../study/widgets/ticket.dart';
 import 'kana_game_page.dart';
 import 'kana_learn_page.dart';
 import 'kana_progress.dart';
@@ -50,11 +52,22 @@ class _KanaPageState extends State<KanaPage> {
                 'srs_meta',
               ).listenable(keys: [KanaProgress.masteryKey]),
               builder: (context, box, _) => ListView(
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 48),
+                padding: const EdgeInsets.fromLTRB(20, 12, 22, 48),
                 children: [
-                  _timeAttack(),
-                  const SizedBox(height: 14),
-                  _learn(),
+                  _mode(
+                    title: tr.timeAttack,
+                    blurb: tr.timeAttackBlurb,
+                    glyph: '速',
+                    filled: true,
+                    open: const KanaGamePage(),
+                  ),
+                  const SizedBox(height: 24),
+                  _mode(
+                    title: tr.kanaLearn,
+                    blurb: tr.kanaLearnBlurb,
+                    glyph: '学',
+                    open: const KanaLearnPage(),
+                  ),
                   const SizedBox(height: 32),
                   KanaButton(
                     (_table ? tr.kanaHideTable : tr.kanaShowTable)
@@ -106,83 +119,48 @@ class _KanaPageState extends State<KanaPage> {
     ),
   ];
 
-  Widget _learn() => Semantics(
+  /// One of the two ways in, as a ticket like the shelves on the home page.
+  Widget _mode({
+    required String title,
+    required String blurb,
+    required String glyph,
+    required Widget open,
+    bool filled = false,
+  }) => Semantics(
     button: true,
     child: GestureDetector(
-      onTap: () => _open(const KanaLearnPage()),
-      child: Container(
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          color: KColors.card,
-          border: Border.all(color: KColors.ink, width: 3),
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    tr.kanaLearn,
-                    style: KText.serif(
-                      size: 24,
-                      weight: FontWeight.w700,
-                      height: 1.1,
+      behavior: HitTestBehavior.opaque,
+      onTap: () => _open(open),
+      child: Ticket(
+        body: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
+          child: Row(
+            children: [
+              BoldGlyph(glyph, 56),
+              const SizedBox(width: 18),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: KText.serif(
+                        size: 24,
+                        weight: FontWeight.w700,
+                        height: 1.1,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    tr.kanaLearnBlurb,
-                    style: KText.serif(size: 14, height: 1.35),
-                  ),
-                ],
+                    const SizedBox(height: 6),
+                    Text(blurb, style: KText.serif(size: 14, height: 1.35)),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(width: 12),
-            Icon(Icons.school_outlined, color: KColors.ink, size: 32),
-          ],
+            ],
+          ),
         ),
-      ),
-    ),
-  );
-
-  Widget _timeAttack() => Semantics(
-    button: true,
-    child: GestureDetector(
-      onTap: () => _open(const KanaGamePage()),
-      child: Container(
-        padding: const EdgeInsets.all(20),
-        color: KColors.ink,
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    tr.timeAttack,
-                    style: KText.serif(
-                      size: 28,
-                      weight: FontWeight.w700,
-                      color: KColors.card,
-                      height: 1.1,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    tr.timeAttackBlurb,
-                    style: KText.serif(
-                      size: 14,
-                      color: KColors.card,
-                      height: 1.35,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(width: 12),
-            Icon(Icons.timer_outlined, color: KColors.card, size: 36),
-          ],
+        stub: Padding(
+          padding: const EdgeInsets.fromLTRB(14, 4, 14, 14),
+          child: StubButton(tr.kanaStart, filled: filled),
         ),
       ),
     ),
@@ -222,10 +200,7 @@ class _KanaPageState extends State<KanaPage> {
         onTap: () => Speech.instance.speak(g.char),
         child: Container(
           height: 62,
-          decoration: BoxDecoration(
-            color: known ? KColors.ink : KColors.card,
-            border: Border.all(color: KColors.ink, width: 1.5),
-          ),
+          decoration: framed(filled: known, width: 2, shadow: 2),
           child: FittedBox(
             fit: BoxFit.scaleDown,
             child: Column(

@@ -61,8 +61,8 @@ class ProgressBackup {
     bool mapOfMaps(bool Function(Map<dynamic, dynamic>) ok) =>
         v is Map && v.values.every((x) => x is Map && ok(x));
     return switch (k) {
-      'new_day' => v is String,
-      'new_count' => v is int,
+      'new_day' || 'bonus_day' => v is String,
+      'new_count' || 'bonus_count' => v is int,
       'study_days' => v is List && v.every((d) => d is String),
       'modules' => mapOfMaps(
         (m) =>
@@ -78,6 +78,12 @@ class ProgressBackup {
             optionalString(m['meaning']) &&
             optionalString(m['source']) &&
             optionalInt(m['added']),
+      ),
+      'exams' => mapOfMaps(
+        (m) =>
+            optionalInt(m['at']) &&
+            optionalInt(m['best']) &&
+            (m['passed'] == null || m['passed'] is bool),
       ),
       'kana_mastery' => v is Map && v.values.every((x) => x is int),
       // Keys added by later versions are kept as they are.

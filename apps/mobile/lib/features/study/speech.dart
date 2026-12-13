@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:hive/hive.dart';
+import 'speakable.dart';
 import 'speech_native.dart' if (dart.library.js_interop) 'speech_web.dart';
 
 /// Japanese text-to-speech using the voices already on the device or browser.
@@ -19,12 +20,16 @@ class Speech {
   /// Japanese voices available here (empty when the platform has no picker).
   Future<List<String>> voices() => voicesImpl();
 
-  Future<void> speak(String text, {String? voice}) async {
-    if (text.trim().isEmpty) return;
+  /// Reads [text] aloud. False when there is no Japanese voice to do it
+  /// with.
+  Future<bool> speak(String text, {String? voice}) async {
+    final said = speakable(text);
+    if (said.isEmpty) return true;
     try {
-      await speakImpl(text, voice: voice ?? this.voice);
+      return await speakImpl(said, voice: voice ?? this.voice);
     } catch (e) {
       debugPrint('TTS failed: $e');
+      return true;
     }
   }
 }

@@ -41,6 +41,12 @@ void main() {
       expect(s.reduceMotion, isFalse);
     });
 
+    test('kana use the digital face unless the brush one is chosen', () async {
+      expect(AppSettings(meta).kanaFont, 'digital');
+      await AppSettings(meta).setKanaFont('mincho');
+      expect(AppSettings(meta).kanaFont, 'mincho');
+    });
+
     test('values are kept and listeners are told', () async {
       final s = AppSettings(meta);
       var calls = 0;

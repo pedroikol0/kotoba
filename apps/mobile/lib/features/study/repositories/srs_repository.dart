@@ -64,6 +64,30 @@ class SrsRepository {
         'new_count': count < 0 ? 0 : count,
       });
 
+  /// How many kanji you asked for today on top of the daily limit.
+  int bonusToday(DateTime now) => _meta.get('bonus_day') == _dayKey(now)
+      ? (readInt(_meta.get('bonus_count')) ?? 0)
+      : 0;
+
+  /// How many kanji one "learn more" adds.
+  static const extraBatch = 5;
+
+  /// Allows [extraBatch] more new kanji today, whatever the limit was.
+  Future<void> learnMore(DateTime now, {required int newPerDay}) {
+    // Count from what was really started, or a limit lowered during the day
+    // would swallow the extra ones.
+    final over = newToday(now) - newPerDay;
+    final bonus = bonusToday(now);
+    return _meta.putAll({
+      'bonus_day': _dayKey(now),
+      'bonus_count': (over > bonus ? over : bonus) + extraBatch,
+    });
+  }
+
+  /// Whether adding more today is likely to pile up reviews.
+  bool heavyDay(DateTime now, {required int newPerDay}) =>
+      newToday(now) >= 2 * newPerDay || stats(now).dueToday >= 50;
+
   /// Number of the given kanji that have been reviewed at least once.
   int seenAmong(Iterable<String> kanji) =>
       kanji.where((k) => _cards.containsKey(k)).length;

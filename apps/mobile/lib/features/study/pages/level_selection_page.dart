@@ -1,6 +1,7 @@
 import '../../notebook/notebook_page.dart';
 import '../repositories/kanji_meanings.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:hive_flutter/hive_flutter.dart';
 import '../../../theme/app_theme.dart';
 import '../models/kanji.dart';
@@ -11,9 +12,15 @@ import '../../settings/settings_page.dart';
 import '../format.dart';
 import '../repositories/kanji_repository.dart';
 import '../repositories/srs_repository.dart';
+import '../modules/module_repository.dart';
+import '../modules/session_planner.dart';
+import '../modules/study_module.dart';
+import 'module_quiz_page.dart';
 import 'study_page.dart';
 import 'modules_page.dart';
 import '../widgets/card_parts.dart';
+import '../exam/exam_page.dart';
+import '../exam/exam_repository.dart';
 import '../widgets/ticket.dart';
 import '../widgets/kotoba_logo.dart';
 import 'kanji_detail_page.dart';
@@ -26,7 +33,7 @@ class LevelSelectionPage extends StatefulWidget {
 }
 
 class _LevelSelectionPageState extends State<LevelSelectionPage> {
-  static const _levels = ['N5', 'N4', 'N3', 'N2', 'N1'];
+  static const _levels = ExamRepository.levels;
 
   static String _levelName(String level) => switch (level) {
     'N5' => tr.levelBeginner,
@@ -37,6 +44,8 @@ class _LevelSelectionPageState extends State<LevelSelectionPage> {
   };
 
   late final Map<String, Future<List<Kanji>>> _data;
+  late final ModuleRepository _modules;
+  late final Future<_Catalog> _catalog;
 
   @override
   void initState() {
@@ -46,7 +55,15 @@ class _LevelSelectionPageState extends State<LevelSelectionPage> {
       for (final level in _levels)
         level: repo.loadJLPT(level).catchError((_) => <Kanji>[]),
     };
+    _modules = ModuleRepository(loadAsset: rootBundle.loadString);
+    _catalog = _load();
   }
+
+  Future<_Catalog> _load() async => _Catalog(
+    {for (final level in _levels) level: await _data[level]!},
+    await _modules.load(),
+    _modules,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -64,7 +81,7 @@ class _LevelSelectionPageState extends State<LevelSelectionPage> {
                     physics: const BouncingScrollPhysics(),
                     padding: const EdgeInsets.fromLTRB(20, 24, 22, 48),
                     children: [
-                      const _TodayPanel(),
+                      _TodayPanel(catalog: _catalog),
                       const SizedBox(height: 26),
                       const _WeekStrip(),
                       const SizedBox(height: 32),
@@ -119,8 +136,17 @@ class _LevelSelectionPageState extends State<LevelSelectionPage> {
     level: level,
     label: _levelName(level),
     future: _data[level]!,
+    catalog: _catalog,
     wide: wide,
   );
+}
+
+/// Everything a session is planned from.
+class _Catalog {
+  const _Catalog(this.kanji, this.modules, this.repo);
+  final Map<String, List<Kanji>> kanji;
+  final List<StudyModule> modules;
+  final ModuleRepository repo;
 }
 
 /// Always on screen: the mark, the notebook and the settings.
@@ -211,123 +237,197 @@ class _BarButton extends StatelessWidget {
 // ───────────────────────── today ─────────────────────────
 
 /// What to do today: reviews that are due plus new kanji, in one session.
+/// When a module quiz is what stands in the way, it leads there instead.
 class _TodayPanel extends StatelessWidget {
-  const _TodayPanel();
+  const _TodayPanel({required this.catalog});
+
+  final Future<_Catalog> catalog;
 
   @override
-  Widget build(BuildContext context) {
-    final srs = SrsRepository();
-    return ListenableBuilder(
+  Widget build(BuildContext context) => FutureBuilder<_Catalog>(
+    future: catalog,
+    builder: (context, snap) => ListenableBuilder(
       listenable: Listenable.merge([
         Hive.box('srs_cards').listenable(),
         Hive.box('srs_meta').listenable(),
+        AppSettings.instance,
       ]),
-      builder: (context, _) {
-        final now = DateTime.now();
-        final due = srs.stats(now).dueToday;
-        final limit = AppSettings.instance.newPerDay;
-        final newLeft = (limit - srs.newToday(now)).clamp(0, limit);
-        final hasWork = due + newLeft > 0;
-        final next = srs.nextDue(now);
+      builder: (context, _) => _panel(context, snap.data),
+    ),
+  );
 
-        final streak = srs.streak(now);
+  Widget _panel(BuildContext context, _Catalog? data) {
+    final srs = SrsRepository();
+    final now = DateTime.now();
+    final settings = AppSettings.instance;
+    final plan = data == null
+        ? null
+        : planSession(
+            kanji: data.kanji,
+            modules: data.modules,
+            repo: data.repo,
+            srs: srs,
+            newPerDay: settings.newPerDay,
+            maxReviews: settings.maxReviews,
+            now: now,
+          );
+    // If a level could not be read, the session is where that is explained.
+    final broken = data != null && data.kanji.values.any((l) => l.isEmpty);
+    final hasWork = plan != null && (plan.hasWork || broken);
+    final quiz = plan?.quizIndex;
+    final more = plan?.limitReached ?? false;
+    final next = srs.nextDue(now);
+    final streak = srs.streak(now);
 
-        return GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: hasWork
-              ? () => Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const StudyPage()),
-                )
-              : null,
-          child: Ticket(
-            body: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+    void study() => Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const StudyPage()),
+    );
+    void takeQuiz() => Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ModuleQuizPage(
+          modules: data!.modules,
+          index: quiz!,
+          repo: data.repo,
+        ),
+      ),
+    );
+
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: hasWork ? study : (quiz != null ? takeQuiz : null),
+      child: Ticket(
+        body: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  Stamp(tr.today),
+                  Stamp('$streak ${tr.daysInARow(streak)}', filled: true),
+                ],
+              ),
+              const SizedBox(height: 16),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                  textBaseline: TextBaseline.alphabetic,
+                  children: [
+                    Text(
+                      '${plan?.reviews.length ?? '…'}',
+                      style: KText.serif(
+                        size: 96,
+                        weight: FontWeight.w700,
+                        height: 1,
+                      ),
+                    ),
+                    const SizedBox(width: 16),
+                    Text(
+                      '+ ${plan?.fresh.length ?? '…'}',
+                      style: KText.serif(
+                        size: 44,
+                        weight: FontWeight.w700,
+                        height: 1,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                tr.reviewsDueNewKanji.toUpperCase(),
+                textAlign: TextAlign.center,
+                style: KText.mono(
+                  size: 11,
+                  letterSpacing: 1.5,
+                  color: KColors.inkSoft,
+                ),
+              ),
+            ],
+          ),
+        ),
+        stub: Stack(
+          children: [
+            const Positioned.fill(child: HalftoneBand()),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(14, 8, 14, 18),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Wrap(
-                    alignment: WrapAlignment.spaceBetween,
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      Stamp(tr.today),
-                      Stamp('$streak ${tr.daysInARow(streak)}', filled: true),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.baseline,
-                      textBaseline: TextBaseline.alphabetic,
-                      children: [
-                        Text(
-                          '$due',
-                          style: KText.serif(
-                            size: 96,
-                            weight: FontWeight.w700,
-                            height: 1,
-                          ),
-                        ),
-                        const SizedBox(width: 16),
-                        Text(
-                          '+ $newLeft',
-                          style: KText.serif(
-                            size: 44,
-                            weight: FontWeight.w700,
-                            height: 1,
-                          ),
-                        ),
-                      ],
+                  if (hasWork) StubButton(tr.startSession),
+                  if (more) ...[
+                    if (hasWork) const SizedBox(height: 10),
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () =>
+                          srs.learnMore(now, newPerDay: settings.newPerDay),
+                      child: StubButton(tr.learnMore(SrsRepository.extraBatch)),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    tr.reviewsDueNewKanji.toUpperCase(),
-                    textAlign: TextAlign.center,
-                    style: KText.mono(
-                      size: 11,
-                      letterSpacing: 1.5,
-                      color: KColors.inkSoft,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            stub: Stack(
-              children: [
-                const Positioned.fill(child: HalftoneBand()),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(14, 8, 14, 18),
-                  child: hasWork
-                      ? StubButton(tr.startSession)
-                      : Container(
-                          padding: const EdgeInsets.all(14),
-                          decoration: BoxDecoration(
-                            color: KColors.card,
-                            border: Border.all(color: KColors.ink, width: 3),
-                          ),
+                    if (srs.heavyDay(now, newPerDay: settings.newPerDay))
+                      Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: Container(
+                          color: KColors.card,
+                          padding: const EdgeInsets.all(8),
                           child: Text(
-                            next == null
-                                ? tr.allDoneToday.toUpperCase()
-                                : tr
-                                      .allDoneNext(whenLabel(next, now))
-                                      .toUpperCase(),
+                            tr.heavyDayNote,
                             textAlign: TextAlign.center,
-                            style: KText.mono(
-                              size: 12,
-                              weight: FontWeight.w500,
-                              letterSpacing: 2,
+                            style: KText.serif(
+                              size: 14,
+                              color: KColors.inkSoft,
+                              style: FontStyle.italic,
+                              height: 1.35,
                             ),
                           ),
                         ),
-                ),
-              ],
+                      ),
+                  ],
+                  if (quiz != null) ...[
+                    if (hasWork) const SizedBox(height: 10),
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: takeQuiz,
+                      child: StubButton(
+                        tr.takeQuiz(data!.modules[quiz].name),
+                        filled: !hasWork,
+                      ),
+                    ),
+                  ],
+                  if (!hasWork && quiz == null && !more)
+                    Container(
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: KColors.card,
+                        border: Border.all(color: KColors.ink, width: 3),
+                      ),
+                      child: Text(
+                        plan == null
+                            ? '…'
+                            : next == null
+                            ? tr.allDoneToday.toUpperCase()
+                            : tr
+                                  .allDoneNext(whenLabel(next, now))
+                                  .toUpperCase(),
+                        textAlign: TextAlign.center,
+                        style: KText.mono(
+                          size: 12,
+                          weight: FontWeight.w500,
+                          letterSpacing: 2,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
             ),
-          ),
-        );
-      },
+          ],
+        ),
+      ),
     );
   }
 }
@@ -534,22 +634,167 @@ class _LevelTile extends StatelessWidget {
   final String level;
   final String label;
   final Future<List<Kanji>> future;
+  final Future<_Catalog> catalog;
 
   /// A low strip across the page instead of a card with its kanji.
   final bool wide;
+
+  static const _levels = ExamRepository.levels;
 
   const _LevelTile({
     required this.level,
     required this.label,
     required this.future,
+    required this.catalog,
     this.wide = false,
   });
 
   /// The face of each shelf's card.
   static const _faces = {'N5': '日', 'N4': '会', 'N3': '政', 'N2': '党'};
 
+  /// Levels above N5 open once every N5 quiz is passed. Kanji already being
+  /// learned (from a restored backup) keep their level open.
+  bool _locked(_Catalog? data) {
+    if (level == 'N5' || data == null || data.modules.isEmpty) return false;
+    return !data.repo.allPassed(data.modules) &&
+        SrsRepository().seenAmong(data.kanji[level]!.map((k) => k.kanji)) == 0;
+  }
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => FutureBuilder<_Catalog>(
+    future: catalog,
+    builder: (context, data) => ListenableBuilder(
+      listenable: Hive.box('srs_meta').listenable(keys: ['modules']),
+      builder: (context, _) => _tile(context, data.data, _locked(data.data)),
+    ),
+  );
+
+  /// The exam that skips straight to this level: the one of the level below,
+  /// while this one has not been started.
+  String? _skipExam(_Catalog? data) {
+    final i = _levels.indexOf(level);
+    if (i == 0 || data == null) return null;
+    final below = _levels[i - 1];
+    if (ExamRepository().passed(below)) return null;
+    // The N5 quizzes prove as much as its exam.
+    if (below == 'N5' && data.repo.allPassed(data.modules)) return null;
+    final started = SrsRepository().seenAmong(
+      data.kanji[level]!.map((k) => k.kanji),
+    );
+    return started == 0 ? below : null;
+  }
+
+  void _open(BuildContext context) => Navigator.push(
+    context,
+    MaterialPageRoute(
+      builder: (_) => level == 'N5'
+          ? const ModulesPage(level: 'N5')
+          : StudyPage(level: level),
+    ),
+  );
+
+  void _tap(BuildContext context, _Catalog? data, bool locked) {
+    final exam = _skipExam(data);
+    if (exam == null) {
+      _open(context);
+      return;
+    }
+    final now = DateTime.now();
+    final retry = ExamRepository().retryAt(exam, now);
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      // Paper, so the ticket's notches open onto what is around it.
+      backgroundColor: KColors.paper,
+      elevation: 0,
+      shape: Border(top: BorderSide(color: KColors.ink, width: 4)),
+      builder: (sheet) => SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 20, 22, 26),
+          child: Ticket(
+            body: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 6),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Stamp(level, filled: true),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    tr.skipTitle(level),
+                    style: KText.serif(size: 24, weight: FontWeight.w700),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    tr.skipBody(exam),
+                    style: KText.serif(size: 16, height: 1.45),
+                  ),
+                ],
+              ),
+            ),
+            stub: Padding(
+              padding: const EdgeInsets.fromLTRB(14, 4, 14, 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (retry != null)
+                    Text(
+                      tr.examCooldown(whenLabel(retry, now)),
+                      style: KText.serif(
+                        size: 15,
+                        color: KColors.inkSoft,
+                        style: FontStyle.italic,
+                      ),
+                    )
+                  else
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () {
+                        Navigator.pop(sheet);
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => ExamPage(
+                              level: exam,
+                              modules: data!.modules,
+                              repo: data.repo,
+                            ),
+                          ),
+                        );
+                      },
+                      child: StubButton(tr.skipExam(exam), filled: true),
+                    ),
+                  const SizedBox(height: 12),
+                  if (locked)
+                    Text(
+                      tr.levelLockedNote(level),
+                      style: KText.serif(
+                        size: 14,
+                        color: KColors.inkSoft,
+                        style: FontStyle.italic,
+                      ),
+                    )
+                  else
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () {
+                        Navigator.pop(sheet);
+                        _open(context);
+                      },
+                      child: StubButton(tr.studyLevelKanji(level)),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _tile(BuildContext context, _Catalog? data, bool locked) {
     return FutureBuilder<List<Kanji>>(
       future: future,
       builder: (context, snapshot) {
@@ -564,14 +809,18 @@ class _LevelTile extends StatelessWidget {
             style: KText.serif(size: 18, weight: FontWeight.w700),
           ),
         );
-        final progress = ready
+        final progress = locked
+            ? Text(tr.finishN5First.toUpperCase(), style: KText.label(size: 10))
+            : ready
             ? _Progress(list: list)
             : Text(
                 list == null ? '' : tr.comingSoon.toUpperCase(),
                 style: KText.label(size: 10),
               );
         final mark = Icon(
-          list == null || ready ? Icons.arrow_forward : Icons.lock_outline,
+          (list == null || ready) && !locked
+              ? Icons.arrow_forward
+              : Icons.lock_outline,
           size: 18,
           color: KColors.ink,
         );
@@ -582,16 +831,7 @@ class _LevelTile extends StatelessWidget {
             opacity: list == null || ready ? 1 : 0.5,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: ready
-                  ? () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => level == 'N5'
-                            ? const ModulesPage(level: 'N5')
-                            : StudyPage(level: level),
-                      ),
-                    )
-                  : null,
+              onTap: locked || ready ? () => _tap(context, data, locked) : null,
               child: Ticket(
                 shadow: 5,
                 body: wide

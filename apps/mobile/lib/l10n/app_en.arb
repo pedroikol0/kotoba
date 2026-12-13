@@ -495,5 +495,122 @@
   "undoRestore": "Undo last restore",
   "undoRestoreHint": "Brings back the progress you had before restoring.",
   "undoRestoreBody": "Anything studied since the restore will be lost.",
-  "undoRestoreDone": "Your earlier progress is back."
+  "undoRestoreDone": "Your earlier progress is back.",
+  "takeQuiz": "Take the quiz: {name}",
+  "@takeQuiz": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "finishN5First": "Finish N5 or take the exam",
+  "levelLockedNote": "Pass every N5 quiz to open new {level} kanji.",
+  "@levelLockedNote": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "newLimitReached": "You have already started today's new kanji.",
+  "kanaFont": "Kana typeface",
+  "kanaFontHint": "The shapes of hiragana and katakana.",
+  "kanaFontDigital": "Digital",
+  "kanaFontBrush": "Brush",
+  "creditKana": "Kana typeface",
+  "creditKanaBody": "Used for hiragana and katakana, by the M+ FONTS project.",
+  "alreadyKnow": "I already know this one",
+  "learnMore": "Learn {n} more",
+  "@learnMore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "heavyDayNote": "That is a lot of new kanji for one day: the reviews will pile up.",
+  "examEntry": "I already know {level}: take the exam",
+  "@examEntry": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "examTitle": "{level} level exam",
+  "@examTitle": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "examIntro": "35 questions, about 15 to 20 minutes. To pass you need 80% overall and at least half of each part. You cannot go back to a question.",
+  "examStart": "Start the exam",
+  "examSecReading": "Reading",
+  "examSecWriting": "Writing",
+  "examSecContext": "Words in context",
+  "examSecPassage": "Short texts",
+  "examAskReading": "How is the underlined word read?",
+  "examAskWriting": "How is the underlined word written?",
+  "examAskContext": "Which word completes the sentence?",
+  "examAskPassage": "Read and answer.",
+  "examNext": "Next",
+  "examFinish": "Finish",
+  "examPassed": "You passed!",
+  "examPassedBody": "The next level is open. The kanji up to {level} count as known and will come back for review little by little; the ones you missed will be taught.",
+  "@examPassedBody": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "examFailed": "Not this time",
+  "examRetry": "You can try again {when}.",
+  "@examRetry": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "examWeak": "Modules to work on",
+  "examLeaveTitle": "Leave the exam?",
+  "examLeaveBody": "Your answers will be lost.",
+  "examLeave": "Leave",
+  "examCooldown": "Level exam available again {when}.",
+  "@examCooldown": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "skipTitle": "Skip to {level}",
+  "@skipTitle": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "skipBody": "Already know everything up to {level}? Take its exam. If you pass, those kanji count as known and the next level is yours.",
+  "@skipBody": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "skipExam": "Take the {level} exam",
+  "@skipExam": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "examWeakKanji": "Kanji to review"
 }

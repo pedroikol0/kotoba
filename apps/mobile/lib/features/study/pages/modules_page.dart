@@ -4,10 +4,14 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:hive_flutter/hive_flutter.dart';
 import '../../../l10n/locale_controller.dart';
 import '../../../theme/app_theme.dart';
+import '../exam/exam_page.dart';
+import '../exam/exam_repository.dart';
+import '../format.dart';
 import '../modules/module_repository.dart';
 import '../modules/study_module.dart';
 import '../repositories/srs_repository.dart';
 import 'module_quiz_page.dart';
+import '../widgets/ticket.dart';
 import 'study_page.dart';
 
 /// The modules of one level. Learn a module's kanji, pass its quiz, and the
@@ -40,6 +44,49 @@ class _ModulesPageState extends State<ModulesPage> {
     );
     if (mounted) setState(() {});
   }
+
+  /// Skip the level by passing its exam. Gone once the level is complete.
+  Widget _examEntry(List<StudyModule> modules) => ValueListenableBuilder<Box>(
+    valueListenable: Hive.box(
+      'srs_meta',
+    ).listenable(keys: ['modules', ExamRepository.key]),
+    builder: (context, _, _) {
+      if (modules.isEmpty || _repo.allPassed(modules)) {
+        return const SizedBox.shrink();
+      }
+      final now = DateTime.now();
+      final retry = ExamRepository().retryAt(widget.level, now);
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 18),
+        child: retry != null
+            ? Text(
+                tr.examCooldown(whenLabel(retry, now)),
+                style: KText.serif(
+                  size: 15,
+                  color: KColors.inkSoft,
+                  style: FontStyle.italic,
+                ),
+              )
+            : GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () async {
+                  await Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => ExamPage(
+                        level: widget.level,
+                        modules: modules,
+                        repo: _repo,
+                      ),
+                    ),
+                  );
+                  if (mounted) setState(() {});
+                },
+                child: StubButton(tr.examEntry(widget.level)),
+              ),
+      );
+    },
+  );
 
   Widget _testToggle() {
     return Container(
@@ -151,6 +198,7 @@ class _ModulesPageState extends State<ModulesPage> {
                           ),
                         ),
                         const SizedBox(height: 28),
+                        _examEntry(modules),
                         GestureDetector(
                           onTap: () => Navigator.push(
                             context,

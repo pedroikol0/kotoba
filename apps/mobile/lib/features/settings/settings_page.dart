@@ -71,6 +71,19 @@ class SettingsPage extends StatelessWidget {
                       KThemeController.instance.select(name);
                     },
                   ),
+                  _Choice<String>(
+                    title: tr.kanaFont,
+                    hint: tr.kanaFontHint,
+                    value: s.kanaFont,
+                    options: [
+                      ('digital', tr.kanaFontDigital),
+                      ('mincho', tr.kanaFontBrush),
+                    ],
+                    onChanged: (name) async {
+                      await s.setKanaFont(name);
+                      selectKanaFont(name);
+                    },
+                  ),
                   _Choice<double>(
                     title: tr.textSize,
                     hint: tr.textSizeHint,
@@ -227,6 +240,7 @@ class SettingsPage extends StatelessWidget {
                         // Back to the default language and look as well.
                         KLocale.instance.select(s.language);
                         KThemeController.instance.select(s.themeName);
+                        selectKanaFont(s.kanaFont);
                         return tr.settingsWereReset;
                       },
                     ),

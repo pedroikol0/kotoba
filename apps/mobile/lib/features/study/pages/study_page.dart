@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:kotoba_srs/kotoba_srs.dart';
 import '../../../theme/app_theme.dart';
 import '../../../l10n/locale_controller.dart';
@@ -10,6 +11,8 @@ import '../repositories/kanji_repository.dart';
 import '../repositories/srs_repository.dart';
 import '../speech.dart';
 import '../widgets/flashcard.dart';
+import '../widgets/ticket.dart';
+import 'module_quiz_page.dart';
 
 /// A study session. [level] limits it to one JLPT level; null is "Today":
 /// everything that is due, plus new kanji up to the daily limit.
@@ -26,6 +29,8 @@ class _StudyPageState extends State<StudyPage> {
   late final StudyController _c;
   bool _forward = true;
   final _prefs = AppSettings.instance;
+  final _card = FlashcardController();
+  final _keys = FocusNode(debugLabel: 'study keys');
 
   @override
   void initState() {
@@ -43,12 +48,18 @@ class _StudyPageState extends State<StudyPage> {
   void dispose() {
     _c.removeListener(_onUpdate);
     _c.dispose();
+    _keys.dispose();
     super.dispose();
   }
 
   void _rate(Rating r, Kanji kanji, SrsCard card) {
     _forward = true;
     _c.rate(r, kanji: kanji.kanji, card: card);
+  }
+
+  void _know(Kanji kanji, SrsCard card) {
+    _forward = true;
+    _c.markKnown(kanji: kanji.kanji, card: card);
   }
 
   void _skip() {
@@ -61,6 +72,63 @@ class _StudyPageState extends State<StudyPage> {
     _c.undo();
   }
 
+  Future<void> _takeQuiz(int index) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => ModuleQuizPage(
+          modules: _c.modules,
+          index: index,
+          repo: _c.moduleRepo,
+        ),
+      ),
+    );
+    // Passing it opens new kanji.
+    if (mounted) await _c.start(level: widget.level);
+  }
+
+  static final _ratingKeys = <LogicalKeyboardKey, Rating>{
+    LogicalKeyboardKey.digit1: Rating.again,
+    LogicalKeyboardKey.digit2: Rating.hard,
+    LogicalKeyboardKey.digit3: Rating.good,
+    LogicalKeyboardKey.digit4: Rating.easy,
+    LogicalKeyboardKey.numpad1: Rating.again,
+    LogicalKeyboardKey.numpad2: Rating.hard,
+    LogicalKeyboardKey.numpad3: Rating.good,
+    LogicalKeyboardKey.numpad4: Rating.easy,
+  };
+
+  /// Space or Enter turns the card, 1–4 answer, Z undoes, S skips.
+  KeyEventResult _onKey(FocusNode node, KeyEvent event) {
+    // Held keys repeat: one press, one answer.
+    if (event is! KeyDownEvent || _c.isLoading || _c.isFinished) {
+      return KeyEventResult.ignored;
+    }
+    final keys = HardwareKeyboard.instance;
+    if (keys.isAltPressed) return KeyEventResult.ignored;
+    final key = event.logicalKey;
+    if (key == LogicalKeyboardKey.keyZ) {
+      if (!_c.canUndo) return KeyEventResult.ignored;
+      _undo();
+    } else if (keys.isControlPressed || keys.isMetaPressed) {
+      return KeyEventResult.ignored;
+    } else if (key == LogicalKeyboardKey.keyS) {
+      _skip();
+    } else if (key == LogicalKeyboardKey.keyK) {
+      _know(_c.current!, _c.currentCard!);
+    } else if (key == LogicalKeyboardKey.space ||
+        key == LogicalKeyboardKey.enter) {
+      // A button reached with Tab keeps its own Space and Enter.
+      if (!node.hasPrimaryFocus) return KeyEventResult.ignored;
+      _card.flip();
+    } else if (_ratingKeys[key] case final rating?) {
+      if (!_card.answerShown) return KeyEventResult.ignored;
+      _rate(rating, _c.current!, _c.currentCard!);
+    } else {
+      return KeyEventResult.ignored;
+    }
+    return KeyEventResult.handled;
+  }
+
   String _phaseLabel(CardPhase p) => switch (p) {
     CardPhase.newCard => tr.phaseNew,
     CardPhase.learning => tr.phaseLearning,
@@ -70,28 +138,33 @@ class _StudyPageState extends State<StudyPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.transparent,
-      appBar: AppBar(
-        title: Text(
-          (widget.level == null ? tr.today : tr.jlptLevel(widget.level!))
-              .toUpperCase(),
-          style: KText.label(color: KColors.ink, size: 13),
+    return Focus(
+      focusNode: _keys,
+      autofocus: true,
+      onKeyEvent: _onKey,
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        appBar: AppBar(
+          title: Text(
+            (widget.level == null ? tr.today : tr.jlptLevel(widget.level!))
+                .toUpperCase(),
+            style: KText.label(color: KColors.ink, size: 13),
+          ),
+          leading: KIconButton(
+            icon: Icons.arrow_back,
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+          actions: [
+            if (_c.canUndo && !_c.isFinished)
+              IconButton(
+                tooltip: tr.undoLastAnswer,
+                icon: Icon(Icons.undo, color: KColors.ink, size: 22),
+                onPressed: _undo,
+              ),
+          ],
         ),
-        leading: KIconButton(
-          icon: Icons.arrow_back,
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-        actions: [
-          if (_c.canUndo && !_c.isFinished)
-            IconButton(
-              tooltip: tr.undoLastAnswer,
-              icon: Icon(Icons.undo, color: KColors.ink, size: 22),
-              onPressed: _undo,
-            ),
-        ],
+        body: _body(),
       ),
-      body: _body(),
     );
   }
 
@@ -108,6 +181,8 @@ class _StudyPageState extends State<StudyPage> {
       return _Finished(
         controller: _c,
         onRetry: () => _c.start(level: widget.level),
+        onQuiz: () => _takeQuiz(_c.quizIndex!),
+        onMore: _c.learnMore,
       );
     }
 
@@ -155,6 +230,7 @@ class _StudyPageState extends State<StudyPage> {
               child: Flashcard(
                 key: ValueKey(_cardKey(kanji, card)),
                 kanji: kanji,
+                controller: _card,
                 phaseLabel: _phaseLabel(card.phase),
                 previews: _prefs.showIntervals
                     ? {
@@ -174,8 +250,33 @@ class _StudyPageState extends State<StudyPage> {
             ),
           ),
         ),
+        // Offered only for kanji never seen: one tap and on to the next.
+        if (card.isNew)
+          Padding(
+            padding: EdgeInsets.only(top: short ? 6 : 14),
+            child: TextButton.icon(
+              onPressed: () => _know(kanji, card),
+              icon: Icon(Icons.check, size: 16, color: KColors.ink),
+              label: Text(
+                tr.alreadyKnow.toUpperCase(),
+                style: KText.mono(
+                  size: 11,
+                  weight: FontWeight.w700,
+                  letterSpacing: 1.5,
+                ),
+              ),
+              style: TextButton.styleFrom(
+                shape: const RoundedRectangleBorder(),
+                side: BorderSide(color: KColors.ink, width: 2),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 12,
+                ),
+              ),
+            ),
+          ),
         Padding(
-          padding: EdgeInsets.symmetric(vertical: short ? 6 : 22),
+          padding: EdgeInsets.symmetric(vertical: short ? 4 : 10),
           child: Text(
             _prefs.showHints && !short ? tr.gestureHint.toUpperCase() : '',
             style: KText.mono(
@@ -237,7 +338,14 @@ class _Progress extends StatelessWidget {
 class _Finished extends StatelessWidget {
   final StudyController controller;
   final VoidCallback onRetry;
-  const _Finished({required this.controller, required this.onRetry});
+  final VoidCallback onQuiz;
+  final VoidCallback onMore;
+  const _Finished({
+    required this.controller,
+    required this.onRetry,
+    required this.onQuiz,
+    required this.onMore,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -245,6 +353,7 @@ class _Finished extends StatelessWidget {
     final next = controller.nextDue();
     final empty = controller.wasEmpty;
     final failed = controller.loadFailed;
+    final more = !failed && controller.canLearnMore;
 
     return Center(
       child: SingleChildScrollView(
@@ -340,6 +449,19 @@ class _Finished extends StatelessWidget {
                               ),
                             ),
                           ),
+                        if (empty && controller.limitReached)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 14, bottom: 4),
+                            child: Text(
+                              tr.newLimitReached,
+                              style: KText.serif(
+                                size: 15,
+                                color: KColors.inkSoft,
+                                style: FontStyle.italic,
+                                height: 1.35,
+                              ),
+                            ),
+                          ),
                         _row(
                           tr.nextLabel.toUpperCase(),
                           next == null
@@ -350,6 +472,41 @@ class _Finished extends StatelessWidget {
                     ],
                   ),
                 ),
+                if (more) ...[
+                  if (controller.heavyDay)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(22, 16, 22, 0),
+                      child: Text(
+                        tr.heavyDayNote,
+                        textAlign: TextAlign.center,
+                        style: KText.serif(
+                          size: 14,
+                          color: KColors.inkSoft,
+                          style: FontStyle.italic,
+                          height: 1.35,
+                        ),
+                      ),
+                    ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(22, 18, 22, 0),
+                    child: GestureDetector(
+                      onTap: onMore,
+                      child: StubButton(tr.learnMore(SrsRepository.extraBatch)),
+                    ),
+                  ),
+                ],
+                if (!failed && controller.quizIndex != null)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(22, 18, 22, 0),
+                    child: GestureDetector(
+                      onTap: onQuiz,
+                      child: StubButton(
+                        tr.takeQuiz(
+                          controller.modules[controller.quizIndex!].name,
+                        ),
+                      ),
+                    ),
+                  ),
                 Padding(
                   padding: const EdgeInsets.all(22),
                   child: GestureDetector(

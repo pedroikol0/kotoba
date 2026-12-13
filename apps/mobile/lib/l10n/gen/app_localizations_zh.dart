@@ -886,4 +886,146 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get undoRestoreDone => '之前的进度已找回。';
+
+  @override
+  String takeQuiz(String name) {
+    return '做测验：$name';
+  }
+
+  @override
+  String get finishN5First => '完成 N5 或参加考试';
+
+  @override
+  String levelLockedNote(String level) {
+    return '通过所有 N5 测验后，才能学习新的 $level 汉字。';
+  }
+
+  @override
+  String get newLimitReached => '今天的新汉字已经开始学了。';
+
+  @override
+  String get kanaFont => '假名字体';
+
+  @override
+  String get kanaFontHint => '平假名和片假名的字形。';
+
+  @override
+  String get kanaFontDigital => '数码';
+
+  @override
+  String get kanaFontBrush => '毛笔';
+
+  @override
+  String get creditKana => '假名字体';
+
+  @override
+  String get creditKanaBody => '用于平假名和片假名，来自 M+ FONTS 项目。';
+
+  @override
+  String get alreadyKnow => '这个我会了';
+
+  @override
+  String learnMore(int n) {
+    return '再学 $n 个';
+  }
+
+  @override
+  String get heavyDayNote => '今天的新汉字已经很多，复习会越积越多。';
+
+  @override
+  String examEntry(String level) {
+    return '我已掌握 $level：参加考试';
+  }
+
+  @override
+  String examTitle(String level) {
+    return '$level 级别考试';
+  }
+
+  @override
+  String get examIntro => '共 35 题，约 15 到 20 分钟。总分需达到 80%，且每部分至少答对一半。答过的题不能返回。';
+
+  @override
+  String get examStart => '开始考试';
+
+  @override
+  String get examSecReading => '读音';
+
+  @override
+  String get examSecWriting => '书写';
+
+  @override
+  String get examSecContext => '语境词汇';
+
+  @override
+  String get examSecPassage => '短文';
+
+  @override
+  String get examAskReading => '画线的词怎么读？';
+
+  @override
+  String get examAskWriting => '画线的词怎么写？';
+
+  @override
+  String get examAskContext => '哪个词能补全句子？';
+
+  @override
+  String get examAskPassage => '阅读并回答。';
+
+  @override
+  String get examNext => '下一题';
+
+  @override
+  String get examFinish => '完成';
+
+  @override
+  String get examPassed => '通过了！';
+
+  @override
+  String examPassedBody(String level) {
+    return '下一级别已开放。$level 及以下的汉字算作已掌握，会陆续回来复习；答错的会重新学习。';
+  }
+
+  @override
+  String get examFailed => '这次还没通过';
+
+  @override
+  String examRetry(String when) {
+    return '$when可以再试。';
+  }
+
+  @override
+  String get examWeak => '需要加强的单元';
+
+  @override
+  String get examLeaveTitle => '退出考试？';
+
+  @override
+  String get examLeaveBody => '作答将会丢失。';
+
+  @override
+  String get examLeave => '退出';
+
+  @override
+  String examCooldown(String when) {
+    return '$when可以再次参加级别考试。';
+  }
+
+  @override
+  String skipTitle(String level) {
+    return '直接进入 $level';
+  }
+
+  @override
+  String skipBody(String level) {
+    return '$level 及以下的内容都会了吗？参加该级别考试。通过后，这些汉字算作已掌握，即可进入下一级别。';
+  }
+
+  @override
+  String skipExam(String level) {
+    return '参加 $level 考试';
+  }
+
+  @override
+  String get examWeakKanji => '需要加强的汉字';
 }

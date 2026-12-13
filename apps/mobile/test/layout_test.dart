@@ -1,6 +1,7 @@
 // Renders every screen on a range of phone and tablet sizes, in every language
 // and with larger text, and fails on any overflow or layout error.
 import 'dart:io';
+import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -13,9 +14,13 @@ import 'package:mobile/features/kana/kana_game_page.dart';
 import 'package:mobile/features/kana/kana_learn_page.dart';
 import 'package:mobile/features/kana/kana_page.dart';
 import 'package:mobile/features/kana/kana_widgets.dart';
+import 'package:mobile/features/settings/app_settings.dart';
 import 'package:mobile/features/settings/progress_backup.dart';
 import 'package:mobile/features/settings/settings_page.dart';
+import 'package:mobile/features/study/exam/exam.dart';
+import 'package:mobile/features/study/exam/exam_page.dart';
 import 'package:mobile/features/study/modules/module_repository.dart';
+import 'package:mobile/features/study/widgets/ticket.dart';
 import 'package:mobile/features/study/pages/credits_page.dart';
 import 'package:mobile/features/study/pages/kanji_detail_page.dart';
 import 'package:mobile/features/study/pages/level_selection_page.dart';
@@ -39,10 +44,11 @@ const sizes = [
   Size(768, 1024), // tablet
   Size(1280, 800),
 ];
-const textScales = [1.0, 1.3];
+const textScales = [1.0, 1.3, AppSettings.maxTextScale];
 
 Future<void> _loadFonts() async {
   for (final (family, files) in [
+    ('KanaDigital', ['MPlus1Code-Kana']),
     ('ShipporiMincho', ['ShipporiMincho-Regular', 'ShipporiMincho-Bold']),
     ('PlexMono', ['IBMPlexMono-Regular', 'IBMPlexMono-Bold']),
   ]) {
@@ -94,6 +100,18 @@ Future<void> _press(WidgetTester tester, Finder finder) async {
   await tester.pump(const Duration(milliseconds: 400));
 }
 
+/// [_press] for something a lazy list may not have built yet.
+Future<void> _reach(WidgetTester tester, Finder finder) async {
+  if (finder.evaluate().isEmpty) {
+    await tester.scrollUntilVisible(
+      finder,
+      120,
+      scrollable: find.byType(Scrollable).last,
+    );
+  }
+  await _press(tester, finder);
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late Directory dir;
@@ -136,6 +154,21 @@ void main() {
       'modules': () => const ModulesPage(),
       'quiz': () =>
           ModuleQuizPage(modules: modules, index: 0, repo: moduleRepo),
+      'exam intro': () =>
+          ExamPage(level: 'N5', modules: modules, repo: moduleRepo),
+      'exam question': () => ExamPage(
+        level: 'N5',
+        modules: modules,
+        repo: moduleRepo,
+        random: Random(1),
+      ),
+      'exam passage': () => ExamPage(
+        level: 'N5',
+        modules: modules,
+        repo: moduleRepo,
+        random: Random(1),
+      ),
+      'skip sheet': () => const LevelSelectionPage(),
       'credits': () => const CreditsPage(),
       'notebook': () => const NotebookPage(),
       'word sheet': () =>
@@ -156,6 +189,24 @@ void main() {
     );
 
     extra = {
+      'skip sheet': (t) async {
+        await _reach(t, find.text('N2'));
+      },
+      'exam question': (t) async {
+        await _reach(t, find.byType(StubButton));
+      },
+      // On to the last part, where a text stands above the question.
+      'exam passage': (t) async {
+        await _reach(t, find.byType(StubButton));
+        final before =
+            ExamSection.reading.size +
+            ExamSection.writing.size +
+            ExamSection.context.size;
+        for (var i = 0; i < before; i++) {
+          await _reach(t, find.byKey(const ValueKey('option-0')));
+          await _reach(t, find.byType(StubButton));
+        }
+      },
       'word sheet': (t) async {
         await t.tapOnText(find.textRange.ofSubstring('きょう'));
         await t.pump();
@@ -214,6 +265,8 @@ void main() {
 
   for (final (lang, _) in appLanguages) {
     testWidgets('no layout errors in $lang', (tester) async {
+      // A file cached in one test never arrives in the next one's clock.
+      rootBundle.clear();
       final problems = <String>{};
       var where = '';
       final old = FlutterError.onError;
@@ -269,6 +322,6 @@ void main() {
         FlutterError.onError = old;
       }
       expect(problems, isEmpty, reason: problems.join('\n'));
-    }, timeout: const Timeout(Duration(minutes: 5)));
+    }, timeout: const Timeout(Duration(minutes: 8)));
   }
 }

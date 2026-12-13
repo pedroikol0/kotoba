@@ -1,8 +1,8 @@
-// The study screen: an answer button tapped twice rates one card only.
+// The study screen: taps and keys.
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
@@ -10,6 +10,33 @@ import 'package:mobile/features/study/pages/study_page.dart';
 import 'package:mobile/features/study/repositories/kanji_repository.dart';
 import 'package:mobile/l10n/gen/app_localizations.dart';
 import 'package:mobile/l10n/locale_controller.dart';
+
+const _app = _StudyApp.new;
+
+class _StudyApp extends StatelessWidget {
+  const _StudyApp();
+
+  @override
+  Widget build(BuildContext context) => const MaterialApp(
+    localizationsDelegates: [
+      AppLocalizations.delegate,
+      GlobalMaterialLocalizations.delegate,
+      GlobalWidgetsLocalizations.delegate,
+      GlobalCupertinoLocalizations.delegate,
+    ],
+    home: StudyPage(level: 'N5'),
+  );
+}
+
+/// Lets real asynchronous work (asset loading) finish.
+Future<void> Function() _settler(WidgetTester tester) => () async {
+  for (var i = 0; i < 3; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 20)),
+    );
+    await tester.pump(const Duration(milliseconds: 400));
+  }
+};
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -24,36 +51,56 @@ void main() {
     await KanjiRepository().loadJLPT('N5');
   });
 
+  // A file cached by one test never arrives in the next one's fake clock.
+  setUp(rootBundle.clear);
+
   tearDownAll(() async {
     await Hive.close();
     await dir.delete(recursive: true);
   });
 
+  testWidgets('the keyboard turns, answers, skips and undoes', (tester) async {
+    await Hive.box('srs_cards').clear();
+    await Hive.box('srs_meta').clear();
+    final settle = _settler(tester);
+    await tester.pumpWidget(_app());
+    await settle();
+
+    Future<void> press(LogicalKeyboardKey key) async {
+      await tester.sendKeyEvent(key);
+      await settle();
+    }
+
+    int rated() => Hive.box('srs_cards').length;
+
+    // A number does nothing until the answer is showing.
+    await press(LogicalKeyboardKey.digit3);
+    expect(rated(), 0);
+
+    await press(LogicalKeyboardKey.space);
+    expect(find.text(tr.ratingGood.toUpperCase()), findsOneWidget);
+    await press(LogicalKeyboardKey.digit3);
+    expect(rated(), 1);
+
+    await press(LogicalKeyboardKey.keyZ);
+    expect(rated(), 0);
+
+    await press(LogicalKeyboardKey.keyS);
+    expect(rated(), 0);
+    await press(LogicalKeyboardKey.enter);
+    await press(LogicalKeyboardKey.digit4);
+    expect(rated(), 1);
+  });
+
   testWidgets('a double tap on an answer rates one card', (tester) async {
+    await Hive.box('srs_cards').clear();
+    await Hive.box('srs_meta').clear();
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 
-    Future<void> settle() async {
-      for (var i = 0; i < 3; i++) {
-        await tester.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 20)),
-        );
-        await tester.pump(const Duration(milliseconds: 400));
-      }
-    }
-
-    await tester.pumpWidget(
-      const MaterialApp(
-        localizationsDelegates: [
-          AppLocalizations.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
-        home: StudyPage(level: 'N5'),
-      ),
-    );
+    final settle = _settler(tester);
+    await tester.pumpWidget(_app());
     await settle();
 
     // Turn the card over.

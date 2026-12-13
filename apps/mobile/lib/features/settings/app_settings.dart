@@ -79,6 +79,14 @@ class AppSettings extends ChangeNotifier {
 
   static const textScaleOptions = [0.9, 1.0, 1.15, 1.3];
 
+  /// The largest text every screen is tested at.
+  static const maxTextScale = 1.6;
+
+  /// The size the person asked the device for, adjusted by the app's own
+  /// setting.
+  static double effectiveTextScale(double system, double setting) =>
+      (system * setting).clamp(0.8, maxTextScale);
+
   /// "paper", "dark" or "system" (follow the device).
   String get themeName {
     final v = _get('theme', 'paper');
@@ -86,6 +94,14 @@ class AppSettings extends ChangeNotifier {
   }
 
   Future<void> setThemeName(String v) => _set('theme', v);
+
+  /// "digital" (plain strokes, the default) or "mincho" (brush strokes).
+  String get kanaFont {
+    final v = _get('kanaFont', 'digital');
+    return v == 'mincho' ? v : 'digital';
+  }
+
+  Future<void> setKanaFont(String v) => _set('kanaFont', v);
 
   /// "system" or a language code.
   String get language => _get('language', 'system');
