@@ -1,3 +1,4 @@
+import 'kanji_meanings.dart';
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -10,6 +11,7 @@ class KanjiRepository {
   static final _cache = <String, List<Kanji>>{};
 
   Future<List<Kanji>> loadJLPT(String level) async {
+    await KanjiMeanings.load();
     final cached = _cache[level];
     if (cached != null) return List.of(cached);
     final loaded = await _load(level);

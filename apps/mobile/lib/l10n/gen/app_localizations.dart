@@ -973,7 +973,7 @@ abstract class AppLocalizations {
   /// No description provided for @languageHint.
   ///
   /// In en, this message translates to:
-  /// **'Buttons and menus. Kanji meanings, stories and example sentences stay in English.'**
+  /// **'Buttons, menus and kanji meanings. Words, stories and examples stay in English, as do some meanings above N5.'**
   String get languageHint;
 
   /// No description provided for @languageSystem.
@@ -1389,6 +1389,258 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open'**
   String get open;
+
+  /// No description provided for @kanaDojo.
+  ///
+  /// In en, this message translates to:
+  /// **'Kana dojo'**
+  String get kanaDojo;
+
+  /// No description provided for @kanaOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'optional'**
+  String get kanaOptional;
+
+  /// No description provided for @kanaMastered.
+  ///
+  /// In en, this message translates to:
+  /// **'{seen}/{total} known'**
+  String kanaMastered(int seen, int total);
+
+  /// No description provided for @hiragana.
+  ///
+  /// In en, this message translates to:
+  /// **'Hiragana'**
+  String get hiragana;
+
+  /// No description provided for @katakana.
+  ///
+  /// In en, this message translates to:
+  /// **'Katakana'**
+  String get katakana;
+
+  /// No description provided for @kanaDakuten.
+  ///
+  /// In en, this message translates to:
+  /// **'Include dakuten (が ぱ)'**
+  String get kanaDakuten;
+
+  /// No description provided for @timeAttack.
+  ///
+  /// In en, this message translates to:
+  /// **'Time attack'**
+  String get timeAttack;
+
+  /// No description provided for @timeAttackBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Every kana, as fast as you can. A mistake costs 5 seconds.'**
+  String get timeAttackBlurb;
+
+  /// No description provided for @kanaChartHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a kana to hear it. ▶ practises a row.'**
+  String get kanaChartHint;
+
+  /// No description provided for @kanaPracticeRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Practise row'**
+  String get kanaPracticeRow;
+
+  /// No description provided for @kanaStudyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the circle to hear it.'**
+  String get kanaStudyHint;
+
+  /// No description provided for @kanaStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get kanaStart;
+
+  /// No description provided for @kanaTap.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap'**
+  String get kanaTap;
+
+  /// No description provided for @kanaType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get kanaType;
+
+  /// No description provided for @kanaTypeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'type the reading'**
+  String get kanaTypeHint;
+
+  /// No description provided for @kanaPickOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick at least one.'**
+  String get kanaPickOne;
+
+  /// No description provided for @kanaNoBest.
+  ///
+  /// In en, this message translates to:
+  /// **'No record yet.'**
+  String get kanaNoBest;
+
+  /// No description provided for @kanaBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Best: {time}'**
+  String kanaBest(String time);
+
+  /// No description provided for @kanaLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} left'**
+  String kanaLeft(int n);
+
+  /// No description provided for @kanaPenalty.
+  ///
+  /// In en, this message translates to:
+  /// **'+5s'**
+  String get kanaPenalty;
+
+  /// No description provided for @kanaNewRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'New record'**
+  String get kanaNewRecord;
+
+  /// No description provided for @kanaMistakes.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{No mistakes} =1{1 mistake} other{{n} mistakes}}'**
+  String kanaMistakes(int n);
+
+  /// No description provided for @kanaPlayAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Play again'**
+  String get kanaPlayAgain;
+
+  /// No description provided for @kanaBackToDojo.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to dojo'**
+  String get kanaBackToDojo;
+
+  /// No description provided for @kanaLearn.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn'**
+  String get kanaLearn;
+
+  /// No description provided for @kanaLearnBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'One line at a time: see it, hear it, then practise.'**
+  String get kanaLearnBlurb;
+
+  /// No description provided for @kanaLearnHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The kana stay hidden until you open a lesson.'**
+  String get kanaLearnHint;
+
+  /// No description provided for @kanaShowTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the kana table'**
+  String get kanaShowTable;
+
+  /// No description provided for @kanaHideTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide the table'**
+  String get kanaHideTable;
+
+  /// No description provided for @kanaNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get kanaNext;
+
+  /// No description provided for @kanaPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get kanaPrevious;
+
+  /// No description provided for @kanaPractise.
+  ///
+  /// In en, this message translates to:
+  /// **'Practise'**
+  String get kanaPractise;
+
+  /// No description provided for @kanaNextRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Next line'**
+  String get kanaNextRow;
+
+  /// No description provided for @onDefinition.
+  ///
+  /// In en, this message translates to:
+  /// **'The reading that came from Chinese. Mostly used when kanji are joined into one word. Written here in katakana.'**
+  String get onDefinition;
+
+  /// No description provided for @kunDefinition.
+  ///
+  /// In en, this message translates to:
+  /// **'The native Japanese reading. Mostly used when the kanji stands alone or is followed by hiragana. Written here in hiragana.'**
+  String get kunDefinition;
+
+  /// No description provided for @notebook.
+  ///
+  /// In en, this message translates to:
+  /// **'Notebook'**
+  String get notebook;
+
+  /// No description provided for @saveWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to notebook'**
+  String get saveWord;
+
+  /// No description provided for @savedRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved — remove'**
+  String get savedRemove;
+
+  /// No description provided for @removeWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get removeWord;
+
+  /// No description provided for @notebookEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No words yet. Tap an word in a story, or the bookmark next to a word, to keep it here.'**
+  String get notebookEmpty;
+
+  /// No description provided for @newKanji.
+  ///
+  /// In en, this message translates to:
+  /// **'New kanji'**
+  String get newKanji;
+
+  /// No description provided for @tapWordsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap any word to see what it means.'**
+  String get tapWordsHint;
 }
 
 class _AppLocalizationsDelegate

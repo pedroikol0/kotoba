@@ -519,7 +519,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get language => '语言';
 
   @override
-  String get languageHint => '按钮和菜单的语言。汉字释义、故事和例句保持英文。';
+  String get languageHint => '按钮、菜单和汉字释义。词语、故事和例句保持英文，N5 以上的部分释义也是。';
 
   @override
   String get languageSystem => '跟随系统';
@@ -734,4 +734,144 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get open => '打开';
+
+  @override
+  String get kanaDojo => '假名道场';
+
+  @override
+  String get kanaOptional => '选修';
+
+  @override
+  String kanaMastered(int seen, int total) {
+    return '已掌握 $seen/$total';
+  }
+
+  @override
+  String get hiragana => '平假名';
+
+  @override
+  String get katakana => '片假名';
+
+  @override
+  String get kanaDakuten => '包含浊音 (が ぱ)';
+
+  @override
+  String get timeAttack => '限时挑战';
+
+  @override
+  String get timeAttackBlurb => '尽快答完所有假名。每答错一次加 5 秒。';
+
+  @override
+  String get kanaChartHint => '点击假名听读音。▶ 练习一行。';
+
+  @override
+  String get kanaPracticeRow => '练习此行';
+
+  @override
+  String get kanaStudyHint => '点击圆圈听读音。';
+
+  @override
+  String get kanaStart => '开始';
+
+  @override
+  String get kanaTap => '点选';
+
+  @override
+  String get kanaType => '输入';
+
+  @override
+  String get kanaTypeHint => '输入读音（罗马字）';
+
+  @override
+  String get kanaPickOne => '至少选择一种。';
+
+  @override
+  String get kanaNoBest => '暂无纪录。';
+
+  @override
+  String kanaBest(String time) {
+    return '最佳：$time';
+  }
+
+  @override
+  String kanaLeft(int n) {
+    return '剩余 $n';
+  }
+
+  @override
+  String get kanaPenalty => '+5秒';
+
+  @override
+  String get kanaNewRecord => '新纪录';
+
+  @override
+  String kanaMistakes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '错误 $n 次',
+      zero: '全部正确',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kanaPlayAgain => '再玩一次';
+
+  @override
+  String get kanaBackToDojo => '返回道场';
+
+  @override
+  String get kanaLearn => '学习';
+
+  @override
+  String get kanaLearnBlurb => '一次一行：先看、先听，再练习。';
+
+  @override
+  String get kanaLearnHint => '打开课程后才显示假名。';
+
+  @override
+  String get kanaShowTable => '显示假名表';
+
+  @override
+  String get kanaHideTable => '隐藏假名表';
+
+  @override
+  String get kanaNext => '下一个';
+
+  @override
+  String get kanaPrevious => '上一个';
+
+  @override
+  String get kanaPractise => '练习';
+
+  @override
+  String get kanaNextRow => '下一行';
+
+  @override
+  String get onDefinition => '音读：源自汉语的读音，多用于由多个汉字组成的词。这里用片假名书写。';
+
+  @override
+  String get kunDefinition => '训读：日语固有的读音，多用于汉字单独使用或后接平假名时。这里用平假名书写。';
+
+  @override
+  String get notebook => '生词本';
+
+  @override
+  String get saveWord => '加入生词本';
+
+  @override
+  String get savedRemove => '已收藏，点此移除';
+
+  @override
+  String get removeWord => '移除';
+
+  @override
+  String get notebookEmpty => '还没有生词。点故事里词语，或单词旁的书签，就能保存到这里。';
+
+  @override
+  String get newKanji => '新汉字';
+
+  @override
+  String get tapWordsHint => '点任意词语即可查看意思。';
 }

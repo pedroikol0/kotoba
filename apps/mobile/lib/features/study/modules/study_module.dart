@@ -26,16 +26,23 @@ class Blank {
 
 /// A piece of a story: plain text, or a blank to answer.
 class Segment {
-  const Segment.text(String this.text) : blank = null;
-  const Segment.blank(Blank this.blank) : text = null;
+  const Segment.text(String this.text, [this.words = const []]) : blank = null;
+  const Segment.blank(Blank this.blank) : text = null, words = const [];
 
   final String? text;
   final Blank? blank;
+
+  /// [text] split into words and punctuation; empty when not annotated.
+  final List<String> words;
 }
 
 class Story {
-  Story({required this.title, required this.translation, required String raw})
-    : segments = parseStory(raw);
+  Story({
+    required this.title,
+    required this.translation,
+    required String raw,
+    List<String> words = const [],
+  }) : segments = parseStory(raw, words);
 
   final String title;
   final String translation;
@@ -50,11 +57,23 @@ class Story {
 final _marker = RegExp(r'\[\[([^|\]]+)\|([^|\]]+)\|([^|\]]+)\|([rkm])\]\]');
 
 /// Splits `text [[word|reading|gloss|r]] text` into segments.
-List<Segment> parseStory(String raw) {
+/// [words] are the words between the blanks, in order.
+List<Segment> parseStory(String raw, [List<String> words = const []]) {
   final out = <Segment>[];
+  var next = 0;
+  Segment plain(String text) {
+    final mine = <String>[];
+    var length = 0;
+    while (next < words.length && length < text.length) {
+      length += words[next].length;
+      mine.add(words[next++]);
+    }
+    return Segment.text(text, mine.join() == text ? mine : const []);
+  }
+
   var last = 0;
   for (final m in _marker.allMatches(raw)) {
-    if (m.start > last) out.add(Segment.text(raw.substring(last, m.start)));
+    if (m.start > last) out.add(plain(raw.substring(last, m.start)));
     out.add(
       Segment.blank(
         Blank(
@@ -71,7 +90,7 @@ List<Segment> parseStory(String raw) {
     );
     last = m.end;
   }
-  if (last < raw.length) out.add(Segment.text(raw.substring(last)));
+  if (last < raw.length) out.add(plain(raw.substring(last)));
   return out;
 }
 
@@ -101,6 +120,7 @@ class StudyModule {
           title: s['title'] as String,
           translation: s['translation'] as String,
           raw: s['text'] as String,
+          words: List<String>.from(s['words'] as List? ?? const []),
         ),
     ],
   );

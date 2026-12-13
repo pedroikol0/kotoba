@@ -536,7 +536,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get languageHint =>
-      'Botões e menus. Os significados, histórias e frases de exemplo continuam em inglês.';
+      'Botões, menus e significados dos kanji. Palavras, histórias e exemplos continuam em inglês, assim como alguns significados acima do N5.';
 
   @override
   String get languageSystem => 'Sistema';
@@ -761,4 +761,151 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get open => 'Abrir';
+
+  @override
+  String get kanaDojo => 'Dojo de kana';
+
+  @override
+  String get kanaOptional => 'opcional';
+
+  @override
+  String kanaMastered(int seen, int total) {
+    return '$seen/$total dominados';
+  }
+
+  @override
+  String get hiragana => 'Hiragana';
+
+  @override
+  String get katakana => 'Katakana';
+
+  @override
+  String get kanaDakuten => 'Incluir dakuten (が ぱ)';
+
+  @override
+  String get timeAttack => 'Contra o relógio';
+
+  @override
+  String get timeAttackBlurb =>
+      'Todos os kana, o mais rápido que puder. Um erro custa 5 segundos.';
+
+  @override
+  String get kanaChartHint =>
+      'Toque em um kana para ouvir. ▶ treina uma linha.';
+
+  @override
+  String get kanaPracticeRow => 'Treinar linha';
+
+  @override
+  String get kanaStudyHint => 'Toque no círculo para ouvir.';
+
+  @override
+  String get kanaStart => 'Começar';
+
+  @override
+  String get kanaTap => 'Tocar';
+
+  @override
+  String get kanaType => 'Digitar';
+
+  @override
+  String get kanaTypeHint => 'digite a leitura';
+
+  @override
+  String get kanaPickOne => 'Escolha pelo menos um.';
+
+  @override
+  String get kanaNoBest => 'Ainda sem recorde.';
+
+  @override
+  String kanaBest(String time) {
+    return 'Recorde: $time';
+  }
+
+  @override
+  String kanaLeft(int n) {
+    return 'faltam $n';
+  }
+
+  @override
+  String get kanaPenalty => '+5 s';
+
+  @override
+  String get kanaNewRecord => 'Novo recorde';
+
+  @override
+  String kanaMistakes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n erros',
+      one: '1 erro',
+      zero: 'Nenhum erro',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kanaPlayAgain => 'Jogar de novo';
+
+  @override
+  String get kanaBackToDojo => 'Voltar ao dojo';
+
+  @override
+  String get kanaLearn => 'Aprender';
+
+  @override
+  String get kanaLearnBlurb =>
+      'Uma linha por vez: veja, ouça e depois pratique.';
+
+  @override
+  String get kanaLearnHint => 'Os kana ficam ocultos até você abrir uma lição.';
+
+  @override
+  String get kanaShowTable => 'Ver a tabela de kana';
+
+  @override
+  String get kanaHideTable => 'Ocultar a tabela';
+
+  @override
+  String get kanaNext => 'Próximo';
+
+  @override
+  String get kanaPrevious => 'Anterior';
+
+  @override
+  String get kanaPractise => 'Praticar';
+
+  @override
+  String get kanaNextRow => 'Próxima linha';
+
+  @override
+  String get onDefinition =>
+      'A leitura que veio do chinês. Usada principalmente quando vários kanji formam uma palavra. Aqui aparece em katakana.';
+
+  @override
+  String get kunDefinition =>
+      'A leitura japonesa nativa. Usada principalmente quando o kanji está sozinho ou seguido de hiragana. Aqui aparece em hiragana.';
+
+  @override
+  String get notebook => 'Caderno';
+
+  @override
+  String get saveWord => 'Salvar no caderno';
+
+  @override
+  String get savedRemove => 'Salva — remover';
+
+  @override
+  String get removeWord => 'Remover';
+
+  @override
+  String get notebookEmpty =>
+      'Nenhuma palavra ainda. Toque numa palavra de uma história, ou no marcador ao lado de uma palavra, para guardá-la aqui.';
+
+  @override
+  String get newKanji => 'Kanji novo';
+
+  @override
+  String get tapWordsHint => 'Toque em uma palavra para ver o significado.';
 }

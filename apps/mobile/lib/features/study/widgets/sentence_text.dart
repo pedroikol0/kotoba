@@ -1,3 +1,4 @@
+import '../repositories/kanji_meanings.dart';
 import 'package:flutter/material.dart';
 import '../../../l10n/locale_controller.dart';
 import 'package:kotoba_kana/kotoba_kana.dart';
@@ -173,7 +174,7 @@ class KanjiTip extends StatelessWidget {
           const SizedBox(height: 12),
           tipLabel(tr.meaningLabel.toUpperCase()),
           const SizedBox(height: 4),
-          Text(k.meanings.take(3).join(', '), style: light),
+          Text(k.localMeanings.take(3).join(', '), style: light),
           const SizedBox(height: 12),
           tipLabel(tr.usualReadings.toUpperCase()),
           const SizedBox(height: 4),

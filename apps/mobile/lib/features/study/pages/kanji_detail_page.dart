@@ -1,3 +1,6 @@
+import '../../notebook/save_word_button.dart';
+import '../../notebook/notebook_repository.dart';
+import '../repositories/kanji_meanings.dart';
 import 'package:flutter/material.dart';
 import '../../../l10n/locale_controller.dart';
 import '../../../theme/app_theme.dart';
@@ -36,7 +39,7 @@ class KanjiDetailPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const SizedBox(height: 12),
-                _buildHeader(),
+                _buildHeader(context),
                 const SizedBox(height: 48),
                 _buildSection(
                   tr.sectionMeanings.toUpperCase(),
@@ -68,7 +71,8 @@ class KanjiDetailPage extends StatelessWidget {
     );
   }
 
-  Widget _buildHeader() {
+  Widget _buildHeader(BuildContext context) {
+    final narrow = MediaQuery.sizeOf(context).width < 440;
     return Container(
       width: double.infinity,
       decoration: paperDecoration(shadowOffset: 6),
@@ -77,7 +81,10 @@ class KanjiDetailPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 22),
+              padding: EdgeInsets.symmetric(
+                horizontal: narrow ? 12 : 26,
+                vertical: 22,
+              ),
               decoration: BoxDecoration(
                 border: Border(
                   right: BorderSide(color: KColors.ink, width: 2.5),
@@ -86,8 +93,10 @@ class KanjiDetailPage extends StatelessWidget {
               child: Center(
                 child: Text(
                   kanji.kanji,
+                  // Display type: already large, so it does not grow.
+                  textScaler: TextScaler.noScaling,
                   style: KText.serif(
-                    size: 96,
+                    size: narrow ? 72 : 96,
                     weight: FontWeight.w700,
                     height: 1.1,
                   ),
@@ -96,7 +105,7 @@ class KanjiDetailPage extends StatelessWidget {
             ),
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.all(20),
+                padding: EdgeInsets.all(narrow ? 12 : 20),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -142,7 +151,8 @@ class KanjiDetailPage extends StatelessWidget {
       child: Row(
         children: [
           SizedBox(width: 74, child: Text(label, style: KText.label(size: 10))),
-          Text(value, style: KText.mono(size: 12)),
+          const SizedBox(width: 4),
+          Expanded(child: Text(value, style: KText.mono(size: 12))),
         ],
       ),
     );
@@ -175,20 +185,35 @@ class KanjiDetailPage extends StatelessWidget {
 
   Widget _buildMeanings() {
     return Text(
-      kanji.meanings.join(', '),
+      kanji.localMeanings.join(', '),
       style: KText.serif(size: 28, weight: FontWeight.w700, height: 1.2),
     );
   }
 
   Widget _buildReadings() {
-    Widget group(String label, List<String> items, FontWeight weight) {
+    Widget group(
+      String label,
+      String definition,
+      List<String> items,
+      FontWeight weight,
+    ) {
       return Padding(
         padding: const EdgeInsets.only(bottom: 18),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(label.toUpperCase(), style: KText.label(size: 10)),
-            const SizedBox(height: 6),
+            const SizedBox(height: 4),
+            Text(
+              definition,
+              style: KText.serif(
+                size: 13,
+                color: KColors.inkSoft,
+                style: FontStyle.italic,
+                height: 1.35,
+              ),
+            ),
+            const SizedBox(height: 8),
             Wrap(
               spacing: 18,
               runSpacing: 8,
@@ -206,9 +231,9 @@ class KanjiDetailPage extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (kanji.onyomi.isNotEmpty)
-          group(tr.onyomi, kanji.onyomi, FontWeight.w600),
+          group(tr.onyomi, tr.onDefinition, kanji.onyomi, FontWeight.w600),
         if (kanji.kunyomi.isNotEmpty)
-          group(tr.kunyomi, kanji.kunyomi, FontWeight.w400),
+          group(tr.kunyomi, tr.kunDefinition, kanji.kunyomi, FontWeight.w400),
       ],
     );
   }
@@ -243,6 +268,14 @@ class KanjiDetailPage extends StatelessWidget {
                         const SizedBox(height: 4),
                         Text(w.meaning, style: KText.serif(size: 16)),
                       ],
+                    ),
+                  ),
+                  SaveWordButton(
+                    SavedWord(
+                      word: w.word,
+                      reading: w.reading,
+                      meaning: w.meaning,
+                      source: kanji.kanji,
                     ),
                   ),
                   SpeakButton(w.reading.isNotEmpty ? w.reading : w.word),

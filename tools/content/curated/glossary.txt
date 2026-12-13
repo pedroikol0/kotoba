@@ -1,0 +1,354 @@
+# The words of the module stories in the six languages of the app.
+# word|reading|en|pt|es|zh|hi|ar   (tools/build_modules.py checks coverage)
+
+# ── particles, endings and grammar ──
+は|は|topic marker (read "wa")|marca o tema (lê-se "wa")|marca el tema (se lee "wa")|主题助词（读作 wa）|विषय सूचक (उच्चारण "wa")|أداة الموضوع (تُنطق wa)
+が|が|subject marker; but|marca o sujeito; mas|marca el sujeto; pero|主语助词；但是|कर्ता सूचक; लेकिन|أداة الفاعل؛ لكن
+を|を|object marker (read "o")|marca o objeto (lê-se "o")|marca el objeto (se lee "o")|宾语助词（读作 o）|कर्म सूचक (उच्चारण "o")|أداة المفعول (تُنطق o)
+に|に|at, to, in (particle)|em, a, para (partícula)|en, a (partícula)|在、到、给（助词）|में, को, पर (निपात)|في، إلى (أداة)
+へ|へ|towards (read "e")|para, rumo a (lê-se "e")|hacia (se lee "e")|往、向（读作 e）|की ओर (उच्चारण "e")|نحو (تُنطق e)
+で|で|at, by, with; and (particle)|em, de, com (lugar ou meio)|en, con (lugar o medio)|在、用（地点或方式）|में, से (स्थान या साधन)|في، بواسطة (مكان أو وسيلة)
+の|の|of; possessive|de (posse)|de (posesión)|的|का, के, की|أداة الإضافة (لـ)
+と|と|and, with; quotes what follows|e, com; marca uma citação|y, con; marca una cita|和、跟；引用|और, के साथ|و، مع
+も|も|also, too; even|também; nem (na negativa)|también; tampoco|也|भी|أيضًا
+や|や|and, among other things|e (lista incompleta)|y (lista incompleta)|和……等|और (अधूरी सूची)|و (قائمة غير كاملة)
+か|か|question marker|marca pergunta|marca pregunta|疑问助词（吗）|प्रश्न सूचक|أداة استفهام
+ね|ね|isn't it? right?|né?|¿verdad?|是吧、呢|है न?|أليس كذلك؟
+から|から|from|de, desde|de, desde|从|से|من
+まで|まで|until, as far as|até|hasta|到、直到|तक|حتى
+より|より|than; from|do que|que (comparación)|比|से (तुलना)|مِن (للمقارنة)
+ので|ので|because, so|porque, por isso|porque, así que|因为|क्योंकि|لأنّ
+です|です|is, are (polite)|é, são (forma polida)|es, son (cortés)|是（敬体）|है, हैं (विनम्र)|يكون (صيغة مهذبة)
+でした|でした|was, were (polite)|era, foi (forma polida)|era, fue (cortés)|是（过去式）|था, थे (विनम्र)|كان (صيغة مهذبة)
+だそうです|だそうです|they say it is|dizem que é|dicen que es|听说是|सुना है कि है|يُقال إنه
+だけ|だけ|only|só, apenas|solo|只|केवल|فقط
+まど|まど|window|janela|ventana|窗户|खिड़की|نافذة
+め|め|-th (order: the eighth)|-º (ordem: o oitavo)|-º (orden: el octavo)|第……个（序数）|-वाँ (क्रम)|لاحقة الترتيب
+ね|ね|isn't it?|né?|¿verdad?|呢|है न?|أليس كذلك؟
+
+# ── everyday words ──
+きょう|きょう|today|hoje|hoy|今天|आज|اليوم
+りんご|りんご|apple|maçã|manzana|苹果|सेब|تفاحة
+ぜんぶ|ぜんぶ|all, everything|tudo, ao todo|todo, en total|全部|सब, कुल|الكل
+さいふ|さいふ|wallet|carteira|cartera|钱包|बटुआ|محفظة
+おつり|おつり|change (money)|troco|cambio, vuelto|找零|बाकी पैसे|الباقي (من النقود)
+いえ|いえ|house|casa|casa|房子、家|घर|بيت
+へや|へや|room|quarto, cômodo|habitación|房间|कमरा|غرفة
+いす|いす|chair|cadeira|silla|椅子|कुर्सी|كرسي
+つくえ|つくえ|desk|mesa (de estudo)|escritorio, mesa|书桌|मेज़|مكتب
+ほん|ほん|book|livro|libro|书|किताब|كتاب
+おかね|おかね|money|dinheiro|dinero|钱|पैसे|مال
+ぎんこう|ぎんこう|bank|banco|banco|银行|बैंक|بنك
+のこり|のこり|the rest, what is left|o resto, o que sobra|el resto, lo que queda|剩下的|बचा हुआ|الباقي
+あした|あした|tomorrow|amanhã|mañana|明天|आने वाला कल|غدًا
+そうすると|そうすると|then, if so|assim, então|así, entonces|这样的话|तब, ऐसे में|عندئذٍ
+そのうち|そのうち|of which, of that|desse total|de eso|其中|उसमें से|من ذلك
+おやつ|おやつ|snack|lanche|merienda|零食|नाश्ता|وجبة خفيفة
+ふたり|ふたり|two people|duas pessoas|dos personas|两个人|दो लोग|شخصان
+バス|バス|bus|ônibus|autobús|公共汽车|बस|حافلة
+ひとり|ひとり|one person; each|uma pessoa; cada um|una persona; cada uno|一个人；每人|एक व्यक्ति; हर एक|شخص واحد؛ لكل فرد
+バスてい|バスてい|bus stop|ponto de ônibus|parada de autobús|公交车站|बस स्टॉप|موقف الحافلة
+ガム|ガム|chewing gum|chiclete|chicle|口香糖|च्युइंग गम|علكة
+ぼく|ぼく|I, me (boys and men)|eu (usado por homens)|yo (usado por hombres)|我（男性用）|मैं (पुरुष प्रयोग)|أنا (للذكور)
+すきな|すきな|favourite, liked|preferido, de que gosto|favorito|喜欢的|पसंदीदा|المفضّل
+かず|かず|number|número|número|数字|संख्या|عدد
+ともだち|ともだち|friend|amigo|amigo|朋友|दोस्त|صديق
+すきです|すきです|like, is fond of|gosto, gosta|me gusta, le gusta|喜欢|पसंद है|يحبّ
+すきではありません|すきではありません|does not like|não gosta|no le gusta|不喜欢|पसंद नहीं है|لا يحبّ
+くじ|くじ|lottery, draw|sorteio, rifa|sorteo, rifa|抽签、彩票|लॉटरी|قرعة
+ばんごう|ばんごう|number (label)|número (de identificação)|número (de identificación)|号码|नंबर|رقم
+あさごはん|あさごはん|breakfast|café da manhã|desayuno|早饭|सुबह का नाश्ता|فطور
+午前|ごぜん|morning, a.m.|de manhã (antes do meio-dia)|por la mañana (a. m.)|上午|पूर्वाह्न|صباحًا
+がっこう|がっこう|school|escola|escuela|学校|स्कूल|مدرسة
+うち|うち|home; my family|casa; minha família|casa; mi familia|家|घर; परिवार|البيت؛ العائلة
+たんじょうび|たんじょうび|birthday|aniversário|cumpleaños|生日|जन्मदिन|عيد الميلاد
+やすみ|やすみ|day off, holiday|folga, feriado|descanso, día libre|休息日|छुट्टी|عطلة
+いそがしい|いそがしい|busy|ocupado|ocupado|忙|व्यस्त|مشغول
+あと|あと|more, remaining; after|falta, mais; depois|queda, más; después|还剩；之后|बाकी; बाद में|باقٍ؛ بعد
+すこし|すこし|a little|um pouco|un poco|一点|थोड़ा|قليل
+前|まえ|before, ago|antes|antes|前|पहले|قبل
+そのあと|そのあと|after that|depois disso|después de eso|之后|उसके बाद|بعد ذلك
+この|この|this|este, esta|este, esta|这个|यह|هذا
+じかん|じかん|time, hour|tempo, horário|tiempo, hora|时间|समय|وقت
+つもり|つもり|intention, plan to|intenção, pretendo|intención, pienso|打算|इरादा|نيّة
+かぞく|かぞく|family|família|familia|家人|परिवार|عائلة
+そして|そして|and then|e, e então|y, y luego|然后|और फिर|ثم
+みんな|みんな|everyone, all|todos|todos|大家|सब लोग|الجميع
+ちがう|ちがう|different|diferente|distinto|不同|अलग|مختلف
+あたらしい|あたらしい|new|novo|nuevo|新的|नया|جديد
+ハナ|ハナ|Hana (a name)|Hana (nome próprio)|Hana (nombre)|花子（人名）|हाना (नाम)|هانا (اسم)
+はやく|はやく|early, quickly|cedo, depressa|temprano, rápido|早早地|जल्दी|باكرًا
+わたし|わたし|I, me|eu|yo|我|मैं|أنا
+ケン|ケン|Ken (a name)|Ken (nome próprio)|Ken (nombre)|健（人名）|केन (नाम)|كين (اسم)
+クラス|クラス|class|turma, classe|clase|班级|कक्षा|صف
+たくさん|たくさん|a lot, many|muito, muitos|mucho, muchos|很多|बहुत|كثير
+たのしい|たのしい|fun, enjoyable|divertido|divertido|开心、有趣|मज़ेदार|ممتع
+あの|あの|that (over there)|aquele, aquela|aquel, aquella|那个|वह|ذلك
+おんなのひと|おんなのひと|woman|mulher|mujer|女人|महिला|امرأة
+むかえ|むかえ|picking someone up|buscar (alguém)|recoger (a alguien)|迎接|लेने (आना)|استقبال (لاصطحاب أحد)
+くも|くも|cloud|nuvem|nube|云|बादल|غيمة
+おと|おと|sound|som, barulho|sonido|声音|आवाज़|صوت
+ピクニック|ピクニック|picnic|piquenique|pícnic|野餐|पिकनिक|نزهة
+そば|そば|beside, near|perto, ao lado|cerca, junto|旁边|पास|بجانب
+かげ|かげ|shade, shadow|sombra|sombra|阴影、树荫|छाँव|ظلّ
+さいこう|さいこう|great, the best|ótimo, o máximo|genial, lo mejor|最棒|बहुत बढ़िया|رائع
+むかし|むかし|long ago|antigamente|antiguamente|从前|पुराने समय में|قديمًا
+なか|なか|inside|dentro|dentro|里面|अंदर|داخل
+むら|むら|village|vila, aldeia|aldea|村子|गाँव|قرية
+ひと|ひと|person, people|pessoa, pessoas|persona, gente|人|लोग|الناس
+でも|でも|but|mas, porém|pero|但是|लेकिन|لكن
+ひ|ひ|day|dia|día|日子|दिन|يوم
+よほう|よほう|forecast|previsão|pronóstico|预报|पूर्वानुमान|توقّعات
+これ|これ|this (thing)|isto|esto|这个|यह|هذا
+人|ひと|person|pessoa|persona|人|लोग|الناس
+五つ|いつつ|five (things)|cinco (coisas)|cinco (cosas)|五个|पाँच (चीज़ें)|خمسة (أشياء)
+もの|もの|thing|coisa|cosa|东西|चीज़|شيء
+なまえ|なまえ|name|nome|nombre|名字|नाम|اسم
+いい|いい|good, nice|bom, boa|bueno|好|अच्छा|جيّد
+そと|そと|outside|fora|fuera|外面|बाहर|خارج
+かばん|かばん|bag|bolsa, mochila|bolso, mochila|包|बैग|حقيبة
+やま|やま|mountain|montanha|montaña|山|पहाड़|جبل
+かわ|かわ|river|rio|río|河|नदी|نهر
+あたたかく|あたたかく|warm (and…)|quente, agradável (e…)|cálido (y…)|暖和|गुनगुना (और…)|دافئ (و…)
+さむい|さむい|cold (weather)|frio (clima)|frío (clima)|冷|ठंडा (मौसम)|بارد (الطقس)
+ちず|ちず|map|mapa|mapa|地图|नक्शा|خريطة
+うえ|うえ|up, above|em cima|arriba|上面|ऊपर|فوق
+した|した|down, below|embaixo|abajo|下面|नीचे|تحت
+みぎ|みぎ|right|direita|derecha|右|दायाँ|يمين
+ひだり|ひだり|left|esquerda|izquierda|左|बायाँ|يسار
+えき|えき|station|estação|estación|车站|स्टेशन|محطة
+となり|となり|next door, neighbouring|ao lado, vizinho|al lado, vecino|旁边、邻|पड़ोस का|المجاور
+こうえん|こうえん|park|parque|parque|公园|पार्क|حديقة عامة
+とり|とり|bird|pássaro|pájaro|鸟|पक्षी|طائر
+ひとつ|ひとつ|one, a single|um só|un solo|一个|एक|واحد
+まち|まち|town|cidade|ciudad|城镇|शहर, कस्बा|بلدة
+みせ|みせ|shop|loja|tienda|商店|दुकान|متجر
+ビル|ビル|building|prédio|edificio|大楼|इमारत|مبنى
+よこ|よこ|side, beside|lado, ao lado|lado, al lado|旁边|बगल|جانب
+みち|みち|road, street|rua, caminho|calle, camino|路|रास्ता|طريق
+ほしい|ほしい|want|quero|quiero|想要|चाहिए|أريد
+五千円|ごせんえん|5,000 yen|5.000 ienes|5000 yenes|五千日元|5,000 येन|5000 ين
+あさ|あさ|morning|manhã|mañana (parte del día)|早上|सुबह|الصباح
+はやい|はやい|fast; early|rápido; cedo|rápido; temprano|快；早|तेज़; जल्दी|سريع؛ مبكر
+いぬ|いぬ|dog|cachorro|perro|狗|कुत्ता|كلب
+ねこ|ねこ|cat|gato|gato|猫|बिल्ली|قطة
+いろ|いろ|colour|cor|color|颜色|रंग|لون
+くろ|くろ|black|preto|negro|黑色|काला|أسود
+いっしょに|いっしょに|together|juntos|juntos|一起|साथ में|معًا
+して|して|doing|fazendo|haciendo|在做|कर (रहा)|يفعل
+おひるごはん|おひるごはん|lunch|almoço|almuerzo|午饭|दोपहर का खाना|غداء
+テレビ|テレビ|television|televisão|televisión|电视|टीवी|تلفاز
+メール|メール|e-mail, message|e-mail, mensagem|correo, mensaje|邮件|ईमेल, संदेश|بريد إلكتروني
+にがて|にがて|not good at, dislike|não me dou bem com|se me da mal|不擅长|कमज़ोर, कठिन लगना|لا يُجيده
+うちに|うちに|while (doing)|enquanto, ao longo de|mientras|在……过程中|करते-करते|أثناء
+じょうず|じょうず|skilful, good at|bom em, habilidoso|hábil, bueno en|擅长|निपुण|ماهر
+なにも|なにも|nothing (with negative)|nada|nada|什么也（不）|कुछ भी (नहीं)|لا شيء
+かわずに|かわずに|without buying|sem comprar|sin comprar|没买就|बिना खरीदे|دون أن يشتري
+サキ|サキ|Saki (a name)|Saki (nome próprio)|Saki (nombre)|早纪（人名）|साकी (नाम)|ساكي (اسم)
+じゅぎょう|じゅぎょう|lesson, class|aula|clase (lección)|课|पाठ, कक्षा|درس
+としょかん|としょかん|library|biblioteca|biblioteca|图书馆|पुस्तकालय|مكتبة
+テスト|テスト|test|prova|examen|考试|परीक्षा|اختبار
+もんだい|もんだい|question, problem|questão, problema|pregunta, problema|题目、问题|प्रश्न|سؤال
+しずか|しずか|quiet|quieto, em silêncio|callado, tranquilo|安静|शांत|هادئ
+もっと|もっと|more|mais|más|更|और ज़्यादा|أكثر
+
+# ── verbs and forms ──
+いて|いて|there are, and…|há, e…|hay, y…|有，并且……|हैं, और…|يوجد، و…
+かいました|かいました|bought|comprei, comprou|compré, compró|买了|खरीदा|اشترى
+ありました|ありました|there was|havia, tinha|había|有（过去）|था (मौजूद)|كان يوجد
+あります|あります|there is (things)|há, tem (coisas)|hay (cosas)|有|है (चीज़)|يوجد
+あって|あって|there is, and…|há, e…|hay, y…|有，并且……|है, और…|يوجد، و…
+おろしました|おろしました|withdrew (money)|saquei, sacou|saqué, sacó|取（钱）了|(पैसे) निकाले|سحب (مالًا)
+つかいます|つかいます|use, spend|uso, gasto|uso, gasto|使用、花|खर्च करना|يستعمل
+のこります|のこります|remains|sobra|queda|剩下|बचता है|يبقى
+します|します|do, make|faço, faz|hago, hace|做|करता है|يفعل
+のりました|のりました|got on, rode|peguei, subiu em|subí, tomó|乘坐了|चढ़े, सवार हुए|ركب
+はらいました|はらいました|paid|paguei, pagou|pagué, pagó|付了|भुगतान किया|دفع
+だした|だした|handed over|dei, entreguei|entregué|拿出了|दिया|أعطى
+おりました|おりました|got off|desci, desceu|bajé, bajó|下了车|उतरे|نزل
+えらびました|えらびました|chose|escolhi, escolheu|elegí, eligió|选了|चुना|اختار
+おきます|おきます|get up|acordo, levanta|me levanto, se levanta|起床|उठता हूँ|يستيقظ
+たべて|たべて|eat, and then|como e…|como y…|吃了……然后|खाकर|يأكل ثم
+いきます|いきます|go|vou, vai|voy, va|去|जाता है|يذهب
+かえります|かえります|return home|volto, volta|vuelvo, vuelve|回去|लौटता है|يعود
+やすみます|やすみます|rest, take time off|descanso, tiro folga|descanso, me tomo libre|休息|आराम करता है|يستريح
+います|います|there is (living things); am …-ing|há, está (seres vivos)|hay, está (seres vivos)|有、在（生物）|है (जीवित)|يوجد (كائن حي)
+あう|あう|meet|encontrar|quedar, encontrarse|见面|मिलना|يلتقي
+でました|でました|left; came out|saí, saiu; surgiu|salí; salió|出去了；出现了|निकला|خرج
+おわりました|おわりました|ended|terminou|terminó|结束了|ख़त्म हुआ|انتهى
+おしゃべりしました|おしゃべりしました|chatted|conversamos|charlamos|聊天了|गपशप की|دردشنا
+べんきょうします|べんきょうします|study|estudo, estuda|estudio, estudia|学习|पढ़ाई करता है|يدرس
+やって|やって|doing (for a while)|fazendo (isso)|haciendo (eso)|做（一阵）|करके|يقوم بذلك ثم
+ねます|ねます|go to bed, sleep|vou dormir|me acuesto|睡觉|सोता हूँ|ينام
+つづける|つづける|continue|continuar|continuar|继续|जारी रखना|يواصل
+できました|できました|got, made; was able|fiz, surgiu; consegui|hice, surgió; pude|交到了、有了；会了|बन गए; हो गया|صار لديه
+でかけます|でかけます|go out|saio, sai|salgo, sale|出门|बाहर जाता है|يخرج
+きました|きました|came|vim, veio|vine, vino|来了|आया|جاء
+みえません|みえません|cannot be seen|não dá para ver|no se ve|看不见|दिखाई नहीं देता|لا يُرى
+します|します|do; (a sound) is heard|faço; ouve-se|hago; se oye|做；听到|करना; (आवाज़) आती है|يفعل؛ يُسمع
+ふえました|ふえました|increased, rose|aumentou, encheu|aumentó, creció|增多了、涨了|बढ़ गया|ازداد
+いきました|いきました|went|fui, foi|fui, fue|去了|गया|ذهب
+つけました|つけました|lit, turned on|acendi, acendeu|encendí, encendió|点（火）了|जलाया|أشعل
+のんで|のんで|drank and…|bebi e…|bebí y…|喝了……|पीकर|شرب ثم
+やすみました|やすみました|rested|descansei|descansé|休息了|आराम किया|استراح
+よくて|よくて|being good, and…|estava bom, e…|era bueno, y…|很好，所以……|अच्छा था, और…|كان جيدًا، و…
+なくなり|なくなり|ran out, and…|acabou, e…|se acabó, y…|没有了……|ख़त्म हो गया, और…|نفد، و…
+きえました|きえました|went out, vanished|apagou, sumiu|se apagó, desapareció|熄灭了|बुझ गया|انطفأ
+あるきました|あるきました|walked|caminhei, caminhou|caminé, caminó|走了|चला (पैदल)|مشى
+ながれて|ながれて|flowing|correndo, fluindo|corriendo, fluyendo|流着|बहता हुआ|يجري
+いました|いました|was, there was|estava, havia|estaba, había|在、有（过去）|था (जीवित)|كان موجودًا
+かんがえた|かんがえた|thought up|pensaram, imaginaram|pensaron, idearon|想出的|सोचा था|فكّر فيها
+みえます|みえます|can be seen|dá para ver|se ve|看得见|दिखाई देता है|يُرى
+まがる|まがる|turn|virar|girar|拐弯|मुड़ना|ينعطف
+よこぎります|よこぎります|cross|atravesso|cruzo|横穿|पार करता है|يعبر
+あり|あり|there is, and…|há, e…|hay, y…|有……|है, और…|يوجد، و…
+すくない|すくない|few|poucos|pocos|少|कम|قليل
+かいます|かいます|buy|compro, compra|compro, compra|买|खरीदता है|يشتري
+のります|のります|get on, ride|pego, entro em|subo, tomo|乘坐|सवार होता है|يركب
+おぼえました|おぼえました|memorised|decorei, aprendi|memoricé, aprendí|记住了|याद कर लिया|حفظ
+うごきます|うごきます|moves, runs|se move, funciona|se mueve, funciona|运转、移动|चलता है|يتحرك
+さんぽします|さんぽします|take a walk|passeio|paseo|散步|टहलता है|يتنزّه
+いる|いる|be …-ing|estar (fazendo)|estar (haciendo)|正在|रहा होना|(للاستمرار)
+あるきます|あるきます|walk|caminho|camino|走路|पैदल चलता है|يمشي
+ありません|ありません|there is not|não há|no hay|没有|नहीं है|لا يوجد
+ない|ない|there is not, no|não há, sem|no hay, sin|没有|नहीं (है)|لا يوجد
+のって|のって|ride, and…|pego e…|subo y…|乘坐着|सवार होकर|يركب ثم
+書いて|かいて|writing|escrevendo|escribiendo|写着|लिखते हुए|يكتب
+なりました|なりました|became|fiquei, tornou-se|me hice, se volvió|变得|हो गया|أصبح
+出ました|でました|left, went out|saí, saiu|salí, salió|出去了|निकल गया|خرج
+なる|なる|become|tornar-se, chegar a|llegar a ser|成为、到了|होना (बनना)|يصبح
+きえ|きえ|vanish|sumir|desaparecer|消失|ग़ायब होना|يختفي
+読みます|よみます|read|leio, lê|leo, lee|读|पढ़ता है|يقرأ
+
+# ── the words asked in the quizzes ──
+一つ|ひとつ|one (thing)|um, uma (coisa)|uno (cosa)|一个|एक (चीज़)|واحد (شيء)
+二つ|ふたつ|two (things)|dois (coisas)|dos (cosas)|两个|दो (चीज़ें)|اثنان (أشياء)
+四つ|よっつ|four (things)|quatro (coisas)|cuatro (cosas)|四个|चार (चीज़ें)|أربعة (أشياء)
+六つ|むっつ|six (things)|seis (coisas)|seis (cosas)|六个|छह (चीज़ें)|ستة (أشياء)
+八つ|やっつ|eight (things)|oito (coisas)|ocho (cosas)|八个|आठ (चीज़ें)|ثمانية (أشياء)
+九つ|ここのつ|nine (things)|nove (coisas)|nueve (cosas)|九个|नौ (चीज़ें)|تسعة (أشياء)
+十|とお|ten (things)|dez (coisas)|diez (cosas)|十个|दस (चीज़ें)|عشرة (أشياء)
+十円|じゅうえん|10 yen|10 ienes|10 yenes|十日元|10 येन|10 ين
+百円|ひゃくえん|100 yen|100 ienes|100 yenes|一百日元|100 येन|100 ين
+百五十円|ひゃくごじゅうえん|150 yen|150 ienes|150 yenes|一百五十日元|150 येन|150 ين
+二百円|にひゃくえん|200 yen|200 ienes|200 yenes|二百日元|200 येन|200 ين
+三百円|さんびゃくえん|300 yen|300 ienes|300 yenes|三百日元|300 येन|300 ين
+五百円|ごひゃくえん|500 yen|500 ienes|500 yenes|五百日元|500 येन|500 ين
+八百円|はっぴゃくえん|800 yen|800 ienes|800 yenes|八百日元|800 येन|800 ين
+千円|せんえん|1,000 yen|1.000 ienes|1000 yenes|一千日元|1,000 येन|1000 ين
+二千円|にせんえん|2,000 yen|2.000 ienes|2000 yenes|两千日元|2,000 येन|2000 ين
+三千円|さんぜんえん|3,000 yen|3.000 ienes|3000 yenes|三千日元|3,000 येन|3000 ين
+七千円|ななせんえん|7,000 yen|7.000 ienes|7000 yenes|七千日元|7,000 येन|7000 ين
+一万円|いちまんえん|10,000 yen|10.000 ienes|10.000 yenes|一万日元|10,000 येन|10000 ين
+三|さん|three|três|tres|三|तीन|ثلاثة
+四|よん|four|quatro|cuatro|四|चार|أربعة
+五|ご|five|cinco|cinco|五|पाँच|خمسة
+七|なな|seven|sete|siete|七|सात|سبعة
+八|はち|eight|oito|ocho|八|आठ|ثمانية
+九|きゅう|nine|nove|nueve|九|नौ|تسعة
+毎日|まいにち|every day|todos os dias|todos los días|每天|हर दिन|كل يوم
+毎年|まいとし|every year|todos os anos|todos los años|每年|हर साल|كل سنة
+今|いま|now|agora|ahora|现在|अभी|الآن
+今日|きょう|today|hoje|hoy|今天|आज|اليوم
+今月|こんげつ|this month|este mês|este mes|这个月|इस महीने|هذا الشهر
+今年|ことし|this year|este ano|este año|今年|इस साल|هذه السنة
+半年|はんとし|half a year|meio ano|medio año|半年|आधा साल|نصف سنة
+午後|ごご|afternoon (p.m.)|à tarde (p.m.)|por la tarde (p. m.)|下午|अपराह्न|بعد الظهر
+一時|いちじ|one o'clock|uma hora|la una|一点|एक बजे|الساعة الواحدة
+二時|にじ|two o'clock|duas horas|las dos|两点|दो बजे|الساعة الثانية
+四時|よじ|four o'clock|quatro horas|las cuatro|四点|चार बजे|الساعة الرابعة
+七時|しちじ|seven o'clock|sete horas|las siete|七点|सात बजे|الساعة السابعة
+八時|はちじ|eight o'clock|oito horas|las ocho|八点|आठ बजे|الساعة الثامنة
+九時|くじ|nine o'clock|nove horas|las nueve|九点|नौ बजे|الساعة التاسعة
+七時半|しちじはん|half past seven|sete e meia|las siete y media|七点半|साढ़े सात|السابعة والنصف
+八時半|はちじはん|half past eight|oito e meia|las ocho y media|八点半|साढ़े आठ|الثامنة والنصف
+九時半|くじはん|half past nine|nove e meia|las nueve y media|九点半|साढ़े नौ|التاسعة والنصف
+十一時半|じゅういちじはん|half past eleven|onze e meia|las once y media|十一点半|साढ़े ग्यारह|الحادية عشرة والنصف
+何時|なんじ|what time|que horas|qué hora|几点|कितने बजे|أي ساعة
+一時間|いちじかん|one hour|uma hora (duração)|una hora (duración)|一个小时|एक घंटा|ساعة واحدة
+二時間|にじかん|two hours|duas horas (duração)|dos horas (duración)|两个小时|दो घंटे|ساعتان
+一月|いちがつ|January|janeiro|enero|一月|जनवरी|يناير
+三月|さんがつ|March|março|marzo|三月|मार्च|مارس
+十二月|じゅうにがつ|December|dezembro|diciembre|十二月|दिसंबर|ديسمبر
+二日|ふつか|the 2nd|dia 2|el día 2|二号|2 तारीख़|اليوم الثاني
+三日|みっか|the 3rd|dia 3|el día 3|三号|3 तारीख़|اليوم الثالث
+五日|いつか|the 5th|dia 5|el día 5|五号|5 तारीख़|اليوم الخامس
+十日|とおか|the 10th; ten days|dia 10; dez dias|el día 10; diez días|十号；十天|10 तारीख़; दस दिन|اليوم العاشر؛ عشرة أيام
+一人|ひとり|one person|uma pessoa|una persona|一个人|एक व्यक्ति|شخص واحد
+二人|ふたり|two people|duas pessoas|dos personas|两个人|दो लोग|شخصان
+五人|ごにん|five people|cinco pessoas|cinco personas|五个人|पाँच लोग|خمسة أشخاص
+十人|じゅうにん|ten people|dez pessoas|diez personas|十个人|दस लोग|عشرة أشخاص
+父|ちち|father|pai|padre|父亲|पिता|أب
+母|はは|mother|mãe|madre|母亲|माँ|أم
+男|おとこ|male, man|homem|hombre|男|पुरुष|رجل
+子|こ|child|criança|niño|孩子|बच्चा|طفل
+子ども|こども|child|criança|niño|小孩|बच्चा|طفل
+女の子|おんなのこ|girl|menina|niña|女孩|लड़की|بنت
+男の子|おとこのこ|boy|menino|niño|男孩|लड़का|ولد
+女の人|おんなのひと|woman|mulher|mujer|女人|महिला|امرأة
+男の人|おとこのひと|man|homem|hombre|男人|आदमी|رجل
+友|とも|friend|amigo|amigo|朋友|मित्र|صديق
+友だち|ともだち|friend|amigo|amigo|朋友|दोस्त|صديق
+名前|なまえ|name|nome|nombre|名字|नाम|اسم
+天気|てんき|weather|tempo (clima)|tiempo (clima)|天气|मौसम|الطقس
+雨|あめ|rain|chuva|lluvia|雨|बारिश|مطر
+山|やま|mountain|montanha|montaña|山|पहाड़|جبل
+水|みず|water|água|agua|水|पानी|ماء
+川|かわ|river|rio|río|河|नदी|نهر
+火|ひ|fire|fogo|fuego|火|आग|نار
+木|き|tree; wood|árvore; madeira|árbol; madera|树；木|पेड़; लकड़ी|شجرة؛ خشب
+土|つち|soil, earth|terra, solo|tierra, suelo|土|मिट्टी|تراب
+金|きん|gold|ouro|oro|金|सोना|ذهب
+金|かね|money|dinheiro|dinero|钱|पैसा|مال
+お金|おかね|money|dinheiro|dinero|钱|पैसे|مال
+上|うえ|above, on top|em cima|arriba, encima|上|ऊपर|فوق
+下|した|below, under|embaixo|abajo, debajo|下|नीचे|تحت
+右|みぎ|right|direita|derecha|右|दायाँ|يمين
+左|ひだり|left|esquerda|izquierda|左|बायाँ|يسار
+中|なか|inside|dentro|dentro|里面|अंदर|داخل
+外|そと|outside|fora|fuera|外面|बाहर|خارج
+北|きた|north|norte|norte|北|उत्तर|شمال
+南|みなみ|south|sul|sur|南|दक्षिण|جنوب
+東|ひがし|east|leste|este|东|पूर्व|شرق
+西|にし|west|oeste|oeste|西|पश्चिम|غرب
+国|くに|country|país|país|国家|देश|بلد
+中国|ちゅうごく|China|China|China|中国|चीन|الصين
+外国|がいこく|foreign country|país estrangeiro|país extranjero|外国|विदेश|بلد أجنبي
+大きい|おおきい|big|grande|grande|大|बड़ा|كبير
+小さい|ちいさい|small|pequeno|pequeño|小|छोटा|صغير
+高い|たかい|tall, high; expensive|alto; caro|alto; caro|高；贵|ऊँचा; महँगा|عالٍ؛ غالٍ
+長い|ながい|long|comprido, longo|largo|长|लंबा|طويل
+白い|しろい|white|branco|blanco|白色的|सफ़ेद|أبيض
+車|くるま|car|carro|coche|汽车|गाड़ी|سيارة
+電車|でんしゃ|train|trem|tren|电车|रेलगाड़ी|قطار
+電気|でんき|electricity|eletricidade|electricidad|电|बिजली|كهرباء
+電話|でんわ|phone, phone call|telefone, ligação|teléfono, llamada|电话|फ़ोन|هاتف
+何|なに|what|o que|qué|什么|क्या|ماذا
+何円|なんえん|how many yen|quantos ienes|cuántos yenes|多少日元|कितने येन|كم ينًا
+食べます|たべます|eat|como, come|como, come|吃|खाता है|يأكل
+食べて|たべて|eat, and…|como e…|como y…|吃了……|खाकर|يأكل ثم
+出かけます|でかけます|go out|saio, sai|salgo, sale|出门|बाहर जाता है|يخرج
+来ます|きます|come|venho, vem|vengo, viene|来|आता है|يأتي
+来て|きて|come, and…|venho e…|vengo y…|来……|आकर|يأتي ثم
+見ます|みます|look, watch|vejo, assisto|miro, veo|看|देखता है|يشاهد
+休みます|やすみます|rest|descanso|descanso|休息|आराम करता है|يستريح
+書きます|かきます|write|escrevo, escreve|escribo, escribe|写|लिखता है|يكتب
+書いた|かいた|wrote, written|escreveu, escrito|escribió, escrito|写的|लिखा|كتب
+読んで|よんで|read, and…|leio e…|leo y…|读了……|पढ़कर|يقرأ ثم
+話す|はなす|speak, talk|falar, conversar|hablar|说话|बोलना|يتكلم
+話します|はなします|speaks|fala|habla|说|बोलता है|يتحدث
+話|はなし|story, talk|conversa, história|charla, historia|话、故事|बात, कहानी|حديث، حكاية
+聞く|きく|listen; ask|ouvir; perguntar|escuchar; preguntar|听；问|सुनना; पूछना|يسمع؛ يسأل
+聞きます|ききます|listen; ask|ouço; pergunto|escucho; pregunto|听；问|सुनता/पूछता है|يسمع؛ يسأل
+聞いて|きいて|listen, and…|ouço e…|escucho y…|听着……|सुनकर|يستمع ثم
+行きます|いきます|go|vou, vai|voy, va|去|जाता है|يذهب
+出ます|でます|leave, go out|saio, sai|salgo, sale|出发、出去|निकलता है|يغادر
+入ります|はいります|enter|entro, entra|entro, entra|进入|प्रवेश करता है|يدخل
+学校|がっこう|school|escola|escuela|学校|स्कूल|مدرسة
+小学校|しょうがっこう|elementary school|escola primária|escuela primaria|小学|प्राथमिक विद्यालय|مدرسة ابتدائية
+中学校|ちゅうがっこう|junior high school|ensino fundamental II|secundaria (primer ciclo)|初中|माध्यमिक विद्यालय|مدرسة إعدادية
+先生|せんせい|teacher|professor|profesor|老师|शिक्षक|معلّم
+学生|がくせい|student|estudante|estudiante|学生|विद्यार्थी|طالب
+一年生|いちねんせい|first-year student|aluno do 1º ano|alumno de primer año|一年级学生|पहली कक्षा का छात्र|طالب السنة الأولى
+日本語|にほんご|Japanese language|língua japonesa|idioma japonés|日语|जापानी भाषा|اللغة اليابانية
+本|ほん|book|livro|libro|书|किताब|كتاب

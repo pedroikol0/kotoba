@@ -74,6 +74,7 @@ flutter:
   assets:
     - assets/kanji/
     - assets/modules/
+    - assets/meanings/
     - assets/icons/
   fonts:
     - family: ShipporiMincho

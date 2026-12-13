@@ -533,7 +533,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get languageHint =>
-      'لغة الأزرار والقوائم. تبقى معاني الكانجي والقصص وجمل الأمثلة بالإنجليزية.';
+      'الأزرار والقوائم ومعاني الكانجي. تبقى الكلمات والقصص والأمثلة بالإنجليزية، وكذلك بعض المعاني فوق N5.';
 
   @override
   String get languageSystem => 'النظام';
@@ -755,4 +755,151 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get open => 'افتح';
+
+  @override
+  String get kanaDojo => 'دوجو الكانا';
+
+  @override
+  String get kanaOptional => 'اختياري';
+
+  @override
+  String kanaMastered(int seen, int total) {
+    return 'أتقنت $seen/$total';
+  }
+
+  @override
+  String get hiragana => 'هيراغانا';
+
+  @override
+  String get katakana => 'كاتاكانا';
+
+  @override
+  String get kanaDakuten => 'تضمين الداكوتن (が ぱ)';
+
+  @override
+  String get timeAttack => 'تحدي الوقت';
+
+  @override
+  String get timeAttackBlurb =>
+      'كل الكانا بأسرع ما يمكن. كل خطأ يكلفك 5 ثوانٍ.';
+
+  @override
+  String get kanaChartHint => 'المس حرف كانا لسماعه. ▶ للتدرب على صف.';
+
+  @override
+  String get kanaPracticeRow => 'تدرّب على الصف';
+
+  @override
+  String get kanaStudyHint => 'المس الدائرة لسماعه.';
+
+  @override
+  String get kanaStart => 'ابدأ';
+
+  @override
+  String get kanaTap => 'اختيار';
+
+  @override
+  String get kanaType => 'كتابة';
+
+  @override
+  String get kanaTypeHint => 'اكتب القراءة';
+
+  @override
+  String get kanaPickOne => 'اختر واحدًا على الأقل.';
+
+  @override
+  String get kanaNoBest => 'لا يوجد رقم قياسي بعد.';
+
+  @override
+  String kanaBest(String time) {
+    return 'أفضل وقت: $time';
+  }
+
+  @override
+  String kanaLeft(int n) {
+    return 'المتبقي $n';
+  }
+
+  @override
+  String get kanaPenalty => '+5 ث';
+
+  @override
+  String get kanaNewRecord => 'رقم قياسي جديد';
+
+  @override
+  String kanaMistakes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n خطأ',
+      few: '$n أخطاء',
+      two: 'خطآن',
+      one: 'خطأ واحد',
+      zero: 'بلا أخطاء',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kanaPlayAgain => 'العب مجددًا';
+
+  @override
+  String get kanaBackToDojo => 'العودة إلى الدوجو';
+
+  @override
+  String get kanaLearn => 'تعلّم';
+
+  @override
+  String get kanaLearnBlurb => 'صفًا بصف: انظر واستمع ثم تدرّب.';
+
+  @override
+  String get kanaLearnHint => 'تظل الكانا مخفية حتى تفتح درسًا.';
+
+  @override
+  String get kanaShowTable => 'إظهار جدول الكانا';
+
+  @override
+  String get kanaHideTable => 'إخفاء الجدول';
+
+  @override
+  String get kanaNext => 'التالي';
+
+  @override
+  String get kanaPrevious => 'السابق';
+
+  @override
+  String get kanaPractise => 'تدرّب';
+
+  @override
+  String get kanaNextRow => 'الصف التالي';
+
+  @override
+  String get onDefinition =>
+      'القراءة القادمة من الصينية. تُستخدم غالبًا عند اتحاد عدة أحرف كانجي في كلمة. تُكتب هنا بالكاتاكانا.';
+
+  @override
+  String get kunDefinition =>
+      'القراءة اليابانية الأصلية. تُستخدم غالبًا عندما يأتي الكانجي وحده أو تتبعه هيراغانا. تُكتب هنا بالهيراغانا.';
+
+  @override
+  String get notebook => 'الدفتر';
+
+  @override
+  String get saveWord => 'احفظ في الدفتر';
+
+  @override
+  String get savedRemove => 'محفوظة — إزالة';
+
+  @override
+  String get removeWord => 'إزالة';
+
+  @override
+  String get notebookEmpty =>
+      'لا توجد كلمات بعد. اضغط على كلمة في قصة، أو على علامة الحفظ بجانب كلمة، لتبقى هنا.';
+
+  @override
+  String get newKanji => 'كانجي جديد';
+
+  @override
+  String get tapWordsHint => 'اضغط على أي كلمة لمعرفة معناها.';
 }

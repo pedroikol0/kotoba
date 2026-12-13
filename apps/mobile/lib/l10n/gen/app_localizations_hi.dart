@@ -534,7 +534,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get languageHint =>
-      'बटन और मेनू की भाषा। कांजी के अर्थ, कहानियाँ और उदाहरण अंग्रेज़ी में ही रहते हैं।';
+      'बटन, मेनू और कांजी के अर्थ। शब्द, कहानियाँ और उदाहरण अंग्रेज़ी में रहते हैं, और N5 से ऊपर के कुछ अर्थ भी।';
 
   @override
   String get languageSystem => 'सिस्टम';
@@ -761,4 +761,151 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get open => 'खोलें';
+
+  @override
+  String get kanaDojo => 'काना डोजो';
+
+  @override
+  String get kanaOptional => 'वैकल्पिक';
+
+  @override
+  String kanaMastered(int seen, int total) {
+    return '$seen/$total याद';
+  }
+
+  @override
+  String get hiragana => 'हिरागाना';
+
+  @override
+  String get katakana => 'काताकाना';
+
+  @override
+  String get kanaDakuten => 'डाकुटेन (が ぱ) शामिल करें';
+
+  @override
+  String get timeAttack => 'टाइम अटैक';
+
+  @override
+  String get timeAttackBlurb =>
+      'हर काना, जितनी जल्दी हो सके। एक गलती पर 5 सेकंड जुड़ते हैं।';
+
+  @override
+  String get kanaChartHint =>
+      'सुनने के लिए काना पर टैप करें। ▶ से पंक्ति का अभ्यास करें।';
+
+  @override
+  String get kanaPracticeRow => 'पंक्ति का अभ्यास';
+
+  @override
+  String get kanaStudyHint => 'सुनने के लिए गोले पर टैप करें।';
+
+  @override
+  String get kanaStart => 'शुरू करें';
+
+  @override
+  String get kanaTap => 'टैप';
+
+  @override
+  String get kanaType => 'टाइप';
+
+  @override
+  String get kanaTypeHint => 'उच्चारण लिखें';
+
+  @override
+  String get kanaPickOne => 'कम से कम एक चुनें।';
+
+  @override
+  String get kanaNoBest => 'अभी कोई रिकॉर्ड नहीं।';
+
+  @override
+  String kanaBest(String time) {
+    return 'सर्वश्रेष्ठ: $time';
+  }
+
+  @override
+  String kanaLeft(int n) {
+    return '$n बाकी';
+  }
+
+  @override
+  String get kanaPenalty => '+5 से.';
+
+  @override
+  String get kanaNewRecord => 'नया रिकॉर्ड';
+
+  @override
+  String kanaMistakes(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n गलतियाँ',
+      one: '1 गलती',
+      zero: 'कोई गलती नहीं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get kanaPlayAgain => 'फिर खेलें';
+
+  @override
+  String get kanaBackToDojo => 'डोजो पर लौटें';
+
+  @override
+  String get kanaLearn => 'सीखें';
+
+  @override
+  String get kanaLearnBlurb =>
+      'एक बार में एक पंक्ति: देखें, सुनें, फिर अभ्यास करें।';
+
+  @override
+  String get kanaLearnHint => 'पाठ खोलने तक काना छिपे रहते हैं।';
+
+  @override
+  String get kanaShowTable => 'काना तालिका दिखाएँ';
+
+  @override
+  String get kanaHideTable => 'तालिका छिपाएँ';
+
+  @override
+  String get kanaNext => 'अगला';
+
+  @override
+  String get kanaPrevious => 'पिछला';
+
+  @override
+  String get kanaPractise => 'अभ्यास करें';
+
+  @override
+  String get kanaNextRow => 'अगली पंक्ति';
+
+  @override
+  String get onDefinition =>
+      'चीनी भाषा से आया उच्चारण। अधिकतर तब, जब कई कांजी मिलकर एक शब्द बनाते हैं। यहाँ काताकाना में लिखा है।';
+
+  @override
+  String get kunDefinition =>
+      'मूल जापानी उच्चारण। अधिकतर तब, जब कांजी अकेली हो या उसके बाद हिरागाना आए। यहाँ हिरागाना में लिखा है।';
+
+  @override
+  String get notebook => 'कॉपी';
+
+  @override
+  String get saveWord => 'कॉपी में सहेजें';
+
+  @override
+  String get savedRemove => 'सहेजा गया — हटाएँ';
+
+  @override
+  String get removeWord => 'हटाएँ';
+
+  @override
+  String get notebookEmpty =>
+      'अभी कोई शब्द नहीं। कहानी में किसी शब्द, या किसी शब्द के पास बने बुकमार्क पर टैप करके उसे यहाँ सहेजें।';
+
+  @override
+  String get newKanji => 'नई कांजी';
+
+  @override
+  String get tapWordsHint => 'अर्थ देखने के लिए किसी भी शब्द पर टैप करें।';
 }

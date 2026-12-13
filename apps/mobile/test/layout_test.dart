@@ -1,0 +1,270 @@
+// Renders every screen on a range of phone and tablet sizes, in every language
+// and with larger text, and fails on any overflow or layout error.
+import 'dart:io';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hive/hive.dart';
+import 'package:kotoba_kana/kotoba_kana.dart';
+import 'package:mobile/features/notebook/notebook_page.dart';
+import 'package:mobile/features/notebook/notebook_repository.dart';
+import 'package:mobile/features/kana/kana_game_page.dart';
+import 'package:mobile/features/kana/kana_learn_page.dart';
+import 'package:mobile/features/kana/kana_page.dart';
+import 'package:mobile/features/kana/kana_widgets.dart';
+import 'package:mobile/features/settings/settings_page.dart';
+import 'package:mobile/features/study/modules/module_repository.dart';
+import 'package:mobile/features/study/pages/credits_page.dart';
+import 'package:mobile/features/study/pages/kanji_detail_page.dart';
+import 'package:mobile/features/study/pages/level_selection_page.dart';
+import 'package:mobile/features/study/pages/module_quiz_page.dart';
+import 'package:mobile/features/study/pages/modules_page.dart';
+import 'package:mobile/features/study/pages/study_page.dart';
+import 'package:mobile/features/study/repositories/kanji_index.dart';
+import 'package:mobile/features/study/repositories/kanji_repository.dart';
+import 'package:mobile/l10n/gen/app_localizations.dart';
+import 'package:mobile/l10n/locale_controller.dart';
+import 'package:mobile/theme/app_theme.dart';
+
+const sizes = [
+  Size(320, 568), // smallest phones
+  Size(360, 640),
+  Size(375, 667),
+  Size(390, 844),
+  Size(412, 915),
+  Size(430, 932),
+  Size(844, 390), // phone on its side
+  Size(768, 1024), // tablet
+  Size(1280, 800),
+];
+const textScales = [1.0, 1.3];
+
+Future<void> _loadFonts() async {
+  for (final (family, files) in [
+    ('ShipporiMincho', ['ShipporiMincho-Regular', 'ShipporiMincho-Bold']),
+    ('PlexMono', ['IBMPlexMono-Regular', 'IBMPlexMono-Bold']),
+  ]) {
+    final loader = FontLoader(family);
+    for (final f in files) {
+      loader.addFont(
+        File(
+          'assets/fonts/$f.ttf',
+        ).readAsBytes().then((b) => ByteData.view(b.buffer)),
+      );
+    }
+    await loader.load();
+  }
+}
+
+/// Lets real asynchronous work (asset loading) finish.
+Future<void> _settle(WidgetTester tester) async {
+  for (var i = 0; i < 3; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 15)),
+    );
+    await tester.pump(const Duration(milliseconds: 400));
+  }
+}
+
+/// Walks down every vertical list so that lazy children get laid out too.
+Future<void> _scrollThrough(WidgetTester tester) async {
+  for (final state in tester.stateList<ScrollableState>(
+    find.byType(Scrollable),
+  )) {
+    final pos = state.position;
+    if (pos.axis != Axis.vertical) continue;
+    for (var i = 0; i < 40 && pos.pixels < pos.maxScrollExtent; i++) {
+      pos.jumpTo(
+        (pos.pixels + pos.viewportDimension * 0.8).clamp(
+          0,
+          pos.maxScrollExtent,
+        ),
+      );
+      await tester.pump();
+    }
+  }
+}
+
+Future<void> _press(WidgetTester tester, Finder finder) async {
+  await tester.ensureVisible(finder);
+  await tester.pump();
+  await tester.tap(finder);
+  await tester.pump(const Duration(milliseconds: 400));
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late Directory dir;
+  late Map<String, Future<void> Function(WidgetTester)> extra;
+  final pages = <String, Widget Function()>{};
+
+  setUpAll(() async {
+    await _loadFonts();
+    dir = await Directory.systemTemp.createTemp('layout');
+    Hive.init(dir.path);
+    await Hive.openBox('srs_cards');
+    await Hive.openBox('srs_meta');
+
+    final repo = KanjiRepository();
+    for (final level in ['N5', 'N4', 'N3', 'N2', 'N1']) {
+      await repo.loadJLPT(level);
+    }
+    await KanjiIndex.instance.load();
+    final moduleRepo = ModuleRepository(loadAsset: rootBundle.loadString);
+    final modules = await moduleRepo.load();
+    final kanji = (await repo.loadJLPT('N5')).first;
+    final row = kanaRows(KanaScript.hiragana).first;
+
+    pages.addAll({
+      'home': () => const LevelSelectionPage(),
+      'settings': () => const SettingsPage(),
+      'dojo': () => const KanaPage(),
+      'dojo+table': () => const KanaPage(),
+      'learn': () => const KanaLearnPage(),
+      'lesson': () => KanaGamePage(drill: row, next: [row]),
+      'practice': () => KanaGamePage(drill: row, next: [row]),
+      'results': () => KanaGamePage(drill: row, next: [row]),
+      'attack setup': () => const KanaGamePage(),
+      'attack play': () => const KanaGamePage(),
+      'card front': () => const StudyPage(level: 'N5'),
+      'card back': () => const StudyPage(level: 'N5'),
+      // N4 is locked at first, so this shows the end-of-session screen.
+      'session end': () => const StudyPage(level: 'N4'),
+      'detail': () => KanjiDetailPage(kanji: kanji),
+      'modules': () => const ModulesPage(),
+      'quiz': () =>
+          ModuleQuizPage(modules: modules, index: 0, repo: moduleRepo),
+      'credits': () => const CreditsPage(),
+      'notebook': () => const NotebookPage(),
+      'word sheet': () =>
+          ModuleQuizPage(modules: modules, index: 0, repo: moduleRepo),
+    });
+
+    // A long entry, to see the list and its sheet at their widest.
+    await NotebookRepository().save(
+      const SavedWord(
+        word: '十一時半',
+        reading: 'じゅういちじはん',
+        meaning: 'half past eleven',
+        source: 'Time',
+      ),
+    );
+
+    extra = {
+      'word sheet': (t) async {
+        await t.tapOnText(find.textRange.ofSubstring('きょう'));
+        await t.pump();
+        await t.pump(const Duration(seconds: 1));
+      },
+      'dojo+table': (t) async {
+        // Below the fold on short screens, where the list has not built it.
+        await t.scrollUntilVisible(
+          find.byType(KanaButton),
+          120,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await _press(t, find.byType(KanaButton).first);
+      },
+      'practice': (t) async {
+        for (var i = 0; i < row.gana.length; i++) {
+          await _press(t, find.byType(KanaButton).first);
+        }
+      },
+      'results': (t) async {
+        for (var i = 0; i < row.gana.length; i++) {
+          await _press(t, find.byType(KanaButton).first);
+        }
+        for (var i = 0; i < row.gana.length; i++) {
+          final shown = row.gana.firstWhere(
+            (g) => find.text(g.char).evaluate().isNotEmpty,
+          );
+          final choice = find.widgetWithText(KanaButton, shown.romaji);
+          await t.ensureVisible(choice);
+          await t.runAsync(() async {
+            await t.tap(choice);
+            await Future<void>.delayed(const Duration(milliseconds: 5));
+          });
+          await t.pump();
+        }
+      },
+      'attack play': (t) async {
+        // The last button on the setup screen starts the round.
+        await _press(t, find.byType(KanaButton).last);
+        for (var i = 0; i < 4; i++) {
+          await t.pump(const Duration(milliseconds: 700));
+        }
+      },
+      'card back': (t) async {
+        await t.tapAt(t.getCenter(find.byType(Scaffold).last));
+        await t.pump();
+        await t.pump(const Duration(seconds: 1));
+      },
+    };
+  });
+
+  tearDownAll(() async {
+    await Hive.close();
+    await dir.delete(recursive: true);
+  });
+
+  for (final (lang, _) in appLanguages) {
+    testWidgets('no layout errors in $lang', (tester) async {
+      final problems = <String>{};
+      var where = '';
+      final old = FlutterError.onError;
+      FlutterError.onError = (d) {
+        // The line naming the widget that broke, when Flutter knows it.
+        final at = RegExp(r'lib/[\w/]+\.dart:\d+').firstMatch(d.toString());
+        problems.add(
+          '$where: ${d.exceptionAsString().split('\n').first} ${at?[0] ?? ''}',
+        );
+      };
+      KLocale.instance.choice = lang;
+      KLocale.instance.resolved = Locale(lang);
+      addTearDown(tester.view.reset);
+
+      try {
+        for (final size in sizes) {
+          for (final scale in textScales) {
+            for (final entry in pages.entries) {
+              where =
+                  '${entry.key} ${size.width.toInt()}x${size.height.toInt()} '
+                  'x$scale';
+              tester.view.devicePixelRatio = 1;
+              tester.view.physicalSize = size;
+              await tester.pumpWidget(const SizedBox());
+              await tester.pumpWidget(
+                MaterialApp(
+                  theme: AppTheme.build(kt),
+                  locale: Locale(lang),
+                  supportedLocales: AppLocalizations.supportedLocales,
+                  localizationsDelegates: const [
+                    AppLocalizations.delegate,
+                    GlobalMaterialLocalizations.delegate,
+                    GlobalWidgetsLocalizations.delegate,
+                    GlobalCupertinoLocalizations.delegate,
+                  ],
+                  builder: (context, child) => MediaQuery(
+                    data: MediaQuery.of(
+                      context,
+                    ).copyWith(textScaler: TextScaler.linear(scale)),
+                    child: KBackground(child: child!),
+                  ),
+                  home: entry.value(),
+                ),
+              );
+              await _settle(tester);
+              await extra[entry.key]?.call(tester);
+              await _scrollThrough(tester);
+            }
+          }
+        }
+        await tester.pumpWidget(const SizedBox());
+      } finally {
+        FlutterError.onError = old;
+      }
+      expect(problems, isEmpty, reason: problems.join('\n'));
+    }, timeout: const Timeout(Duration(minutes: 5)));
+  }
+}
