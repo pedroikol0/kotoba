@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:hive_flutter/hive_flutter.dart';
@@ -187,8 +188,12 @@ class _ModulesPageState extends State<ModulesPage> {
                             ),
                           ),
                         ),
-                        const SizedBox(height: 20),
-                        _testToggle(),
+                        // A development tool: it opens locked quizzes and
+                        // erases results, so it is not in release builds.
+                        if (kDebugMode) ...[
+                          const SizedBox(height: 20),
+                          _testToggle(),
+                        ],
                         const SizedBox(height: 32),
                         KSectionLabel(tr.modulesTitle.toUpperCase()),
                         const SizedBox(height: 24),

@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:hive/hive.dart';
+import '../../../core/safe_read.dart';
 import 'study_module.dart';
 
 /// How well a module's quiz went.
@@ -59,9 +60,9 @@ class ModuleRepository {
     if (v is! Map) return const ModuleProgress();
     return ModuleProgress(
       passed: v['passed'] == true,
-      best: v['best'] as int? ?? 0,
-      attempts: v['attempts'] as int? ?? 0,
-      lastStory: v['last'] as int? ?? -1,
+      best: readInt(v['best']) ?? 0,
+      attempts: readInt(v['attempts']) ?? 0,
+      lastStory: readInt(v['last']) ?? -1,
     );
   }
 

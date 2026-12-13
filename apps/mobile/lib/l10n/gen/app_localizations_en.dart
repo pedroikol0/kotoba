@@ -905,4 +905,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tapWordsHint => 'Tap any word to see what it means.';
+
+  @override
+  String get undoRestore => 'Undo last restore';
+
+  @override
+  String get undoRestoreHint =>
+      'Brings back the progress you had before restoring.';
+
+  @override
+  String get undoRestoreBody =>
+      'Anything studied since the restore will be lost.';
+
+  @override
+  String get undoRestoreDone => 'Your earlier progress is back.';
 }

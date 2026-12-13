@@ -1,5 +1,6 @@
 import 'package:hive/hive.dart';
 import 'package:kotoba_srs/kotoba_srs.dart';
+import '../../../core/safe_read.dart';
 
 /// Aggregate numbers for the home screen.
 class SrsStats {
@@ -53,13 +54,15 @@ class SrsRepository {
 
   /// How many brand-new kanji were started today.
   int newToday(DateTime now) => _meta.get('new_day') == _dayKey(now)
-      ? (_meta.get('new_count') as int? ?? 0)
+      ? (readInt(_meta.get('new_count')) ?? 0)
       : 0;
 
-  Future<void> setNewToday(DateTime now, int count) async {
-    await _meta.put('new_day', _dayKey(now));
-    await _meta.put('new_count', count < 0 ? 0 : count);
-  }
+  Future<void> setNewToday(DateTime now, int count) =>
+      // One write: the day and its count never get out of step.
+      _meta.putAll({
+        'new_day': _dayKey(now),
+        'new_count': count < 0 ? 0 : count,
+      });
 
   /// Number of the given kanji that have been reviewed at least once.
   int seenAmong(Iterable<String> kanji) =>
@@ -114,12 +117,9 @@ class SrsRepository {
   Future<void> markStudied(DateTime now) async {
     final days = _studyDays;
     if (!days.add(_isoDay(now))) return;
-    final sorted = days.toList()..sort();
-    // Keep about a year; nothing needs older days.
-    final kept = sorted.length > 400
-        ? sorted.sublist(sorted.length - 400)
-        : sorted;
-    await _meta.put('study_days', kept);
+    // Every day is kept: the total counts them all, and even ten years of
+    // dates is only a few dozen kilobytes.
+    await _meta.put('study_days', days.toList()..sort());
   }
 
   /// Total number of days you studied.

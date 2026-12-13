@@ -46,9 +46,9 @@ class _StudyPageState extends State<StudyPage> {
     super.dispose();
   }
 
-  void _rate(Rating r) {
+  void _rate(Rating r, Kanji kanji, SrsCard card) {
     _forward = true;
-    _c.rate(r);
+    _c.rate(r, kanji: kanji.kanji, card: card);
   }
 
   void _skip() {
@@ -139,9 +139,18 @@ class _StudyPageState extends State<StudyPage> {
                   child: child,
                 );
               },
+              // A card on its way out must not take another tap. Every child
+              // is wrapped the same way so that none loses its state.
               layoutBuilder: (current, previous) => Stack(
                 alignment: Alignment.center,
-                children: [...previous, ?current],
+                children: [
+                  for (final child in [...previous, ?current])
+                    IgnorePointer(
+                      key: child.key,
+                      ignoring: child != current,
+                      child: child,
+                    ),
+                ],
               ),
               child: Flashcard(
                 key: ValueKey(_cardKey(kanji, card)),
@@ -160,7 +169,7 @@ class _StudyPageState extends State<StudyPage> {
                     : null,
                 onSwipeUp: _skip,
                 onSwipeDown: _c.canUndo ? _undo : null,
-                onRate: _rate,
+                onRate: (r) => _rate(r, kanji, card),
               ),
             ),
           ),

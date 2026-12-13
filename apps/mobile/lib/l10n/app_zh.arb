@@ -255,5 +255,9 @@
   "removeWord": "移除",
   "notebookEmpty": "还没有生词。点故事里词语，或单词旁的书签，就能保存到这里。",
   "newKanji": "新汉字",
-  "tapWordsHint": "点任意词语即可查看意思。"
+  "tapWordsHint": "点任意词语即可查看意思。",
+  "undoRestore": "撤销上次恢复",
+  "undoRestoreHint": "找回恢复备份之前的进度。",
+  "undoRestoreBody": "恢复之后学习的内容将会丢失。",
+  "undoRestoreDone": "之前的进度已找回。"
 }

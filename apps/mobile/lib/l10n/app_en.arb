@@ -491,5 +491,9 @@
   "removeWord": "Remove",
   "notebookEmpty": "No words yet. Tap an word in a story, or the bookmark next to a word, to keep it here.",
   "newKanji": "New kanji",
-  "tapWordsHint": "Tap any word to see what it means."
+  "tapWordsHint": "Tap any word to see what it means.",
+  "undoRestore": "Undo last restore",
+  "undoRestoreHint": "Brings back the progress you had before restoring.",
+  "undoRestoreBody": "Anything studied since the restore will be lost.",
+  "undoRestoreDone": "Your earlier progress is back."
 }

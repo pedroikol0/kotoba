@@ -902,4 +902,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tapWordsHint => 'اضغط على أي كلمة لمعرفة معناها.';
+
+  @override
+  String get undoRestore => 'التراجع عن آخر استعادة';
+
+  @override
+  String get undoRestoreHint => 'يعيد التقدم الذي كان لديك قبل الاستعادة.';
+
+  @override
+  String get undoRestoreBody => 'سيضيع ما درسته بعد الاستعادة.';
+
+  @override
+  String get undoRestoreDone => 'عاد تقدمك السابق.';
 }

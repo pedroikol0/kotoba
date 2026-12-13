@@ -74,20 +74,48 @@ class SrsCard {
         'lapses': lapses,
       };
 
+  /// Reads a stored card. A value of the wrong type is read as missing
+  /// rather than failing.
   factory SrsCard.fromJson(Map<dynamic, dynamic> json) {
-    DateTime? date(Object? ms) =>
-        ms is int ? DateTime.fromMillisecondsSinceEpoch(ms) : null;
+    int? integer(Object? v) => v is num && v.isFinite ? v.toInt() : null;
+    double number(Object? v) => v is num && v.isFinite ? v.toDouble() : 0;
+    DateTime? date(Object? v) {
+      final ms = integer(v);
+      return ms != null && ms.abs() <= _maxMillis
+          ? DateTime.fromMillisecondsSinceEpoch(ms)
+          : null;
+    }
+
     return SrsCard(
       phase: CardPhase.values.firstWhere(
         (p) => p.name == json['phase'],
         orElse: () => CardPhase.newCard,
       ),
-      stability: (json['stability'] as num?)?.toDouble() ?? 0,
-      difficulty: (json['difficulty'] as num?)?.toDouble() ?? 0,
+      stability: number(json['stability']),
+      difficulty: number(json['difficulty']),
       due: date(json['due']),
       lastReview: date(json['lastReview']),
-      reps: (json['reps'] as int?) ?? 0,
-      lapses: (json['lapses'] as int?) ?? 0,
+      reps: integer(json['reps']) ?? 0,
+      lapses: integer(json['lapses']) ?? 0,
     );
+  }
+
+  /// The furthest time a [DateTime] can hold.
+  static const _maxMillis = 8640000000000000;
+
+  /// Whether [json] is a card as [toJson] writes it. Stricter than
+  /// [SrsCard.fromJson]: use it to refuse outside data.
+  static bool isValidJson(Object? json) {
+    if (json is! Map) return false;
+    bool number(Object? v) => v == null || (v is num && v.isFinite);
+    bool date(Object? v) => v == null || (v is int && v.abs() <= _maxMillis);
+    bool count(Object? v) => v == null || (v is int && v >= 0);
+    return CardPhase.values.any((p) => p.name == json['phase']) &&
+        number(json['stability']) &&
+        number(json['difficulty']) &&
+        date(json['due']) &&
+        date(json['lastReview']) &&
+        count(json['reps']) &&
+        count(json['lapses']);
   }
 }

@@ -13,6 +13,7 @@ import 'package:mobile/features/kana/kana_game_page.dart';
 import 'package:mobile/features/kana/kana_learn_page.dart';
 import 'package:mobile/features/kana/kana_page.dart';
 import 'package:mobile/features/kana/kana_widgets.dart';
+import 'package:mobile/features/settings/progress_backup.dart';
 import 'package:mobile/features/settings/settings_page.dart';
 import 'package:mobile/features/study/modules/module_repository.dart';
 import 'package:mobile/features/study/pages/credits_page.dart';
@@ -140,6 +141,9 @@ void main() {
       'word sheet': () =>
           ModuleQuizPage(modules: modules, index: 0, repo: moduleRepo),
     });
+
+    // So that the settings page also shows the row that undoes a restore.
+    await Hive.box('srs_meta').put(ProgressBackup.beforeKey, '{}');
 
     // A long entry, to see the list and its sheet at their widest.
     await NotebookRepository().save(

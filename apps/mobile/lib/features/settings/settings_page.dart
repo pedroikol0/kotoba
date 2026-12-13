@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import '../../l10n/locale_controller.dart';
 import '../../theme/app_theme.dart';
 import '../study/pages/assets_page.dart';
@@ -189,6 +190,28 @@ class SettingsPage extends StatelessWidget {
                     hint: tr.restoreBackupHint,
                     label: tr.paste,
                     onTap: () => _restore(context),
+                  ),
+                  ValueListenableBuilder<Box>(
+                    valueListenable: Hive.box(
+                      'srs_meta',
+                    ).listenable(keys: [ProgressBackup.beforeKey]),
+                    builder: (context, _, _) => ProgressBackup().canUndoRestore
+                        ? _Action(
+                            title: tr.undoRestore,
+                            hint: tr.undoRestoreHint,
+                            label: tr.undoAnswer,
+                            onTap: () => _confirm(
+                              context,
+                              title: tr.undoRestore,
+                              body: tr.undoRestoreBody,
+                              action: tr.undoAnswer,
+                              run: () async {
+                                await ProgressBackup().undoRestore();
+                                return tr.undoRestoreDone;
+                              },
+                            ),
+                          )
+                        : const SizedBox.shrink(),
                   ),
                   _Action(
                     title: tr.resetSettings,

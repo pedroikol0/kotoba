@@ -911,4 +911,18 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tapWordsHint => 'Toca una palabra para ver su significado.';
+
+  @override
+  String get undoRestore => 'Deshacer restauración';
+
+  @override
+  String get undoRestoreHint =>
+      'Recupera el progreso que tenías antes de restaurar.';
+
+  @override
+  String get undoRestoreBody =>
+      'Se perderá lo que hayas estudiado desde la restauración.';
+
+  @override
+  String get undoRestoreDone => 'Se recuperó tu progreso anterior.';
 }

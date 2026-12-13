@@ -874,4 +874,16 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get tapWordsHint => '点任意词语即可查看意思。';
+
+  @override
+  String get undoRestore => '撤销上次恢复';
+
+  @override
+  String get undoRestoreHint => '找回恢复备份之前的进度。';
+
+  @override
+  String get undoRestoreBody => '恢复之后学习的内容将会丢失。';
+
+  @override
+  String get undoRestoreDone => '之前的进度已找回。';
 }

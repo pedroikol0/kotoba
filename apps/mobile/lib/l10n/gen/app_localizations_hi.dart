@@ -908,4 +908,16 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get tapWordsHint => 'अर्थ देखने के लिए किसी भी शब्द पर टैप करें।';
+
+  @override
+  String get undoRestore => 'पिछली पुनर्स्थापना रद्द करें';
+
+  @override
+  String get undoRestoreHint => 'पुनर्स्थापना से पहले की प्रगति वापस लाता है।';
+
+  @override
+  String get undoRestoreBody => 'पुनर्स्थापना के बाद जो पढ़ा है वह मिट जाएगा।';
+
+  @override
+  String get undoRestoreDone => 'आपकी पिछली प्रगति वापस आ गई है।';
 }

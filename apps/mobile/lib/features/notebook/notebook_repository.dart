@@ -1,4 +1,5 @@
 import 'package:hive/hive.dart';
+import '../../core/safe_read.dart';
 import 'glossary.dart';
 
 /// A word the person chose to keep.
@@ -49,7 +50,7 @@ class NotebookRepository {
             reading: '${v['reading']}',
             meaning: '${v['meaning']}',
             source: '${v['source'] ?? ''}',
-            added: (v['added'] as num?)?.toInt() ?? 0,
+            added: readInt(v['added']) ?? 0,
           ),
     ];
     return out..sort((a, b) => b.added.compareTo(a.added));

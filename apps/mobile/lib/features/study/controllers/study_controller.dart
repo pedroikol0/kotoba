@@ -198,9 +198,16 @@ class StudyController extends ChangeNotifier {
     return null;
   }
 
-  /// Records an answer for the current card and moves on.
-  void rate(Rating rating) {
+  /// Records an answer for the current card and moves on. Pass the [kanji]
+  /// and [card] the person was looking at: an answer for a card that is no
+  /// longer the current one (a second tap while it leaves the screen) is
+  /// ignored. Both are needed: all new cards are alike, and a missed kanji
+  /// can come back at once.
+  void rate(Rating rating, {String? kanji, SrsCard? card}) {
     if (_queue.isEmpty) return;
+    final first = _queue.first;
+    if (kanji != null && kanji != first.kanji.kanji) return;
+    if (card != null && !identical(card, first.card)) return;
     final item = _queue.removeAt(0);
     final now = _clock();
     final updated = _scheduler.review(item.card, rating, now);

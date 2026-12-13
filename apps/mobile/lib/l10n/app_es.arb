@@ -255,5 +255,9 @@
   "removeWord": "Quitar",
   "notebookEmpty": "Aún no hay palabras. Toca una palabra de una historia, o el marcador junto a una palabra, para guardarla aquí.",
   "newKanji": "Kanji nuevo",
-  "tapWordsHint": "Toca una palabra para ver su significado."
+  "tapWordsHint": "Toca una palabra para ver su significado.",
+  "undoRestore": "Deshacer restauración",
+  "undoRestoreHint": "Recupera el progreso que tenías antes de restaurar.",
+  "undoRestoreBody": "Se perderá lo que hayas estudiado desde la restauración.",
+  "undoRestoreDone": "Se recuperó tu progreso anterior."
 }

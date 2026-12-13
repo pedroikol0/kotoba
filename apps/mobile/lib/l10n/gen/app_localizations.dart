@@ -1641,6 +1641,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap any word to see what it means.'**
   String get tapWordsHint;
+
+  /// No description provided for @undoRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo last restore'**
+  String get undoRestore;
+
+  /// No description provided for @undoRestoreHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Brings back the progress you had before restoring.'**
+  String get undoRestoreHint;
+
+  /// No description provided for @undoRestoreBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything studied since the restore will be lost.'**
+  String get undoRestoreBody;
+
+  /// No description provided for @undoRestoreDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your earlier progress is back.'**
+  String get undoRestoreDone;
 }
 
 class _AppLocalizationsDelegate
