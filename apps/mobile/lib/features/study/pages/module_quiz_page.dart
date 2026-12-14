@@ -1,3 +1,5 @@
+import '../../celebrate/celebration_page.dart';
+import '../../celebrate/moment.dart';
 import '../../notebook/word_sheet.dart';
 import '../../notebook/story_text.dart';
 import '../../notebook/notebook_repository.dart';
@@ -5,12 +7,16 @@ import '../../notebook/glossary.dart';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:kippu_kana/kippu_kana.dart';
+import 'package:hive/hive.dart';
 import '../../../l10n/locale_controller.dart';
 import '../../../theme/app_theme.dart';
 import '../modules/module_repository.dart';
 import '../modules/quiz.dart';
 import '../modules/study_module.dart';
+import '../practice/practice_page.dart';
+import '../widgets/ticket.dart';
 import '../repositories/srs_repository.dart';
+import '../../../theme/motion.dart';
 
 /// A module's quiz: one story, six blanks, four options each.
 class ModuleQuizPage extends StatefulWidget {
@@ -86,7 +92,19 @@ class _ModuleQuizPageState extends State<ModuleQuizPage> {
       _saved = true;
       await widget.repo.record(_module.id, _score, _storyIndex);
       await SrsRepository().markStudied(DateTime.now());
-      if (mounted) setState(() {});
+      if (!mounted) return;
+      setState(() {});
+      if (_score < widget.repo.passMark) return;
+      final streak = await reachedStreak(
+        SrsRepository(),
+        Hive.box('srs_meta'),
+        DateTime.now(),
+      );
+      if (!mounted) return;
+      await celebrate(
+        context,
+        streak != null ? Moment.streak(streak) : Moment.quiz(_module.name),
+      );
     }
   }
 
@@ -129,6 +147,11 @@ class _ModuleQuizPageState extends State<ModuleQuizPage> {
       key: ValueKey('question-$_current'),
       padding: const EdgeInsets.fromLTRB(24, 8, 24, 48),
       children: [
+        // Offered until the first answer: after that it would be peeking.
+        if (_current == 0 && !_revealed) ...[
+          Pressable(onTap: _review, child: StubButton(tr.practiceReview)),
+          const SizedBox(height: 18),
+        ],
         Row(
           children: [
             Expanded(
@@ -229,7 +252,7 @@ class _ModuleQuizPageState extends State<ModuleQuizPage> {
       spans.add(
         WidgetSpan(
           alignment: PlaceholderAlignment.middle,
-          child: GestureDetector(
+          child: Pressable(
             onTap: answered ? () => _openBlank(b) : null,
             child: Container(
               margin: const EdgeInsets.symmetric(horizontal: 3),
@@ -267,6 +290,8 @@ class _ModuleQuizPageState extends State<ModuleQuizPage> {
     }
     return spans;
   }
+
+  Future<void> _review() => openPractice(context, _module.kanji);
 
   void _openBlank(Blank b) => showWordSheet(
     context,
@@ -331,57 +356,62 @@ class _ModuleQuizPageState extends State<ModuleQuizPage> {
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
-      child: GestureDetector(
-        onTap: () => _pick(i),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-          decoration: BoxDecoration(
-            color: filled ? KColors.ink : KColors.card,
-            border: Border.all(
-              color: wrong ? KColors.inkFaint : KColors.ink,
-              width: 3,
+      child: Shake(
+        count: wrong ? 1 : 0,
+        child: Pressable(
+          onTap: () => _pick(i),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+            decoration: BoxDecoration(
+              color: filled ? KColors.ink : KColors.card,
+              border: Border.all(
+                color: wrong ? KColors.inkFaint : KColors.ink,
+                width: 3,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: wrong || (show && !isRight)
+                      ? KColors.line
+                      : KColors.ink,
+                  offset: const Offset(3, 3),
+                  blurRadius: 0,
+                ),
+              ],
             ),
-            boxShadow: [
-              BoxShadow(
-                color: wrong || (show && !isRight) ? KColors.line : KColors.ink,
-                offset: const Offset(3, 3),
-                blurRadius: 0,
-              ),
-            ],
-          ),
-          child: Row(
-            children: [
-              Text(
-                String.fromCharCode(65 + i),
-                style: KText.mono(
-                  size: 12,
-                  weight: FontWeight.w700,
-                  color: filled ? KColors.card : KColors.inkSoft,
+            child: Row(
+              children: [
+                Text(
+                  String.fromCharCode(65 + i),
+                  style: KText.mono(
+                    size: 12,
+                    weight: FontWeight.w700,
+                    color: filled ? KColors.card : KColors.inkSoft,
+                  ),
                 ),
-              ),
-              const SizedBox(width: 18),
-              Expanded(
-                child: Text(
-                  q.options[i],
-                  style:
-                      KText.serif(
-                        size: 22,
-                        weight: FontWeight.w500,
-                        color: filled
-                            ? KColors.card
-                            : wrong
-                            ? KColors.inkFaint
-                            : null,
-                        height: 1.2,
-                      ).copyWith(
-                        decoration: wrong ? TextDecoration.lineThrough : null,
-                      ),
+                const SizedBox(width: 18),
+                Expanded(
+                  child: Text(
+                    q.options[i],
+                    style:
+                        KText.serif(
+                          size: 22,
+                          weight: FontWeight.w500,
+                          color: filled
+                              ? KColors.card
+                              : wrong
+                              ? KColors.inkFaint
+                              : null,
+                          height: 1.2,
+                        ).copyWith(
+                          decoration: wrong ? TextDecoration.lineThrough : null,
+                        ),
+                  ),
                 ),
-              ),
-              if (show && isRight)
-                Icon(Icons.check, color: KColors.card, size: 22),
-              if (wrong) Icon(Icons.close, color: KColors.inkFaint, size: 22),
-            ],
+                if (show && isRight)
+                  Icon(Icons.check, color: KColors.card, size: 22),
+                if (wrong) Icon(Icons.close, color: KColors.inkFaint, size: 22),
+              ],
+            ),
           ),
         ),
       ),
@@ -389,7 +419,7 @@ class _ModuleQuizPageState extends State<ModuleQuizPage> {
   }
 
   Widget _button(String text, VoidCallback onTap, {bool outlined = false}) {
-    return GestureDetector(
+    return Pressable(
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 17),
@@ -529,6 +559,8 @@ class _ModuleQuizPageState extends State<ModuleQuizPage> {
         const SizedBox(height: 18),
         for (var i = 0; i < _questions.length; i++) _wordRow(i),
         const SizedBox(height: 32),
+        Pressable(onTap: _review, child: StubButton(tr.practiceReview)),
+        const SizedBox(height: 18),
         _button(
           (pass ? tr.backToModules : tr.tryNewStory).toUpperCase(),
           pass ? () => Navigator.pop(context) : () => setState(_begin),
@@ -548,7 +580,7 @@ class _ModuleQuizPageState extends State<ModuleQuizPage> {
   Widget _wordRow(int i) {
     final b = _questions[i].blank;
     final ok = _chosen[i] == _questions[i].correct;
-    return GestureDetector(
+    return Pressable(
       behavior: HitTestBehavior.opaque,
       onTap: () => _openBlank(b),
       child: Container(

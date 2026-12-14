@@ -301,7 +301,7 @@ abstract class AppLocalizations {
   /// No description provided for @gestureHint.
   ///
   /// In en, this message translates to:
-  /// **'↑ skip     ↓ undo     ← → flip'**
+  /// **'↑ skip   ↓ undo   ← again · good →'**
   String get gestureHint;
 
   /// No description provided for @phaseNew.
@@ -2001,6 +2001,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add it from your home screen: hold an empty spot and choose Widgets.'**
   String get widgetManual;
+
+  /// No description provided for @celebrations.
+  ///
+  /// In en, this message translates to:
+  /// **'Celebrations'**
+  String get celebrations;
+
+  /// No description provided for @celebrationsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'An animation when you reach a milestone.'**
+  String get celebrationsHint;
+
+  /// No description provided for @celebrateContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get celebrateContinue;
+
+  /// No description provided for @celReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s ticket, punched!'**
+  String get celReviewTitle;
+
+  /// No description provided for @celReviewDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 answer in this session.} other{{count} answers in this session.}}'**
+  String celReviewDetail(int count);
+
+  /// No description provided for @celQuizTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Module passed!'**
+  String get celQuizTitle;
+
+  /// No description provided for @celQuizDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'You read the whole story of “{module}”.'**
+  String celQuizDetail(String module);
+
+  /// No description provided for @celExamTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You passed {level}!'**
+  String celExamTitle(String level);
+
+  /// No description provided for @celExamDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Next stop: the level above. Your certificate is ready.'**
+  String get celExamDetail;
+
+  /// No description provided for @celKanaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge complete!'**
+  String get celKanaTitle;
+
+  /// No description provided for @celKanaDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Your time: {time}.'**
+  String celKanaDetail(String time);
+
+  /// No description provided for @celRecordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New record!'**
+  String get celRecordTitle;
+
+  /// No description provided for @celRecordDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Your best time: {time}.'**
+  String celRecordDetail(String time);
+
+  /// No description provided for @celStreakTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days in a row!'**
+  String celStreakTitle(int count);
+
+  /// No description provided for @celStreakDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow and steady gets there.'**
+  String get celStreakDetail;
+
+  /// No description provided for @practiceReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review these kanji'**
+  String get practiceReview;
+
+  /// No description provided for @practiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get practiceTitle;
+
+  /// No description provided for @practiceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Review only: your schedule does not change.'**
+  String get practiceNote;
+
+  /// No description provided for @practiceGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Group {number}'**
+  String practiceGroup(int number);
+
+  /// No description provided for @practiceDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice done'**
+  String get practiceDone;
+
+  /// No description provided for @practiceSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{total} kanji practised, {missed} to watch.'**
+  String practiceSummary(int total, int missed);
+
+  /// No description provided for @practiceMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the ones I missed ({count})'**
+  String practiceMissed(int count);
+
+  /// No description provided for @practiceAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Practise again'**
+  String get practiceAgain;
+
+  /// No description provided for @practiceBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get practiceBack;
+
+  /// No description provided for @levelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Untick what you do not want to study now. Your progress is kept.'**
+  String get levelHint;
+
+  /// No description provided for @levelDue.
+  ///
+  /// In en, this message translates to:
+  /// **'{reviews} to review · {fresh} new'**
+  String levelDue(int reviews, int fresh);
+
+  /// No description provided for @levelReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing due: review {count} ticked'**
+  String levelReview(int count);
+
+  /// No description provided for @quizKnow.
+  ///
+  /// In en, this message translates to:
+  /// **'I know this module: take the quiz'**
+  String get quizKnow;
 }
 
 class _AppLocalizationsDelegate

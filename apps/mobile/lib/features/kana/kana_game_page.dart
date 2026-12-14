@@ -2,6 +2,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:kippu_kana/kippu_kana.dart';
+import '../celebrate/celebration_page.dart';
+import '../celebrate/moment.dart';
 import '../../l10n/locale_controller.dart';
 import '../../theme/app_theme.dart';
 import '../settings/app_settings.dart';
@@ -10,6 +12,7 @@ import '../study/widgets/card_parts.dart';
 import '../study/widgets/ticket.dart';
 import 'kana_progress.dart';
 import 'kana_widgets.dart';
+import '../../theme/motion.dart';
 
 enum _Stage { setup, countdown, play, done }
 
@@ -147,9 +150,17 @@ class _KanaGamePageState extends State<KanaGamePage> {
     _tick?.cancel();
     _focus.unfocus();
     setState(() => _stage = _Stage.done);
+    // Practising a row is learning: the cheer is kept for the challenge.
     if (_isDrill) return;
-    final record = await _progress.submit(_bestKey, _time);
-    if (mounted) setState(() => _newRecord = record);
+    final time = _time;
+    final record = await _progress.submit(_bestKey, time);
+    if (!mounted) return;
+    setState(() => _newRecord = record);
+    final label = stopwatchLabel(time);
+    await celebrate(
+      context,
+      record ? Moment.record(label) : Moment.challenge(label),
+    );
   }
 
   void _onTyped(String text) {
@@ -207,7 +218,7 @@ class _KanaGamePageState extends State<KanaGamePage> {
           button: true,
           label: '${g.char} ${g.romaji}',
           excludeSemantics: true,
-          child: GestureDetector(
+          child: Pressable(
             behavior: HitTestBehavior.opaque,
             onTap: () => Speech.instance.speak(g.char),
             child: Ticket(
@@ -348,7 +359,7 @@ class _KanaGamePageState extends State<KanaGamePage> {
       selected: on,
       label: scriptName(s),
       excludeSemantics: true,
-      child: GestureDetector(
+      child: Pressable(
         behavior: HitTestBehavior.opaque,
         onTap: () => setState(() => on ? _scripts.remove(s) : _scripts.add(s)),
         child: Ticket(
@@ -392,7 +403,11 @@ class _KanaGamePageState extends State<KanaGamePage> {
       height: 200,
       alignment: Alignment.center,
       decoration: framed(width: cardFrameWidth, shadow: 6),
-      child: BoldGlyph('$_count', 130),
+      child: Pop(
+        key: ValueKey(_count),
+        from: 0.4,
+        child: BoldGlyph('$_count', 130),
+      ),
     ),
   );
 
@@ -424,7 +439,10 @@ class _KanaGamePageState extends State<KanaGamePage> {
           height: 14,
           alignment: AlignmentDirectional.centerStart,
           decoration: framed(width: 2.5, shadow: 3),
-          child: FractionallySizedBox(
+          child: AnimatedFractionallySizedBox(
+            duration: const Duration(milliseconds: 260),
+            curve: Curves.easeOutCubic,
+            alignment: AlignmentDirectional.centerStart,
             widthFactor: done / _round.total,
             heightFactor: 1,
             child: ColoredBox(color: KColors.ink),
@@ -433,22 +451,30 @@ class _KanaGamePageState extends State<KanaGamePage> {
         const SizedBox(height: 20),
         // Turns to ink while the last mistake is shown.
         Center(
-          child: Container(
-            width: 180,
-            height: 180,
-            alignment: Alignment.center,
-            decoration: framed(
-              filled: miss != null,
-              width: cardFrameWidth,
-              shadow: 6,
-            ),
-            child: Text(
-              g.char,
-              textScaler: TextScaler.noScaling,
-              style: KText.serif(
-                size: 108,
-                color: miss == null ? KColors.ink : KColors.card,
-                height: 1.1,
+          child: Shake(
+            count: _round.mistakes,
+            child: Container(
+              width: 180,
+              height: 180,
+              alignment: Alignment.center,
+              decoration: framed(
+                filled: miss != null,
+                width: cardFrameWidth,
+                shadow: 6,
+              ),
+              child: Pop(
+                key: ValueKey(g.char),
+                from: 0.7,
+                duration: const Duration(milliseconds: 160),
+                child: Text(
+                  g.char,
+                  textScaler: TextScaler.noScaling,
+                  style: KText.serif(
+                    size: 108,
+                    color: miss == null ? KColors.ink : KColors.card,
+                    height: 1.1,
+                  ),
+                ),
               ),
             ),
           ),
@@ -506,7 +532,13 @@ class _KanaGamePageState extends State<KanaGamePage> {
             childAspectRatio: 1.9,
             children: [
               for (final c in _choices)
-                KanaButton(c, size: 17, onTap: () => _answer(c)),
+                KanaButton(
+                  c,
+                  size: 17,
+                  // The answer has its own buzz, right or wrong.
+                  haptic: false,
+                  onTap: () => _answer(c),
+                ),
             ],
           ),
       ],
@@ -523,7 +555,10 @@ class _KanaGamePageState extends State<KanaGamePage> {
             padding: const EdgeInsets.fromLTRB(16, 18, 16, 8),
             child: Column(
               children: [
-                BoldGlyph(missed.isEmpty ? '完' : '了', 88),
+                Pop(
+                  from: 0.3,
+                  child: BoldGlyph(missed.isEmpty ? '完' : '了', 88),
+                ),
                 if (!_isDrill) ...[
                   const SizedBox(height: 10),
                   Text(

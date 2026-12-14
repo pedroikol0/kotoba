@@ -25,6 +25,7 @@ import '../widgets/ticket.dart';
 import '../../../brand/kippu_mark.dart';
 import '../../widget/kanji_widget.dart';
 import 'kanji_detail_page.dart';
+import '../../../theme/motion.dart';
 
 class LevelSelectionPage extends StatefulWidget {
   const LevelSelectionPage({super.key});
@@ -83,13 +84,19 @@ class _LevelSelectionPageState extends State<LevelSelectionPage> {
                     physics: const BouncingScrollPhysics(),
                     padding: const EdgeInsets.fromLTRB(20, 24, 22, 48),
                     children: [
-                      _TodayPanel(catalog: _catalog),
+                      Reveal(child: _TodayPanel(catalog: _catalog)),
                       const SizedBox(height: 26),
-                      const _WeekStrip(),
+                      const Reveal(order: 1, child: _WeekStrip()),
                       const SizedBox(height: 32),
-                      _KanjiOfTheDay(future: _data['N5']!),
+                      Reveal(
+                        order: 2,
+                        child: _KanjiOfTheDay(future: _data['N5']!),
+                      ),
                       const SizedBox(height: 40),
-                      KSectionLabel(tr.shelves.toUpperCase()),
+                      Reveal(
+                        order: 3,
+                        child: KSectionLabel(tr.shelves.toUpperCase()),
+                      ),
                       const SizedBox(height: 18),
                       for (final pair in const [
                         ['N5', 'N4'],
@@ -102,16 +109,23 @@ class _LevelSelectionPageState extends State<LevelSelectionPage> {
                               for (final level in pair) ...[
                                 if (level != pair.first)
                                   const SizedBox(width: 18),
-                                Expanded(child: _tile(level)),
+                                Expanded(
+                                  child: Reveal(
+                                    order: level == 'N5' || level == 'N4'
+                                        ? 4
+                                        : 5,
+                                    child: _tile(level),
+                                  ),
+                                ),
                               ],
                             ],
                           ),
                         ),
                         const SizedBox(height: 18),
                       ],
-                      _tile('N1', wide: true),
+                      Reveal(order: 6, child: _tile('N1', wide: true)),
                       const SizedBox(height: 40),
-                      const KanaDojoStrip(),
+                      const Reveal(order: 7, child: KanaDojoStrip()),
                       const SizedBox(height: 32),
                       Center(
                         child: Text(
@@ -214,7 +228,7 @@ class _BarButton extends StatelessWidget {
       child: Semantics(
         button: true,
         label: label,
-        child: GestureDetector(
+        child: Pressable(
           behavior: HitTestBehavior.opaque,
           onTap: onTap,
           child: Container(
@@ -296,7 +310,7 @@ class _TodayPanel extends StatelessWidget {
       ),
     );
 
-    return GestureDetector(
+    return Pressable(
       behavior: HitTestBehavior.opaque,
       onTap: hasWork ? study : (quiz != null ? takeQuiz : null),
       child: Ticket(
@@ -321,14 +335,23 @@ class _TodayPanel extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.baseline,
                   textBaseline: TextBaseline.alphabetic,
                   children: [
-                    Text(
-                      '${plan?.reviews.length ?? '…'}',
-                      style: KText.serif(
-                        size: 96,
-                        weight: FontWeight.w700,
-                        height: 1,
-                      ),
-                    ),
+                    plan == null
+                        ? Text(
+                            '…',
+                            style: KText.serif(
+                              size: 96,
+                              weight: FontWeight.w700,
+                              height: 1,
+                            ),
+                          )
+                        : CountUp(
+                            plan.reviews.length,
+                            style: KText.serif(
+                              size: 96,
+                              weight: FontWeight.w700,
+                              height: 1,
+                            ),
+                          ),
                     const SizedBox(width: 16),
                     Text(
                       '+ ${plan?.fresh.length ?? '…'}',
@@ -365,7 +388,7 @@ class _TodayPanel extends StatelessWidget {
                   if (hasWork) StubButton(tr.startSession),
                   if (more) ...[
                     if (hasWork) const SizedBox(height: 10),
-                    GestureDetector(
+                    Pressable(
                       behavior: HitTestBehavior.opaque,
                       onTap: () =>
                           srs.learnMore(now, newPerDay: settings.newPerDay),
@@ -392,7 +415,7 @@ class _TodayPanel extends StatelessWidget {
                   ],
                   if (quiz != null) ...[
                     if (hasWork) const SizedBox(height: 10),
-                    GestureDetector(
+                    Pressable(
                       behavior: HitTestBehavior.opaque,
                       onTap: takeQuiz,
                       child: StubButton(
@@ -570,7 +593,7 @@ class _KanjiOfTheDay extends StatelessWidget {
         if (list == null || list.isEmpty) return const SizedBox.shrink();
         final k = kanjiOfDay(list, DateTime.now());
 
-        return GestureDetector(
+        return Pressable(
           onTap: () => Navigator.push(
             context,
             MaterialPageRoute(builder: (_) => KanjiDetailPage(kanji: k)),
@@ -687,11 +710,7 @@ class _LevelTile extends StatelessWidget {
 
   void _open(BuildContext context) => Navigator.push(
     context,
-    MaterialPageRoute(
-      builder: (_) => level == 'N5'
-          ? const ModulesPage(level: 'N5')
-          : StudyPage(level: level),
-    ),
+    MaterialPageRoute(builder: (_) => ModulesPage(level: level)),
   );
 
   void _tap(BuildContext context, _Catalog? data, bool locked) {
@@ -750,7 +769,7 @@ class _LevelTile extends StatelessWidget {
                       ),
                     )
                   else
-                    GestureDetector(
+                    Pressable(
                       behavior: HitTestBehavior.opaque,
                       onTap: () {
                         Navigator.pop(sheet);
@@ -778,7 +797,7 @@ class _LevelTile extends StatelessWidget {
                       ),
                     )
                   else
-                    GestureDetector(
+                    Pressable(
                       behavior: HitTestBehavior.opaque,
                       onTap: () {
                         Navigator.pop(sheet);
@@ -830,7 +849,7 @@ class _LevelTile extends StatelessWidget {
           button: true,
           child: Opacity(
             opacity: list == null || ready ? 1 : 0.5,
-            child: GestureDetector(
+            child: Pressable(
               behavior: HitTestBehavior.opaque,
               onTap: locked || ready ? () => _tap(context, data, locked) : null,
               child: Ticket(

@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:kippu_srs/kippu_srs.dart';
+import 'package:hive/hive.dart';
+import '../../celebrate/celebration_page.dart';
+import '../../celebrate/moment.dart';
 import '../../../theme/app_theme.dart';
 import '../../../l10n/locale_controller.dart';
 import '../../settings/app_settings.dart';
@@ -13,6 +16,7 @@ import '../speech.dart';
 import '../widgets/flashcard.dart';
 import '../widgets/ticket.dart';
 import 'module_quiz_page.dart';
+import '../../../theme/motion.dart';
 
 /// A study session. [level] limits it to one JLPT level; null is "Today":
 /// everything that is due, plus new kanji up to the daily limit.
@@ -40,8 +44,33 @@ class _StudyPageState extends State<StudyPage> {
     _c.start(level: widget.level);
   }
 
+  /// Whether this session's end has already been celebrated.
+  bool _cheered = false;
+
   void _onUpdate() {
-    if (mounted) setState(() {});
+    if (!mounted) return;
+    setState(() {});
+    if (!_c.isFinished) {
+      _cheered = false;
+    } else if (!_cheered && !_c.loadFailed && _c.answered > 0) {
+      _cheered = true;
+      final answered = _c.answered;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _cheer(answered));
+    }
+  }
+
+  Future<void> _cheer(int answered) async {
+    if (!mounted) return;
+    final streak = await reachedStreak(
+      SrsRepository(),
+      Hive.box('srs_meta'),
+      DateTime.now(),
+    );
+    if (!mounted) return;
+    await celebrate(
+      context,
+      streak != null ? Moment.streak(streak) : Moment.review(answered),
+    );
   }
 
   @override
@@ -276,13 +305,19 @@ class _StudyPageState extends State<StudyPage> {
             ),
           ),
         Padding(
-          padding: EdgeInsets.symmetric(vertical: short ? 4 : 10),
-          child: Text(
-            _prefs.showHints && !short ? tr.gestureHint.toUpperCase() : '',
-            style: KText.mono(
-              size: 11,
-              letterSpacing: 2,
-              color: KColors.inkFaint,
+          padding: EdgeInsets.symmetric(
+            horizontal: 12,
+            vertical: short ? 4 : 10,
+          ),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              _prefs.showHints && !short ? tr.gestureHint.toUpperCase() : '',
+              style: KText.mono(
+                size: 11,
+                letterSpacing: 1,
+                color: KColors.inkFaint,
+              ),
             ),
           ),
         ),
@@ -314,7 +349,10 @@ class _Progress extends StatelessWidget {
                 border: Border.all(color: KColors.ink, width: 2.5),
               ),
               alignment: Alignment.centerLeft,
-              child: FractionallySizedBox(
+              child: AnimatedFractionallySizedBox(
+                duration: const Duration(milliseconds: 350),
+                curve: Curves.easeOutCubic,
+                alignment: AlignmentDirectional.centerStart,
                 widthFactor: fraction.clamp(0.0, 1.0),
                 child: Container(color: KColors.ink),
               ),
@@ -399,16 +437,19 @@ class _Finished extends StatelessWidget {
                 ),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(22, 30, 22, 8),
-                  child: Text(
-                    failed
-                        ? '!'
-                        : empty
-                        ? '休'
-                        : '完',
-                    style: KText.serif(
-                      size: 96,
-                      weight: FontWeight.w700,
-                      height: 1,
+                  child: Pop(
+                    from: 0.3,
+                    child: Text(
+                      failed
+                          ? '!'
+                          : empty
+                          ? '休'
+                          : '完',
+                      style: KText.serif(
+                        size: 96,
+                        weight: FontWeight.w700,
+                        height: 1,
+                      ),
                     ),
                   ),
                 ),
@@ -489,7 +530,7 @@ class _Finished extends StatelessWidget {
                     ),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(22, 18, 22, 0),
-                    child: GestureDetector(
+                    child: Pressable(
                       onTap: onMore,
                       child: StubButton(tr.learnMore(SrsRepository.extraBatch)),
                     ),
@@ -498,7 +539,7 @@ class _Finished extends StatelessWidget {
                 if (!failed && controller.quizIndex != null)
                   Padding(
                     padding: const EdgeInsets.fromLTRB(22, 18, 22, 0),
-                    child: GestureDetector(
+                    child: Pressable(
                       onTap: onQuiz,
                       child: StubButton(
                         tr.takeQuiz(
@@ -509,7 +550,7 @@ class _Finished extends StatelessWidget {
                   ),
                 Padding(
                   padding: const EdgeInsets.all(22),
-                  child: GestureDetector(
+                  child: Pressable(
                     onTap: failed ? onRetry : () => Navigator.of(context).pop(),
                     child: Container(
                       padding: const EdgeInsets.symmetric(vertical: 16),

@@ -125,7 +125,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get undoLastAnswer => 'Undo last answer';
 
   @override
-  String get gestureHint => '↑ skip     ↓ undo     ← → flip';
+  String get gestureHint => '↑ skip   ↓ undo   ← again · good →';
 
   @override
   String get phaseNew => 'New';
@@ -1120,4 +1120,118 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get widgetManual =>
       'Add it from your home screen: hold an empty spot and choose Widgets.';
+
+  @override
+  String get celebrations => 'Celebrations';
+
+  @override
+  String get celebrationsHint => 'An animation when you reach a milestone.';
+
+  @override
+  String get celebrateContinue => 'Continue';
+
+  @override
+  String get celReviewTitle => 'Today’s ticket, punched!';
+
+  @override
+  String celReviewDetail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count answers in this session.',
+      one: '1 answer in this session.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get celQuizTitle => 'Module passed!';
+
+  @override
+  String celQuizDetail(String module) {
+    return 'You read the whole story of “$module”.';
+  }
+
+  @override
+  String celExamTitle(String level) {
+    return 'You passed $level!';
+  }
+
+  @override
+  String get celExamDetail =>
+      'Next stop: the level above. Your certificate is ready.';
+
+  @override
+  String get celKanaTitle => 'Challenge complete!';
+
+  @override
+  String celKanaDetail(String time) {
+    return 'Your time: $time.';
+  }
+
+  @override
+  String get celRecordTitle => 'New record!';
+
+  @override
+  String celRecordDetail(String time) {
+    return 'Your best time: $time.';
+  }
+
+  @override
+  String celStreakTitle(int count) {
+    return '$count days in a row!';
+  }
+
+  @override
+  String get celStreakDetail => 'Slow and steady gets there.';
+
+  @override
+  String get practiceReview => 'Review these kanji';
+
+  @override
+  String get practiceTitle => 'Review';
+
+  @override
+  String get practiceNote => 'Review only: your schedule does not change.';
+
+  @override
+  String practiceGroup(int number) {
+    return 'Group $number';
+  }
+
+  @override
+  String get practiceDone => 'Practice done';
+
+  @override
+  String practiceSummary(int total, int missed) {
+    return '$total kanji practised, $missed to watch.';
+  }
+
+  @override
+  String practiceMissed(int count) {
+    return 'Only the ones I missed ($count)';
+  }
+
+  @override
+  String get practiceAgain => 'Practise again';
+
+  @override
+  String get practiceBack => 'Back';
+
+  @override
+  String get levelHint =>
+      'Untick what you do not want to study now. Your progress is kept.';
+
+  @override
+  String levelDue(int reviews, int fresh) {
+    return '$reviews to review · $fresh new';
+  }
+
+  @override
+  String levelReview(int count) {
+    return 'Nothing due: review $count ticked';
+  }
+
+  @override
+  String get quizKnow => 'I know this module: take the quiz';
 }

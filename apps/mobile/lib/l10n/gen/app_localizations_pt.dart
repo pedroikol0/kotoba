@@ -125,7 +125,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get undoLastAnswer => 'Desfazer última resposta';
 
   @override
-  String get gestureHint => '↑ pular     ↓ desfazer     ← → virar';
+  String get gestureHint => '↑ pular   ↓ desfazer   ← de novo · bom →';
 
   @override
   String get phaseNew => 'Nova';
@@ -1124,4 +1124,118 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get widgetManual =>
       'Adicione pela tela inicial: segure um espaço vazio e escolha Widgets.';
+
+  @override
+  String get celebrations => 'Comemorações';
+
+  @override
+  String get celebrationsHint => 'Uma animação quando você alcança um marco.';
+
+  @override
+  String get celebrateContinue => 'Continuar';
+
+  @override
+  String get celReviewTitle => 'Bilhete de hoje carimbado!';
+
+  @override
+  String celReviewDetail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count respostas nesta sessão.',
+      one: '1 resposta nesta sessão.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get celQuizTitle => 'Módulo concluído!';
+
+  @override
+  String celQuizDetail(String module) {
+    return 'Você leu a história inteira de “$module”.';
+  }
+
+  @override
+  String celExamTitle(String level) {
+    return 'Você passou no $level!';
+  }
+
+  @override
+  String get celExamDetail =>
+      'Próxima parada: o nível seguinte. Seu certificado está pronto.';
+
+  @override
+  String get celKanaTitle => 'Desafio concluído!';
+
+  @override
+  String celKanaDetail(String time) {
+    return 'Seu tempo: $time.';
+  }
+
+  @override
+  String get celRecordTitle => 'Novo recorde!';
+
+  @override
+  String celRecordDetail(String time) {
+    return 'Seu melhor tempo: $time.';
+  }
+
+  @override
+  String celStreakTitle(int count) {
+    return '$count dias seguidos!';
+  }
+
+  @override
+  String get celStreakDetail => 'Devagar e sempre se chega.';
+
+  @override
+  String get practiceReview => 'Revisar estes kanjis';
+
+  @override
+  String get practiceTitle => 'Revisão';
+
+  @override
+  String get practiceNote => 'Só revisão: sua agenda não muda.';
+
+  @override
+  String practiceGroup(int number) {
+    return 'Grupo $number';
+  }
+
+  @override
+  String get practiceDone => 'Treino concluído';
+
+  @override
+  String practiceSummary(int total, int missed) {
+    return '$total kanjis treinados, $missed para reforçar.';
+  }
+
+  @override
+  String practiceMissed(int count) {
+    return 'Só os que errei ($count)';
+  }
+
+  @override
+  String get practiceAgain => 'Treinar de novo';
+
+  @override
+  String get practiceBack => 'Voltar';
+
+  @override
+  String get levelHint =>
+      'Desmarque o que você não quer estudar agora. Seu progresso é mantido.';
+
+  @override
+  String levelDue(int reviews, int fresh) {
+    return '$reviews para revisar · $fresh novos';
+  }
+
+  @override
+  String levelReview(int count) {
+    return 'Nada vencido: revisar $count marcados';
+  }
+
+  @override
+  String get quizKnow => 'Já sei este módulo: fazer a prova';
 }

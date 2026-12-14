@@ -125,7 +125,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get undoLastAnswer => 'पिछला उत्तर वापस लें';
 
   @override
-  String get gestureHint => '↑ छोड़ें     ↓ वापस     ← → पलटें';
+  String get gestureHint => '↑ छोड़ें   ↓ पूर्ववत   ← फिर · अच्छा →';
 
   @override
   String get phaseNew => 'नया';
@@ -1121,4 +1121,117 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get widgetManual =>
       'होम स्क्रीन पर खाली जगह दबाकर रखें और विजेट चुनें।';
+
+  @override
+  String get celebrations => 'जश्न';
+
+  @override
+  String get celebrationsHint => 'कोई पड़ाव पूरा होने पर एनिमेशन।';
+
+  @override
+  String get celebrateContinue => 'आगे बढ़ें';
+
+  @override
+  String get celReviewTitle => 'आज का टिकट पूरा!';
+
+  @override
+  String celReviewDetail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'इस सत्र में $count जवाब।',
+      one: 'इस सत्र में 1 जवाब।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get celQuizTitle => 'मॉड्यूल पास!';
+
+  @override
+  String celQuizDetail(String module) {
+    return 'आपने “$module” की पूरी कहानी पढ़ी।';
+  }
+
+  @override
+  String celExamTitle(String level) {
+    return 'आपने $level पास कर लिया!';
+  }
+
+  @override
+  String get celExamDetail =>
+      'अगला पड़ाव: ऊँचा स्तर। आपका प्रमाणपत्र तैयार है।';
+
+  @override
+  String get celKanaTitle => 'चुनौती पूरी!';
+
+  @override
+  String celKanaDetail(String time) {
+    return 'आपका समय: $time।';
+  }
+
+  @override
+  String get celRecordTitle => 'नया रिकॉर्ड!';
+
+  @override
+  String celRecordDetail(String time) {
+    return 'आपका सबसे अच्छा समय: $time।';
+  }
+
+  @override
+  String celStreakTitle(int count) {
+    return 'लगातार $count दिन!';
+  }
+
+  @override
+  String get celStreakDetail => 'धीरे और लगातार ही पहुँचाता है।';
+
+  @override
+  String get practiceReview => 'ये कांजी दोहराएँ';
+
+  @override
+  String get practiceTitle => 'दोहराव';
+
+  @override
+  String get practiceNote => 'सिर्फ़ दोहराव: कार्यक्रम नहीं बदलता।';
+
+  @override
+  String practiceGroup(int number) {
+    return 'समूह $number';
+  }
+
+  @override
+  String get practiceDone => 'अभ्यास पूरा';
+
+  @override
+  String practiceSummary(int total, int missed) {
+    return '$total कांजी का अभ्यास, $missed पर ध्यान दें।';
+  }
+
+  @override
+  String practiceMissed(int count) {
+    return 'केवल ग़लत वाले ($count)';
+  }
+
+  @override
+  String get practiceAgain => 'फिर अभ्यास करें';
+
+  @override
+  String get practiceBack => 'वापस';
+
+  @override
+  String get levelHint => 'जो अभी नहीं पढ़ना, उसे हटा दें। प्रगति बनी रहती है।';
+
+  @override
+  String levelDue(int reviews, int fresh) {
+    return '$reviews दोहराव · $fresh नए';
+  }
+
+  @override
+  String levelReview(int count) {
+    return 'कुछ बाकी नहीं: चुने $count दोहराएँ';
+  }
+
+  @override
+  String get quizKnow => 'यह मॉड्यूल आता है: क्विज़ दें';
 }

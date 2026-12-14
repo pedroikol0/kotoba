@@ -6,6 +6,7 @@ import '../study/widgets/card_parts.dart';
 import '../study/widgets/ticket.dart';
 import 'kana_page.dart';
 import 'kana_progress.dart';
+import '../../theme/motion.dart';
 
 /// The way into the kana dojo from the home page: a ticket like the others,
 /// stamped optional.
@@ -16,7 +17,7 @@ class KanaDojoStrip extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      child: GestureDetector(
+      child: Pressable(
         behavior: HitTestBehavior.opaque,
         onTap: () => Navigator.push(
           context,

@@ -8,6 +8,8 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 import 'package:kippu_kana/kippu_kana.dart';
+import 'package:kippu/features/celebrate/celebration_page.dart';
+import 'package:kippu/features/celebrate/moment.dart';
 import 'package:kippu/features/notebook/notebook_page.dart';
 import 'package:kippu/features/notebook/notebook_repository.dart';
 import 'package:kippu/brand/brand_page.dart';
@@ -29,6 +31,7 @@ import 'package:kippu/features/study/pages/level_selection_page.dart';
 import 'package:kippu/features/study/pages/module_quiz_page.dart';
 import 'package:kippu/features/study/pages/modules_page.dart';
 import 'package:kippu/features/study/pages/study_page.dart';
+import 'package:kippu/features/study/practice/practice_page.dart';
 import 'package:kippu/features/study/repositories/kanji_index.dart';
 import 'package:kippu/features/study/repositories/kanji_repository.dart';
 import 'package:kippu/l10n/gen/app_localizations.dart';
@@ -154,6 +157,7 @@ void main() {
       'session end': () => const StudyPage(level: 'N4'),
       'detail': () => KanjiDetailPage(kanji: kanji),
       'modules': () => const ModulesPage(),
+      'level without modules': () => const ModulesPage(level: 'N4'),
       'quiz': () =>
           ModuleQuizPage(modules: modules, index: 0, repo: moduleRepo),
       'exam intro': () =>
@@ -179,6 +183,10 @@ void main() {
         total: 35,
         date: DateTime(2026, 12, 13),
       ),
+      for (final look in Celebration.values)
+        'celebration ${look.name}': () =>
+            CelebrationPage(moment: Moment.review(128), look: look),
+      'kanji practice': () => PracticePage(kanji: [kanji]),
       'notebook': () => const NotebookPage(),
       'word sheet': () =>
           ModuleQuizPage(modules: modules, index: 0, repo: moduleRepo),

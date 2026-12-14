@@ -67,7 +67,8 @@ class ProgressBackup {
     return switch (k) {
       'new_day' || 'bonus_day' => v is String,
       'new_count' || 'bonus_count' => v is int,
-      'study_days' => v is List && v.every((d) => d is String),
+      'study_days' ||
+      'skipped_kanji' => v is List && v.every((d) => d is String),
       'modules' => mapOfMaps(
         (m) =>
             (m['passed'] == null || m['passed'] is bool) &&
