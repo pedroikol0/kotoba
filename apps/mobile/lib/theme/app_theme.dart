@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../l10n/locale_controller.dart';
 import 'rebuild.dart';
 
-/// Kotoba's visual style: black-and-white technical print. Widgets never hard-code
+/// Kippu's visual style: black-and-white technical print. Widgets never hard-code
 /// colours; they read them through [KColors], [KText] and [kt].
 class KTheme {
   const KTheme({

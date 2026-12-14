@@ -25,17 +25,17 @@ void main() async {
   KThemeController.instance.select(settings.themeName);
   kanaDigital = settings.kanaFont == 'digital';
 
-  runApp(const KotobaApp());
+  runApp(const KippuApp());
 }
 
-class KotobaApp extends StatefulWidget {
-  const KotobaApp({super.key});
+class KippuApp extends StatefulWidget {
+  const KippuApp({super.key});
 
   @override
-  State<KotobaApp> createState() => _KotobaAppState();
+  State<KippuApp> createState() => _KippuAppState();
 }
 
-class _KotobaAppState extends State<KotobaApp> with WidgetsBindingObserver {
+class _KippuAppState extends State<KippuApp> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
@@ -71,7 +71,7 @@ class _KotobaAppState extends State<KotobaApp> with WidgetsBindingObserver {
         AppSettings.instance,
       ]),
       builder: (context, _) => MaterialApp(
-        onGenerateTitle: (_) => 'Kotoba',
+        onGenerateTitle: (_) => 'Kippu',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.build(kt),
         locale: KLocale.instance.forApp,

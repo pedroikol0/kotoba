@@ -6,17 +6,17 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
-import 'package:kotoba_srs/kotoba_srs.dart';
-import 'package:mobile/features/settings/app_settings.dart';
-import 'package:mobile/features/study/modules/module_repository.dart';
-import 'package:mobile/features/study/modules/study_module.dart';
-import 'package:mobile/features/study/pages/level_selection_page.dart';
-import 'package:mobile/features/study/pages/module_quiz_page.dart';
-import 'package:mobile/features/study/repositories/kanji_repository.dart';
-import 'package:mobile/features/study/repositories/srs_repository.dart';
-import 'package:mobile/features/study/speakable.dart';
-import 'package:mobile/l10n/gen/app_localizations.dart';
-import 'package:mobile/l10n/locale_controller.dart';
+import 'package:kippu_srs/kippu_srs.dart';
+import 'package:kippu/features/settings/app_settings.dart';
+import 'package:kippu/features/study/modules/module_repository.dart';
+import 'package:kippu/features/study/modules/study_module.dart';
+import 'package:kippu/features/study/pages/level_selection_page.dart';
+import 'package:kippu/features/study/pages/module_quiz_page.dart';
+import 'package:kippu/features/study/repositories/kanji_repository.dart';
+import 'package:kippu/features/study/repositories/srs_repository.dart';
+import 'package:kippu/features/study/speakable.dart';
+import 'package:kippu/l10n/gen/app_localizations.dart';
+import 'package:kippu/l10n/locale_controller.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

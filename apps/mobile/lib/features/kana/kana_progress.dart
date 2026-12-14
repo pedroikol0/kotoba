@@ -1,5 +1,5 @@
 import 'package:hive/hive.dart';
-import 'package:kotoba_kana/kotoba_kana.dart';
+import 'package:kippu_kana/kippu_kana.dart';
 import '../../core/safe_read.dart';
 
 /// What you have learned of the kana. Kept with the rest of the progress, so

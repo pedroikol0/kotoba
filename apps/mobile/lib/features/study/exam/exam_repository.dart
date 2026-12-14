@@ -1,6 +1,6 @@
 import 'dart:math';
 import 'package:hive/hive.dart';
-import 'package:kotoba_srs/kotoba_srs.dart';
+import 'package:kippu_srs/kippu_srs.dart';
 import '../../../core/safe_read.dart';
 import '../modules/module_repository.dart';
 import '../modules/study_module.dart';
@@ -32,6 +32,21 @@ class ExamRepository {
     return levels
         .skip(levels.indexOf(level))
         .any((l) => all[l] is Map && (all[l] as Map)['passed'] == true);
+  }
+
+  /// The exams passed, easiest level first, for their certificates.
+  List<({String level, int score, DateTime at})> get certificates {
+    final all = _meta.get(key);
+    if (all is! Map) return const [];
+    return [
+      for (final level in levels)
+        if (all[level] case final Map v when v['passed'] == true)
+          (
+            level: level,
+            score: readInt(v['best']) ?? 0,
+            at: DateTime.fromMillisecondsSinceEpoch(readInt(v['at']) ?? 0),
+          ),
+    ];
   }
 
   /// When [level] can be tried again, or null if it can be now.

@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mobile/l10n/locale_controller.dart';
-import 'package:mobile/features/study/format.dart';
+import 'package:kippu/l10n/locale_controller.dart';
+import 'package:kippu/features/study/format.dart';
 
 void main() {
   const langs = ['en', 'zh', 'hi', 'es', 'ar', 'pt'];

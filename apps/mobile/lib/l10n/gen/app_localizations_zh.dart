@@ -433,7 +433,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tryNewStory => '换个新故事';
 
   @override
-  String get creditsIntro => 'Kotoba 建立在他人创作的开放数据之上，感谢每一位贡献者。';
+  String get creditsIntro => 'Kippu 建立在他人创作的开放数据之上，感谢每一位贡献者。';
 
   @override
   String get creditsLicenceNote => '源自 CC BY-SA 来源的内容沿用相同许可。应用代码采用 MIT 许可。';
@@ -690,7 +690,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get backupCopied => '备份已复制，请粘贴保存到安全的地方。';
 
   @override
-  String get noBackupOnClipboard => '剪贴板中没有 Kotoba 备份。';
+  String get noBackupOnClipboard => '剪贴板中没有 Kippu 备份。';
 
   @override
   String get restoreTitle => '恢复此备份？';
@@ -1028,4 +1028,58 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get examWeakKanji => '需要加强的汉字';
+
+  @override
+  String get certificate => '证书';
+
+  @override
+  String get certName => '你的名字（可选）';
+
+  @override
+  String get certThisIs => '本证书授予';
+
+  @override
+  String get certFor => '通过等级考试';
+
+  @override
+  String certScore(int score, int total) {
+    return '答对 $score / $total';
+  }
+
+  @override
+  String get certDisclaimer => 'Kippu 应用证书，并非官方 JLPT 考试。';
+
+  @override
+  String certShareText(String level) {
+    return '我通过了 Kippu 的 $level 考试！';
+  }
+
+  @override
+  String get share => '分享';
+
+  @override
+  String get shareAchievement => '分享成就';
+
+  @override
+  String get shareFailed => '此设备无法分享图片。';
+
+  @override
+  String get sectionAchievements => '成就';
+
+  @override
+  String certOfLevel(String level) {
+    return '$level 证书';
+  }
+
+  @override
+  String get widgetTitle => '今日汉字小组件';
+
+  @override
+  String get widgetHint => '把今天的汉字放到主屏幕上。';
+
+  @override
+  String get add => '添加';
+
+  @override
+  String get widgetManual => '请在主屏幕长按空白处，选择“小组件”添加。';
 }

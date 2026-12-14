@@ -2,13 +2,13 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:hive/hive.dart';
-import 'package:kotoba_srs/kotoba_srs.dart';
-import 'package:mobile/features/settings/app_settings.dart';
-import 'package:mobile/features/study/controllers/study_controller.dart';
-import 'package:mobile/features/study/models/kanji.dart';
-import 'package:mobile/features/study/modules/module_repository.dart';
-import 'package:mobile/features/study/repositories/kanji_repository.dart';
-import 'package:mobile/features/study/repositories/srs_repository.dart';
+import 'package:kippu_srs/kippu_srs.dart';
+import 'package:kippu/features/settings/app_settings.dart';
+import 'package:kippu/features/study/controllers/study_controller.dart';
+import 'package:kippu/features/study/models/kanji.dart';
+import 'package:kippu/features/study/modules/module_repository.dart';
+import 'package:kippu/features/study/repositories/kanji_repository.dart';
+import 'package:kippu/features/study/repositories/srs_repository.dart';
 import 'package:test/test.dart';
 
 /// A handful of made-up cards per level instead of the real files.
@@ -63,7 +63,7 @@ void main() {
 
   setUp(() async {
     now = DateTime(2026, 5, 10, 9);
-    dir = Directory.systemTemp.createTempSync('kotoba_study');
+    dir = Directory.systemTemp.createTempSync('kippu_study');
     Hive.init(dir.path);
     meta = await Hive.openBox('meta');
     cards = await Hive.openBox('cards');

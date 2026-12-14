@@ -443,7 +443,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get creditsIntro =>
-      'Kotoba stands on open data made by other people. Thank you to all of them.';
+      'Kippu stands on open data made by other people. Thank you to all of them.';
 
   @override
   String get creditsLicenceNote =>
@@ -713,7 +713,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupCopied => 'Backup copied. Paste it somewhere safe.';
 
   @override
-  String get noBackupOnClipboard => 'The clipboard has no Kotoba backup.';
+  String get noBackupOnClipboard => 'The clipboard has no Kippu backup.';
 
   @override
   String get restoreTitle => 'Restore this backup?';
@@ -1064,4 +1064,60 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get examWeakKanji => 'Kanji to review';
+
+  @override
+  String get certificate => 'Certificate';
+
+  @override
+  String get certName => 'Your name (optional)';
+
+  @override
+  String get certThisIs => 'This certificate belongs to';
+
+  @override
+  String get certFor => 'for passing the level exam';
+
+  @override
+  String certScore(int score, int total) {
+    return '$score of $total correct';
+  }
+
+  @override
+  String get certDisclaimer =>
+      'A certificate of the Kippu app. It is not the official JLPT.';
+
+  @override
+  String certShareText(String level) {
+    return 'I passed the $level exam on Kippu!';
+  }
+
+  @override
+  String get share => 'Share';
+
+  @override
+  String get shareAchievement => 'Share achievement';
+
+  @override
+  String get shareFailed => 'This device could not share the image.';
+
+  @override
+  String get sectionAchievements => 'Achievements';
+
+  @override
+  String certOfLevel(String level) {
+    return '$level certificate';
+  }
+
+  @override
+  String get widgetTitle => 'Kanji of the day widget';
+
+  @override
+  String get widgetHint => 'Puts today’s kanji on your home screen.';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get widgetManual =>
+      'Add it from your home screen: hold an empty spot and choose Widgets.';
 }

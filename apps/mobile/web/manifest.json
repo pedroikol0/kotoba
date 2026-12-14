@@ -1,9 +1,9 @@
 {
-    "name": "Kotoba",
-    "short_name": "Kotoba",
+    "name": "Kippu",
+    "short_name": "Kippu",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#FFFFFF",
+    "background_color": "#F6F3EC",
     "theme_color": "#0A0A0A",
     "description": "A quiet place to learn Japanese kanji. Works offline.",
     "orientation": "portrait-primary",

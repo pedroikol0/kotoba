@@ -1,5 +1,5 @@
-name: mobile
-description: "Kotoba: calm, offline-first Japanese study with spaced repetition."
+name: kippu
+description: "Kippu: calm, offline-first Japanese study with spaced repetition."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -40,10 +40,10 @@ dependencies:
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
-  kotoba_srs:
-    path: ../../packages/kotoba_srs
-  kotoba_kana:
-    path: ../../packages/kotoba_kana
+  kippu_srs:
+    path: ../../packages/kippu_srs
+  kippu_kana:
+    path: ../../packages/kippu_kana
   path_drawing: ^1.0.1
   flutter_tts: ^4.2.5
 

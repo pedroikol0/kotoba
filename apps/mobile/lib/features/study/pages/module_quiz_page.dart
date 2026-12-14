@@ -4,7 +4,7 @@ import '../../notebook/notebook_repository.dart';
 import '../../notebook/glossary.dart';
 import 'dart:math';
 import 'package:flutter/material.dart';
-import 'package:kotoba_kana/kotoba_kana.dart';
+import 'package:kippu_kana/kippu_kana.dart';
 import '../../../l10n/locale_controller.dart';
 import '../../../theme/app_theme.dart';
 import '../modules/module_repository.dart';

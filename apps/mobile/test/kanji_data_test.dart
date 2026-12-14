@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mobile/features/study/models/kanji.dart';
+import 'package:kippu/features/study/models/kanji.dart';
 
 const _levels = ['N5', 'N4', 'N3', 'N2', 'N1'];
 

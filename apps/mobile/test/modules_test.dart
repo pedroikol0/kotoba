@@ -4,10 +4,10 @@ import 'dart:math';
 
 import 'package:test/test.dart';
 import 'package:hive/hive.dart';
-import 'package:mobile/features/study/modules/module_repository.dart';
-import 'package:mobile/features/study/modules/quiz.dart';
-import 'package:mobile/features/study/modules/study_module.dart';
-import 'package:mobile/features/study/repositories/srs_repository.dart';
+import 'package:kippu/features/study/modules/module_repository.dart';
+import 'package:kippu/features/study/modules/quiz.dart';
+import 'package:kippu/features/study/modules/study_module.dart';
+import 'package:kippu/features/study/repositories/srs_repository.dart';
 
 List<StudyModule> loadModules() {
   final json = jsonDecode(File('assets/modules/n5.json').readAsStringSync());
@@ -80,7 +80,7 @@ void main() {
     late Box meta;
 
     setUp(() async {
-      dir = Directory.systemTemp.createTempSync('kotoba_test');
+      dir = Directory.systemTemp.createTempSync('kippu_test');
       Hive.init(dir.path);
       meta = await Hive.openBox('m${DateTime.now().microsecondsSinceEpoch}');
     });

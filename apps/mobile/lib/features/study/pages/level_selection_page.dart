@@ -22,7 +22,8 @@ import '../widgets/card_parts.dart';
 import '../exam/exam_page.dart';
 import '../exam/exam_repository.dart';
 import '../widgets/ticket.dart';
-import '../widgets/kotoba_logo.dart';
+import '../../../brand/kippu_mark.dart';
+import '../../widget/kanji_widget.dart';
 import 'kanji_detail_page.dart';
 
 class LevelSelectionPage extends StatefulWidget {
@@ -57,6 +58,7 @@ class _LevelSelectionPageState extends State<LevelSelectionPage> {
     };
     _modules = ModuleRepository(loadAsset: rootBundle.loadString);
     _catalog = _load();
+    _data['N5']!.then(updateKanjiWidget).ignore();
   }
 
   Future<_Catalog> _load() async => _Catalog(
@@ -170,7 +172,7 @@ class _TopBar extends StatelessWidget {
               alignment: AlignmentDirectional.centerStart,
               child: FittedBox(
                 fit: BoxFit.scaleDown,
-                child: KotobaLogo(size: 40),
+                child: KippuLogo(size: 40),
               ),
             ),
           ),
@@ -566,8 +568,7 @@ class _KanjiOfTheDay extends StatelessWidget {
       builder: (context, snap) {
         final list = snap.data;
         if (list == null || list.isEmpty) return const SizedBox.shrink();
-        final day = DateTime.now().difference(DateTime(2024)).inDays;
-        final k = list[day % list.length];
+        final k = kanjiOfDay(list, DateTime.now());
 
         return GestureDetector(
           onTap: () => Navigator.push(
