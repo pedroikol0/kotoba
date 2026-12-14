@@ -2,9 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mobile/features/study/repositories/kanji_meanings.dart';
-import 'package:mobile/features/study/repositories/kanji_repository.dart';
-import 'package:mobile/l10n/locale_controller.dart';
+import 'package:kippu/features/study/repositories/kanji_meanings.dart';
+import 'package:kippu/features/study/repositories/kanji_repository.dart';
+import 'package:kippu/l10n/locale_controller.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

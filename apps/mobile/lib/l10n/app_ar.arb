@@ -299,5 +299,21 @@
   "skipTitle": "انتقل مباشرة إلى {level}",
   "skipBody": "هل تعرف كل ما حتى {level}؟ خض اختباره. إذا نجحت تُعدّ تلك الكانجي معروفة ويصبح المستوى التالي لك.",
   "skipExam": "خض اختبار {level}",
-  "examWeakKanji": "كانجي تحتاج إلى مراجعة"
+  "examWeakKanji": "كانجي تحتاج إلى مراجعة",
+  "certificate": "شهادة",
+  "certName": "اسمك (اختياري)",
+  "certThisIs": "هذه الشهادة لـ",
+  "certFor": "لاجتياز اختبار المستوى",
+  "certScore": "{score} من {total} إجابات صحيحة",
+  "certDisclaimer": "شهادة من تطبيق Kippu، وليست اختبار JLPT الرسمي.",
+  "certShareText": "اجتزت اختبار {level} في Kippu!",
+  "share": "مشاركة",
+  "shareAchievement": "مشاركة الإنجاز",
+  "shareFailed": "تعذّرت مشاركة الصورة من هذا الجهاز.",
+  "sectionAchievements": "الإنجازات",
+  "certOfLevel": "شهادة {level}",
+  "widgetTitle": "أداة كانجي اليوم",
+  "widgetHint": "تضع كانجي اليوم على شاشتك الرئيسية.",
+  "add": "إضافة",
+  "widgetManual": "أضفها من الشاشة الرئيسية: اضغط مطولاً على مكان فارغ واختر الأدوات."
 }

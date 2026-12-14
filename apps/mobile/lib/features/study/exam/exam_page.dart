@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import '../../../l10n/locale_controller.dart';
 import '../../../theme/app_theme.dart';
+import '../../share/certificate_page.dart';
 import '../format.dart';
 import '../modules/module_repository.dart';
 import '../modules/study_module.dart';
@@ -428,6 +429,23 @@ class _ExamPageState extends State<ExamPage> {
                     ),
                 ],
                 const SizedBox(height: 18),
+                if (r.passed) ...[
+                  GestureDetector(
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => CertificatePage(
+                          level: widget.level,
+                          score: r.score,
+                          total: r.total,
+                          date: DateTime.now(),
+                        ),
+                      ),
+                    ),
+                    child: StubButton(tr.shareAchievement),
+                  ),
+                  const SizedBox(height: 12),
+                ],
                 GestureDetector(
                   onTap: () => Navigator.of(context).pop(),
                   child: StubButton(tr.backToShelves, filled: true),

@@ -445,7 +445,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get creditsIntro =>
-      'O Kotoba se apoia em dados abertos feitos por outras pessoas. Obrigado a todas elas.';
+      'O Kippu se apoia em dados abertos feitos por outras pessoas. Obrigado a todas elas.';
 
   @override
   String get creditsLicenceNote =>
@@ -715,7 +715,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get noBackupOnClipboard =>
-      'A área de transferência não tem um backup do Kotoba.';
+      'A área de transferência não tem um backup do Kippu.';
 
   @override
   String get restoreTitle => 'Restaurar este backup?';
@@ -1067,4 +1067,61 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get examWeakKanji => 'Kanji para reforçar';
+
+  @override
+  String get certificate => 'Certificado';
+
+  @override
+  String get certName => 'Seu nome (opcional)';
+
+  @override
+  String get certThisIs => 'Este certificado é de';
+
+  @override
+  String get certFor => 'por passar na prova de nível';
+
+  @override
+  String certScore(int score, int total) {
+    return '$score de $total acertos';
+  }
+
+  @override
+  String get certDisclaimer =>
+      'Certificado do app Kippu. Não é o exame oficial JLPT.';
+
+  @override
+  String certShareText(String level) {
+    return 'Passei na prova $level do Kippu!';
+  }
+
+  @override
+  String get share => 'Compartilhar';
+
+  @override
+  String get shareAchievement => 'Compartilhar conquista';
+
+  @override
+  String get shareFailed =>
+      'Não foi possível compartilhar a imagem neste aparelho.';
+
+  @override
+  String get sectionAchievements => 'Conquistas';
+
+  @override
+  String certOfLevel(String level) {
+    return 'Certificado $level';
+  }
+
+  @override
+  String get widgetTitle => 'Widget do kanji do dia';
+
+  @override
+  String get widgetHint => 'Coloca o kanji de hoje na tela inicial.';
+
+  @override
+  String get add => 'Adicionar';
+
+  @override
+  String get widgetManual =>
+      'Adicione pela tela inicial: segure um espaço vazio e escolha Widgets.';
 }

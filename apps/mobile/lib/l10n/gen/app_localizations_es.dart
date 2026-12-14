@@ -445,7 +445,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get creditsIntro =>
-      'Kotoba se apoya en datos abiertos creados por otras personas. Gracias a todas ellas.';
+      'Kippu se apoya en datos abiertos creados por otras personas. Gracias a todas ellas.';
 
   @override
   String get creditsLicenceNote =>
@@ -719,7 +719,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get noBackupOnClipboard =>
-      'El portapapeles no tiene una copia de Kotoba.';
+      'El portapapeles no tiene una copia de Kippu.';
 
   @override
   String get restoreTitle => '¿Restaurar esta copia?';
@@ -1070,4 +1070,60 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get examWeakKanji => 'Kanji para reforzar';
+
+  @override
+  String get certificate => 'Certificado';
+
+  @override
+  String get certName => 'Tu nombre (opcional)';
+
+  @override
+  String get certThisIs => 'Este certificado es de';
+
+  @override
+  String get certFor => 'por aprobar el examen de nivel';
+
+  @override
+  String certScore(int score, int total) {
+    return '$score de $total aciertos';
+  }
+
+  @override
+  String get certDisclaimer =>
+      'Certificado de la app Kippu. No es el examen oficial JLPT.';
+
+  @override
+  String certShareText(String level) {
+    return '¡Aprobé el examen $level en Kippu!';
+  }
+
+  @override
+  String get share => 'Compartir';
+
+  @override
+  String get shareAchievement => 'Compartir logro';
+
+  @override
+  String get shareFailed => 'Este dispositivo no pudo compartir la imagen.';
+
+  @override
+  String get sectionAchievements => 'Logros';
+
+  @override
+  String certOfLevel(String level) {
+    return 'Certificado $level';
+  }
+
+  @override
+  String get widgetTitle => 'Widget del kanji del día';
+
+  @override
+  String get widgetHint => 'Pone el kanji de hoy en tu pantalla de inicio.';
+
+  @override
+  String get add => 'Añadir';
+
+  @override
+  String get widgetManual =>
+      'Añádelo desde la pantalla de inicio: mantén pulsado un hueco y elige Widgets.';
 }

@@ -4,13 +4,13 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:hive/hive.dart';
-import 'package:kotoba_srs/kotoba_srs.dart';
-import 'package:mobile/features/settings/progress_backup.dart';
-import 'package:mobile/features/study/exam/exam.dart';
-import 'package:mobile/features/study/exam/exam_repository.dart';
-import 'package:mobile/features/study/modules/module_repository.dart';
-import 'package:mobile/features/study/modules/study_module.dart';
-import 'package:mobile/features/study/repositories/srs_repository.dart';
+import 'package:kippu_srs/kippu_srs.dart';
+import 'package:kippu/features/settings/progress_backup.dart';
+import 'package:kippu/features/study/exam/exam.dart';
+import 'package:kippu/features/study/exam/exam_repository.dart';
+import 'package:kippu/features/study/modules/module_repository.dart';
+import 'package:kippu/features/study/modules/study_module.dart';
+import 'package:kippu/features/study/repositories/srs_repository.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -117,7 +117,7 @@ void main() {
     final now = DateTime(2026, 5, 10, 9);
 
     setUp(() async {
-      dir = Directory.systemTemp.createTempSync('kotoba_exam');
+      dir = Directory.systemTemp.createTempSync('kippu_exam');
       Hive.init(dir.path);
       meta = await Hive.openBox('meta');
       cards = await Hive.openBox('cards');
@@ -163,6 +163,22 @@ void main() {
       expect(dues.first, now.add(const Duration(days: 30)));
       expect(dues.last, now.add(const Duration(days: 59)));
       expect(srs.newToday(now), 0);
+    });
+
+    test('only a passed exam gives a certificate', () async {
+      await finish(
+        answer(buildExam(bank, Random(3)), {
+          for (final section in ExamSection.values) section: section.size,
+        }),
+      );
+      expect(exams.certificates, isEmpty);
+
+      final passed = answer(buildExam(bank, Random(3)), {
+        ExamSection.reading: 3,
+      });
+      await finish(passed);
+      final c = exams.certificates.single;
+      expect((c.level, c.score, c.at), ('N5', passed.score, now));
     });
 
     test('failing changes no card and asks for a wait', () async {

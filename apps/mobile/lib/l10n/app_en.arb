@@ -314,7 +314,7 @@
   "theWords": "The words",
   "backToModules": "Back to modules",
   "tryNewStory": "Try a new story",
-  "creditsIntro": "Kotoba stands on open data made by other people. Thank you to all of them.",
+  "creditsIntro": "Kippu stands on open data made by other people. Thank you to all of them.",
   "creditsLicenceNote": "Content derived from CC BY-SA sources stays under the same licence. The app code is MIT.",
   "creditKanjiWords": "Kanji and words",
   "creditKanjiWordsBody": "Electronic Dictionary Research and Development Group, served through kanjiapi.dev.",
@@ -399,7 +399,7 @@
   "eraseProgress": "Erase all progress",
   "eraseProgressHint": "Deletes every card, the streak and quiz results.",
   "backupCopied": "Backup copied. Paste it somewhere safe.",
-  "noBackupOnClipboard": "The clipboard has no Kotoba backup.",
+  "noBackupOnClipboard": "The clipboard has no Kippu backup.",
   "restoreTitle": "Restore this backup?",
   "restoreBody": "Your current progress will be replaced.",
   "restoredCards": "{n, plural, =1{Restored 1 card.} other{Restored {n} cards.}}",
@@ -612,5 +612,45 @@
       }
     }
   },
-  "examWeakKanji": "Kanji to review"
+  "examWeakKanji": "Kanji to review",
+  "certificate": "Certificate",
+  "certName": "Your name (optional)",
+  "certThisIs": "This certificate belongs to",
+  "certFor": "for passing the level exam",
+  "certScore": "{score} of {total} correct",
+  "@certScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "certDisclaimer": "A certificate of the Kippu app. It is not the official JLPT.",
+  "certShareText": "I passed the {level} exam on Kippu!",
+  "@certShareText": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "share": "Share",
+  "shareAchievement": "Share achievement",
+  "shareFailed": "This device could not share the image.",
+  "sectionAchievements": "Achievements",
+  "certOfLevel": "{level} certificate",
+  "@certOfLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetTitle": "Kanji of the day widget",
+  "widgetHint": "Puts today’s kanji on your home screen.",
+  "add": "Add",
+  "widgetManual": "Add it from your home screen: hold an empty spot and choose Widgets."
 }

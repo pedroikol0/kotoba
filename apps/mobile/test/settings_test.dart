@@ -3,11 +3,11 @@ import 'dart:io';
 import 'dart:ui';
 
 import 'package:hive/hive.dart';
-import 'package:kotoba_srs/kotoba_srs.dart';
-import 'package:mobile/features/settings/app_settings.dart';
-import 'package:mobile/features/settings/progress_backup.dart';
-import 'package:mobile/features/study/repositories/srs_repository.dart';
-import 'package:mobile/theme/app_theme.dart';
+import 'package:kippu_srs/kippu_srs.dart';
+import 'package:kippu/features/settings/app_settings.dart';
+import 'package:kippu/features/settings/progress_backup.dart';
+import 'package:kippu/features/study/repositories/srs_repository.dart';
+import 'package:kippu/theme/app_theme.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -15,7 +15,7 @@ void main() {
   late Box meta, cards;
 
   setUp(() async {
-    dir = Directory.systemTemp.createTempSync('kotoba_settings');
+    dir = Directory.systemTemp.createTempSync('kippu_settings');
     Hive.init(dir.path);
     final id = DateTime.now().microsecondsSinceEpoch;
     meta = await Hive.openBox('meta$id');
@@ -182,13 +182,7 @@ void main() {
     test('text that is not a backup is refused and changes nothing', () async {
       await SrsRepository(cards: cards, meta: meta).put('日', card);
       final backup = ProgressBackup(cards: cards, meta: meta);
-      for (final bad in [
-        '',
-        'hello',
-        '[1,2]',
-        '{"kotoba":2}',
-        '{"kotoba":1}',
-      ]) {
+      for (final bad in ['', 'hello', '[1,2]', '{"kippu":2}', '{"kippu":1}']) {
         expect(() => backup.import(bad), throwsFormatException, reason: bad);
       }
       expect(cards.containsKey('日'), isTrue);
@@ -199,7 +193,7 @@ void main() {
       final backup = ProgressBackup(cards: cards, meta: meta);
       String wrap({Object? aCard, Map<String, Object?>? someMeta}) =>
           jsonEncode({
-            'kotoba': 1,
+            'kippu': 1,
             'cards': {'月': aCard ?? card.toJson()},
             'meta': someMeta ?? {},
           });
@@ -266,5 +260,10 @@ void main() {
       expect(meta.containsKey('study_days'), isFalse);
       expect(AppSettings(meta).newPerDay, 30);
     });
+  });
+
+  test('a backup made under the old name is still read', () {
+    const old = '{"kotoba":1,"cards":{},"meta":{"new_count":3}}';
+    expect(ProgressBackup.check(old)['meta'], {'new_count': 3});
   });
 }

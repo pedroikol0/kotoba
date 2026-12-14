@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../l10n/locale_controller.dart';
 import '../../../theme/app_theme.dart';
 
-/// Attribution for the open data Kotoba is built on. These licences require it.
+/// Attribution for the open data Kippu is built on. These licences require it.
 class CreditsPage extends StatelessWidget {
   const CreditsPage({super.key});
 

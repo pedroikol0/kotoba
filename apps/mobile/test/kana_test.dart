@@ -2,10 +2,10 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
-import 'package:kotoba_kana/kotoba_kana.dart';
-import 'package:mobile/features/kana/kana_game_page.dart';
-import 'package:mobile/features/kana/kana_progress.dart';
-import 'package:mobile/features/kana/kana_widgets.dart';
+import 'package:kippu_kana/kippu_kana.dart';
+import 'package:kippu/features/kana/kana_game_page.dart';
+import 'package:kippu/features/kana/kana_progress.dart';
+import 'package:kippu/features/kana/kana_widgets.dart';
 
 void main() {
   late Directory dir;

@@ -1,4 +1,4 @@
-import 'package:kotoba_srs/kotoba_srs.dart';
+import 'package:kippu_srs/kippu_srs.dart';
 import '../models/kanji.dart';
 import '../repositories/srs_repository.dart';
 import 'module_repository.dart';

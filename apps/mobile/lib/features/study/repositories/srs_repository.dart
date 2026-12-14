@@ -1,5 +1,5 @@
 import 'package:hive/hive.dart';
-import 'package:kotoba_srs/kotoba_srs.dart';
+import 'package:kippu_srs/kippu_srs.dart';
 import '../../../core/safe_read.dart';
 
 /// Aggregate numbers for the home screen.

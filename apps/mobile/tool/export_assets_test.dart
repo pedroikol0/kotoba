@@ -1,4 +1,4 @@
-// Renders Kotoba's visual kit to PNG files, using the app's own widgets.
+// Renders Kippu's visual kit to PNG files, using the app's own widgets.
 //
 //   flutter test tool/export_assets_test.dart
 //
@@ -10,12 +10,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kotoba_srs/kotoba_srs.dart';
-import 'package:mobile/features/study/models/kanji.dart';
-import 'package:mobile/features/study/widgets/card_parts.dart';
-import 'package:mobile/features/study/widgets/flashcard.dart';
-import 'package:mobile/features/study/widgets/kotoba_logo.dart';
-import 'package:mobile/theme/app_theme.dart';
+import 'package:kippu_srs/kippu_srs.dart';
+import 'package:kippu/features/study/models/kanji.dart';
+import 'package:kippu/features/study/widgets/card_parts.dart';
+import 'package:kippu/features/study/widgets/flashcard.dart';
+import 'package:kippu/theme/app_theme.dart';
 
 final _sample = Kanji(
   kanji: '一',
@@ -99,22 +98,6 @@ void main() {
     });
   }
 
-  Widget seal({required bool onInk, double size = 256}) => Container(
-    width: size,
-    height: size,
-    alignment: Alignment.center,
-    color: onInk ? KColors.ink : KColors.paper,
-    child: Text(
-      '言',
-      style: KText.serif(
-        size: size * 0.56,
-        weight: FontWeight.w500,
-        color: onInk ? KColors.paper : KColors.ink,
-        height: 1,
-      ),
-    ),
-  );
-
   Widget answer(String label, String time, bool dark) => Container(
     width: 170,
     height: 60,
@@ -148,43 +131,11 @@ void main() {
     ),
   );
 
-  testWidgets('logo', (t) async {
-    await shot(
-      t,
-      'logo/kotoba-logo',
-      const KotobaLogo(size: 128),
-      view: const Size(680, 200),
-      pad: const EdgeInsets.all(36),
-    );
-    await shot(
-      t,
-      'logo/kotoba-logo-transparent',
-      const KotobaLogo(size: 128),
-      bg: null,
-      view: const Size(680, 200),
-      pad: const EdgeInsets.all(36),
-    );
-    await shot(
-      t,
-      'logo/seal-ink',
-      seal(onInk: true),
-      pad: EdgeInsets.zero,
-      view: const Size(256, 256),
-    );
-    await shot(
-      t,
-      'logo/seal-paper',
-      seal(onInk: false),
-      pad: const EdgeInsets.all(0),
-      view: const Size(256, 256),
-    );
-  });
-
   testWidgets('card parts', (t) async {
     await shot(
       t,
       'card/glyph-bold',
-      BoldGlyph('言', 240),
+      BoldGlyph('合', 240),
       view: const Size(340, 340),
     );
     await shot(

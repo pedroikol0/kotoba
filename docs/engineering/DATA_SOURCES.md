@@ -1,6 +1,6 @@
 # Data sources
 
-Kotoba ships all its content inside the app. Nothing is fetched at runtime, so
+Kippu ships all its content inside the app. Nothing is fetched at runtime, so
 the app works offline and needs no server. Content is built ahead of time by
 scripts in `tools/content/`.
 
@@ -82,7 +82,7 @@ scripts in `tools/content/`.
   and Development Group, CC BY-SA 4.0.
 - Stroke order: KanjiVG, (c) Ulrich Apel and contributors, CC BY-SA 3.0.
 - Example sentences: Tatoeba contributors, tatoeba.org, CC BY 2.0 FR.
-- Font: Shippori Mincho, SIL Open Font License 1.1 (`apps/mobile/assets/fonts/`).
+- Fonts: Shippori Mincho, IBM Plex Mono and M PLUS 1 Code, SIL Open Font License 1.1 (`apps/mobile/assets/fonts/`).
 
 ## Audio
 
@@ -90,3 +90,8 @@ Text-to-speech uses `flutter_tts` with the voices already installed on the devic
 or browser (ja-JP, rate 0.42). No audio files, no network, no cost. Speaker
 buttons: kanji reading on the card back, each word, each example sentence.
 Quality depends on the installed Japanese voice (iOS/Android ship good ones).
+
+## Exam questions
+
+Written for this app in the style of the JLPT (`apps/mobile/assets/exams/`), not
+copied from real exams. They still need review by a strong Japanese reader.

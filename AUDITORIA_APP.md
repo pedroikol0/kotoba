@@ -1,16 +1,18 @@
-# Auditoria técnica e de produto do Kotoba
+# Auditoria técnica e de produto do Kippu
+
+> Feita quando o app se chamava Kotoba. O nome foi atualizado para Kippu; o restante retrata aquele momento.
 
 **Data:** 13/12/2026 · **Versão auditada:** `master` em `4afedd2` (depois do merge do PR 2)
 
 ## Como esta auditoria foi feita
 
-- Li o código de todo o app (`apps/mobile/lib`), dos dois pacotes (`packages/kotoba_srs`, `packages/kotoba_kana`), a configuração Android e web, o pipeline de conteúdo (`tools/`), os dados (`apps/mobile/assets`) e a documentação (`docs/`).
+- Li o código de todo o app (`apps/mobile/lib`), dos dois pacotes (`packages/kippu_srs`, `packages/kippu_kana`), a configuração Android e web, o pipeline de conteúdo (`tools/`), os dados (`apps/mobile/assets`) e a documentação (`docs/`).
 - Cada suspeita importante foi **confirmada com um teste temporário** rodado contra o código real (`flutter test`). O teste foi apagado depois: nenhum arquivo do app foi alterado. Nas tabelas, **Confirmado** quer dizer que o teste mostrou o problema. **Lido** quer dizer que o problema foi deduzido do código, sem teste.
 - **O que não foi verificado:** o app num celular de verdade (o APK nunca foi instalado num aparelho), o som das vozes, iOS, e o desempenho num Android fraco. A comparação com outros apps (seção 3) vem do que eu sei desses produtos; não conferi os sites deles hoje, e eles podem ter mudado.
 
 ### Resumo em uma frase
 
-O Kotoba tem uma base técnica acima da média para um projeto deste tamanho: o código é limpo, o motor de repetição espaçada é testado, o app funciona sem internet, o design é coeso e os testes de layout são raros de ver. O que falta é **(a)** fechar alguns bugs de integridade dos dados de estudo, **(b)** fazer o algoritmo levar em conta os erros do aluno e **(c)** sair do modelo "vejo o kanji e me dou nota" para **prática ativa**: digitar, ouvir, revisar palavras e frases. Hoje o app é um ótimo leitor de cartões de kanji N5. Ainda não é um curso completo.
+O Kippu tem uma base técnica acima da média para um projeto deste tamanho: o código é limpo, o motor de repetição espaçada é testado, o app funciona sem internet, o design é coeso e os testes de layout são raros de ver. O que falta é **(a)** fechar alguns bugs de integridade dos dados de estudo, **(b)** fazer o algoritmo levar em conta os erros do aluno e **(c)** sair do modelo "vejo o kanji e me dou nota" para **prática ativa**: digitar, ouvir, revisar palavras e frases. Hoje o app é um ótimo leitor de cartões de kanji N5. Ainda não é um curso completo.
 
 ### Os 7 problemas mais urgentes
 
@@ -49,7 +51,7 @@ Gravidade: **Alta** = corrompe dados de estudo, perde progresso ou trava o app. 
 
 #### B3. Backup malformado trava a tela inicial; a restauração não é atômica (Alta, Confirmado)
 
-- **Onde:** [card.dart:89-90](packages/kotoba_srs/lib/src/card.dart#L89), [srs_repository.dart:55-57](apps/mobile/lib/features/study/repositories/srs_repository.dart#L55), [progress_backup.dart:31-62](apps/mobile/lib/features/settings/progress_backup.dart#L31), [kana_progress.dart:16-19](apps/mobile/lib/features/kana/kana_progress.dart#L16), [module_repository.dart:60-65](apps/mobile/lib/features/study/modules/module_repository.dart#L60)
+- **Onde:** [card.dart:89-90](packages/kippu_srs/lib/src/card.dart#L89), [srs_repository.dart:55-57](apps/mobile/lib/features/study/repositories/srs_repository.dart#L55), [progress_backup.dart:31-62](apps/mobile/lib/features/settings/progress_backup.dart#L31), [kana_progress.dart:16-19](apps/mobile/lib/features/kana/kana_progress.dart#L16), [module_repository.dart:60-65](apps/mobile/lib/features/study/modules/module_repository.dart#L60)
 - **O que acontece:** `ProgressBackup.check` só confere a casca do JSON (`kotoba`, `cards`, `meta`). Os valores entram sem validação e depois são lidos com `as int?`.
   - Teste: com `"new_count": "3"`, `StudyController.start` lança `TypeError`.
   - Teste: com um cartão `"reps": "x"`, `SrsRepository.stats` lança `TypeError`. `stats` roda dentro do `build` da tela inicial, então **a tela inicial quebra**. O aluno precisa achar "Apagar progresso" para sair disso.
@@ -86,11 +88,11 @@ Gravidade: **Alta** = corrompe dados de estudo, perde progresso ou trava o app. 
 
 ### 1.2 Algoritmo de repetição espaçada
 
-Base: FSRS‑4.5 com os pesos padrão, em [scheduler.dart](packages/kotoba_srs/lib/src/scheduler.dart). As fórmulas estão corretas e testadas contra referência. Os problemas abaixo estão nas **regras ao redor** das fórmulas. Alguns já aparecem como "desvios conhecidos" em `docs/engineering/SRS.md`, mas o impacto deles é maior do que o documento sugere.
+Base: FSRS‑4.5 com os pesos padrão, em [scheduler.dart](packages/kippu_srs/lib/src/scheduler.dart). As fórmulas estão corretas e testadas contra referência. Os problemas abaixo estão nas **regras ao redor** das fórmulas. Alguns já aparecem como "desvios conhecidos" em `docs/engineering/SRS.md`, mas o impacto deles é maior do que o documento sugere.
 
 #### A1. Errar um cartão novo não deixa marca (Média, Confirmado)
 
-- **Onde:** [scheduler.dart:92-115](packages/kotoba_srs/lib/src/scheduler.dart#L92)
+- **Onde:** [scheduler.dart:92-115](packages/kippu_srs/lib/src/scheduler.dart#L92)
 - **O que acontece:** na fase `learning`, toda resposta **recalcula do zero** a estabilidade e a dificuldade iniciais.
 - **Teste:**
   - Acertar de primeira: volta em 4 dias, dificuldade 5,16.
@@ -101,7 +103,7 @@ Base: FSRS‑4.5 com os pesos padrão, em [scheduler.dart](packages/kotoba_srs/l
 
 #### A2. No reaprendizado, Difícil, Bom e Fácil dão o mesmo intervalo (Média, Confirmado)
 
-- **Onde:** [scheduler.dart:151-165](packages/kotoba_srs/lib/src/scheduler.dart#L151)
+- **Onde:** [scheduler.dart:151-165](packages/kippu_srs/lib/src/scheduler.dart#L151)
 - **Teste:** um cartão em `relearning` mostra a prévia `{again: 10 min, hard: 1d, good: 1d, easy: 1d}`. Os três botões mostram "1d" e fazem a mesma coisa. A dificuldade também não muda nessa fase.
 - **Impacto:** a interface pede uma decisão que não tem efeito. Isso mina a confiança do aluno nos botões.
 - **Correção:** aplicar a penalidade de Difícil e o bônus de Fácil (`w15`/`w16`) sobre a estabilidade reduzida, forçar intervalos crescentes como já é feito na fase `review` (`_orderedIntervals`), e atualizar a dificuldade.
@@ -194,8 +196,8 @@ O risco aqui é **baixo**, e isso é um mérito: não há rede, conta, chaves, a
 
 ## 2. O que já está bem construído (manter intacto)
 
-1. **Arquitetura em pacotes puros.** `kotoba_srs` e `kotoba_kana` não dependem do Flutter, são testados com `dart test` e podem ser reaproveitados (num servidor de sync, numa CLI de conteúdo ou em outro idioma). Mantenha essa fronteira: nenhuma regra de agendamento deve ir para a interface.
-2. **FSRS de verdade, com teste de referência.** O [fsrs_reference_test.dart](packages/kotoba_srs/test/fsrs_reference_test.dart) confere as fórmulas contra uma implementação independente, e os desvios estão documentados em `docs/engineering/SRS.md`. Pouquíssimos apps "com SRS" têm isso. Os ajustes da seção 1.2 devem **ampliar** esses testes, sem substituí-los.
+1. **Arquitetura em pacotes puros.** `kippu_srs` e `kippu_kana` não dependem do Flutter, são testados com `dart test` e podem ser reaproveitados (num servidor de sync, numa CLI de conteúdo ou em outro idioma). Mantenha essa fronteira: nenhuma regra de agendamento deve ir para a interface.
+2. **FSRS de verdade, com teste de referência.** O [fsrs_reference_test.dart](packages/kippu_srs/test/fsrs_reference_test.dart) confere as fórmulas contra uma implementação independente, e os desvios estão documentados em `docs/engineering/SRS.md`. Pouquíssimos apps "com SRS" têm isso. Os ajustes da seção 1.2 devem **ampliar** esses testes, sem substituí-los.
 3. **Funciona sem internet, sem conta e sem rastreamento.** É coerente com a visão em `docs/products/VISION.md` e é um diferencial real contra Duolingo e WaniKani. Qualquer sync futuro deve ser **opcional**.
 4. **Desfazer, pular e prévia dos intervalos.** O aluno vê "10m / 1d / 4d / 14d" antes de responder, e o desfazer restaura o estado exato, incluindo a cota de novos. É a experiência do Anki sem a complexidade do Anki.
 5. **Módulos com histórias e trava pedagógica.** Introduzir kanji por tema e exigir compreensão **em contexto** (5 de 6 no quiz) antes de liberar o próximo módulo é uma boa decisão de produto. O quiz é bem pensado:
@@ -220,10 +222,10 @@ Referências: **Anki** (FSRS, tipos de cartão), **WaniKani** (kanji com respost
 
 ### 3.1 Tabela de capacidades
 
-| Capacidade | Kotoba hoje | Como os líderes fazem | O que falta exatamente |
+| Capacidade | Kippu hoje | Como os líderes fazem | O que falta exatamente |
 |---|---|---|---|
 | **Algoritmo de SRS** | FSRS‑4.5, pesos padrão, 4 botões, prévia de intervalos, desfazer | Anki: FSRS com otimização pelo histórico do aluno, variação nos intervalos, distribuição de carga, hora de virada do dia, passos de aprendizagem configuráveis | Registro de revisões (A4), erro no aprendizado com efeito (A1), reaprendizado coerente (A2), variação (A3), virada às 4h (A5), otimizador (futuro) |
-| **Recordação ativa** | Só autoavaliação: vê o kanji e vira o cartão | WaniKani: o aluno **digita** o significado e a leitura (romaji vira kana enquanto digita), e a correção é automática | Modo de resposta digitada para leitura e para significado. O `kotoba_kana` já converte entre kana e romaji, e o dojo já tem campo de digitação |
+| **Recordação ativa** | Só autoavaliação: vê o kanji e vira o cartão | WaniKani: o aluno **digita** o significado e a leitura (romaji vira kana enquanto digita), e a correção é automática | Modo de resposta digitada para leitura e para significado. O `kippu_kana` já converte entre kana e romaji, e o dojo já tem campo de digitação |
 | **Direções do cartão** | Só kanji → significado e leituras | Anki/WaniKani: cartões separados para significado, leitura e produção (significado → kanji) | Cartões por "faceta" (reading/meaning) com estado próprio. Produção é um passo posterior |
 | **Vocabulário em SRS** | Palavras aparecem como exemplo, e o caderno guarda palavras, mas **nada disso é revisado** | WaniKani: cada kanji é seguido do vocabulário que o usa. Anki/Migaku: cartões de palavra e de frase | Transformar palavras do caderno e palavras dos módulos em cartões revisáveis |
 | **Revisão em contexto** | Histórias N5 só no quiz de módulo. Frases de exemplo só na tela de detalhes | Bunpro: frases com lacuna. Migaku: frases tiradas de conteúdo real | Cartões de frase com lacuna (usando as `examples` que já existem); histórias para N4+; mostrar uma frase no verso do cartão |
@@ -242,7 +244,7 @@ Referências: **Anki** (FSRS, tipos de cartão), **WaniKani** (kanji com respost
 
 ### 3.2 Leitura crítica
 
-- **No algoritmo, o Kotoba está mais perto do Anki do que de qualquer app comercial.** Faltam ajustes, não uma troca de algoritmo.
+- **No algoritmo, o Kippu está mais perto do Anki do que de qualquer app comercial.** Faltam ajustes, não uma troca de algoritmo.
 - **Na pedagogia, está longe do WaniKani** em dois pontos: não exige que o aluno **produza** a resposta e **não revisa vocabulário**. Esses dois itens, mais do que qualquer outro recurso, determinam se o aluno consegue **ler japonês** de fato.
 - **Fala e escuta são a maior lacuna diante do Duolingo.** Para um app que se propõe a ser sério, a prioridade é a **escuta** (barata: a voz sintetizada já existe). A fala com nota automática é cara e pouco confiável sem internet. Comece com shadowing sem nota.
 - **Em conteúdo,** 79 kanji têm módulos e histórias, e os outros 2.132 são só cartões soltos, trancados atrás do N5. Na prática, o app hoje é um **curso de N5**. Para o aluno sentir progresso depois do N5, o N4 precisa de módulos.
@@ -275,7 +277,7 @@ Esforço: **P** = cabe em 1 sessão de trabalho comigo. **M** = 2 a 3 sessões. 
 | # | Melhoria | Arquivos | Notas |
 |---|---|---|---|
 | M1 | **Registro de revisões (A4)** e **versão do esquema dos dados (D7)** | `study_controller.dart`, nova `review_log_repository.dart`, `progress_backup.dart`, `main.dart` (migrações) | Fundação de M3, M6 e do otimizador. **Fazer antes** de mudar o formato dos cartões |
-| M2 | **Resposta digitada** (leitura em romaji→kana; significado com tolerância a erro de digitação e sinônimos dos `meanings`), com nota sugerida automaticamente (errou → "De novo"; acertou rápido → "Bom") | `flashcard.dart` (novo `AnswerField`), `kotoba_kana` (tornar pública a conversão romaji→kana que já existe internamente em `_toHiragana`, em `romaji.dart`), `study_controller.dart`, `app_settings.dart` (modo: virar ou digitar) | O maior ganho pedagógico. Manter "virar" como opção |
+| M2 | **Resposta digitada** (leitura em romaji→kana; significado com tolerância a erro de digitação e sinônimos dos `meanings`), com nota sugerida automaticamente (errou → "De novo"; acertou rápido → "Bom") | `flashcard.dart` (novo `AnswerField`), `kippu_kana` (tornar pública a conversão romaji→kana que já existe internamente em `_toHiragana`, em `romaji.dart`), `study_controller.dart`, `app_settings.dart` (modo: virar ou digitar) | O maior ganho pedagógico. Manter "virar" como opção |
 | M3 | **Cartões problemáticos:** a partir de 6–8 erros, marcar o cartão, mostrar os detalhes e um mnemônico próprio, e listar em "Meus difíceis" | `srs_repository.dart`, `kanji_detail_page.dart`, nova `user_notes` | Usa o `lapses`, que hoje é ignorado |
 | M4 | **Vocabulário em SRS:** palavras do caderno e dos módulos viram cartões (chave `w:日本|にほん`), com frente "palavra → leitura + significado" | `notebook_repository.dart`, `srs_repository.dart` (tipos de item), `study_controller.dart` (`_Item` → `StudyItem`), novo `word_card.dart` | Precisa de M1 e D7. Limite de novos separado para palavras |
 | M5 | **Erros do quiz alimentam o SRS (U8):** errou uma palavra do quiz → os kanji dela vencem hoje e entram na próxima sessão | `module_quiz_page.dart`, `srs_repository.dart` | Pequeno, mas fecha o ciclo "contexto → memória" |
@@ -297,7 +299,7 @@ Esforço: **P** = cabe em 1 sessão de trabalho comigo. **M** = 2 a 3 sessões. 
 | G5 | **Trilha de gramática N5** | novo módulo, ARBs, conteúdo | Pedido explícito da visão do produto |
 | G6 | **Fala:** começar por shadowing (ouvir, gravar, comparar sem nota). Reconhecimento de fala só se funcionar sem internet | `record`/`speech_to_text` | Avaliar a qualidade em ja-JP antes de prometer |
 | G7 | **Tradução do conteúdo** (nomes de módulos, títulos e traduções das histórias, opções de significado, significados das palavras) para os 5 idiomas | `assets/modules`, `tools/content/curated/*.json`, `build_meanings.py` | Revisão por falantes nativos de zh/hi/ar |
-| G8 | **Otimizador FSRS no aparelho** (ou atualizar para um FSRS mais novo) | `packages/kotoba_srs` | Só faz sentido com uns 1.000 registros de revisão (M1). Verificar se o pacote Dart do grupo open-spaced-repetition já inclui otimização antes de escrever do zero |
+| G8 | **Otimizador FSRS no aparelho** (ou atualizar para um FSRS mais novo) | `packages/kippu_srs` | Só faz sentido com uns 1.000 registros de revisão (M1). Verificar se o pacote Dart do grupo open-spaced-repetition já inclui otimização antes de escrever do zero |
 | G9 | **iOS e Play Store** | `ios/`, lojas | Precisa de M10, política de privacidade e capturas de tela |
 
 ### Quadrante 4: menor impacto agora (deixar para depois)

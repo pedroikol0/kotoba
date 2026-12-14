@@ -4,13 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
-import 'package:mobile/features/notebook/glossary.dart';
-import 'package:mobile/features/notebook/notebook_repository.dart';
-import 'package:mobile/features/study/modules/module_repository.dart';
-import 'package:mobile/features/study/modules/study_module.dart';
-import 'package:mobile/features/study/pages/module_quiz_page.dart';
-import 'package:mobile/l10n/gen/app_localizations.dart';
-import 'package:mobile/l10n/locale_controller.dart';
+import 'package:kippu/features/notebook/glossary.dart';
+import 'package:kippu/features/notebook/notebook_repository.dart';
+import 'package:kippu/features/study/modules/module_repository.dart';
+import 'package:kippu/features/study/modules/study_module.dart';
+import 'package:kippu/features/study/pages/module_quiz_page.dart';
+import 'package:kippu/l10n/gen/app_localizations.dart';
+import 'package:kippu/l10n/locale_controller.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -19,7 +19,7 @@ void main() {
   late ModuleRepository repo;
 
   setUpAll(() async {
-    Hive.init(Directory.systemTemp.createTempSync('kotoba_notebook').path);
+    Hive.init(Directory.systemTemp.createTempSync('kippu_notebook').path);
     await Hive.openBox('srs_cards');
     await Hive.openBox('srs_meta');
     repo = ModuleRepository(loadAsset: (p) => File(p).readAsString());

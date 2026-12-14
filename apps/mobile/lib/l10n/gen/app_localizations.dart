@@ -805,7 +805,7 @@ abstract class AppLocalizations {
   /// No description provided for @creditsIntro.
   ///
   /// In en, this message translates to:
-  /// **'Kotoba stands on open data made by other people. Thank you to all of them.'**
+  /// **'Kippu stands on open data made by other people. Thank you to all of them.'**
   String get creditsIntro;
 
   /// No description provided for @creditsLicenceNote.
@@ -1315,7 +1315,7 @@ abstract class AppLocalizations {
   /// No description provided for @noBackupOnClipboard.
   ///
   /// In en, this message translates to:
-  /// **'The clipboard has no Kotoba backup.'**
+  /// **'The clipboard has no Kippu backup.'**
   String get noBackupOnClipboard;
 
   /// No description provided for @restoreTitle.
@@ -1905,6 +1905,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Kanji to review'**
   String get examWeakKanji;
+
+  /// No description provided for @certificate.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate'**
+  String get certificate;
+
+  /// No description provided for @certName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name (optional)'**
+  String get certName;
+
+  /// No description provided for @certThisIs.
+  ///
+  /// In en, this message translates to:
+  /// **'This certificate belongs to'**
+  String get certThisIs;
+
+  /// No description provided for @certFor.
+  ///
+  /// In en, this message translates to:
+  /// **'for passing the level exam'**
+  String get certFor;
+
+  /// No description provided for @certScore.
+  ///
+  /// In en, this message translates to:
+  /// **'{score} of {total} correct'**
+  String certScore(int score, int total);
+
+  /// No description provided for @certDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'A certificate of the Kippu app. It is not the official JLPT.'**
+  String get certDisclaimer;
+
+  /// No description provided for @certShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'I passed the {level} exam on Kippu!'**
+  String certShareText(String level);
+
+  /// No description provided for @share.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get share;
+
+  /// No description provided for @shareAchievement.
+  ///
+  /// In en, this message translates to:
+  /// **'Share achievement'**
+  String get shareAchievement;
+
+  /// No description provided for @shareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This device could not share the image.'**
+  String get shareFailed;
+
+  /// No description provided for @sectionAchievements.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievements'**
+  String get sectionAchievements;
+
+  /// No description provided for @certOfLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'{level} certificate'**
+  String certOfLevel(String level);
+
+  /// No description provided for @widgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Kanji of the day widget'**
+  String get widgetTitle;
+
+  /// No description provided for @widgetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Puts today’s kanji on your home screen.'**
+  String get widgetHint;
+
+  /// No description provided for @add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get add;
+
+  /// No description provided for @widgetManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Add it from your home screen: hold an empty spot and choose Widgets.'**
+  String get widgetManual;
 }
 
 class _AppLocalizationsDelegate

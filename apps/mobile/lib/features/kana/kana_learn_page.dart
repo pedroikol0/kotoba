@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:kotoba_kana/kotoba_kana.dart';
+import 'package:kippu_kana/kippu_kana.dart';
 import '../../l10n/locale_controller.dart';
 import '../../theme/app_theme.dart';
 import '../study/widgets/ticket.dart';

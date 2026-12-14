@@ -7,31 +7,33 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
-import 'package:kotoba_kana/kotoba_kana.dart';
-import 'package:mobile/features/notebook/notebook_page.dart';
-import 'package:mobile/features/notebook/notebook_repository.dart';
-import 'package:mobile/features/kana/kana_game_page.dart';
-import 'package:mobile/features/kana/kana_learn_page.dart';
-import 'package:mobile/features/kana/kana_page.dart';
-import 'package:mobile/features/kana/kana_widgets.dart';
-import 'package:mobile/features/settings/app_settings.dart';
-import 'package:mobile/features/settings/progress_backup.dart';
-import 'package:mobile/features/settings/settings_page.dart';
-import 'package:mobile/features/study/exam/exam.dart';
-import 'package:mobile/features/study/exam/exam_page.dart';
-import 'package:mobile/features/study/modules/module_repository.dart';
-import 'package:mobile/features/study/widgets/ticket.dart';
-import 'package:mobile/features/study/pages/credits_page.dart';
-import 'package:mobile/features/study/pages/kanji_detail_page.dart';
-import 'package:mobile/features/study/pages/level_selection_page.dart';
-import 'package:mobile/features/study/pages/module_quiz_page.dart';
-import 'package:mobile/features/study/pages/modules_page.dart';
-import 'package:mobile/features/study/pages/study_page.dart';
-import 'package:mobile/features/study/repositories/kanji_index.dart';
-import 'package:mobile/features/study/repositories/kanji_repository.dart';
-import 'package:mobile/l10n/gen/app_localizations.dart';
-import 'package:mobile/l10n/locale_controller.dart';
-import 'package:mobile/theme/app_theme.dart';
+import 'package:kippu_kana/kippu_kana.dart';
+import 'package:kippu/features/notebook/notebook_page.dart';
+import 'package:kippu/features/notebook/notebook_repository.dart';
+import 'package:kippu/brand/brand_page.dart';
+import 'package:kippu/features/share/certificate_page.dart';
+import 'package:kippu/features/kana/kana_game_page.dart';
+import 'package:kippu/features/kana/kana_learn_page.dart';
+import 'package:kippu/features/kana/kana_page.dart';
+import 'package:kippu/features/kana/kana_widgets.dart';
+import 'package:kippu/features/settings/app_settings.dart';
+import 'package:kippu/features/settings/progress_backup.dart';
+import 'package:kippu/features/settings/settings_page.dart';
+import 'package:kippu/features/study/exam/exam.dart';
+import 'package:kippu/features/study/exam/exam_page.dart';
+import 'package:kippu/features/study/modules/module_repository.dart';
+import 'package:kippu/features/study/widgets/ticket.dart';
+import 'package:kippu/features/study/pages/credits_page.dart';
+import 'package:kippu/features/study/pages/kanji_detail_page.dart';
+import 'package:kippu/features/study/pages/level_selection_page.dart';
+import 'package:kippu/features/study/pages/module_quiz_page.dart';
+import 'package:kippu/features/study/pages/modules_page.dart';
+import 'package:kippu/features/study/pages/study_page.dart';
+import 'package:kippu/features/study/repositories/kanji_index.dart';
+import 'package:kippu/features/study/repositories/kanji_repository.dart';
+import 'package:kippu/l10n/gen/app_localizations.dart';
+import 'package:kippu/l10n/locale_controller.dart';
+import 'package:kippu/theme/app_theme.dart';
 
 const sizes = [
   Size(320, 568), // smallest phones
@@ -170,6 +172,13 @@ void main() {
       ),
       'skip sheet': () => const LevelSelectionPage(),
       'credits': () => const CreditsPage(),
+      'brand': () => const BrandPage(),
+      'certificate': () => CertificatePage(
+        level: 'N5',
+        score: 32,
+        total: 35,
+        date: DateTime(2026, 12, 13),
+      ),
       'notebook': () => const NotebookPage(),
       'word sheet': () =>
           ModuleQuizPage(modules: modules, index: 0, repo: moduleRepo),
@@ -177,6 +186,7 @@ void main() {
 
     // So that the settings page also shows the row that undoes a restore.
     await Hive.box('srs_meta').put(ProgressBackup.beforeKey, '{}');
+    await Hive.box('srs_meta').put('certificate_name', 'Maria Aparecida');
 
     // A long entry, to see the list and its sheet at their widest.
     await NotebookRepository().save(

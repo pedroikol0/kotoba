@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
-import 'package:kotoba_srs/kotoba_srs.dart';
+import 'package:kippu_srs/kippu_srs.dart';
 import '../../../l10n/locale_controller.dart';
 import '../../settings/app_settings.dart';
 import '../models/kanji.dart';

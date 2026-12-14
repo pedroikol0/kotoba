@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mobile/features/study/voice_choice.dart';
+import 'package:kippu/features/study/voice_choice.dart';
 
 void main() {
   const local = {'name': 'ja-jp-x-jab-local', 'network_required': '0'};

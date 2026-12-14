@@ -27,7 +27,7 @@ jobs:
         working-directory: apps/mobile
         run: |
           flutter pub get
-          flutter build web --release --base-href /kotoba/
+          flutter build web --release --base-href /${{ github.event.repository.name }}/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: apps/mobile/build/web

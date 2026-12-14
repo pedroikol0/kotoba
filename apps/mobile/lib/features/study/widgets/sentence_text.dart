@@ -1,7 +1,7 @@
 import '../repositories/kanji_meanings.dart';
 import 'package:flutter/material.dart';
 import '../../../l10n/locale_controller.dart';
-import 'package:kotoba_kana/kotoba_kana.dart';
+import 'package:kippu_kana/kippu_kana.dart';
 import '../../../theme/app_theme.dart';
 import '../models/kanji.dart';
 import '../repositories/kanji_index.dart';

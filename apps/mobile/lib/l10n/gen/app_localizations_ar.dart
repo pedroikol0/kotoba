@@ -1059,4 +1059,60 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get examWeakKanji => 'كانجي تحتاج إلى مراجعة';
+
+  @override
+  String get certificate => 'شهادة';
+
+  @override
+  String get certName => 'اسمك (اختياري)';
+
+  @override
+  String get certThisIs => 'هذه الشهادة لـ';
+
+  @override
+  String get certFor => 'لاجتياز اختبار المستوى';
+
+  @override
+  String certScore(int score, int total) {
+    return '$score من $total إجابات صحيحة';
+  }
+
+  @override
+  String get certDisclaimer =>
+      'شهادة من تطبيق Kippu، وليست اختبار JLPT الرسمي.';
+
+  @override
+  String certShareText(String level) {
+    return 'اجتزت اختبار $level في Kippu!';
+  }
+
+  @override
+  String get share => 'مشاركة';
+
+  @override
+  String get shareAchievement => 'مشاركة الإنجاز';
+
+  @override
+  String get shareFailed => 'تعذّرت مشاركة الصورة من هذا الجهاز.';
+
+  @override
+  String get sectionAchievements => 'الإنجازات';
+
+  @override
+  String certOfLevel(String level) {
+    return 'شهادة $level';
+  }
+
+  @override
+  String get widgetTitle => 'أداة كانجي اليوم';
+
+  @override
+  String get widgetHint => 'تضع كانجي اليوم على شاشتك الرئيسية.';
+
+  @override
+  String get add => 'إضافة';
+
+  @override
+  String get widgetManual =>
+      'أضفها من الشاشة الرئيسية: اضغط مطولاً على مكان فارغ واختر الأدوات.';
 }

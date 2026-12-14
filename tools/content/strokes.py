@@ -22,7 +22,7 @@ def _svg(unicode_hex: str) -> str:
     for attempt in range(4):
         try:
             req = urllib.request.Request(
-                URL.format(code=code), headers={"User-Agent": "kotoba-content-builder"})
+                URL.format(code=code), headers={"User-Agent": "kippu-content-builder"})
             with urllib.request.urlopen(req, timeout=30) as r:
                 text = r.read().decode("utf-8")
             f.write_text(text)

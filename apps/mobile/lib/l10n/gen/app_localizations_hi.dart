@@ -444,7 +444,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get creditsIntro =>
-      'Kotoba दूसरों के बनाए खुले डेटा पर टिका है। उन सभी का धन्यवाद।';
+      'Kippu दूसरों के बनाए खुले डेटा पर टिका है। उन सभी का धन्यवाद।';
 
   @override
   String get creditsLicenceNote =>
@@ -714,7 +714,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'बैकअप कॉपी हो गया। इसे किसी सुरक्षित जगह पेस्ट करें।';
 
   @override
-  String get noBackupOnClipboard => 'क्लिपबोर्ड में कोई Kotoba बैकअप नहीं है।';
+  String get noBackupOnClipboard => 'क्लिपबोर्ड में कोई Kippu बैकअप नहीं है।';
 
   @override
   String get restoreTitle => 'यह बैकअप पुनर्स्थापित करें?';
@@ -1065,4 +1065,60 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get examWeakKanji => 'अभ्यास के लिए कांजी';
+
+  @override
+  String get certificate => 'प्रमाणपत्र';
+
+  @override
+  String get certName => 'आपका नाम (वैकल्पिक)';
+
+  @override
+  String get certThisIs => 'यह प्रमाणपत्र है';
+
+  @override
+  String get certFor => 'स्तर की परीक्षा पास करने पर';
+
+  @override
+  String certScore(int score, int total) {
+    return '$total में से $score सही';
+  }
+
+  @override
+  String get certDisclaimer =>
+      'Kippu ऐप का प्रमाणपत्र। यह आधिकारिक JLPT नहीं है।';
+
+  @override
+  String certShareText(String level) {
+    return 'मैंने Kippu पर $level की परीक्षा पास की!';
+  }
+
+  @override
+  String get share => 'साझा करें';
+
+  @override
+  String get shareAchievement => 'उपलब्धि साझा करें';
+
+  @override
+  String get shareFailed => 'यह डिवाइस चित्र साझा नहीं कर सका।';
+
+  @override
+  String get sectionAchievements => 'उपलब्धियाँ';
+
+  @override
+  String certOfLevel(String level) {
+    return '$level प्रमाणपत्र';
+  }
+
+  @override
+  String get widgetTitle => 'आज के कांजी का विजेट';
+
+  @override
+  String get widgetHint => 'आज का कांजी होम स्क्रीन पर रखता है।';
+
+  @override
+  String get add => 'जोड़ें';
+
+  @override
+  String get widgetManual =>
+      'होम स्क्रीन पर खाली जगह दबाकर रखें और विजेट चुनें।';
 }

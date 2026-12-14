@@ -3,7 +3,11 @@ import 'package:flutter/services.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import '../../l10n/locale_controller.dart';
 import '../../theme/app_theme.dart';
-import '../study/pages/assets_page.dart';
+import '../../brand/brand_page.dart';
+import '../share/certificate_page.dart';
+import '../widget/kanji_widget.dart';
+import '../study/exam/exam.dart';
+import '../study/exam/exam_repository.dart';
 import '../study/pages/credits_page.dart';
 import '../study/speech.dart';
 import '../study/widgets/voice_picker.dart';
@@ -12,6 +16,9 @@ import 'progress_backup.dart';
 
 /// Everything the user can tune, in the app's own style. Changes apply at
 /// once and are kept on the device.
+/// How many questions a level exam has.
+final _examSize = ExamSection.values.fold(0, (n, s) => n + s.size);
+
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 
@@ -262,6 +269,40 @@ class SettingsPage extends StatelessWidget {
                     ),
                   ),
 
+                  if (ExamRepository().certificates.isNotEmpty) ...[
+                    _Heading(tr.sectionAchievements),
+                    for (final c in ExamRepository().certificates)
+                      _Action(
+                        title: tr.certOfLevel(c.level),
+                        hint: tr.certScore(c.score, _examSize),
+                        label: tr.share,
+                        onTap: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => CertificatePage(
+                              level: c.level,
+                              score: c.score,
+                              total: _examSize,
+                              date: c.at,
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+
+                  if (hasKanjiWidget)
+                    _Action(
+                      title: tr.widgetTitle,
+                      hint: tr.widgetHint,
+                      label: tr.add,
+                      onTap: () async {
+                        final asked = await pinKanjiWidget();
+                        if (!asked && context.mounted) {
+                          _say(context, tr.widgetManual);
+                        }
+                      },
+                    ),
+
                   _Heading(tr.sectionAbout),
                   _Action(
                     title: tr.credits,
@@ -278,7 +319,7 @@ class SettingsPage extends StatelessWidget {
                     label: tr.open,
                     onTap: () => Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (_) => const AssetsPage()),
+                      MaterialPageRoute(builder: (_) => const BrandPage()),
                     ),
                   ),
                 ],

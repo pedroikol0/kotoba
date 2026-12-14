@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:hive/hive.dart';
-import 'package:kotoba_srs/kotoba_srs.dart';
+import 'package:kippu_srs/kippu_srs.dart';
 
 /// Copies of everything you have learned, as text you can keep anywhere.
 class ProgressBackup {
@@ -13,6 +13,10 @@ class ProgressBackup {
 
   static const _version = 1;
 
+  /// Marks the text as a backup of this app. Backups made while it was called
+  /// Kotoba carry the old mark and are still read.
+  static const _marker = 'kippu', _oldMarker = 'kotoba';
+
   /// Where the progress from before the last restore is kept.
   static const beforeKey = 'backup_before_restore';
 
@@ -24,7 +28,7 @@ class ProgressBackup {
 
   /// All cards, the streak and the quiz results, as JSON.
   String export() => jsonEncode({
-    'kotoba': _version,
+    _marker: _version,
     'cards': {for (final k in _cards.keys) '$k': _plain(_cards.get(k))},
     'meta': {
       for (final k in _meta.keys.where(_isProgress)) '$k': _plain(_meta.get(k)),
@@ -38,13 +42,13 @@ class ProgressBackup {
     try {
       data = jsonDecode(text);
     } on FormatException {
-      throw const FormatException('Not a Kotoba backup.');
+      throw const FormatException('Not a Kippu backup.');
     }
     if (data is! Map ||
-        data['kotoba'] != _version ||
+        (data[_marker] ?? data[_oldMarker]) != _version ||
         data['cards'] is! Map ||
         data['meta'] is! Map) {
-      throw const FormatException('Not a Kotoba backup.');
+      throw const FormatException('Not a Kippu backup.');
     }
     if (!(data['cards'] as Map).values.every(SrsCard.isValidJson) ||
         !(data['meta'] as Map).entries.every(_isValidMeta)) {
@@ -93,7 +97,7 @@ class ProgressBackup {
 
   /// Replaces the current progress with [text] (made by [export]). Returns
   /// the number of cards restored. Throws [FormatException] when [text] is
-  /// not a sound Kotoba backup; nothing is changed in that case. The progress
+  /// not a sound Kippu backup; nothing is changed in that case. The progress
   /// being replaced is kept, so that [undoRestore] can bring it back.
   Future<int> import(String text) async {
     final data = check(text);

@@ -44,7 +44,7 @@ def fetch(path: str):
     url = API + urllib.parse.quote(path, safe="/-")
     for attempt in range(4):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "kotoba-content-builder"})
+            req = urllib.request.Request(url, headers={"User-Agent": "kippu-content-builder"})
             with urllib.request.urlopen(req, timeout=30) as r:
                 data = json.loads(r.read())
             f.write_text(json.dumps(data, ensure_ascii=False))
