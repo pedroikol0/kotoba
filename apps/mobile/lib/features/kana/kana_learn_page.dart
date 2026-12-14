@@ -7,6 +7,7 @@ import '../study/widgets/ticket.dart';
 import 'kana_game_page.dart';
 import 'kana_progress.dart';
 import 'kana_widgets.dart';
+import '../../theme/motion.dart';
 
 /// Lessons, one line of the table at a time. A lesson is listed by its sounds
 /// only: the kana stay out of sight until it is opened.
@@ -87,7 +88,7 @@ class _KanaLearnPageState extends State<KanaLearnPage> {
         button: true,
         label: '$sounds, $known/${kana.length}',
         excludeSemantics: true,
-        child: GestureDetector(
+        child: Pressable(
           onTap: () => Navigator.push(
             context,
             MaterialPageRoute(

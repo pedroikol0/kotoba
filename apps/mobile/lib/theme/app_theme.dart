@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'motion.dart';
 import '../l10n/locale_controller.dart';
 import 'rebuild.dart';
 
@@ -284,6 +285,7 @@ class AppTheme {
       scaffoldBackgroundColor: Colors.transparent,
       fontFamily: KText.family,
       fontFamilyFallback: KText.fallback,
+      pageTransitionsTheme: KPageTransitions.theme,
       splashFactory: NoSplash.splashFactory,
       highlightColor: Colors.transparent,
       appBarTheme: AppBarTheme(

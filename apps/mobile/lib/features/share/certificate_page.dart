@@ -10,6 +10,7 @@ import '../study/widgets/card_parts.dart';
 import '../study/widgets/ticket.dart';
 import 'certificate.dart';
 import 'share_image.dart';
+import '../../theme/motion.dart';
 
 /// Preview of the certificate of a passed exam, to share it.
 class CertificatePage extends StatefulWidget {
@@ -126,7 +127,7 @@ class _CertificatePageState extends State<CertificatePage> {
                       child: Semantics(
                         button: true,
                         selected: _shape == shape,
-                        child: GestureDetector(
+                        child: Pressable(
                           onTap: () => setState(() => _shape = shape),
                           child: StubButton(label, filled: _shape == shape),
                         ),
@@ -157,7 +158,7 @@ class _CertificatePageState extends State<CertificatePage> {
                 ),
               ),
               const SizedBox(height: 16),
-              GestureDetector(
+              Pressable(
                 onTap: _share,
                 child: Opacity(
                   opacity: _busy ? 0.35 : 1,

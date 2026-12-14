@@ -7,6 +7,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 import 'package:kippu/features/study/pages/study_page.dart';
+import 'package:kippu/features/study/widgets/flashcard.dart';
 import 'package:kippu/features/study/repositories/kanji_repository.dart';
 import 'package:kippu/l10n/gen/app_localizations.dart';
 import 'package:kippu/l10n/locale_controller.dart';
@@ -115,5 +116,34 @@ void main() {
     await settle();
 
     expect(Hive.box('srs_cards').length, 1);
+  });
+
+  testWidgets('the answered card can be thrown aside', (tester) async {
+    await Hive.box('srs_cards').clear();
+    await Hive.box('srs_meta').clear();
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    final settle = _settler(tester);
+    await tester.pumpWidget(_app());
+    await settle();
+    int rated() => Hive.box('srs_cards').length;
+    final middle = tester.getCenter(find.byType(Scaffold).last);
+
+    // On the front a swipe turns the card, it answers nothing.
+    await tester.fling(find.byType(Flashcard), const Offset(-200, 0), 900);
+    await settle();
+    expect(rated(), 0);
+    expect(find.text(tr.ratingGood.toUpperCase()), findsOneWidget);
+
+    // Pulled a little and let go, the card goes back.
+    await tester.dragFrom(middle, const Offset(60, 0));
+    await settle();
+    expect(rated(), 0);
+
+    await tester.dragFrom(middle, const Offset(200, 0));
+    await settle();
+    expect(rated(), 1);
   });
 }

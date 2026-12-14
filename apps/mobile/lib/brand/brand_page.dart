@@ -5,9 +5,12 @@ import '../features/study/models/kanji.dart';
 import '../features/study/widgets/card_parts.dart';
 import '../features/study/widgets/flashcard.dart';
 import '../features/study/widgets/ticket.dart';
+import '../features/celebrate/celebration_page.dart';
+import '../features/celebrate/moment.dart';
 import 'brand_colors.dart';
 import 'dots.dart';
 import 'kippu_mark.dart';
+import '../theme/motion.dart';
 
 /// Kippu's visual kit on one page: the pieces to take screenshots of for
 /// art, and the reference to build new screens from. Everything here is the
@@ -26,6 +29,16 @@ class BrandPage extends StatelessWidget {
     mainReading: 'イチ',
     unicode: '4e00',
   );
+
+  /// Sample moments, a different kind for each look in turn.
+  static Moment _moment(int i) => [
+    Moment.review(24),
+    Moment.streak(30),
+    Moment.record('01:42'),
+    Moment.exam('N5'),
+    Moment.quiz('Time'),
+    Moment.challenge('02:10'),
+  ][i % 6];
 
   @override
   Widget build(BuildContext context) {
@@ -120,6 +133,32 @@ class BrandPage extends StatelessWidget {
             ),
             const _Note(
               'Always behind a solid box, never behind running text. PNG files in assets/patterns/.',
+            ),
+
+            const _Section('CELEBRATIONS'),
+            Wrap(
+              spacing: 12,
+              runSpacing: 12,
+              children: [
+                for (final (i, look) in Celebration.values.indexed)
+                  Pressable(
+                    onTap: () => showCelebration(context, _moment(i), look),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 12,
+                      ),
+                      decoration: framed(width: 2.5, shadow: 4),
+                      child: Text(
+                        look.name.toUpperCase(),
+                        style: KText.mono(size: 12, weight: FontWeight.w700),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            const _Note(
+              'Tap one to play it. In the app they take turns at each milestone.',
             ),
 
             const _Section('COLOUR'),

@@ -4,6 +4,7 @@ import '../../l10n/locale_controller.dart';
 import '../../theme/app_theme.dart';
 import '../study/widgets/speak_button.dart';
 import 'notebook_repository.dart';
+import '../../theme/motion.dart';
 
 /// Romaji of a word, reading the particles the way they are said.
 String wordRomaji(String word, String reading) => switch (word) {
@@ -76,7 +77,7 @@ class _WordSheetState extends State<_WordSheet> {
             const SizedBox(height: 14),
             Text(w.localMeaning, style: KText.serif(size: 21, height: 1.4)),
             const SizedBox(height: 22),
-            GestureDetector(
+            Pressable(
               onTap: () => _toggle(saved),
               behavior: HitTestBehavior.opaque,
               child: Container(

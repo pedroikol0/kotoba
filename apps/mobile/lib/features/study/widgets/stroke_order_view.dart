@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../l10n/locale_controller.dart';
 import 'package:path_drawing/path_drawing.dart';
 import '../../../theme/app_theme.dart';
+import '../../../theme/motion.dart';
 
 /// Draws a kanji stroke by stroke from KanjiVG path data (109x109 canvas).
 /// Plays once when shown; the replay button runs it again.
@@ -52,7 +53,7 @@ class _StrokeOrderViewState extends State<StrokeOrderView>
           ),
         ),
         const SizedBox(height: 12),
-        GestureDetector(
+        Pressable(
           onTap: () => _anim.forward(from: 0),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),

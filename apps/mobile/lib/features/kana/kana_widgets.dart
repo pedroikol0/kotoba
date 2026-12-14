@@ -3,6 +3,7 @@ import 'package:kippu_kana/kippu_kana.dart';
 import '../../l10n/locale_controller.dart';
 import '../../theme/app_theme.dart';
 import '../study/widgets/ticket.dart';
+import '../../theme/motion.dart';
 
 /// A square-cornered ink button, filled when [filled].
 class KanaButton extends StatelessWidget {
@@ -10,6 +11,7 @@ class KanaButton extends StatelessWidget {
   final bool filled;
   final VoidCallback? onTap;
   final double size;
+  final bool haptic;
 
   const KanaButton(
     this.label, {
@@ -17,6 +19,7 @@ class KanaButton extends StatelessWidget {
     this.onTap,
     this.filled = false,
     this.size = 12,
+    this.haptic = true,
   });
 
   @override
@@ -26,7 +29,8 @@ class KanaButton extends StatelessWidget {
       button: true,
       selected: filled,
       enabled: !off,
-      child: GestureDetector(
+      child: Pressable(
+        haptic: haptic,
         onTap: onTap,
         child: Container(
           alignment: Alignment.center,

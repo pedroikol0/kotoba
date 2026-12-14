@@ -13,6 +13,7 @@ import '../study/speech.dart';
 import '../study/widgets/voice_picker.dart';
 import 'app_settings.dart';
 import 'progress_backup.dart';
+import '../../theme/motion.dart';
 
 /// Everything the user can tune, in the app's own style. Changes apply at
 /// once and are kept on the device.
@@ -184,6 +185,12 @@ class SettingsPage extends StatelessWidget {
                     hint: tr.vibrationHint,
                     value: s.haptics,
                     onChanged: s.setHaptics,
+                  ),
+                  _Toggle(
+                    title: tr.celebrations,
+                    hint: tr.celebrationsHint,
+                    value: s.celebrations,
+                    onChanged: s.setCelebrations,
                   ),
                   _Toggle(
                     title: tr.reduceMotion,
@@ -496,7 +503,7 @@ class _Choice<T> extends StatelessWidget {
                 button: true,
                 selected: v == value,
                 label: '$title $label',
-                child: GestureDetector(
+                child: Pressable(
                   onTap: () => onChanged(v),
                   child: Container(
                     constraints: const BoxConstraints(minWidth: 52),
@@ -544,7 +551,7 @@ class _Toggle extends StatelessWidget {
     child: Semantics(
       toggled: value,
       label: title,
-      child: GestureDetector(
+      child: Pressable(
         behavior: HitTestBehavior.opaque,
         onTap: () => onChanged(!value),
         child: Row(
@@ -591,7 +598,7 @@ class _Action extends StatelessWidget {
       children: [
         Expanded(child: _RowText(title, hint)),
         const SizedBox(width: 16),
-        GestureDetector(
+        Pressable(
           onTap: onTap,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),

@@ -60,7 +60,7 @@
     }
   },
   "undoLastAnswer": "Undo last answer",
-  "gestureHint": "↑ skip     ↓ undo     ← → flip",
+  "gestureHint": "↑ skip   ↓ undo   ← again · good →",
   "phaseNew": "New",
   "phaseLearning": "Learning",
   "phaseReview": "Review",
@@ -652,5 +652,116 @@
   "widgetTitle": "Kanji of the day widget",
   "widgetHint": "Puts today’s kanji on your home screen.",
   "add": "Add",
-  "widgetManual": "Add it from your home screen: hold an empty spot and choose Widgets."
+  "widgetManual": "Add it from your home screen: hold an empty spot and choose Widgets.",
+  "celebrations": "Celebrations",
+  "celebrationsHint": "An animation when you reach a milestone.",
+  "celebrateContinue": "Continue",
+  "celReviewTitle": "Today’s ticket, punched!",
+  "celReviewDetail": "{count, plural, =1{1 answer in this session.} other{{count} answers in this session.}}",
+  "@celReviewDetail": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "celQuizTitle": "Module passed!",
+  "celQuizDetail": "You read the whole story of “{module}”.",
+  "@celQuizDetail": {
+    "placeholders": {
+      "module": {
+        "type": "String"
+      }
+    }
+  },
+  "celExamTitle": "You passed {level}!",
+  "@celExamTitle": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "celExamDetail": "Next stop: the level above. Your certificate is ready.",
+  "celKanaTitle": "Challenge complete!",
+  "celKanaDetail": "Your time: {time}.",
+  "celRecordTitle": "New record!",
+  "celRecordDetail": "Your best time: {time}.",
+  "@celRecordDetail": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "celStreakTitle": "{count} days in a row!",
+  "@celStreakTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "celStreakDetail": "Slow and steady gets there.",
+  "@celKanaDetail": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "practiceReview": "Review these kanji",
+  "practiceTitle": "Review",
+  "practiceNote": "Review only: your schedule does not change.",
+  "practiceGroup": "Group {number}",
+  "@practiceGroup": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceDone": "Practice done",
+  "practiceSummary": "{total} kanji practised, {missed} to watch.",
+  "@practiceSummary": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      },
+      "missed": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceMissed": "Only the ones I missed ({count})",
+  "@practiceMissed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceAgain": "Practise again",
+  "practiceBack": "Back",
+  "levelHint": "Untick what you do not want to study now. Your progress is kept.",
+  "levelDue": "{reviews} to review · {fresh} new",
+  "@levelDue": {
+    "placeholders": {
+      "reviews": {
+        "type": "int"
+      },
+      "fresh": {
+        "type": "int"
+      }
+    }
+  },
+  "levelReview": "Nothing due: review {count} ticked",
+  "@levelReview": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "quizKnow": "I know this module: take the quiz"
 }

@@ -66,6 +66,7 @@ SessionPlan planSession({
   if (budget < 0) budget = 0;
   var held = false;
   var overLimit = false;
+  final skipped = srs.skipped;
 
   for (final MapEntry(key: level, value: list) in kanji.entries) {
     // In N5, new kanji follow the order of the modules.
@@ -76,6 +77,7 @@ SessionPlan planSession({
           ))
         : list;
     for (final k in kanjis) {
+      if (skipped.contains(k.kanji)) continue;
       final card = srs.get(k.kanji);
       if (card.isNew) {
         // Kanji of modules whose quiz is not passed yet stay closed.
@@ -100,8 +102,11 @@ SessionPlan planSession({
   if (held) {
     for (var i = 0; i < modules.length; i++) {
       if (repo.progress(modules[i].id).passed) continue;
-      final learned = srs.seenAmong(modules[i].kanji);
-      if (learned >= modules[i].kanji.length) quizIndex = i;
+      final wanted = [
+        for (final k in modules[i].kanji)
+          if (!skipped.contains(k)) k,
+      ];
+      if (srs.seenAmong(wanted) >= wanted.length) quizIndex = i;
       break;
     }
   }

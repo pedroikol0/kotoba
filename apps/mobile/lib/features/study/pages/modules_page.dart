@@ -4,18 +4,35 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:hive_flutter/hive_flutter.dart';
 import '../../../l10n/locale_controller.dart';
 import '../../../theme/app_theme.dart';
+import '../../../theme/motion.dart';
+import '../../settings/app_settings.dart';
 import '../exam/exam_page.dart';
 import '../exam/exam_repository.dart';
 import '../format.dart';
+import '../models/kanji.dart';
 import '../modules/module_repository.dart';
+import '../modules/session_planner.dart';
 import '../modules/study_module.dart';
+import '../practice/practice_page.dart';
+import '../repositories/kanji_repository.dart';
 import '../repositories/srs_repository.dart';
-import 'module_quiz_page.dart';
 import '../widgets/ticket.dart';
+import 'module_quiz_page.dart';
 import 'study_page.dart';
 
-/// The modules of one level. Learn a module's kanji, pass its quiz, and the
-/// next module opens.
+/// How many kanji a group has in a level that has no modules.
+const _slice = 10;
+
+/// What a level's page is drawn from. Only N5 has modules; the quizzes and
+/// the locks of every level hang on them.
+class _Level {
+  const _Level(this.kanji, this.modules);
+  final List<Kanji> kanji;
+  final List<StudyModule> modules;
+}
+
+/// One level: carry on where you stopped, choose what to study, and prove
+/// what you already know.
 class ModulesPage extends StatefulWidget {
   const ModulesPage({super.key, this.level = 'N5'});
   final String level;
@@ -27,66 +44,321 @@ class ModulesPage extends StatefulWidget {
 class _ModulesPageState extends State<ModulesPage> {
   late final ModuleRepository _repo = ModuleRepository(
     loadAsset: rootBundle.loadString,
-    level: widget.level,
   );
-  late final Future<List<StudyModule>> _modules = _repo.load();
+  late final Future<_Level> _data = _load();
 
   /// Lets you open any quiz right away, to try them out.
   bool _testMode = false;
 
-  Future<void> _openQuiz(List<StudyModule> modules, int index) async {
-    await Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) =>
-            ModuleQuizPage(modules: modules, index: index, repo: _repo),
-      ),
-    );
+  bool get _hasModules => widget.level == 'N5';
+  bool get _hasExam => widget.level != 'N1';
+
+  Future<_Level> _load() async => _Level(
+    await KanjiRepository().loadJLPT(widget.level),
+    await _repo.load(),
+  );
+
+  Future<void> _push(Widget page) async {
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => page));
     if (mounted) setState(() {});
   }
 
-  /// Skip the level by passing its exam. Gone once the level is complete.
-  Widget _examEntry(List<StudyModule> modules) => ValueListenableBuilder<Box>(
-    valueListenable: Hive.box(
-      'srs_meta',
-    ).listenable(keys: ['modules', ExamRepository.key]),
-    builder: (context, _, _) {
-      if (modules.isEmpty || _repo.allPassed(modules)) {
-        return const SizedBox.shrink();
-      }
-      final now = DateTime.now();
-      final retry = ExamRepository().retryAt(widget.level, now);
-      return Padding(
-        padding: const EdgeInsets.only(bottom: 18),
-        child: retry != null
-            ? Text(
-                tr.examCooldown(whenLabel(retry, now)),
-                style: KText.serif(
-                  size: 15,
-                  color: KColors.inkSoft,
-                  style: FontStyle.italic,
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      appBar: AppBar(
+        iconTheme: IconThemeData(color: KColors.ink),
+        title: Text(
+          tr.jlptLevel(widget.level).toUpperCase(),
+          style: KText.mono(
+            size: 13,
+            weight: FontWeight.w700,
+            letterSpacing: 3,
+          ),
+        ),
+      ),
+      body: SafeArea(
+        child: FutureBuilder<_Level>(
+          future: _data,
+          builder: (context, snap) {
+            if (snap.hasError) {
+              return Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(28),
+                  child: Text(
+                    tr.loadErrorBody,
+                    textAlign: TextAlign.center,
+                    style: KText.serif(size: 16),
+                  ),
                 ),
-              )
-            : GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: () async {
-                  await Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => ExamPage(
-                        level: widget.level,
-                        modules: modules,
-                        repo: _repo,
+              );
+            }
+            final data = snap.data;
+            if (data == null) {
+              return Center(
+                child: CircularProgressIndicator(color: KColors.ink),
+              );
+            }
+            return ListenableBuilder(
+              listenable: Listenable.merge([
+                Hive.box('srs_cards').listenable(),
+                Hive.box('srs_meta').listenable(),
+              ]),
+              builder: (context, _) => _page(data),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  /// The kanji in the groups they are shown in.
+  List<List<Kanji>> _groups(_Level data) {
+    if (_hasModules && data.modules.isNotEmpty) {
+      final byChar = {for (final k in data.kanji) k.kanji: k};
+      return [
+        for (final m in data.modules) [for (final c in m.kanji) ?byChar[c]],
+      ];
+    }
+    return [
+      for (var i = 0; i < data.kanji.length; i += _slice)
+        data.kanji.sublist(i, (i + _slice).clamp(0, data.kanji.length)),
+    ];
+  }
+
+  Widget _page(_Level data) {
+    final srs = SrsRepository();
+    final skipped = srs.skipped;
+    final groups = _groups(data);
+    final modules = _hasModules ? data.modules : const <StudyModule>[];
+    // The levels above N5 open with its last quiz, or once started.
+    final levelLocked =
+        !_hasModules &&
+        data.modules.isNotEmpty &&
+        !_repo.allPassed(data.modules) &&
+        srs.seenAmong(data.kanji.map((k) => k.kanji)) == 0;
+
+    bool locked(int i) =>
+        levelLocked ||
+        (modules.isNotEmpty && !_testMode && !_repo.isUnlocked(modules, i));
+
+    // What can be gone over again: ticked, open and already met.
+    final review = [
+      for (var i = 0; i < groups.length; i++)
+        if (!locked(i))
+          for (final k in groups[i])
+            if (!skipped.contains(k.kanji) && srs.seenAmong([k.kanji]) > 0) k,
+    ];
+
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 560),
+        child: ListView.builder(
+          padding: const EdgeInsets.fromLTRB(20, 12, 22, 56),
+          itemCount: groups.length + 2,
+          itemBuilder: (context, i) {
+            if (i == 0) return _header(data, review);
+            if (i == groups.length + 1) return _footer(data);
+            final n = i - 1;
+            return _GroupCard(
+              name: modules.isEmpty ? tr.practiceGroup(n + 1) : modules[n].name,
+              number: n + 1,
+              kanji: groups[n],
+              skipped: skipped,
+              seen: srs.seenAmong(groups[n].map((k) => k.kanji)),
+              passed:
+                  modules.isNotEmpty && _repo.progress(modules[n].id).passed,
+              locked: locked(n),
+              quiz: modules.isEmpty ? null : _quiz(modules, n, locked(n), srs),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  /// The one button: today's work, or another look when there is none.
+  Widget _header(_Level data, List<Kanji> review) {
+    final settings = AppSettings.instance;
+    final plan = planSession(
+      kanji: {widget.level: data.kanji},
+      modules: data.modules,
+      repo: _repo,
+      srs: SrsRepository(),
+      newPerDay: settings.newPerDay,
+      maxReviews: settings.maxReviews,
+      now: DateTime.now(),
+    );
+    final again = !plan.hasWork && review.isNotEmpty;
+    final note = plan.hasWork
+        ? tr.levelDue(plan.reviews.length, plan.fresh.length)
+        : again
+        ? tr.levelReview(review.length)
+        : null;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Pressable(
+          key: const ValueKey('level-study'),
+          onTap: () => _push(
+            again
+                ? PracticePage(kanji: review)
+                : StudyPage(level: widget.level),
+          ),
+          child: Container(
+            padding: const EdgeInsets.fromLTRB(20, 22, 20, 22),
+            decoration: framed(filled: true, shadow: 0),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        tr.studyLevelKanji(widget.level).toUpperCase(),
+                        style: KText.mono(
+                          size: 15,
+                          weight: FontWeight.w700,
+                          letterSpacing: 3,
+                          color: KColors.card,
+                        ),
                       ),
-                    ),
-                  );
-                  if (mounted) setState(() {});
-                },
-                child: StubButton(tr.examEntry(widget.level)),
-              ),
+                      if (note != null) ...[
+                        const SizedBox(height: 8),
+                        Text(
+                          note,
+                          style: KText.serif(
+                            size: 14,
+                            color: KColors.card,
+                            style: FontStyle.italic,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Icon(Icons.arrow_forward, color: KColors.card, size: 26),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 32),
+        KSectionLabel(tr.modulesTitle.toUpperCase()),
+        const SizedBox(height: 12),
+        Text(
+          tr.levelHint,
+          style: KText.serif(
+            size: 15,
+            color: KColors.inkSoft,
+            style: FontStyle.italic,
+            height: 1.4,
+          ),
+        ),
+        const SizedBox(height: 20),
+      ],
+    );
+  }
+
+  /// The quiz of module [i], open to whoever already knows it.
+  Widget _quiz(
+    List<StudyModule> modules,
+    int i,
+    bool locked,
+    SrsRepository srs,
+  ) {
+    if (locked) {
+      return _Note(
+        i == 0 ? '' : tr.lockedPassFirst(modules[i - 1].name).toUpperCase(),
       );
-    },
-  );
+    }
+    final progress = _repo.progress(modules[i].id);
+    final learned = srs.seenAmong(modules[i].kanji) >= modules[i].kanji.length;
+    final filled = learned && !progress.passed;
+    final label = progress.passed
+        ? tr.quizPassed(progress.best)
+        : progress.attempts > 0
+        ? tr.quizBest(progress.best, _repo.passMark)
+        : learned
+        ? tr.quizTake(_repo.passMark)
+        : tr.quizKnow;
+    final color = filled ? KColors.card : KColors.ink;
+    return Pressable(
+      key: ValueKey('quiz-$i'),
+      onTap: () =>
+          _push(ModuleQuizPage(modules: modules, index: i, repo: _repo)),
+      child: Container(
+        color: filled ? KColors.ink : KColors.card,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 15),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                label.toUpperCase(),
+                style: KText.mono(
+                  size: 11,
+                  weight: FontWeight.w700,
+                  letterSpacing: 2,
+                  color: color,
+                ),
+              ),
+            ),
+            Icon(Icons.arrow_forward, size: 20, color: color),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// The exam that skips the whole level, under everything else.
+  Widget _footer(_Level data) {
+    final exams = ExamRepository();
+    final done =
+        !_hasExam ||
+        exams.passed(widget.level) ||
+        (_hasModules &&
+            data.modules.isNotEmpty &&
+            _repo.allPassed(data.modules));
+    final now = DateTime.now();
+    final retry = done ? null : exams.retryAt(widget.level, now);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (!done) ...[
+          const SizedBox(height: 10),
+          if (retry != null)
+            Text(
+              tr.examCooldown(whenLabel(retry, now)),
+              style: KText.serif(
+                size: 15,
+                color: KColors.inkSoft,
+                style: FontStyle.italic,
+              ),
+            )
+          else
+            Pressable(
+              key: const ValueKey('level-exam'),
+              onTap: () => _push(
+                ExamPage(
+                  level: widget.level,
+                  modules: data.modules,
+                  repo: _repo,
+                ),
+              ),
+              child: StubButton(tr.examEntry(widget.level)),
+            ),
+        ],
+        // A development tool: it opens locked quizzes and erases results,
+        // so it is not in release builds.
+        if (kDebugMode && _hasModules) ...[
+          const SizedBox(height: 24),
+          _testToggle(),
+        ],
+      ],
+    );
+  }
 
   Widget _testToggle() {
     return Container(
@@ -97,22 +369,11 @@ class _ModulesPageState extends State<ModulesPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          GestureDetector(
-            behavior: HitTestBehavior.opaque,
+          Pressable(
             onTap: () => setState(() => _testMode = !_testMode),
             child: Row(
               children: [
-                Container(
-                  width: 24,
-                  height: 24,
-                  decoration: BoxDecoration(
-                    color: _testMode ? KColors.ink : KColors.card,
-                    border: Border.all(color: KColors.ink, width: 2.5),
-                  ),
-                  child: _testMode
-                      ? Icon(Icons.check, size: 16, color: KColors.card)
-                      : null,
-                ),
+                _Box(_testMode),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Text(
@@ -129,7 +390,7 @@ class _ModulesPageState extends State<ModulesPage> {
           ),
           if (_testMode) ...[
             const SizedBox(height: 14),
-            GestureDetector(
+            Pressable(
               onTap: () async {
                 await _repo.resetProgress();
                 if (mounted) setState(() {});
@@ -148,240 +409,147 @@ class _ModulesPageState extends State<ModulesPage> {
       ),
     );
   }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.transparent,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        iconTheme: IconThemeData(color: KColors.ink),
-        centerTitle: true,
-        title: Text(
-          tr.jlptLevel(widget.level).toUpperCase(),
-          style: KText.mono(
-            size: 13,
-            weight: FontWeight.w700,
-            letterSpacing: 3,
-          ),
-        ),
-      ),
-      body: SafeArea(
-        child: FutureBuilder<List<StudyModule>>(
-          future: _modules,
-          builder: (context, snap) {
-            final modules = snap.data;
-            if (modules == null) {
-              return Center(
-                child: CircularProgressIndicator(color: KColors.ink),
-              );
-            }
-            return ValueListenableBuilder<Box>(
-              valueListenable: Hive.box('srs_cards').listenable(),
-              builder: (context, box, _) {
-                final srs = SrsRepository();
-                return Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 560),
-                    child: ListView(
-                      padding: const EdgeInsets.fromLTRB(24, 16, 24, 64),
-                      children: [
-                        Text(
-                          tr.modulesBlurb,
-                          style: KText.serif(
-                            size: 17,
-                            color: KColors.inkSoft,
-                            style: FontStyle.italic,
-                            height: 1.4,
-                          ),
-                        ),
-                        const SizedBox(height: 28),
-                        _examEntry(modules),
-                        GestureDetector(
-                          onTap: () => Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => StudyPage(level: widget.level),
-                            ),
-                          ),
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                              vertical: 18,
-                              horizontal: 20,
-                            ),
-                            decoration: paperDecoration(
-                              color: KColors.ink,
-                              shadowOffset: 4,
-                              radius: 0,
-                            ),
-                            child: Row(
-                              children: [
-                                Expanded(
-                                  child: Text(
-                                    tr
-                                        .studyLevelKanji(widget.level)
-                                        .toUpperCase(),
-                                    style: KText.mono(
-                                      size: 13,
-                                      weight: FontWeight.w700,
-                                      letterSpacing: 3,
-                                      color: KColors.card,
-                                    ),
-                                  ),
-                                ),
-                                Icon(Icons.arrow_forward, color: KColors.card),
-                              ],
-                            ),
-                          ),
-                        ),
-                        // A development tool: it opens locked quizzes and
-                        // erases results, so it is not in release builds.
-                        if (kDebugMode) ...[
-                          const SizedBox(height: 20),
-                          _testToggle(),
-                        ],
-                        const SizedBox(height: 32),
-                        KSectionLabel(tr.modulesTitle.toUpperCase()),
-                        const SizedBox(height: 24),
-                        for (var i = 0; i < modules.length; i++)
-                          _ModuleCard(
-                            number: i + 1,
-                            module: modules[i],
-                            previous: i == 0 ? null : modules[i - 1],
-                            testMode: _testMode,
-                            unlocked: _repo.isUnlocked(modules, i),
-                            progress: _repo.progress(modules[i].id),
-                            seen: srs.seenAmong(modules[i].kanji),
-                            passMark: _repo.passMark,
-                            onQuiz: () => _openQuiz(modules, i),
-                          ),
-                      ],
-                    ),
-                  ),
-                );
-              },
-            );
-          },
-        ),
-      ),
-    );
-  }
 }
 
-class _ModuleCard extends StatelessWidget {
-  const _ModuleCard({
+/// A square check box: ticked, partly, or not.
+class _Box extends StatelessWidget {
+  const _Box(this.value);
+
+  /// Null means only part of it.
+  final bool? value;
+
+  @override
+  Widget build(BuildContext context) => AnimatedContainer(
+    duration: const Duration(milliseconds: 140),
+    width: 26,
+    height: 26,
+    decoration: BoxDecoration(
+      color: value == false ? KColors.card : KColors.ink,
+      border: Border.all(color: KColors.ink, width: 2.5),
+    ),
+    child: value == false
+        ? null
+        : Icon(
+            value == null ? Icons.remove : Icons.check,
+            size: 18,
+            color: KColors.card,
+          ),
+  );
+}
+
+class _Note extends StatelessWidget {
+  const _Note(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 15),
+    child: Text(
+      text,
+      style: KText.mono(size: 11, letterSpacing: 2, color: KColors.inkSoft),
+    ),
+  );
+}
+
+/// A module, or a slice of a level: its kanji, each one ticked or left out.
+class _GroupCard extends StatelessWidget {
+  const _GroupCard({
+    required this.name,
     required this.number,
-    required this.testMode,
-    required this.module,
-    required this.previous,
-    required this.unlocked,
-    required this.progress,
+    required this.kanji,
+    required this.skipped,
     required this.seen,
-    required this.passMark,
-    required this.onQuiz,
+    required this.passed,
+    required this.locked,
+    this.quiz,
   });
 
-  final int number;
-  final bool testMode;
-  final StudyModule module;
-  final StudyModule? previous;
-  final bool unlocked;
-  final ModuleProgress progress;
-  final int seen;
-  final int passMark;
-  final VoidCallback onQuiz;
+  final String name;
+  final int number, seen;
+  final List<Kanji> kanji;
+  final Set<String> skipped;
+  final bool passed, locked;
+
+  /// The foot of a module's card.
+  final Widget? quiz;
 
   @override
   Widget build(BuildContext context) {
-    final total = module.kanji.length;
-    final ready = testMode || (unlocked && seen >= total);
-    final dim = !unlocked && !testMode;
+    final chars = [for (final k in kanji) k.kanji];
+    final ticked = chars.where((c) => !skipped.contains(c)).length;
+    final all = ticked == chars.length;
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: 22),
+      padding: const EdgeInsets.only(bottom: 20),
       child: Opacity(
-        opacity: dim ? 0.55 : 1,
+        opacity: locked ? 0.45 : 1,
         child: Container(
-          decoration: paperDecoration(shadowOffset: 4, radius: 0),
+          decoration: framed(),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              IntrinsicHeight(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Container(
-                      width: 64,
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: progress.passed ? KColors.ink : KColors.card,
-                        border: Border(
-                          right: BorderSide(color: KColors.ink, width: 2.5),
+              // The name ticks or clears the whole group.
+              Semantics(
+                button: true,
+                checked: all,
+                child: Pressable(
+                  key: ValueKey('group-$number'),
+                  onTap: locked
+                      ? null
+                      : () => SrsRepository().setStudied(chars, !all),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(14, 14, 14, 10),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            name,
+                            style: KText.serif(
+                              size: 20,
+                              weight: FontWeight.w700,
+                            ),
+                          ),
                         ),
-                      ),
-                      child: progress.passed
-                          ? Icon(Icons.check, color: KColors.card, size: 28)
-                          : Text(
-                              number.toString().padLeft(2, '0'),
-                              style: KText.mono(
-                                size: 20,
-                                weight: FontWeight.w700,
-                              ),
-                            ),
-                    ),
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(18, 16, 16, 16),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              module.name,
-                              style: KText.serif(
-                                size: 22,
-                                weight: FontWeight.w700,
-                              ),
-                            ),
-                            const SizedBox(height: 6),
-                            Text(
-                              module.kanji.join(' '),
-                              style: KText.serif(size: 20, height: 1.4),
-                            ),
-                            const SizedBox(height: 12),
-                            Container(
-                              height: 12,
-                              decoration: BoxDecoration(
-                                border: Border.all(
-                                  color: KColors.ink,
-                                  width: 2,
-                                ),
-                              ),
-                              alignment: Alignment.centerLeft,
-                              child: FractionallySizedBox(
-                                widthFactor: total == 0 ? 0 : seen / total,
-                                child: Container(color: KColors.ink),
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              tr.kanjiLearned(seen, total).toUpperCase(),
-                              style: KText.mono(
-                                size: 10,
-                                letterSpacing: 1.5,
-                                color: KColors.inkSoft,
-                              ),
-                            ),
-                          ],
+                        if (passed) ...[
+                          Icon(Icons.verified, color: KColors.ink, size: 22),
+                          const SizedBox(width: 10),
+                        ],
+                        _Box(
+                          all
+                              ? true
+                              : ticked == 0
+                              ? false
+                              : null,
                         ),
-                      ),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
               ),
-              Container(height: 2.5, color: KColors.ink),
-              _footer(ready),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [for (final k in kanji) _chip(k.kanji)],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+                child: Text(
+                  tr.kanjiLearned(seen, kanji.length).toUpperCase(),
+                  style: KText.mono(
+                    size: 10,
+                    letterSpacing: 1.5,
+                    color: KColors.inkSoft,
+                  ),
+                ),
+              ),
+              if (quiz case final quiz?) ...[
+                Container(height: 2.5, color: KColors.ink),
+                quiz,
+              ],
             ],
           ),
         ),
@@ -389,53 +557,34 @@ class _ModuleCard extends StatelessWidget {
     );
   }
 
-  Widget _footer(bool ready) {
-    if (!unlocked && !testMode) {
-      return _note(tr.lockedPassFirst(previous!.name).toUpperCase());
-    }
-    if (!ready) {
-      final left = module.kanji.length - seen;
-      return _note(tr.learnMoreToUnlock(left).toUpperCase());
-    }
-    final label = progress.passed
-        ? tr.quizPassed(progress.best).toUpperCase()
-        : progress.attempts > 0
-        ? tr.quizBest(progress.best, passMark).toUpperCase()
-        : tr.quizTake(passMark).toUpperCase();
-    return GestureDetector(
-      onTap: onQuiz,
-      child: Container(
-        color: progress.passed ? KColors.card : KColors.ink,
-        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(
-                label,
-                style: KText.mono(
-                  size: 11,
-                  weight: FontWeight.w700,
-                  letterSpacing: 2,
-                  color: progress.passed ? KColors.ink : KColors.card,
-                ),
-              ),
+  Widget _chip(String kanji) {
+    final on = !skipped.contains(kanji);
+    return Semantics(
+      button: true,
+      selected: on,
+      child: Pressable(
+        key: ValueKey('chip-$kanji'),
+        onTap: locked ? null : () => SrsRepository().setStudied([kanji], !on),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 140),
+          width: 46,
+          height: 46,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: on ? KColors.ink : KColors.card,
+            border: Border.all(color: KColors.ink, width: 2),
+          ),
+          child: Text(
+            kanji,
+            textScaler: TextScaler.noScaling,
+            style: KText.serif(
+              size: 25,
+              color: on ? KColors.card : KColors.ink,
+              height: 1.1,
             ),
-            Icon(
-              Icons.arrow_forward,
-              size: 20,
-              color: progress.passed ? KColors.ink : KColors.card,
-            ),
-          ],
+          ),
         ),
       ),
     );
   }
-
-  Widget _note(String text) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-    child: Text(
-      text,
-      style: KText.mono(size: 11, letterSpacing: 2, color: KColors.inkSoft),
-    ),
-  );
 }

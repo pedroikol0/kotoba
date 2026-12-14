@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import '../../../l10n/locale_controller.dart';
 import '../../../theme/app_theme.dart';
+import '../../celebrate/celebration_page.dart';
+import '../../celebrate/moment.dart';
 import '../../share/certificate_page.dart';
 import '../format.dart';
 import '../modules/module_repository.dart';
@@ -13,6 +15,7 @@ import '../widgets/card_parts.dart';
 import '../widgets/ticket.dart';
 import 'exam.dart';
 import 'exam_repository.dart';
+import '../../../theme/motion.dart';
 
 /// The exam of a whole level: passing it skips the level and those below.
 /// [modules] are the N5 ones, which passing any exam completes.
@@ -75,7 +78,9 @@ class _ExamPageState extends State<ExamPage> {
       kanji: kanji.map((k) => k.kanji),
       now: DateTime.now(),
     );
-    if (mounted) setState(() {});
+    if (!mounted) return;
+    setState(() {});
+    if (result.passed) await celebrate(context, Moment.exam(widget.level));
   }
 
   Future<void> _leave() async {
@@ -195,7 +200,7 @@ class _ExamPageState extends State<ExamPage> {
                     _line(_sectionName(s), '${s.size}'),
                   const SizedBox(height: 18),
                   if (bank != null)
-                    GestureDetector(
+                    Pressable(
                       onTap: () => _start(bank),
                       child: StubButton(tr.examStart, filled: true),
                     )
@@ -287,7 +292,7 @@ class _ExamPageState extends State<ExamPage> {
             child: Semantics(
               button: true,
               selected: chosen == i,
-              child: GestureDetector(
+              child: Pressable(
                 key: ValueKey('option-$i'),
                 behavior: HitTestBehavior.opaque,
                 onTap: () => setState(() => _chosen[_current] = i),
@@ -310,7 +315,7 @@ class _ExamPageState extends State<ExamPage> {
         // Choosing and moving on are two taps, so a slip can be fixed.
         Opacity(
           opacity: chosen == null ? 0.35 : 1,
-          child: GestureDetector(
+          child: Pressable(
             onTap: chosen == null ? null : _next,
             child: StubButton(last ? tr.examFinish : tr.examNext, filled: true),
           ),
@@ -377,7 +382,12 @@ class _ExamPageState extends State<ExamPage> {
                   ],
                 ),
                 const Padding(padding: EdgeInsets.only(top: 14)),
-                Center(child: BoldGlyph(r.passed ? '合' : '否', 96)),
+                Center(
+                  child: Pop(
+                    from: 0.3,
+                    child: BoldGlyph(r.passed ? '合' : '否', 96),
+                  ),
+                ),
                 const SizedBox(height: 14),
                 Text(
                   r.passed ? tr.examPassed : tr.examFailed,
@@ -430,7 +440,7 @@ class _ExamPageState extends State<ExamPage> {
                 ],
                 const SizedBox(height: 18),
                 if (r.passed) ...[
-                  GestureDetector(
+                  Pressable(
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(
@@ -446,7 +456,7 @@ class _ExamPageState extends State<ExamPage> {
                   ),
                   const SizedBox(height: 12),
                 ],
-                GestureDetector(
+                Pressable(
                   onTap: () => Navigator.of(context).pop(),
                   child: StubButton(tr.backToShelves, filled: true),
                 ),

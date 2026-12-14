@@ -132,6 +132,10 @@ class AppSettings extends ChangeNotifier {
   bool get haptics => _get('haptics', true);
   Future<void> setHaptics(bool v) => _set('haptics', v);
 
+  /// A full-screen animation at each milestone.
+  bool get celebrations => _get('celebrations', true);
+  Future<void> setCelebrations(bool v) => _set('celebrations', v);
+
   /// Turn the card over without the flip animation.
   bool get reduceMotion => _get('reduceMotion', false);
   Future<void> setReduceMotion(bool v) => _set('reduceMotion', v);

@@ -119,7 +119,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get undoLastAnswer => '撤销上一个答案';
 
   @override
-  String get gestureHint => '↑ 跳过     ↓ 撤销     ← → 翻面';
+  String get gestureHint => '↑ 跳过   ↓ 撤销   ← 重来 · 良好 →';
 
   @override
   String get phaseNew => '新';
@@ -1082,4 +1082,115 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get widgetManual => '请在主屏幕长按空白处，选择“小组件”添加。';
+
+  @override
+  String get celebrations => '庆祝动画';
+
+  @override
+  String get celebrationsHint => '达成目标时播放动画。';
+
+  @override
+  String get celebrateContinue => '继续';
+
+  @override
+  String get celReviewTitle => '今天的车票已检！';
+
+  @override
+  String celReviewDetail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '本次回答了 $count 次。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get celQuizTitle => '单元通过！';
+
+  @override
+  String celQuizDetail(String module) {
+    return '你读完了“$module”的故事。';
+  }
+
+  @override
+  String celExamTitle(String level) {
+    return '你通过了 $level！';
+  }
+
+  @override
+  String get celExamDetail => '下一站：更高级别。证书已备好。';
+
+  @override
+  String get celKanaTitle => '挑战完成！';
+
+  @override
+  String celKanaDetail(String time) {
+    return '你的用时：$time。';
+  }
+
+  @override
+  String get celRecordTitle => '新纪录！';
+
+  @override
+  String celRecordDetail(String time) {
+    return '你的最佳时间：$time。';
+  }
+
+  @override
+  String celStreakTitle(int count) {
+    return '连续 $count 天！';
+  }
+
+  @override
+  String get celStreakDetail => '慢慢来，总会到站。';
+
+  @override
+  String get practiceReview => '复习这些汉字';
+
+  @override
+  String get practiceTitle => '复习';
+
+  @override
+  String get practiceNote => '仅为复习：不影响复习计划。';
+
+  @override
+  String practiceGroup(int number) {
+    return '第 $number 组';
+  }
+
+  @override
+  String get practiceDone => '练习完成';
+
+  @override
+  String practiceSummary(int total, int missed) {
+    return '练习了 $total 个汉字，$missed 个需留意。';
+  }
+
+  @override
+  String practiceMissed(int count) {
+    return '只练错的（$count）';
+  }
+
+  @override
+  String get practiceAgain => '再练一次';
+
+  @override
+  String get practiceBack => '返回';
+
+  @override
+  String get levelHint => '取消勾选现在不想学的内容。进度会保留。';
+
+  @override
+  String levelDue(int reviews, int fresh) {
+    return '$reviews 个复习 · $fresh 个新字';
+  }
+
+  @override
+  String levelReview(int count) {
+    return '暂无到期：复习勾选的 $count 个';
+  }
+
+  @override
+  String get quizKnow => '我会这个单元：去测验';
 }

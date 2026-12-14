@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:kippu_srs/kippu_srs.dart';
 import '../../../l10n/locale_controller.dart';
 import '../../../theme/app_theme.dart';
+import '../../../theme/motion.dart';
 import '../models/kanji.dart';
 import '../pages/kanji_detail_page.dart';
 import 'card_parts.dart';
@@ -81,6 +82,17 @@ class _FlashcardState extends State<Flashcard>
   late final AnimationController _controller;
   late final Animation<double> _animation;
 
+  /// How far the answered card has been pulled aside, and whether a finger
+  /// is still on it.
+  double _pull = 0;
+  bool _pulling = false;
+
+  /// Pulled this far, letting go answers.
+  static const _enough = 96.0;
+
+  /// The answer side can be thrown: right for "good", left for "again".
+  bool get _throwable => !_isFront && widget.onRate != null;
+
   @override
   void initState() {
     super.initState();
@@ -143,9 +155,25 @@ class _FlashcardState extends State<Flashcard>
           CustomSemanticsAction(label: tr.undoAnswer): widget.onSwipeDown!,
       },
       child: GestureDetector(
+        onHorizontalDragUpdate: (details) {
+          if (!_throwable || _controller.isAnimating) return;
+          final was = _pull.abs() >= _enough;
+          setState(() {
+            _pulling = true;
+            _pull += details.delta.dx;
+          });
+          // A tick where letting go starts to count.
+          if (was != _pull.abs() >= _enough) _buzz();
+        },
+        onHorizontalDragCancel: () => setState(() {
+          _pulling = false;
+          _pull = 0;
+        }),
         onHorizontalDragEnd: (details) {
           final velocity = details.primaryVelocity ?? 0;
-          if (velocity.abs() > 300) {
+          if (_throwable) {
+            _letGo(velocity);
+          } else if (velocity.abs() > 300) {
             _flipToRight = velocity < 0;
             _flipCard();
           }
@@ -161,11 +189,9 @@ class _FlashcardState extends State<Flashcard>
           }
         },
         onTap: () {
-          // A tap reveals the answer (swiping sideways also works).
-          if (_isFront) {
-            _flipToRight = true;
-            _flipCard();
-          }
+          // A tap turns the card, and turns it back.
+          _flipToRight = _isFront;
+          _flipCard();
         },
         onTapDown: (_) {
           if (_isFront) setState(() => _isPressed = true);
@@ -176,35 +202,115 @@ class _FlashcardState extends State<Flashcard>
           duration: const Duration(milliseconds: 100),
           curve: Curves.easeOut,
           scale: _isPressed ? 0.98 : 1.0,
-          child: AnimatedBuilder(
-            animation: _animation,
-            builder: (context, _) {
-              final value = _animation.value;
-              final bool isFrontVisible = value <= 0.5;
-              final double angle = _flipToRight
-                  ? value * math.pi
-                  : -value * math.pi;
+          child: _thrown(
+            AnimatedBuilder(
+              animation: _animation,
+              builder: (context, _) {
+                final value = _animation.value;
+                final bool isFrontVisible = value <= 0.5;
+                final double angle = _flipToRight
+                    ? value * math.pi
+                    : -value * math.pi;
 
-              return Transform(
-                alignment: Alignment.center,
-                transform: Matrix4.identity()
-                  ..setEntry(3, 2, 0.0012)
-                  ..rotateY(angle),
-                child: isFrontVisible
-                    ? _shell(isFront: true)
-                    : Transform(
-                        alignment: Alignment.center,
-                        transform: Matrix4.identity()
-                          ..rotateY(_flipToRight ? math.pi : -math.pi),
-                        child: _shell(isFront: false),
-                      ),
-              );
-            },
+                return Transform(
+                  alignment: Alignment.center,
+                  transform: Matrix4.identity()
+                    ..setEntry(3, 2, 0.0012)
+                    ..rotateY(angle),
+                  child: isFrontVisible
+                      ? _shell(isFront: true)
+                      : Transform(
+                          alignment: Alignment.center,
+                          transform: Matrix4.identity()
+                            ..rotateY(_flipToRight ? math.pi : -math.pi),
+                          child: _shell(isFront: false),
+                        ),
+                );
+              },
+            ),
           ),
         ),
       ),
     );
   }
+
+  void _letGo(double velocity) {
+    final flung = velocity.abs() > 700 && velocity.sign == _pull.sign;
+    if (_pull == 0 || (_pull.abs() < _enough && !flung)) {
+      setState(() {
+        _pulling = false;
+        _pull = 0;
+      });
+      return;
+    }
+    final good = _pull > 0;
+    _buzz(heavy: true);
+    setState(() {
+      _pulling = false;
+      _pull = good ? 520 : -520;
+    });
+    widget.onRate!(good ? Rating.good : Rating.again);
+  }
+
+  /// [card] where the finger has taken it, stamped with what letting go says.
+  Widget _thrown(Widget card) => TweenAnimationBuilder<double>(
+    tween: Tween(end: _pull),
+    duration: _pulling || widget.reduceMotion
+        ? Duration.zero
+        : const Duration(milliseconds: 320),
+    curve: Curves.easeOutBack,
+    child: card,
+    builder: (context, x, child) {
+      final strength = (x.abs() / _enough).clamp(0.0, 1.0);
+      final good = x > 0;
+      return Transform.translate(
+        offset: Offset(x, 0),
+        child: Transform.rotate(
+          angle: x / 1600,
+          alignment: Alignment.bottomCenter,
+          child: Stack(
+            alignment: Alignment.topCenter,
+            clipBehavior: Clip.none,
+            children: [
+              child!,
+              if (strength > 0)
+                Positioned(
+                  top: 28,
+                  child: IgnorePointer(
+                    child: Opacity(
+                      opacity: strength,
+                      child: Transform.rotate(
+                        angle: good ? -0.14 : 0.14,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 22,
+                            vertical: 10,
+                          ),
+                          decoration: BoxDecoration(
+                            color: good ? KColors.card : KColors.ink,
+                            border: Border.all(color: KColors.ink, width: 4),
+                          ),
+                          child: Text(
+                            (good ? tr.ratingGood : tr.ratingAgain)
+                                .toUpperCase(),
+                            style: KText.mono(
+                              size: 24,
+                              weight: FontWeight.w700,
+                              letterSpacing: 3,
+                              color: good ? KColors.ink : KColors.card,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
 
   static const _shadow = 7.0;
 
@@ -626,7 +732,8 @@ class _FlashcardState extends State<Flashcard>
       excludeSemantics: true,
       label: preview == null ? label : '$label, $preview',
       onTap: () => widget.onRate?.call(rating),
-      child: GestureDetector(
+      child: Pressable(
+        haptic: false,
         onTap: () {
           _buzz(heavy: true);
           widget.onRate?.call(rating);

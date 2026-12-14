@@ -88,6 +88,23 @@ class SrsRepository {
   bool heavyDay(DateTime now, {required int newPerDay}) =>
       newToday(now) >= 2 * newPerDay || stats(now).dueToday >= 50;
 
+  // ── What is left out ─────────────────────────────────────────────────
+
+  static const skippedKey = 'skipped_kanji';
+
+  /// Kanji unticked on their level's page: sessions leave them alone, their
+  /// progress kept for when they are ticked again.
+  Set<String> get skipped {
+    final v = _meta.get(skippedKey);
+    return v is List ? {for (final k in v) '$k'} : <String>{};
+  }
+
+  Future<void> setStudied(Iterable<String> kanji, bool studied) {
+    final out = skipped;
+    studied ? out.removeAll(kanji) : out.addAll(kanji);
+    return _meta.put(skippedKey, out.toList());
+  }
+
   /// Number of the given kanji that have been reviewed at least once.
   int seenAmong(Iterable<String> kanji) =>
       kanji.where((k) => _cards.containsKey(k)).length;
@@ -114,7 +131,9 @@ class SrsRepository {
   /// The earliest due time after [now], or null if nothing is scheduled.
   DateTime? nextDue(DateTime now) {
     DateTime? best;
+    final out = skipped;
     for (final key in _cards.keys) {
+      if (out.contains(key)) continue;
       final v = _cards.get(key);
       if (v is! Map) continue;
       final d = SrsCard.fromJson(v).due;

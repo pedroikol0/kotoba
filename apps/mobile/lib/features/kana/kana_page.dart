@@ -10,6 +10,7 @@ import 'kana_game_page.dart';
 import 'kana_learn_page.dart';
 import 'kana_progress.dart';
 import 'kana_widgets.dart';
+import '../../theme/motion.dart';
 
 /// The kana dojo: the tables to learn from, and the way into the time attack.
 class KanaPage extends StatefulWidget {
@@ -128,7 +129,7 @@ class _KanaPageState extends State<KanaPage> {
     bool filled = false,
   }) => Semantics(
     button: true,
-    child: GestureDetector(
+    child: Pressable(
       behavior: HitTestBehavior.opaque,
       onTap: () => _open(open),
       child: Ticket(
@@ -196,7 +197,7 @@ class _KanaPageState extends State<KanaPage> {
       button: true,
       label: '${g.char} ${g.romaji}',
       excludeSemantics: true,
-      child: GestureDetector(
+      child: Pressable(
         onTap: () => Speech.instance.speak(g.char),
         child: Container(
           height: 62,

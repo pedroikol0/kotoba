@@ -5,6 +5,7 @@ import '../study/repositories/kanji_index.dart';
 import 'glossary.dart';
 import 'notebook_repository.dart';
 import 'word_sheet.dart';
+import '../../theme/motion.dart';
 
 /// The saved words. Words written with kanji from outside N5, the kanji of the
 /// modules, are marked.
@@ -95,7 +96,7 @@ class _NotebookPageState extends State<NotebookPage> {
 
   Widget _tile(SavedWord w) {
     final outside = w.word.split('').any(_outside.contains);
-    return GestureDetector(
+    return Pressable(
       behavior: HitTestBehavior.opaque,
       onTap: () => _open(w),
       child: Container(

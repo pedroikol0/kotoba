@@ -31,13 +31,25 @@ enum Dots {
 
 /// Halftone dots on a transparent background.
 class DotsPainter extends CustomPainter {
-  const DotsPainter(this.style, {required this.color, this.gap = 8});
+  const DotsPainter(
+    this.style, {
+    required this.color,
+    this.gap = 8,
+    this.amount = 1,
+    this.phase = 0,
+  });
 
   final Dots style;
   final Color color;
 
   /// Distance between dots; the largest dot is a little over half of it.
   final double gap;
+
+  /// How grown the dots are, for animating them in.
+  final double amount;
+
+  /// Moves the waves, from 0 to 1 and around again.
+  final double phase;
 
   /// How big the dot at [p] is, from 0 to 1.
   double _size(Offset p, Size s) {
@@ -51,7 +63,7 @@ class DotsPainter extends CustomPainter {
       Dots.halo => r * r,
       Dots.sun => 1 - r,
       Dots.diagonal => (x + y) / 2,
-      Dots.wave => 0.5 + 0.45 * math.sin((x * 2 + y * 3) * math.pi),
+      Dots.wave => 0.5 + 0.45 * math.sin((x * 2 + y * 3 + phase * 2) * math.pi),
       Dots.even => 0.45,
     };
   }
@@ -64,7 +76,7 @@ class DotsPainter extends CustomPainter {
     for (var y = gap / 2; y < size.height + gap; y += gap * 0.87) {
       for (var x = odd ? gap : gap / 2; x < size.width + gap; x += gap) {
         final p = Offset(x, y);
-        final radius = gap * 0.42 * _size(p, size).clamp(0.0, 1.0);
+        final radius = gap * 0.42 * amount * _size(p, size).clamp(0.0, 1.0);
         if (radius > 0.25) canvas.drawCircle(p, radius, paint);
       }
       odd = !odd;
@@ -73,5 +85,9 @@ class DotsPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(DotsPainter old) =>
-      old.style != style || old.color != color || old.gap != gap;
+      old.style != style ||
+      old.color != color ||
+      old.gap != gap ||
+      old.amount != amount ||
+      old.phase != phase;
 }
