@@ -391,7 +391,7 @@ topic('gairaigo', 'foreign', 'カ',
      '外来词要用日语的音重新拼：辅音之间插入元音，L 变成 R，长音用 ー。大声读出来，常常就能认出原词。',
      'विदेशी शब्द जापानी ध्वनियों से दोबारा बनता है: व्यंजनों के बीच स्वर जुड़ते हैं, L की जगह R आता है और लंबी ध्वनि पर ー लगता है। ज़ोर से पढ़ें, अक्सर पहचान लेंगे।',
      'تُعاد صياغة الكلمة الأجنبية بأصوات يابانية: تُزاد حركات بين السواكن، وتصير اللام راءً، وتأخذ الأصوات الطويلة ー. اقرأها بصوت عالٍ وستعرفها في الغالب.'],
-    ('コンピューター', 'konpyūtā', ['computer', 'computador', 'computadora', '电脑', 'कंप्यूटर', 'حاسوب']),
+    ('コンピューター', 'konpyūtā', ['computer', 'computador', 'ordenador', '电脑', 'कंप्यूटर', 'حاسوب']),
     ('テレビ', 'terebi', ['television', 'televisão', 'televisión', '电视', 'टेलीविज़न', 'تلفاز']),
     ('アイスクリーム', 'aisukurīmu', ['ice cream', 'sorvete', 'helado', '冰淇淋', 'आइसक्रीम', 'مثلجات']))
 
@@ -441,8 +441,8 @@ topic('oldloans', 'foreign', 'パ',
      '16 世纪葡萄牙人来到日本，留下了一些沿用至今的词。荷兰语和德语也留下了一些。',
      'पुर्तगाली सोलहवीं सदी में आए और ऐसे शब्द छोड़ गए जो आज भी चलते हैं। डच और जर्मन ने भी कुछ शब्द दिए।',
      'وصل البرتغاليون في القرن السادس عشر وتركوا كلمات ما زالت مستعملة، وتركت الهولندية والألمانية غيرها.'],
-    ('パン', 'pan', ['bread, from Portuguese "pão"', 'pão, do português "pão"', 'pan, del portugués «pão»', '面包（葡语 pão）', 'रोटी, पुर्तगाली "pão" से', 'خبز، من البرتغالية pão']),
-    ('ボタン', 'botan', ['button, from "botão"', 'botão, de "botão"', 'botón, de «botão»', '纽扣（葡语 botão）', 'बटन, "botão" से', 'زر، من botão']),
+    ('パン', 'pan', ['bread, from Portuguese "pão"', 'pão: veio do próprio português', 'pan, del portugués «pão»', '面包（葡语 pão）', 'रोटी, पुर्तगाली "pão" से', 'خبز، من البرتغالية pão']),
+    ('ボタン', 'botan', ['button, from Portuguese "botão"', 'botão: também veio do português', 'botón, de «botão»', '纽扣（葡语 botão）', 'बटन, "botão" से', 'زر، من botão']),
     ('アルバイト', 'arubaito', ['part-time job, from German "Arbeit"', 'bico, meio período, do alemão "Arbeit"', 'trabajo por horas, del alemán «Arbeit»', '打工（德语 Arbeit）', 'पार्ट-टाइम काम, जर्मन "Arbeit" से', 'عمل جزئي، من الألمانية Arbeit']))
 
 topic('names', 'foreign', '名',
@@ -460,13 +460,13 @@ topic('names', 'foreign', '名',
 # ── curiosities ──────────────────────────────────────────────────────────
 
 topic('arigato', 'curiosities', '謝',
-    ['Arigatō is not "obrigado"', 'Arigatō não veio de "obrigado"', 'Arigatō no viene de «obrigado»', 'arigatō 并非来自葡萄牙语', 'arigatō पुर्तगाली से नहीं आया', 'arigatō ليست من البرتغالية'],
-    ['They sound alike, but it is a coincidence. ありがとう comes from the old Japanese word ありがたい, "rare, hard to exist", and was in use before the Portuguese arrived.',
-     'Parecem, mas é coincidência. ありがとう vem da palavra japonesa antiga ありがたい, "raro, difícil de existir", e já existia antes de os portugueses chegarem.',
-     'Se parecen, pero es casualidad. ありがとう viene de la antigua palabra japonesa ありがたい, «raro, difícil de que exista», y ya se usaba antes de la llegada de los portugueses.',
-     '两者读音相似纯属巧合。ありがとう 来自日语古词 ありがたい，意为“难得的”，在葡萄牙人到来之前就已使用。',
-     'सुनने में मिलते हैं, पर यह संयोग है। ありがとう पुराने जापानी शब्द ありがたい ("दुर्लभ, मुश्किल से होने वाला") से बना है और पुर्तगालियों के आने से पहले से चलता था।',
-     'تتشابهان في السمع لكنها مصادفة. تأتي ありがとう من الكلمة اليابانية القديمة ありがたい أي «نادر، عسير الوجود»، وكانت مستعملة قبل وصول البرتغاليين.'],
+    ['Arigatō is not Portuguese "obrigado"', 'Arigatō não veio de "obrigado"', 'Arigatō no viene del portugués «obrigado»', 'arigatō 并非来自葡萄牙语', 'arigatō पुर्तगाली से नहीं आया', 'arigatō ليست من البرتغالية'],
+    ['ありがとう sounds like "obrigado", the Portuguese word for "thank you", but that is a coincidence. It comes from the old Japanese word ありがたい, "rare, hard to exist", and was in use before the Portuguese arrived in the 16th century.',
+     'ありがとう soa parecido com "obrigado", mas é coincidência. Vem da palavra japonesa antiga ありがたい, "raro, difícil de existir", e já existia antes de os portugueses chegarem, no século XVI.',
+     'ありがとう suena parecido a «obrigado», que es «gracias» en portugués, pero es casualidad. Viene de la antigua palabra japonesa ありがたい, «raro, difícil de que exista», y ya se usaba antes de que llegaran los portugueses en el siglo XVI.',
+     'ありがとう 听起来像葡萄牙语的“谢谢” obrigado，但这纯属巧合。它来自日语古词 ありがたい，意为“难得的”，在 16 世纪葡萄牙人到来之前就已使用。',
+     'ありがとう सुनने में पुर्तगाली के "धन्यवाद" यानी obrigado जैसा लगता है, पर यह संयोग है। यह पुराने जापानी शब्द ありがたい ("दुर्लभ, मुश्किल से होने वाला") से बना है और सोलहवीं सदी में पुर्तगालियों के आने से पहले से चलता था।',
+     'تبدو ありがとう في السمع كالكلمة البرتغالية obrigado أي «شكرًا»، لكنها مصادفة. فهي من الكلمة اليابانية القديمة ありがたい أي «نادر، عسير الوجود»، وكانت مستعملة قبل وصول البرتغاليين في القرن السادس عشر.'],
     ('ありがとう', 'arigatō', ['thank you', 'obrigado', 'gracias', '谢谢', 'धन्यवाद', 'شكرًا']))
 
 topic('lucky', 'curiosities', '四',

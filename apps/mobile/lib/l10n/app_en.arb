@@ -488,7 +488,7 @@
   "saveWord": "Save to notebook",
   "savedRemove": "Saved — remove",
   "removeWord": "Remove",
-  "notebookEmpty": "No words yet. Tap an word in a story, or the bookmark next to a word, to keep it here.",
+  "notebookEmpty": "No words yet. Tap a word in a story, or the bookmark next to a word, to keep it here.",
   "newKanji": "New kanji",
   "tapWordsHint": "Tap any word to see what it means.",
   "undoRestore": "Undo last restore",

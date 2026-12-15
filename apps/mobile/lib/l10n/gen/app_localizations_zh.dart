@@ -864,7 +864,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get removeWord => '移除';
 
   @override
-  String get notebookEmpty => '还没有生词。点故事里词语，或单词旁的书签，就能保存到这里。';
+  String get notebookEmpty => '还没有生词。点故事里的词语，或单词旁的书签，就能保存到这里。';
 
   @override
   String get newKanji => '新汉字';

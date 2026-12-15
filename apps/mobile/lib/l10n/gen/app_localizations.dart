@@ -1621,7 +1621,7 @@ abstract class AppLocalizations {
   /// No description provided for @notebookEmpty.
   ///
   /// In en, this message translates to:
-  /// **'No words yet. Tap an word in a story, or the bookmark next to a word, to keep it here.'**
+  /// **'No words yet. Tap a word in a story, or the bookmark next to a word, to keep it here.'**
   String get notebookEmpty;
 
   /// No description provided for @newKanji.

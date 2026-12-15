@@ -895,7 +895,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notebookEmpty =>
-      'No words yet. Tap an word in a story, or the bookmark next to a word, to keep it here.';
+      'No words yet. Tap a word in a story, or the bookmark next to a word, to keep it here.';
 
   @override
   String get newKanji => 'New kanji';

@@ -128,10 +128,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get gestureHint => '↑ pular   ↓ desfazer';
 
   @override
-  String get swipeToAnswer => 'Arraste o card';
+  String get swipeToAnswer => 'Arraste o cartão';
 
   @override
-  String get phaseNew => 'Nova';
+  String get phaseNew => 'Novo';
 
   @override
   String get phaseLearning => 'Aprendendo';
@@ -1187,7 +1187,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get celStreakDetail => 'Devagar e sempre se chega.';
 
   @override
-  String get practiceReview => 'Revisar estes kanjis';
+  String get practiceReview => 'Revisar estes kanji';
 
   @override
   String get practiceTitle => 'Revisão';
@@ -1205,7 +1205,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String practiceSummary(int total, int missed) {
-    return '$total kanjis treinados, $missed para reforçar.';
+    return '$total kanji treinados, $missed para reforçar.';
   }
 
   @override
@@ -1234,7 +1234,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get quizKnow => 'Já sei este módulo: fazer a prova';
+  String get quizKnow => 'Já sei este módulo: fazer o quiz';
 
   @override
   String get breakTitle => 'Revisão finalizada';
@@ -1278,7 +1278,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'Aprender japonês é uma viagem, e o Kippu é o seu bilhete: きっぷ (kippu) quer dizer exatamente isso. Sem pressa e sem precisar saber nada antes.';
 
   @override
-  String get tutCardTitle => 'Como usar o card';
+  String get tutCardTitle => 'Como usar o cartão';
 
   @override
   String get tutCardFlip =>
@@ -1290,7 +1290,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get tutCardMore =>
-      'Deslize para cima para pular um card e para baixo para desfazer a última resposta.';
+      'Deslize para cima para pular um cartão e para baixo para desfazer a última resposta.';
 
   @override
   String get tutRepeatTitle => 'Por que o kanji volta';
@@ -1331,7 +1331,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get tutMoreModules =>
-      'Abra o N5 para ver os módulos, escolher o que estudar e fazer as provas. Já sabe? Faça a prova e siga em frente.';
+      'Abra o N5 para ver os módulos, escolher o que estudar e fazer os quizzes. Já sabe? Faça a prova e siga em frente.';
 
   @override
   String get tutMoreKana =>

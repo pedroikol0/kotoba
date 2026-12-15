@@ -749,7 +749,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get eraseBody =>
-      'No se puede deshacer. Copia una copia de seguridad antes si quizá la quieras.';
+      'No se puede deshacer. Haz antes una copia de seguridad si quizá la quieras.';
 
   @override
   String get progressErased => 'Progreso borrado.';
@@ -925,7 +925,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String takeQuiz(String name) {
-    return 'Hacer el quiz: $name';
+    return 'Hacer el cuestionario: $name';
   }
 
   @override
@@ -933,7 +933,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String levelLockedNote(String level) {
-    return 'Aprueba todos los quizzes de N5 para abrir kanji nuevos de $level.';
+    return 'Aprueba todos los cuestionarios de N5 para abrir kanji nuevos de $level.';
   }
 
   @override
@@ -1236,7 +1236,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get quizKnow => 'Ya sé este módulo: hacer la prueba';
+  String get quizKnow => 'Ya sé este módulo: hacer el cuestionario';
 
   @override
   String get breakTitle => 'Repaso terminado';
@@ -1333,7 +1333,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tutMoreModules =>
-      'Abre N5 para ver los módulos, elegir qué estudiar y hacer sus pruebas. ¿Ya lo sabes? Haz el examen y avanza.';
+      'Abre N5 para ver los módulos, elegir qué estudiar y hacer sus cuestionarios. ¿Ya lo sabes? Haz el examen y avanza.';
 
   @override
   String get tutMoreKana =>
