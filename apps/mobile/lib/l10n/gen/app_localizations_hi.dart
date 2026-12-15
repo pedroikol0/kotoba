@@ -882,13 +882,13 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get kunDefinition =>
-      'मूल जापानी उच्चारण। अधिकतर तब, जब कांजी अकेली हो या उसके बाद हिरागाना आए। यहाँ हिरागाना में लिखा है।';
+      'मूल जापानी उच्चारण। अधिकतर तब, जब कांजी अकेला हो या उसके बाद हिरागाना आए। यहाँ हिरागाना में लिखा है।';
 
   @override
-  String get notebook => 'कॉपी';
+  String get notebook => 'नोटबुक';
 
   @override
-  String get saveWord => 'कॉपी में सहेजें';
+  String get saveWord => 'नोटबुक में सहेजें';
 
   @override
   String get savedRemove => 'सहेजा गया — हटाएँ';
@@ -901,7 +901,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'अभी कोई शब्द नहीं। कहानी में किसी शब्द, या किसी शब्द के पास बने बुकमार्क पर टैप करके उसे यहाँ सहेजें।';
 
   @override
-  String get newKanji => 'नई कांजी';
+  String get newKanji => 'नए कांजी';
 
   @override
   String get tapWordsHint => 'अर्थ देखने के लिए किसी भी शब्द पर टैप करें।';

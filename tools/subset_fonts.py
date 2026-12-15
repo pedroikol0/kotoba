@@ -24,6 +24,27 @@ for path in glob.glob(str(mobile / "assets" / "kanji" / "*.json")):
 for path in glob.glob(str(mobile / "lib" / "**" / "*.dart"), recursive=True):
     chars.update(pathlib.Path(path).read_text(encoding="utf-8"))
 
+# The Japanese in the guide, the level exams and the module stories. Only the
+# fields written in Japanese or Latin letters: the Chinese, Hindi and Arabic
+# texts are shown with the device's own fonts.
+for path in glob.glob(str(mobile / "assets" / "exams" / "*.json")):
+    chars.update(pathlib.Path(path).read_text(encoding="utf-8"))
+chars.update(
+    (mobile / "assets" / "modules" / "n5.json").read_text(encoding="utf-8")
+)
+for word, reading, _ in json.loads(
+    (mobile / "assets" / "modules" / "n5_glossary.json").read_text(encoding="utf-8")
+):
+    chars.update(word + reading)
+for topic in json.loads(
+    (mobile / "assets" / "guide" / "guide.json").read_text(encoding="utf-8")
+):
+    chars.update(topic["glyph"])
+    for lang in ("en", "pt", "es"):
+        chars.update(topic["title"][lang] + topic["body"][lang])
+    for example in topic["examples"]:
+        chars.update(example["ja"] + example["romaji"])
+
 # Plus whole ranges that cheap and may appear in future data.
 ranges = [
     (0x0020, 0x024F),  # Latin, with macrons and accents

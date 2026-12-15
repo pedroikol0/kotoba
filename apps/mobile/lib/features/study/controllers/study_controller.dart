@@ -19,6 +19,7 @@ class _Undo {
     this.counted = false,
     this.right,
     this.added = const [],
+    this.logKey,
   });
   final Kanji kanji;
   final SrsCard before;
@@ -32,6 +33,9 @@ class _Undo {
 
   /// Kanji the answer brought into the session.
   final List<String> added;
+
+  /// Where the answer was written in the review history.
+  final int? logKey;
 }
 
 /// The first reviews of a new kanji, in days after it is learned.
@@ -235,6 +239,13 @@ class StudyController extends ChangeNotifier {
     final updated = _scheduler.review(item.card, rating, now);
 
     _srs.put(item.kanji.kanji, updated);
+    final logKey = _srs.logReview(
+      at: now,
+      kanji: item.kanji.kanji,
+      rating: rating,
+      before: item.card,
+      after: updated,
+    );
     final wasNew = item.card.isNew;
     if (wasNew) {
       _srs.setNewToday(now, _srs.newToday(now) + 1);
@@ -246,7 +257,15 @@ class StudyController extends ChangeNotifier {
       _srs.setReviewsToday(now, _srs.reviewsToday(now) + 1);
       right ? _right++ : _wrong++;
     }
-    _undo.add(_Undo(item.kanji, item.card, counted: wasNew, right: right));
+    _undo.add(
+      _Undo(
+        item.kanji,
+        item.card,
+        counted: wasNew,
+        right: right,
+        logKey: logKey,
+      ),
+    );
     _answered++;
     _srs.markStudied(now);
 
@@ -326,6 +345,7 @@ class StudyController extends ChangeNotifier {
           last.added.contains(i.kanji.kanji),
     );
     _total -= last.added.length;
+    _srs.unlogReview(last.logKey);
     if (last.before.isNew) {
       _srs.remove(last.kanji.kanji);
     } else {

@@ -1458,7 +1458,7 @@
     "meaning": {
      "en": "computer",
      "pt": "computador",
-     "es": "computadora",
+     "es": "ordenador",
      "zh": "电脑",
      "hi": "कंप्यूटर",
      "ar": "حاسوب"
@@ -1717,7 +1717,7 @@
     "romaji": "pan",
     "meaning": {
      "en": "bread, from Portuguese \"pão\"",
-     "pt": "pão, do português \"pão\"",
+     "pt": "pão: veio do próprio português",
      "es": "pan, del portugués «pão»",
      "zh": "面包（葡语 pão）",
      "hi": "रोटी, पुर्तगाली \"pão\" से",
@@ -1728,8 +1728,8 @@
     "ja": "ボタン",
     "romaji": "botan",
     "meaning": {
-     "en": "button, from \"botão\"",
-     "pt": "botão, de \"botão\"",
+     "en": "button, from Portuguese \"botão\"",
+     "pt": "botão: também veio do português",
      "es": "botón, de «botão»",
      "zh": "纽扣（葡语 botão）",
      "hi": "बटन, \"botão\" से",
@@ -1814,20 +1814,20 @@
   "section": "curiosities",
   "glyph": "謝",
   "title": {
-   "en": "Arigatō is not \"obrigado\"",
+   "en": "Arigatō is not Portuguese \"obrigado\"",
    "pt": "Arigatō não veio de \"obrigado\"",
-   "es": "Arigatō no viene de «obrigado»",
+   "es": "Arigatō no viene del portugués «obrigado»",
    "zh": "arigatō 并非来自葡萄牙语",
    "hi": "arigatō पुर्तगाली से नहीं आया",
    "ar": "arigatō ليست من البرتغالية"
   },
   "body": {
-   "en": "They sound alike, but it is a coincidence. ありがとう comes from the old Japanese word ありがたい, \"rare, hard to exist\", and was in use before the Portuguese arrived.",
-   "pt": "Parecem, mas é coincidência. ありがとう vem da palavra japonesa antiga ありがたい, \"raro, difícil de existir\", e já existia antes de os portugueses chegarem.",
-   "es": "Se parecen, pero es casualidad. ありがとう viene de la antigua palabra japonesa ありがたい, «raro, difícil de que exista», y ya se usaba antes de la llegada de los portugueses.",
-   "zh": "两者读音相似纯属巧合。ありがとう 来自日语古词 ありがたい，意为“难得的”，在葡萄牙人到来之前就已使用。",
-   "hi": "सुनने में मिलते हैं, पर यह संयोग है। ありがとう पुराने जापानी शब्द ありがたい (\"दुर्लभ, मुश्किल से होने वाला\") से बना है और पुर्तगालियों के आने से पहले से चलता था।",
-   "ar": "تتشابهان في السمع لكنها مصادفة. تأتي ありがとう من الكلمة اليابانية القديمة ありがたい أي «نادر، عسير الوجود»، وكانت مستعملة قبل وصول البرتغاليين."
+   "en": "ありがとう sounds like \"obrigado\", the Portuguese word for \"thank you\", but that is a coincidence. It comes from the old Japanese word ありがたい, \"rare, hard to exist\", and was in use before the Portuguese arrived in the 16th century.",
+   "pt": "ありがとう soa parecido com \"obrigado\", mas é coincidência. Vem da palavra japonesa antiga ありがたい, \"raro, difícil de existir\", e já existia antes de os portugueses chegarem, no século XVI.",
+   "es": "ありがとう suena parecido a «obrigado», que es «gracias» en portugués, pero es casualidad. Viene de la antigua palabra japonesa ありがたい, «raro, difícil de que exista», y ya se usaba antes de que llegaran los portugueses en el siglo XVI.",
+   "zh": "ありがとう 听起来像葡萄牙语的“谢谢” obrigado，但这纯属巧合。它来自日语古词 ありがたい，意为“难得的”，在 16 世纪葡萄牙人到来之前就已使用。",
+   "hi": "ありがとう सुनने में पुर्तगाली के \"धन्यवाद\" यानी obrigado जैसा लगता है, पर यह संयोग है। यह पुराने जापानी शब्द ありがたい (\"दुर्लभ, मुश्किल से होने वाला\") से बना है और सोलहवीं सदी में पुर्तगालियों के आने से पहले से चलता था।",
+   "ar": "تبدو ありがとう في السمع كالكلمة البرتغالية obrigado أي «شكرًا»، لكنها مصادفة. فهي من الكلمة اليابانية القديمة ありがたい أي «نادر، عسير الوجود»، وكانت مستعملة قبل وصول البرتغاليين في القرن السادس عشر."
   },
   "examples": [
    {

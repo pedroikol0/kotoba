@@ -17,6 +17,7 @@ void main() async {
   await Hive.initFlutter();
   await Hive.openBox('srs_cards');
   await Hive.openBox('srs_meta');
+  await Hive.openBox('review_log');
 
   final settings = AppSettings.instance;
   KLocale.instance.choice = settings.language;

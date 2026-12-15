@@ -440,7 +440,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get creditsIntro =>
-      'يقوم كوتوبا على بيانات مفتوحة صنعها آخرون. شكرًا لهم جميعًا.';
+      'يقوم Kippu على بيانات مفتوحة صنعها آخرون. شكرًا لهم جميعًا.';
 
   @override
   String get creditsLicenceNote =>
@@ -705,7 +705,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noBackupOnClipboard =>
-      'لا توجد نسخة احتياطية من كوتوبا في الحافظة.';
+      'لا توجد نسخة احتياطية من Kippu في الحافظة.';
 
   @override
   String get restoreTitle => 'استعادة هذه النسخة؟';

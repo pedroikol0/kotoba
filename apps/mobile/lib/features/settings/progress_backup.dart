@@ -4,12 +4,17 @@ import 'package:kippu_srs/kippu_srs.dart';
 
 /// Copies of everything you have learned, as text you can keep anywhere.
 class ProgressBackup {
-  ProgressBackup({Box? cards, Box? meta})
+  ProgressBackup({Box? cards, Box? meta, Box? log})
     : _cards = cards ?? Hive.box('srs_cards'),
-      _meta = meta ?? Hive.box('srs_meta');
+      _meta = meta ?? Hive.box('srs_meta'),
+      _log =
+          log ?? (Hive.isBoxOpen('review_log') ? Hive.box('review_log') : null);
 
   final Box _cards;
   final Box _meta;
+
+  /// The history of answers; null where the box is not open (tests).
+  final Box? _log;
 
   static const _version = 1;
 
@@ -26,13 +31,16 @@ class ProgressBackup {
     return !k.startsWith('s.') && k != 'voice' && k != beforeKey;
   }
 
-  /// All cards, the streak and the quiz results, as JSON.
+  /// All cards, the streak, the quiz results and the history of answers, as
+  /// JSON.
   String export() => jsonEncode({
     _marker: _version,
     'cards': {for (final k in _cards.keys) '$k': _plain(_cards.get(k))},
     'meta': {
       for (final k in _meta.keys.where(_isProgress)) '$k': _plain(_meta.get(k)),
     },
+    if (_log != null)
+      'log': [for (var i = 0; i < _log.length; i++) _plain(_log.get(i))],
   });
 
   /// Parses [text] as a backup. Throws [FormatException] when it is not one,
@@ -50,12 +58,30 @@ class ProgressBackup {
         data['meta'] is! Map) {
       throw const FormatException('Not a Kippu backup.');
     }
+    // The history is optional: backups from before it existed lack it.
+    if (data['log'] != null && !_isValidLog(data['log'])) {
+      throw const FormatException('The backup is damaged.');
+    }
     if (!(data['cards'] as Map).values.every(SrsCard.isValidJson) ||
         !(data['meta'] as Map).entries.every(_isValidMeta)) {
       throw const FormatException('The backup is damaged.');
     }
     return data.cast<String, dynamic>();
   }
+
+  static bool _isValidLog(Object? log) =>
+      log is List &&
+      log.every(
+        (e) =>
+            e is List &&
+            e.length == 6 &&
+            e[0] is int &&
+            e[1] is String &&
+            e[2] is int &&
+            e[3] is int &&
+            e[4] is int &&
+            e[5] is int,
+      );
 
   static bool _isValidMeta(MapEntry<dynamic, dynamic> e) {
     final k = '${e.key}';
@@ -137,6 +163,12 @@ class ProgressBackup {
     await _meta.deleteAll(
       _meta.keys.where((k) => _isProgress(k) && !meta.containsKey(k)).toList(),
     );
+    // A backup without a history leaves the current one alone.
+    final log = data['log'];
+    if (_log != null && log is List) {
+      await _log.putAll({for (var i = 0; i < log.length; i++) i: log[i]});
+      await _log.deleteAll([for (var i = log.length; i < _log.length; i++) i]);
+    }
     return cards.length;
   }
 
@@ -144,6 +176,7 @@ class ProgressBackup {
   /// are kept.
   Future<void> erase() async {
     await _cards.clear();
+    await _log?.clear();
     await _meta.deleteAll(
       _meta.keys.where((k) => _isProgress(k) || k == beforeKey).toList(),
     );
