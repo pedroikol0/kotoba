@@ -1,4 +1,4 @@
-package com.example.mobile
+package com.visiote.kippu
 
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager

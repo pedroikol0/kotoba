@@ -1,4 +1,4 @@
-package com.example.mobile
+package com.visiote.kippu
 
 import android.appwidget.AppWidgetManager
 import android.content.ClipData
