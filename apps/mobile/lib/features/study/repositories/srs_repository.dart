@@ -26,12 +26,19 @@ class SrsStats {
 
 /// Stores each kanji's [SrsCard] on the device (one Hive entry per kanji).
 class SrsRepository {
-  SrsRepository({Box? cards, Box? meta})
+  SrsRepository({Box? cards, Box? meta, Box? log})
     : _cards = cards ?? Hive.box('srs_cards'),
-      _meta = meta ?? Hive.box('srs_meta');
+      _meta = meta ?? Hive.box('srs_meta'),
+      _log =
+          log ?? (Hive.isBoxOpen(reviewLogBox) ? Hive.box(reviewLogBox) : null);
 
   final Box _cards;
   final Box _meta;
+
+  /// Every answer ever given; null where the box was not opened (tests).
+  final Box? _log;
+
+  static const reviewLogBox = 'review_log';
 
   /// For widgets that rebuild when any card changes.
   Box get cardsBox => _cards;
@@ -51,6 +58,43 @@ class SrsRepository {
 
   Future<void> put(String kanji, SrsCard card) =>
       _cards.put(kanji, card.toJson());
+
+  /// Adds one answer to the history and returns where it was written, so that
+  /// [unlogReview] can take it back. Each entry is a plain list:
+  /// `[when (ms), kanji, rating 1-4, phase before, minutes since the last
+  /// review, minutes until it is due again]`. Keys are 0, 1, 2 … with no gaps.
+  int? logReview({
+    required DateTime at,
+    required String kanji,
+    required Rating rating,
+    required SrsCard before,
+    required SrsCard after,
+  }) {
+    final log = _log;
+    if (log == null) return null;
+    final key = log.length;
+    log.put(key, [
+      at.millisecondsSinceEpoch,
+      kanji,
+      rating.index + 1,
+      before.phase.index,
+      before.lastReview == null
+          ? 0
+          : at.difference(before.lastReview!).inMinutes,
+      after.due == null ? 0 : after.due!.difference(at).inMinutes,
+    ]);
+    return key;
+  }
+
+  /// Takes back the answer written at [key], when it is the latest one.
+  void unlogReview(int? key) {
+    final log = _log;
+    if (log == null || key == null || key != log.length - 1) return;
+    log.delete(key);
+  }
+
+  /// How many answers are in the history.
+  int get reviewCount => _log?.length ?? 0;
 
   /// Forget a card entirely (used when undoing its very first review).
   Future<void> remove(String kanji) => _cards.delete(kanji);
