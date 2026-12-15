@@ -9,8 +9,10 @@ import '../../theme/app_theme.dart';
 import '../settings/app_settings.dart';
 import '../study/speech.dart';
 import '../study/widgets/card_parts.dart';
+import '../study/widgets/speak_button.dart';
 import '../study/widgets/ticket.dart';
 import 'kana_progress.dart';
+import 'kana_words.dart';
 import 'kana_widgets.dart';
 import '../../theme/motion.dart';
 
@@ -130,8 +132,14 @@ class _KanaGamePageState extends State<KanaGamePage> {
   void _answer(String reading) {
     final gana = _round.current;
     if (gana == null || _stage != _Stage.play) return;
+    final firstTry = !_round.missed.any((m) => m.char == gana.char);
     final right = _round.answer(reading);
-    _progress.record(gana.char, right: right);
+    _progress.record(
+      gana.char,
+      right: right,
+      lesson: _isDrill,
+      firstTry: firstTry,
+    );
     if (AppSettings.instance.haptics) {
       right ? HapticFeedback.selectionClick() : HapticFeedback.heavyImpact();
     }
@@ -261,6 +269,7 @@ class _KanaGamePageState extends State<KanaGamePage> {
                         style: FontStyle.italic,
                       ),
                     ),
+                    ..._extras(g),
                   ],
                 ),
               ),
@@ -280,6 +289,78 @@ class _KanaGamePageState extends State<KanaGamePage> {
         ),
       ],
     );
+  }
+
+  /// What helps to remember the kana on the card: the sound it shares with a
+  /// hiragana, how a marked kana is made, an everyday word and any trap in
+  /// how it is read.
+  List<Widget> _extras(Gana g) {
+    final hira = toHiragana(g.char);
+    final marked = markedFrom(hira);
+    final katakana = isKatakana(g.char);
+    final word = wordFor(hira);
+    final tip = tipFor(hira);
+    Widget note(String text, {bool soft = true}) => Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Text(
+        text,
+        textAlign: TextAlign.center,
+        style: KText.serif(
+          size: 14,
+          height: 1.4,
+          color: soft ? KColors.inkSoft : KColors.ink,
+        ),
+      ),
+    );
+    return [
+      if (katakana) note(tr.kanaSameAs(hira), soft: false),
+      if (marked != null) ...[
+        Padding(
+          padding: const EdgeInsets.only(top: 14),
+          child: Text(
+            '${katakana ? String.fromCharCode(marked.base.runes.first + 0x60) : marked.base} ${marked.mark} = ${g.char}',
+            textDirection: TextDirection.ltr,
+            textAlign: TextAlign.center,
+            style: KText.serif(size: 24, weight: FontWeight.w700),
+          ),
+        ),
+        note(marked.mark == '゛' ? tr.kanaMarkDakuten : tr.kanaMarkHandakuten),
+      ],
+      if (tip != null) note(tip, soft: false),
+      // Katakana words are for later: the word shown is hiragana.
+      if (word != null && !katakana)
+        Padding(
+          padding: const EdgeInsets.only(top: 14),
+          child: Container(
+            padding: const EdgeInsets.only(top: 10),
+            decoration: BoxDecoration(
+              border: Border(top: BorderSide(color: KColors.line, width: 1.5)),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(word.japanese, style: KText.serif(size: 22)),
+                      Text(
+                        word.romaji,
+                        textDirection: TextDirection.ltr,
+                        style: KText.mono(size: 12, color: KColors.inkSoft),
+                      ),
+                      Text(
+                        word.meaning,
+                        style: KText.serif(size: 14, style: FontStyle.italic),
+                      ),
+                    ],
+                  ),
+                ),
+                SpeakButton(word.japanese),
+              ],
+            ),
+          ),
+        ),
+    ];
   }
 
   void _show(int card) {

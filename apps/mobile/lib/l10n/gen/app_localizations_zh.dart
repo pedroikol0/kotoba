@@ -1427,4 +1427,52 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get introBonVoyage => '一路顺风';
+
+  @override
+  String get kanaLessonIntro =>
+      '日语有 46 个基本音，每个假名对应一个音。每课学五十音图的一行：先看假名，听发音，再练习。每天学一到两行就足够。请大声读出每个音，第二天先快速复习。';
+
+  @override
+  String get kanaTipShi => '读 shi，近似汉语的“西”。';
+
+  @override
+  String get kanaTipChi => '读 chi，近似汉语的“七”。';
+
+  @override
+  String get kanaTipTsu => '读 tsu：先发“ts”，再接短促的 u。';
+
+  @override
+  String get kanaTipFu => '读 fu，但很轻：双唇之间吹气，牙齿不碰嘴唇。';
+
+  @override
+  String get kanaTipHa => '读 ha。作为表示主题的助词时读 wa：watashi wa。';
+
+  @override
+  String get kanaTipHe => '读 he。作为表示方向的助词时读 e。';
+
+  @override
+  String get kanaTipWo => '读 o，与 お 相同。几乎只用作表示宾语的助词：hon o yomu。';
+
+  @override
+  String get kanaTipN => '唯一既不是元音、也不是辅音加元音的假名。它是鼻音，像 n 或 m，占一整拍。';
+
+  @override
+  String get kanaTipJi => 'じ 和 ぢ 都读 ji，几乎总是用 じ。';
+
+  @override
+  String get kanaTipZu => 'ず 和 づ 都读 zu，几乎总是用 ず。';
+
+  @override
+  String get kanaMarkDakuten => '两个小点 ゛（ten-ten）让声带振动，变成浊音。';
+
+  @override
+  String get kanaMarkHandakuten => '小圆圈 ゜（maru）把 h 音变成 p 音。';
+
+  @override
+  String kanaSameAs(String kana) {
+    return '与 $kana 同音';
+  }
+
+  @override
+  String get guideStudy => '学习方法';
 }

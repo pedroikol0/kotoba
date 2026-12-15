@@ -158,9 +158,8 @@ class _CelebrationPageState extends State<CelebrationPage>
                             look.dots,
                             color: ink,
                             gap: 16,
-                            amount: Curves.easeOutCubic.transform(
-                              math.min(1, t * 1.6),
-                            ),
+                            // The dots roll in as a wave.
+                            arrive: math.min(1, t * 1.5),
                             phase: _idle.value,
                           ),
                           child: SafeArea(
@@ -251,14 +250,16 @@ class _CelebrationPageState extends State<CelebrationPage>
                   text: paper,
                   line: ink,
                 ),
-                const SizedBox(height: 12),
-                _PressButton(
-                  label: tr.share,
-                  onTap: _share,
-                  fill: paper,
-                  text: ink,
-                  line: ink,
-                ),
+                if (widget.moment.shareable) ...[
+                  const SizedBox(height: 12),
+                  _PressButton(
+                    label: tr.share,
+                    onTap: _share,
+                    fill: paper,
+                    text: ink,
+                    line: ink,
+                  ),
+                ],
               ],
             ),
           ),

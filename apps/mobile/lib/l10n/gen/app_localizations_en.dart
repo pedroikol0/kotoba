@@ -1490,4 +1490,62 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get introBonVoyage => 'have a good trip';
+
+  @override
+  String get kanaLessonIntro =>
+      'Japanese has 46 basic sounds, and each kana is one of them. Each lesson is one line of the table: see the kana, hear it, then practise. One or two lines a day is plenty. Say every sound out loud, and the next day start with a quick review.';
+
+  @override
+  String get kanaTipShi => 'Read \"shi\", like the start of \"sheep\".';
+
+  @override
+  String get kanaTipChi => 'Read \"chi\", like the start of \"cheese\".';
+
+  @override
+  String get kanaTipTsu =>
+      'Read \"tsu\": the \"ts\" of \"cats\" and a short \"u\".';
+
+  @override
+  String get kanaTipFu =>
+      'Read \"fu\", but soft: blow between the lips, without touching the teeth.';
+
+  @override
+  String get kanaTipHa =>
+      'Read \"ha\". As the particle that marks the topic it is read \"wa\": watashi wa.';
+
+  @override
+  String get kanaTipHe =>
+      'Read \"he\". As the particle for direction it is read \"e\".';
+
+  @override
+  String get kanaTipWo =>
+      'Read \"o\", the same as お. It is used almost only as the particle that marks the object: hon o yomu.';
+
+  @override
+  String get kanaTipN =>
+      'The only kana that is neither a vowel nor a consonant plus a vowel. It is a nasal sound, like \"n\" or \"m\", and takes a whole beat.';
+
+  @override
+  String get kanaTipJi =>
+      'じ and ぢ are both read \"ji\". You will almost always meet じ.';
+
+  @override
+  String get kanaTipZu =>
+      'ず and づ are both read \"zu\". You will almost always meet ず.';
+
+  @override
+  String get kanaMarkDakuten =>
+      'The two strokes ゛ (ten-ten) make the sound buzz in the throat.';
+
+  @override
+  String get kanaMarkHandakuten =>
+      'The small circle ゜ (maru) turns the h sound into p.';
+
+  @override
+  String kanaSameAs(String kana) {
+    return 'Same sound as $kana';
+  }
+
+  @override
+  String get guideStudy => 'How to study';
 }

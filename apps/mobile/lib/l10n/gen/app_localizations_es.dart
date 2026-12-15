@@ -1495,4 +1495,60 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get introBonVoyage => 'buen viaje';
+
+  @override
+  String get kanaLessonIntro =>
+      'El japonés tiene 46 sonidos básicos y cada kana es uno de ellos. Cada lección es una fila de la tabla: mira el kana, escúchalo y después practica. Con una o dos filas al día basta. Repite cada sonido en voz alta y, al día siguiente, empieza con un repaso rápido.';
+
+  @override
+  String get kanaTipShi => 'Se lee «shi», como la «sh» del inglés «she».';
+
+  @override
+  String get kanaTipChi => 'Se lee «chi», como en «chico».';
+
+  @override
+  String get kanaTipTsu =>
+      'Se lee «tsu»: la «ts» de «tsunami» y una «u» corta.';
+
+  @override
+  String get kanaTipFu =>
+      'Se lee «fu», pero suave: sopla entre los labios, sin tocar los dientes.';
+
+  @override
+  String get kanaTipHa =>
+      'Se lee «ha». Como partícula que marca el tema se lee «wa»: watashi wa.';
+
+  @override
+  String get kanaTipHe =>
+      'Se lee «he». Como partícula de dirección se lee «e».';
+
+  @override
+  String get kanaTipWo =>
+      'Se lee «o», igual que お. Casi solo aparece como la partícula que marca el objeto: hon o yomu.';
+
+  @override
+  String get kanaTipN =>
+      'El único kana que no es vocal ni consonante + vocal. Es un sonido nasal, como «n» o «m», y ocupa un tiempo entero.';
+
+  @override
+  String get kanaTipJi => 'じ y ぢ se leen «ji». Casi siempre verás じ.';
+
+  @override
+  String get kanaTipZu => 'ず y づ se leen «zu». Casi siempre verás ず.';
+
+  @override
+  String get kanaMarkDakuten =>
+      'Las dos rayitas ゛ (ten-ten) hacen vibrar el sonido en la garganta.';
+
+  @override
+  String get kanaMarkHandakuten =>
+      'El circulito ゜ (maru) convierte el sonido h en p.';
+
+  @override
+  String kanaSameAs(String kana) {
+    return 'El mismo sonido que $kana';
+  }
+
+  @override
+  String get guideStudy => 'Cómo estudiar';
 }

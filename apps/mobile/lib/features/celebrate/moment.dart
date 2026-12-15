@@ -49,9 +49,14 @@ class Moment {
     required this.glyph,
     required this.cheer,
     required this.looks,
+    this.shareable = true,
   });
 
   final String title, detail;
+
+  /// Whether the picture can be shared. Finishing the day's cards happens
+  /// every day, so it is kept for the milestones.
+  final bool shareable;
 
   /// A short mark for the art: one or two characters.
   final String glyph;
@@ -67,6 +72,7 @@ class Moment {
     detail: tr.celReviewDetail(cards),
     glyph: '完',
     cheer: 'おつかれ',
+    shareable: false,
     looks: const [
       Celebration.stickers,
       Celebration.sunrise,

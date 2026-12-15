@@ -29,9 +29,22 @@ class KanaProgress {
     return kana.where((g) => (s[g.char] ?? 0) >= mastered).length;
   }
 
-  Future<void> record(String char, {required bool right}) {
+  /// Records an answer. In a lesson ([lesson]) the kana has just been shown
+  /// and explained, so getting it right the first time of asking counts as
+  /// learned at once: the row would otherwise stay at 0 after a whole lesson.
+  /// A kana missed in the lesson has to earn it again.
+  Future<void> record(
+    String char, {
+    required bool right,
+    bool lesson = false,
+    bool firstTry = true,
+  }) {
     final s = _streaks;
-    final next = right ? (s[char] ?? 0) + 1 : 0;
+    final next = !right
+        ? 0
+        : lesson && firstTry
+        ? mastered
+        : (s[char] ?? 0) + 1;
     s[char] = next > mastered ? mastered : next;
     return _box.put(masteryKey, s);
   }

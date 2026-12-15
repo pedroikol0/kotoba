@@ -2619,6 +2619,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'have a good trip'**
   String get introBonVoyage;
+
+  /// No description provided for @kanaLessonIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Japanese has 46 basic sounds, and each kana is one of them. Each lesson is one line of the table: see the kana, hear it, then practise. One or two lines a day is plenty. Say every sound out loud, and the next day start with a quick review.'**
+  String get kanaLessonIntro;
+
+  /// No description provided for @kanaTipShi.
+  ///
+  /// In en, this message translates to:
+  /// **'Read \"shi\", like the start of \"sheep\".'**
+  String get kanaTipShi;
+
+  /// No description provided for @kanaTipChi.
+  ///
+  /// In en, this message translates to:
+  /// **'Read \"chi\", like the start of \"cheese\".'**
+  String get kanaTipChi;
+
+  /// No description provided for @kanaTipTsu.
+  ///
+  /// In en, this message translates to:
+  /// **'Read \"tsu\": the \"ts\" of \"cats\" and a short \"u\".'**
+  String get kanaTipTsu;
+
+  /// No description provided for @kanaTipFu.
+  ///
+  /// In en, this message translates to:
+  /// **'Read \"fu\", but soft: blow between the lips, without touching the teeth.'**
+  String get kanaTipFu;
+
+  /// No description provided for @kanaTipHa.
+  ///
+  /// In en, this message translates to:
+  /// **'Read \"ha\". As the particle that marks the topic it is read \"wa\": watashi wa.'**
+  String get kanaTipHa;
+
+  /// No description provided for @kanaTipHe.
+  ///
+  /// In en, this message translates to:
+  /// **'Read \"he\". As the particle for direction it is read \"e\".'**
+  String get kanaTipHe;
+
+  /// No description provided for @kanaTipWo.
+  ///
+  /// In en, this message translates to:
+  /// **'Read \"o\", the same as お. It is used almost only as the particle that marks the object: hon o yomu.'**
+  String get kanaTipWo;
+
+  /// No description provided for @kanaTipN.
+  ///
+  /// In en, this message translates to:
+  /// **'The only kana that is neither a vowel nor a consonant plus a vowel. It is a nasal sound, like \"n\" or \"m\", and takes a whole beat.'**
+  String get kanaTipN;
+
+  /// No description provided for @kanaTipJi.
+  ///
+  /// In en, this message translates to:
+  /// **'じ and ぢ are both read \"ji\". You will almost always meet じ.'**
+  String get kanaTipJi;
+
+  /// No description provided for @kanaTipZu.
+  ///
+  /// In en, this message translates to:
+  /// **'ず and づ are both read \"zu\". You will almost always meet ず.'**
+  String get kanaTipZu;
+
+  /// No description provided for @kanaMarkDakuten.
+  ///
+  /// In en, this message translates to:
+  /// **'The two strokes ゛ (ten-ten) make the sound buzz in the throat.'**
+  String get kanaMarkDakuten;
+
+  /// No description provided for @kanaMarkHandakuten.
+  ///
+  /// In en, this message translates to:
+  /// **'The small circle ゜ (maru) turns the h sound into p.'**
+  String get kanaMarkHandakuten;
+
+  /// No description provided for @kanaSameAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Same sound as {kana}'**
+  String kanaSameAs(String kana);
+
+  /// No description provided for @guideStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'How to study'**
+  String get guideStudy;
 }
 
 class _AppLocalizationsDelegate

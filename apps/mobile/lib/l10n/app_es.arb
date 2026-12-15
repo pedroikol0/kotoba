@@ -418,5 +418,20 @@
   "introStopKanjiHint": "Desde el N5, unos pocos nuevos al día, repasados a tiempo.",
   "introStopLanguage": "El idioma",
   "introStopLanguageHint": "Pronunciación, historia, gramática y curiosidades, en el botón (!).",
-  "introBonVoyage": "buen viaje"
+  "introBonVoyage": "buen viaje",
+  "kanaLessonIntro": "El japonés tiene 46 sonidos básicos y cada kana es uno de ellos. Cada lección es una fila de la tabla: mira el kana, escúchalo y después practica. Con una o dos filas al día basta. Repite cada sonido en voz alta y, al día siguiente, empieza con un repaso rápido.",
+  "kanaTipShi": "Se lee «shi», como la «sh» del inglés «she».",
+  "kanaTipChi": "Se lee «chi», como en «chico».",
+  "kanaTipTsu": "Se lee «tsu»: la «ts» de «tsunami» y una «u» corta.",
+  "kanaTipFu": "Se lee «fu», pero suave: sopla entre los labios, sin tocar los dientes.",
+  "kanaTipHa": "Se lee «ha». Como partícula que marca el tema se lee «wa»: watashi wa.",
+  "kanaTipHe": "Se lee «he». Como partícula de dirección se lee «e».",
+  "kanaTipWo": "Se lee «o», igual que お. Casi solo aparece como la partícula que marca el objeto: hon o yomu.",
+  "kanaTipN": "El único kana que no es vocal ni consonante + vocal. Es un sonido nasal, como «n» o «m», y ocupa un tiempo entero.",
+  "kanaTipJi": "じ y ぢ se leen «ji». Casi siempre verás じ.",
+  "kanaTipZu": "ず y づ se leen «zu». Casi siempre verás ず.",
+  "kanaMarkDakuten": "Las dos rayitas ゛ (ten-ten) hacen vibrar el sonido en la garganta.",
+  "kanaMarkHandakuten": "El circulito ゜ (maru) convierte el sonido h en p.",
+  "kanaSameAs": "El mismo sonido que {kana}",
+  "guideStudy": "Cómo estudiar"
 }

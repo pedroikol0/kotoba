@@ -9,6 +9,7 @@ import '../settings/app_settings.dart';
 import '../study/widgets/speak_button.dart';
 import '../study/widgets/ticket.dart';
 import 'guide.dart';
+import 'guide_art.dart';
 
 /// Opens the guide, at [topic] when the screen it was called from has one.
 Future<void> openGuide(BuildContext context, {String? topic}) {
@@ -20,6 +21,7 @@ Future<void> openGuide(BuildContext context, {String? topic}) {
 
 String _sectionName(String section) => switch (section) {
   'start' => tr.guideStart,
+  'study' => tr.guideStudy,
   'history' => tr.guideHistory,
   'sounds' => tr.guideSounds,
   'writing' => tr.guideWriting,
@@ -84,7 +86,8 @@ class Beckon extends StatelessWidget {
   }
 }
 
-/// Basic Japanese in short notes that open one at a time, by section.
+/// Basic Japanese in short notes, by section. Everything is open: the
+/// sections are the only thing to tap.
 class GuidePage extends StatefulWidget {
   const GuidePage({super.key, this.topic});
 
@@ -286,81 +289,62 @@ class _GuidePageState extends State<GuidePage> {
     ),
   );
 
+  /// A note, open and ready to read: a title, the text, a drawing when it has
+  /// one and the examples. Nothing to tap to see it.
   Widget _topic(GuideTopic t) {
-    final open = _open == t.id;
+    // The note a screen sent the reader to is set apart.
+    final chosen = _open == t.id;
     return Padding(
-      key: open ? _opened : null,
-      padding: const EdgeInsets.only(bottom: 14),
+      key: chosen ? _opened : null,
+      padding: const EdgeInsets.only(bottom: 22),
       child: Container(
-        decoration: framed(width: 3, shadow: open ? 6 : 3),
+        decoration: framed(width: 3, shadow: chosen ? 6 : 3),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Semantics(
-              button: true,
-              expanded: open,
-              child: Pressable(
-                behavior: HitTestBehavior.opaque,
-                onTap: () {
-                  setState(() => _open = open ? null : t.id);
-                  if (!open) _show();
-                },
-                child: Row(
-                  children: [
-                    AnimatedContainer(
-                      duration: const Duration(milliseconds: 220),
-                      width: 62,
-                      height: 62,
-                      alignment: Alignment.center,
-                      color: open ? KColors.ink : KColors.card,
-                      padding: const EdgeInsets.all(8),
-                      child: ExcludeSemantics(
-                        // Two characters shrink to fit the square.
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(
-                            t.glyph,
-                            textScaler: TextScaler.noScaling,
-                            style: KText.serif(
-                              size: 26,
-                              color: open ? KColors.card : KColors.ink,
-                            ),
-                          ),
-                        ),
+            Row(
+              children: [
+                Container(
+                  width: 62,
+                  height: 62,
+                  alignment: Alignment.center,
+                  color: KColors.ink,
+                  padding: const EdgeInsets.all(8),
+                  child: ExcludeSemantics(
+                    // Two characters shrink to fit the square.
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        t.glyph,
+                        textScaler: TextScaler.noScaling,
+                        style: KText.serif(size: 26, color: KColors.card),
                       ),
                     ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 10),
-                        child: Text(
-                          t.title,
-                          style: KText.serif(
-                            size: 17,
-                            weight: FontWeight.w700,
-                            height: 1.2,
-                          ),
-                        ),
-                      ),
-                    ),
-                    AnimatedRotation(
-                      turns: open ? 0.5 : 0,
-                      duration: const Duration(milliseconds: 220),
-                      child: Icon(Icons.expand_more, color: KColors.ink),
-                    ),
-                    const SizedBox(width: 10),
-                  ],
+                  ),
                 ),
-              ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical: 10,
+                      horizontal: 4,
+                    ),
+                    child: Semantics(
+                      header: true,
+                      child: Text(
+                        t.title,
+                        style: KText.serif(
+                          size: 18,
+                          weight: FontWeight.w700,
+                          height: 1.2,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
-            AnimatedSize(
-              duration: stillness(context)
-                  ? Duration.zero
-                  : const Duration(milliseconds: 260),
-              curve: Curves.easeOutCubic,
-              alignment: Alignment.topCenter,
-              child: open ? _note(t) : const SizedBox(width: double.infinity),
-            ),
+            _note(t),
           ],
         ),
       ),
@@ -375,7 +359,8 @@ class _GuidePageState extends State<GuidePage> {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(t.body, style: KText.serif(size: 16, height: 1.5)),
+        Text.rich(highlighted(t.body, KText.serif(size: 16, height: 1.5))),
+        if (t.art != null) GuideArt(t.art!),
         for (final e in t.examples) _example(e),
       ],
     ),
@@ -415,4 +400,30 @@ class _GuidePageState extends State<GuidePage> {
       ],
     ),
   );
+}
+
+/// [text] with the parts written as `[[like this]]` set apart as a small
+/// label, so a sound or a mark stands out in the running text.
+@visibleForTesting
+TextSpan highlighted(String text, TextStyle base) {
+  final marked = RegExp(r'\[\[(.+?)\]\]');
+  final spans = <InlineSpan>[];
+  var at = 0;
+  for (final m in marked.allMatches(text)) {
+    if (m.start > at) spans.add(TextSpan(text: text.substring(at, m.start)));
+    spans.add(
+      TextSpan(
+        // Thin spaces keep the label from touching its neighbours.
+        text: '\u2009${m[1]}\u2009',
+        style: KText.mono(
+          size: (base.fontSize ?? 16) - 1,
+          weight: FontWeight.w700,
+          color: KColors.card,
+        ).copyWith(backgroundColor: KColors.ink),
+      ),
+    );
+    at = m.end;
+  }
+  if (at < text.length) spans.add(TextSpan(text: text.substring(at)));
+  return TextSpan(style: base, children: spans);
 }

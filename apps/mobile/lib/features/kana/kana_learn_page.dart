@@ -55,6 +55,11 @@ class _KanaLearnPageState extends State<KanaLearnPage> {
                     ),
                     const SizedBox(height: 14),
                     Text(
+                      tr.kanaLessonIntro,
+                      style: KText.serif(size: 15, height: 1.45),
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
                       tr.kanaLearnHint,
                       textAlign: TextAlign.center,
                       style: KText.serif(

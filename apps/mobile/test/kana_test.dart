@@ -34,6 +34,19 @@ void main() {
     expect(p.knownAmong([a]), 0);
   });
 
+  test('a lesson counts a kana right at the first try as learned', () async {
+    final p = KanaProgress(box);
+    final all = allKana([KanaScript.hiragana]);
+    final (a, b) = (all[0], all[1]);
+    await p.record(a.char, right: true, lesson: true);
+    expect(p.knownAmong([a]), 1);
+    // A kana missed in the lesson has to be earned again.
+    await p.record(b.char, right: false, lesson: true);
+    await p.record(b.char, right: true, lesson: true, firstTry: false);
+    expect(p.knownAmong([b]), 0);
+    expect(p.streak(b.char), 1);
+  });
+
   test('only a faster time replaces the record', () async {
     final p = KanaProgress(box);
     final key = KanaProgress.bestKey(

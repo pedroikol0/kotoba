@@ -418,5 +418,20 @@
   "introStopKanjiHint": "Do N5 em diante, poucos novos por dia, revisados na hora certa.",
   "introStopLanguage": "O idioma",
   "introStopLanguageHint": "Pronúncia, história, gramática e curiosidades, no botão (!).",
-  "introBonVoyage": "boa viagem"
+  "introBonVoyage": "boa viagem",
+  "kanaLessonIntro": "O japonês tem 46 sons básicos, e cada kana é um deles. Cada lição é uma linha da tabela: veja o kana, ouça e depois pratique. Uma ou duas linhas por dia já bastam. Repita cada som em voz alta e, no dia seguinte, comece com uma revisão rápida.",
+  "kanaTipShi": "Lê-se \"shi\", como o \"x\" de \"xícara\".",
+  "kanaTipChi": "Lê-se \"chi\", como o \"tch\" de \"tchau\".",
+  "kanaTipTsu": "Lê-se \"tsu\": o \"ts\" de \"tsunami\" e um \"u\" curto.",
+  "kanaTipFu": "Lê-se \"fu\", mas suave: sopre entre os lábios, sem encostar os dentes.",
+  "kanaTipHa": "Lê-se \"ha\". Como partícula que marca o tema, lê-se \"wa\": watashi wa.",
+  "kanaTipHe": "Lê-se \"he\". Como partícula de direção, lê-se \"e\".",
+  "kanaTipWo": "Lê-se \"o\", igual ao お. Quase só aparece como a partícula que marca o objeto: hon o yomu.",
+  "kanaTipN": "O único kana que não é vogal nem consoante + vogal. É um som nasal, como \"n\" ou \"m\", e ocupa um tempo inteiro.",
+  "kanaTipJi": "じ e ぢ se leem \"ji\". Quase sempre você vai ver o じ.",
+  "kanaTipZu": "ず e づ se leem \"zu\". Quase sempre você vai ver o ず.",
+  "kanaMarkDakuten": "Os dois tracinhos ゛ (ten-ten) fazem o som vibrar na garganta.",
+  "kanaMarkHandakuten": "A bolinha ゜ (maru) transforma o som de h em p.",
+  "kanaSameAs": "Mesmo som que {kana}",
+  "guideStudy": "Como estudar"
 }

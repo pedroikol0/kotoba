@@ -842,5 +842,27 @@
   "introStopKanjiHint": "From N5 on, a few new a day, reviewed at the right time.",
   "introStopLanguage": "The language",
   "introStopLanguageHint": "Pronunciation, history, grammar and curiosities, under the (!) button.",
-  "introBonVoyage": "have a good trip"
+  "introBonVoyage": "have a good trip",
+  "kanaLessonIntro": "Japanese has 46 basic sounds, and each kana is one of them. Each lesson is one line of the table: see the kana, hear it, then practise. One or two lines a day is plenty. Say every sound out loud, and the next day start with a quick review.",
+  "kanaTipShi": "Read \"shi\", like the start of \"sheep\".",
+  "kanaTipChi": "Read \"chi\", like the start of \"cheese\".",
+  "kanaTipTsu": "Read \"tsu\": the \"ts\" of \"cats\" and a short \"u\".",
+  "kanaTipFu": "Read \"fu\", but soft: blow between the lips, without touching the teeth.",
+  "kanaTipHa": "Read \"ha\". As the particle that marks the topic it is read \"wa\": watashi wa.",
+  "kanaTipHe": "Read \"he\". As the particle for direction it is read \"e\".",
+  "kanaTipWo": "Read \"o\", the same as お. It is used almost only as the particle that marks the object: hon o yomu.",
+  "kanaTipN": "The only kana that is neither a vowel nor a consonant plus a vowel. It is a nasal sound, like \"n\" or \"m\", and takes a whole beat.",
+  "kanaTipJi": "じ and ぢ are both read \"ji\". You will almost always meet じ.",
+  "kanaTipZu": "ず and づ are both read \"zu\". You will almost always meet ず.",
+  "kanaMarkDakuten": "The two strokes ゛ (ten-ten) make the sound buzz in the throat.",
+  "kanaMarkHandakuten": "The small circle ゜ (maru) turns the h sound into p.",
+  "kanaSameAs": "Same sound as {kana}",
+  "@kanaSameAs": {
+    "placeholders": {
+      "kana": {
+        "type": "String"
+      }
+    }
+  },
+  "guideStudy": "How to study"
 }

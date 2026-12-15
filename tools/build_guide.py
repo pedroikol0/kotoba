@@ -15,8 +15,9 @@ def texts(values):
     return dict(zip(LANGS, values))
 
 
-def topic(id, section, glyph, title, body, *examples):
+def topic(id, section, glyph, title, body, *examples, art=None):
     TOPICS.append({
+        'art': art,
         'id': id,
         'section': section,
         'glyph': glyph,
@@ -52,18 +53,30 @@ topic('kanji', 'start', '漢',
      'رمز أصله صيني يدل على فكرة. بعضها صور تبسطت مع الزمن، وكثير منها مركب من أجزاء أصغر ستبدأ بتمييزها.'],
     ('山', 'yama', ['mountain', 'montanha', 'montaña', '山', 'पहाड़', 'جبل']),
     ('川', 'kawa', ['river', 'rio', 'río', '河', 'नदी', 'نهر']),
-    ('休', 'yasu(mu)', ['to rest: a person 亻 by a tree 木', 'descansar: uma pessoa 亻 junto a uma árvore 木', 'descansar: una persona 亻 junto a un árbol 木', '休息：人 亻 靠着树 木', 'आराम करना: पेड़ 木 के पास इंसान 亻', 'يستريح: إنسان 亻 عند شجرة 木']))
+    ('休む', 'yasumu', ['to rest: a person 亻 by a tree 木', 'descansar: uma pessoa 亻 junto a uma árvore 木', 'descansar: una persona 亻 junto a un árbol 木', '休息：人 亻 靠着树 木', 'आराम करना: पेड़ 木 के पास इंसान 亻', 'يستريح: إنسان 亻 عند شجرة 木']))
+
+topic('kanjiparts', 'start', '部',
+    ['Kanji are built from parts', 'Kanji são feitos de partes', 'Los kanji se arman con piezas', '汉字由部件组成', 'कांजी हिस्सों से बनते हैं', 'الكانجي مبنية من أجزاء'],
+    ['Most kanji are built from a few smaller parts, like blocks. Learn the parts and you can tell a story that explains the whole: 休 is a person 亻 resting by a tree 木. 明 is bright because the sun 日 and the moon 月 are together. Make your own little story for each new kanji, plain and a bit silly, and it will stick.',
+     'A maioria dos kanji é feita de poucas partes menores, como blocos. Aprenda as partes e dá para contar uma história que explique o todo: 休 é uma pessoa 亻 descansando junto a uma árvore 木. 明 é "claro" porque o sol 日 e a lua 月 estão juntos. Invente uma historinha simples e meio boba para cada kanji novo, e ele vai grudar.',
+     'La mayoría de los kanji se arman con pocas piezas menores, como bloques. Aprende las piezas y podrás contar una historia que explique el conjunto: 休 es una persona 亻 descansando junto a un árbol 木. 明 es «claro» porque el sol 日 y la luna 月 están juntos. Inventa una historia sencilla y algo tonta para cada kanji nuevo y se te quedará.',
+     '大多数汉字由几个较小的部件像积木一样组成。学会部件，就能编一个故事来解释整个字：休 是一个人 亻 靠在树 木 旁休息；明 之所以“明亮”，是因为太阳 日 和月亮 月 在一起。为每个新汉字编一个简单、有点傻气的小故事，就能记牢。',
+     'ज़्यादातर कांजी कुछ छोटे हिस्सों से, ब्लॉकों की तरह, बनते हैं। हिस्से सीख लें तो पूरे चिह्न को समझाने वाली कहानी बन सकती है: 休 पेड़ 木 के पास आराम करता इंसान 亻 है। 明 "उजला" है क्योंकि सूरज 日 और चाँद 月 साथ हैं। हर नए कांजी के लिए अपनी सीधी-सी, थोड़ी मज़ेदार कहानी बनाएँ, वह याद रह जाएगा।',
+     'تُبنى معظم الكانجي من أجزاء صغيرة قليلة كأنها قطع بناء. تعلّم الأجزاء وستحكي قصة تشرح الرمز كله: 休 إنسان 亻 يستريح عند شجرة 木. و明 تعني «مضيء» لأن الشمس 日 والقمر 月 معًا. اخترع قصة بسيطة وطريفة لكل كانجي جديد، وستثبت في ذاكرتك.'],
+    ('明るい', 'akarui', ['bright: sun 日 + moon 月', 'claro: sol 日 + lua 月', 'claro: sol 日 + luna 月', '明亮：日 + 月', 'उजला: सूरज 日 + चाँद 月', 'مضيء: شمس 日 + قمر 月']),
+    art='parts')
 
 topic('onkun', 'start', '読',
     ['ON and KUN readings', 'Leituras ON e KUN', 'Lecturas ON y KUN', '音读与训读', 'ON और KUN पठन', 'قراءتا ON و KUN'],
-    ['KUN is the Japanese word for the idea, usually used when the kanji is alone. ON came with the character from China and usually appears in words made of two or more kanji. You do not need to memorise the lists: learn the readings through words.',
-     'KUN é a palavra japonesa para a ideia, usada em geral quando o kanji está sozinho. ON veio junto com o caractere, da China, e aparece em palavras de dois ou mais kanji. Não precisa decorar as listas: aprenda as leituras pelas palavras.',
-     'KUN es la palabra japonesa para la idea, normalmente cuando el kanji va solo. ON llegó con el carácter desde China y suele aparecer en palabras de dos o más kanji. No memorices las listas: aprende las lecturas con palabras.',
-     '训读是日语固有的读法，一般用于单独的汉字。音读随汉字从中国传来，多用于两个以上汉字组成的词。不必背读音表，通过单词来记。',
-     'KUN उस विचार का जापानी शब्द है, आम तौर पर जब कांजी अकेला हो। ON चीन से चिह्न के साथ आया और दो या अधिक कांजी वाले शब्दों में दिखता है। सूचियाँ रटने की ज़रूरत नहीं: शब्दों से पढ़ना सीखें।',
-     'KUN هي الكلمة اليابانية للفكرة، وتستعمل غالبًا حين يأتي الكانجي وحده. أما ON فجاءت مع الرمز من الصين وتظهر في كلمات من رمزين أو أكثر. لا داعي لحفظ القوائم: تعلّم القراءات من خلال الكلمات.'],
+    ['ON came with the character from China and usually appears in words made of two or more kanji, like 日本人 (nihonjin). KUN is the Japanese word for the idea, usually used when the kanji is alone, like 人 (hito). You do not need to memorise the lists: learn the readings through words.',
+     'ON veio junto com o caractere, da China, e aparece em palavras de dois ou mais kanji, como 日本人 (nihonjin). KUN é a palavra japonesa para a ideia, usada em geral quando o kanji está sozinho, como 人 (hito). Não precisa decorar as listas: aprenda as leituras pelas palavras.',
+     'ON llegó con el carácter desde China y suele aparecer en palabras de dos o más kanji, como 日本人 (nihonjin). KUN es la palabra japonesa para la idea, normalmente cuando el kanji va solo, como 人 (hito). No memorices las listas: aprende las lecturas con palabras.',
+     '音读随汉字从中国传来，多用于两个以上汉字组成的词，如 日本人（nihonjin）。训读是日语固有的读法，一般用于单独的汉字，如 人（hito）。不必背读音表，通过单词来记。',
+     'ON चीन से चिह्न के साथ आया और दो या अधिक कांजी वाले शब्दों में दिखता है, जैसे 日本人 (nihonjin)। KUN उस विचार का जापानी शब्द है, आम तौर पर जब कांजी अकेला हो, जैसे 人 (hito)। सूचियाँ रटने की ज़रूरत नहीं: शब्दों से पढ़ना सीखें।',
+     'ON جاءت مع الرمز من الصين وتظهر في كلمات من رمزين أو أكثر، مثل 日本人 (nihonjin). وKUN هي الكلمة اليابانية للفكرة، وتُستعمل غالبًا حين يأتي الكانجي وحده، مثل 人 (hito). لا داعي لحفظ القوائم: تعلّم القراءات من خلال الكلمات.'],
+    ('日本人', 'nihonjin (ON)', ['Japanese person', 'pessoa japonesa', 'persona japonesa', '日本人', 'जापानी व्यक्ति', 'ياباني']),
     ('人', 'hito (KUN)', ['person', 'pessoa', 'persona', '人', 'व्यक्ति', 'شخص']),
-    ('日本人', 'nihonjin (ON)', ['Japanese person', 'pessoa japonesa', 'persona japonesa', '日本人', 'जापानी व्यक्ति', 'ياباني']))
+    ('食べる', 'taberu (KUN)', ['to eat: a kanji followed by hiragana', 'comer: um kanji seguido de hiragana', 'comer: un kanji seguido de hiragana', '吃：汉字后面跟着平假名', 'खाना: कांजी के बाद हिरागाना', 'يأكل: كانجي يتبعه هيراغانا']), art='kunon')
 
 topic('jlpt', 'start', '級',
     ['N5 to N1', 'Do N5 ao N1', 'Del N5 al N1', '从 N5 到 N1', 'N5 से N1 तक', 'من N5 إلى N1'],
@@ -74,28 +87,116 @@ topic('jlpt', 'start', '級',
      'जापानी भाषा दक्षता परीक्षा (JLPT) के स्तर। N5 पहला है और N1 सबसे ऊँचा। Kippu कांजी इन्हीं के अनुसार रखता है।',
      'مستويات اختبار الكفاءة في اليابانية (JLPT). ‏N5 هو الأول وN1 الأعلى. ويرتّب Kippu الكانجي بحسبها.'])
 
+
+# ── how to study ─────────────────────────────────────────────────────────
+
+topic('route', 'study', '道',
+    ['A route that works', 'Um caminho que funciona', 'Un camino que funciona', '行之有效的学习路线', 'एक कारगर रास्ता', 'مسار يؤتي ثماره'],
+    ['Start with hiragana: with a few days of practice you can read all of it, and everything else depends on it. Then go for kanji and words, and add katakana alongside: it is harder to tell apart but quick to learn. Leave grammar for when you already know a good number of words. Sentences are much easier when most of the pieces are familiar.',
+     'Comece pelo hiragana: com alguns dias de prática você já lê tudo, e todo o resto depende dele. Depois vá para os kanji e as palavras, e aprenda o katakana ao lado: é mais difícil de distinguir, mas rápido de aprender. Deixe a gramática para quando você já souber um bom número de palavras. As frases ficam bem mais fáceis quando quase todas as peças são conhecidas.',
+     'Empieza por el hiragana: con unos días de práctica podrás leerlo todo, y lo demás depende de él. Después pasa a los kanji y las palabras, y aprende el katakana a la vez: cuesta más distinguirlo, pero se aprende rápido. Deja la gramática para cuando ya conozcas un buen número de palabras. Las frases son mucho más fáciles cuando casi todas las piezas te suenan.',
+     '先学平假名：练几天就能全部认读，其余一切都要靠它。接着学汉字和词语，同时学片假名：它更容易混淆，但很快就能学会。语法留到已经认识不少词语之后。当大部分零件都熟悉时，句子会容易得多。',
+     'हिरागाना से शुरू करें: कुछ दिन के अभ्यास से आप सब पढ़ने लगेंगे, और बाकी सब कुछ इसी पर टिका है। फिर कांजी और शब्दों पर जाएँ और साथ-साथ काताकाना सीखें: इसे पहचानना कठिन है पर यह जल्दी सीखा जाता है। व्याकरण तब के लिए छोड़ें जब आप काफ़ी शब्द जान चुके हों। जब ज़्यादातर टुकड़े जाने-पहचाने हों तो वाक्य कहीं आसान हो जाते हैं।',
+     'ابدأ بالهيراغانا: بعد أيام من التدريب ستقرأها كلها، وكل ما بعدها يعتمد عليها. ثم انتقل إلى الكانجي والكلمات، وتعلّم الكاتاكانا معها: هي أصعب في التمييز لكنها سريعة التعلّم. وأجّل القواعد إلى أن تعرف عددًا جيدًا من الكلمات. فالجمل أسهل بكثير حين تكون معظم أجزائها مألوفة.'],
+    art='route')
+
+topic('srs', 'study', '復',
+    ['Why cards come back', 'Por que os cartões voltam', 'Por qué las tarjetas vuelven', '为什么卡片会再次出现', 'कार्ड वापस क्यों आते हैं', 'لماذا تعود البطاقات'],
+    ['You remember best by recalling something right before you would forget it. So each card comes back after a gap that grows every time you get it right (1 day, 3, 7, then weeks and months), and returns soon if you miss. Be honest with yourself: if you guessed or hesitated a lot, count it as missed. That is what makes the schedule work. A few minutes every day beat one long session a week.',
+     'A gente lembra melhor quando recorda algo pouco antes de esquecer. Por isso cada cartão volta depois de um intervalo que cresce a cada acerto (1 dia, 3, 7, depois semanas e meses) e volta logo se você errar. Seja sincero consigo mesmo: se você chutou ou hesitou muito, conte como erro. É isso que faz o calendário funcionar. Alguns minutos por dia valem mais que uma sessão longa por semana.',
+     'Se recuerda mejor cuando se evoca algo justo antes de olvidarlo. Por eso cada tarjeta vuelve tras un intervalo que crece con cada acierto (1 día, 3, 7, luego semanas y meses) y regresa pronto si fallas. Sé sincero contigo mismo: si adivinaste o dudaste mucho, cuéntala como fallada. Eso es lo que hace funcionar el calendario. Unos minutos cada día valen más que una sesión larga a la semana.',
+     '在快要忘记之前回想起来，记得最牢。所以每张卡片答对后，间隔会越来越长（1 天、3 天、7 天，然后是几周、几个月）；答错则很快再出现。请对自己诚实：如果是猜的或犹豫了很久，就算答错。这样复习计划才有效。每天几分钟，胜过每周一次的长时间学习。',
+     'हम तब सबसे अच्छा याद रखते हैं जब भूलने से ठीक पहले कुछ दोबारा याद करते हैं। इसलिए हर कार्ड सही होने पर बढ़ते अंतराल के बाद लौटता है (1 दिन, 3, 7, फिर हफ़्ते और महीने) और ग़लत होने पर जल्दी लौट आता है। अपने साथ ईमानदार रहें: अगर अंदाज़े से बताया या बहुत झिझके, तो उसे ग़लत गिनें। इसी से यह कार्यक्रम काम करता है। हर दिन कुछ मिनट, हफ़्ते में एक लंबे सत्र से बेहतर हैं।',
+     'نتذكّر أفضل حين نستحضر المعلومة قبل أن ننساها بقليل. لذلك تعود كل بطاقة بعد فترة تطول مع كل إجابة صحيحة (يوم، ثم 3، ثم 7، ثم أسابيع وشهور)، وتعود سريعًا إن أخطأت. كن صادقًا مع نفسك: إن خمّنت أو ترددت كثيرًا فاحسبها خطأ، فهذا ما يجعل الجدول ينجح. وبضع دقائق كل يوم خير من جلسة طويلة في الأسبوع.'],
+    art='srs')
+
+topic('pace', 'study', '量',
+    ['How much a day', 'Quanto por dia', 'Cuánto al día', '每天学多少', 'रोज़ कितना', 'كم في اليوم'],
+    ['Small and steady wins. Five new kanji a day is about 35 a week, a good pace that keeps the reviews light. If reviews start to pile up, slow down on new ones for a few days instead of giving up. Missed a day? It happens. Come back and do the reviews first.',
+     'Pouco e todo dia vence. Cinco kanji novos por dia dão uns 35 por semana, um bom ritmo que mantém as revisões leves. Se as revisões começarem a acumular, diminua os novos por alguns dias em vez de desistir. Perdeu um dia? Acontece. Volte e faça primeiro as revisões.',
+     'Poco y constante gana. Cinco kanji nuevos al día son unos 35 a la semana, un buen ritmo que mantiene ligeros los repasos. Si los repasos empiezan a acumularse, baja el ritmo de los nuevos unos días en vez de rendirte. ¿Faltaste un día? Pasa. Vuelve y haz primero los repasos.',
+     '细水长流最有效。每天 5 个新汉字，一周约 35 个，节奏适中，复习也不会堆积。如果复习开始积压，就先放慢几天新字，而不是放弃。落下一天？很正常，回来先做复习。',
+     'थोड़ा-थोड़ा पर रोज़ जीतता है। रोज़ पाँच नए कांजी यानी हफ़्ते में लगभग 35, यह अच्छी रफ़्तार है जिससे दोहराव हल्का रहता है। अगर दोहराव जमा होने लगें, तो हार मानने के बजाय कुछ दिन नए कांजी कम कर दें। एक दिन छूट गया? ऐसा होता है। लौटें और पहले दोहराव करें।',
+     'القليل المنتظم هو الأفضل. خمسة كانجي جديدة في اليوم تعني نحو 35 في الأسبوع، وهي وتيرة جيدة تُبقي المراجعات خفيفة. وإن بدأت المراجعات تتراكم فأبطئ الجديد بضعة أيام بدل أن تستسلم. فاتك يوم؟ يحدث ذلك. عد وابدأ بالمراجعات.'])
+
+topic('aloud', 'study', '声',
+    ['Say it out loud', 'Fale em voz alta', 'Dilo en voz alta', '大声读出来', 'ज़ोर से बोलें', 'انطقها بصوت عالٍ'],
+    ['From the first day, say each kana and word out loud, and press the speaker button to hear it before you answer. Your mouth learns the sounds, and later you will understand people speaking much better. Do not worry about a perfect accent: be clear, keep the beats even and copy what you hear.',
+     'Desde o primeiro dia, diga cada kana e cada palavra em voz alta e aperte o botão de áudio para ouvir antes de responder. A boca aprende os sons e, mais tarde, você entende bem melhor quem fala. Não se preocupe com um sotaque perfeito: seja claro, mantenha os tempos regulares e imite o que ouve.',
+     'Desde el primer día, di cada kana y cada palabra en voz alta y pulsa el botón de audio para oírla antes de responder. La boca aprende los sonidos y, más adelante, entenderás mucho mejor a quien habla. No te preocupes por un acento perfecto: sé claro, mantén los tiempos regulares e imita lo que oyes.',
+     '从第一天起，就把每个假名和词语大声读出来，回答前先按发音按钮听一听。嘴巴学会了这些音，以后听别人说话也会好懂得多。不必追求完美口音：读清楚、拍子均匀、模仿你听到的就好。',
+     'पहले दिन से हर काना और शब्द ज़ोर से बोलें और जवाब देने से पहले स्पीकर बटन दबाकर सुनें। मुँह ध्वनियाँ सीख लेता है, और आगे चलकर आप बोलने वालों को कहीं बेहतर समझेंगे। उच्चारण के पूर्ण होने की चिंता न करें: साफ़ बोलें, मात्राएँ बराबर रखें और जो सुनें उसकी नक़ल करें।',
+     'منذ اليوم الأول انطق كل رمز وكل كلمة بصوت عالٍ، واضغط زر السماعة لتسمعها قبل أن تجيب. يتعلّم فمك الأصوات، وستفهم لاحقًا من يتكلم أفضل بكثير. لا تقلق من لكنة مثالية: كن واضحًا، وحافظ على انتظام الوحدات، وقلّد ما تسمعه.'])
+
+topic('whyfirst', 'study', '語',
+    ['Words before grammar', 'Palavras antes da gramática', 'Palabras antes que gramática', '先词语，后语法', 'व्याकरण से पहले शब्द', 'الكلمات قبل القواعد'],
+    ['Grammar explains how the pieces fit, so it helps to know the pieces first. A good rule is that each new lesson should be mostly familiar, with only a little new: about four parts known to one part new. Build your kanji and words first, and the grammar will click much faster.',
+     'A gramática explica como as peças se encaixam, então ajuda conhecer as peças antes. Uma boa regra é que cada lição nova seja quase toda conhecida, com só um pouco de novidade: mais ou menos quatro partes conhecidas para uma nova. Construa primeiro seus kanji e palavras, e a gramática vai fazer sentido bem mais rápido.',
+     'La gramática explica cómo encajan las piezas, así que conviene conocer antes las piezas. Una buena regla es que cada lección nueva sea casi toda conocida y solo un poco nueva: más o menos cuatro partes conocidas por una nueva. Construye antes tus kanji y palabras y la gramática te encajará mucho más rápido.',
+     '语法解释各个零件如何拼合，所以最好先认识这些零件。一个好办法是让每节新内容大部分已经熟悉，只有一小部分是新的：大约四份熟悉、一份新鲜。先积累汉字和词语，语法会更快开窍。',
+     'व्याकरण बताता है कि टुकड़े कैसे जुड़ते हैं, इसलिए पहले टुकड़ों को जानना मदद करता है। एक अच्छा नियम है कि हर नया पाठ ज़्यादातर जाना-पहचाना हो और थोड़ा-सा ही नया: लगभग चार हिस्से जाने हुए, एक नया। पहले कांजी और शब्द बनाएँ, फिर व्याकरण बहुत जल्दी समझ आएगा।',
+     'تشرح القواعد كيف تتركب الأجزاء، لذا يفيد أن تعرف الأجزاء أولًا. وقاعدة جيدة أن يكون كل درس جديد مألوفًا في معظمه وفيه قليل من الجديد: نحو أربعة أجزاء معروفة مقابل جزء جديد. ابنِ كانجيك وكلماتك أولًا، وستفهم القواعد أسرع بكثير.'])
+
+topic('wall', 'study', '壁',
+    ['The wall after the basics', 'A parede depois do básico', 'El muro tras lo básico', '入门之后的“瓶颈”', 'शुरुआत के बाद की दीवार', 'جدار ما بعد الأساسيات'],
+    ['After the beginner stage, many people hit a wall: the material gets harder, progress feels slow and it is tempting to quit. It is normal, and it passes. Lean on the kanji and words you built so far, keep your daily habit even if small, and remember that feeling lost is part of learning, not a sign you are failing.',
+     'Depois da fase iniciante, muita gente bate numa parede: o material fica mais difícil, o progresso parece lento e dá vontade de desistir. É normal e passa. Apoie-se nos kanji e nas palavras que você já construiu, mantenha o hábito diário mesmo que pequeno e lembre que se sentir perdido faz parte de aprender, não é sinal de fracasso.',
+     'Tras la etapa de principiante, mucha gente choca con un muro: el material se vuelve más difícil, el progreso parece lento y dan ganas de dejarlo. Es normal y pasa. Apóyate en los kanji y las palabras que ya has construido, mantén el hábito diario aunque sea pequeño y recuerda que sentirse perdido forma parte de aprender, no es señal de fracaso.',
+     '过了入门阶段，很多人会遇到瓶颈：内容变难，进步显得缓慢，让人想放弃。这很正常，也会过去。依靠你已经积累的汉字和词语，保持每天学一点的习惯，哪怕很少；感到迷茫是学习的一部分，并不意味着你失败了。',
+     'शुरुआती दौर के बाद कई लोग एक दीवार से टकराते हैं: सामग्री कठिन हो जाती है, प्रगति धीमी लगती है और छोड़ देने का मन करता है। यह सामान्य है और गुज़र जाता है। अब तक बनाए कांजी और शब्दों का सहारा लें, रोज़ की आदत थोड़ी ही सही बनाए रखें, और याद रखें कि भटका हुआ महसूस करना सीखने का हिस्सा है, असफलता का संकेत नहीं।',
+     'بعد مرحلة المبتدئ يصطدم كثيرون بجدار: تصبح المادة أصعب، ويبدو التقدم بطيئًا، وتغري فكرة التوقف. هذا طبيعي وسيمرّ. اعتمد على الكانجي والكلمات التي بنيتها، واحتفظ بعادتك اليومية ولو صغيرة، وتذكّر أن الشعور بالضياع جزء من التعلّم وليس علامة فشل.'])
+
 # ── writing and sounds ───────────────────────────────────────────────────
 
 topic('vowels', 'sounds', 'あ',
     ['The five vowels', 'As cinco vogais', 'Las cinco vocales', '五个元音', 'पाँच स्वर', 'الحركات الخمس'],
-    ['a, i, u, e, o: short and always the same, much like in Spanish or Italian. Almost every kana is a consonant plus one of them; ん is the one that stands alone.',
-     'a, i, u, e, o: curtas e sempre iguais, parecidas com as do português (e e o fechados). Quase todo kana é uma consoante mais uma delas; ん é o único que fica sozinho.',
-     'a, i, u, e, o: cortas y siempre iguales, como en español. Casi todos los kana son consonante más vocal; ん va solo.',
-     'a、i、u、e、o：短促且发音固定。几乎每个假名都是辅音加元音，只有 ん 单独成音。',
-     'a, i, u, e, o: छोटे और हमेशा एक जैसे। लगभग हर काना एक व्यंजन और इनमें से एक स्वर है; ん अकेला खड़ा होता है।',
-     'a وi وu وe وo: قصيرة وثابتة النطق. يكاد كل رمز كانا يكون حرفًا ساكنًا مع إحداها، وحده ん ينفرد بنفسه.'],
-    ('あいうえお', 'a i u e o', ['the first line of the table', 'a primeira linha da tabela', 'la primera fila de la tabla', '五十音图第一行', 'तालिका की पहली पंक्ति', 'السطر الأول من الجدول']))
+    ['[[a]] [[i]] [[u]] [[e]] [[o]]: short and always the same, much like in Spanish or Italian. Almost every kana is a consonant plus one of them; ん is the one that stands alone.',
+     '[[a]] [[i]] [[u]] [[e]] [[o]]: curtas e sempre iguais, parecidas com as do português (e e o fechados). Quase todo kana é uma consoante mais uma delas; ん é o único que fica sozinho.',
+     '[[a]] [[i]] [[u]] [[e]] [[o]]: cortas y siempre iguales, como en español. Casi todos los kana son consonante más vocal; ん va solo.',
+     '[[a]] [[i]] [[u]] [[e]] [[o]]：短促且发音固定。几乎每个假名都是辅音加元音，只有 ん 单独成音。',
+     '[[a]] [[i]] [[u]] [[e]] [[o]]: छोटे और हमेशा एक जैसे। लगभग हर काना एक व्यंजन और इनमें से एक स्वर है; ん अकेला खड़ा होता है।',
+     '[[a]] [[i]] [[u]] [[e]] [[o]]: قصيرة وثابتة النطق. يكاد كل رمز كانا يكون حرفًا ساكنًا مع إحداها، وحده ん ينفرد بنفسه.'],
+    ('あいうえお', 'a i u e o', ['the first line of the table', 'a primeira linha da tabela', 'la primera fila de la tabla', '五十音图第一行', 'तालिका की पहली पंक्ति', 'السطر الأول من الجدول']), art='vowels')
 
 topic('dakuten', 'writing', '゛',
     ['The marks ゛ and ゜', 'Os sinais ゛ e ゜', 'Las marcas ゛ y ゜', '浊点 ゛ 与半浊点 ゜', 'चिह्न ゛ और ゜', 'العلامتان ゛ و ゜'],
-    ['Two small strokes (dakuten) give the sound a voice: k→g, s→z, t→d, h→b. A small circle (handakuten) turns h into p.',
-     'Dois tracinhos (dakuten) "sonorizam" o som: k→g, s→z, t→d, h→b. Uma bolinha (handakuten) transforma h em p.',
-     'Dos rayitas (dakuten) sonorizan el sonido: k→g, s→z, t→d, h→b. Un circulito (handakuten) convierte h en p.',
-     '两个小点（浊点）使清音变浊：k→g、s→z、t→d、h→b。小圆圈（半浊点）把 h 变成 p。',
-     'दो छोटी रेखाएँ (दाकुतेन) ध्वनि को घोष बनाती हैं: k→g, s→z, t→d, h→b। छोटा गोला (हानदाकुतेन) h को p कर देता है।',
-     'الشرطتان الصغيرتان (داكوتين) تجهران الصوت: k→g وs→z وt→d وh→b. والدائرة الصغيرة (هانداكوتين) تحوّل h إلى p.'],
+    ['Some sounds come in pairs: a plain one and a voiced one. Add two small strokes ゛ (dakuten, "ten-ten") at the top right of a kana and the sound gets a buzz in the throat: か (ka) → が (ga), さ (sa) → ざ (za), た (ta) → だ (da). Put a finger on your throat and say "k", then "g": only the second one vibrates. The は line (ha hi fu he ho) is special because it has two versions: the two strokes turn it into [[b]] (は → ば ba) and a small circle ゜ (handakuten, "maru") turns it into [[p]] (は → ぱ pa). So one shape can sound three ways: ha, ba, pa. The marks always sit at the top right and never change the rest of the drawing.',
+     'Alguns sons vêm em pares: um "seco" e um "vibrado". Ao colocar dois tracinhos ゛ (dakuten, "ten-ten") no canto superior direito do kana, o som passa a vibrar na garganta: か (ka) → が (ga), さ (sa) → ざ (za), た (ta) → だ (da). Ponha um dedo na garganta e diga "k" e depois "g": só o segundo vibra. A linha は (ha hi fu he ho) é especial, porque tem duas versões: os dois tracinhos a transformam em [[b]] (は → ば ba) e uma bolinha ゜ (handakuten, "maru") a transforma em [[p]] (は → ぱ pa). Assim, um mesmo desenho pode ter três sons: ha, ba, pa. Os sinais ficam sempre no alto, à direita, e não mudam o resto do desenho.',
+     'Algunos sonidos vienen en parejas: uno «seco» y otro «sonoro». Si añades dos rayitas ゛ (dakuten, «ten-ten») arriba a la derecha del kana, el sonido vibra en la garganta: か (ka) → が (ga), さ (sa) → ざ (za), た (ta) → だ (da). Pon un dedo en la garganta y di «k» y luego «g»: solo vibra la segunda. La fila は (ha hi fu he ho) es especial porque tiene dos versiones: las dos rayitas la convierten en [[b]] (は → ば ba) y un circulito ゜ (handakuten, «maru») la convierte en [[p]] (は → ぱ pa). Así, un mismo dibujo puede sonar de tres maneras: ha, ba, pa. Las marcas van siempre arriba a la derecha y no cambian el resto del dibujo.',
+     '有些音成对出现：一个清音，一个浊音。在假名右上角加两个小点 ゛（浊点，日语叫“ten-ten”），声带就会振动：か（ka）→ が（ga），さ（sa）→ ざ（za），た（ta）→ だ（da）。把手指放在喉咙上，先读 k 再读 g，只有后者会震动。は 行（ha hi fu he ho）比较特别，有两种变化：加两个小点变成 [[b]]（は → ば ba），加一个小圆圈 ゜（半浊点，日语叫“maru”）变成 [[p]]（は → ぱ pa）。所以同一个字形可以读 ha、ba、pa 三种音。这些符号总在右上角，不改变假名本身的写法。',
+     'कुछ ध्वनियाँ जोड़ी में आती हैं: एक "सूखी" और एक "घोष"। काना के ऊपर दाईं ओर दो छोटी रेखाएँ ゛ (दाकुतेन, "तेन-तेन") लगाने से ध्वनि में गले का कंपन आ जाता है: か (ka) → が (ga), さ (sa) → ざ (za), た (ta) → だ (da)। गले पर उँगली रखकर पहले "k" और फिर "g" बोलें: कंपन सिर्फ़ दूसरे में होता है। は पंक्ति (ha hi fu he ho) ख़ास है, क्योंकि इसके दो रूप हैं: दो रेखाएँ इसे [[b]] बना देती हैं (は → ば ba) और एक छोटा गोला ゜ (हानदाकुतेन, "मारु") इसे [[p]] (は → ぱ pa)। यानी एक ही आकृति तीन ध्वनियाँ दे सकती है: ha, ba, pa। ये चिह्न हमेशा ऊपर दाईं ओर लगते हैं और काना का बाकी आकार नहीं बदलते।',
+     'تأتي بعض الأصوات في أزواج: صوت «جاف» وآخر «مجهور». إذا وضعت شرطتين صغيرتين ゛ (داكوتين، ويسمّونها «تن-تن») في أعلى الرمز جهة اليمين صار الصوت يهتز في الحنجرة: か (ka) تصبح が (ga)، و さ (sa) تصبح ざ (za)، و た (ta) تصبح だ (da). ضع إصبعك على حنجرتك وقل k ثم g: الثاني وحده يهتز. أما سطر は (ha hi fu he ho) فهو مميز لأن له صيغتين: الشرطتان تحوّلانه إلى [[b]] (は تصبح ば ba)، والدائرة الصغيرة ゜ (هانداكوتين، «مارو») تحوّله إلى [[p]] (は تصبح ぱ pa). فالشكل الواحد قد يُنطق بثلاثة أصوات: ha وba وpa. وتبقى العلامتان دائمًا في الأعلى ولا تغيّران باقي الرسم.'],
     ('か → が', 'ka → ga', ['the same shape, voiced', 'o mesmo desenho, sonorizado', 'la misma forma, sonora', '字形相同，变浊音', 'वही आकार, घोष ध्वनि', 'الشكل نفسه بصوت مجهور']),
-    ('は → ば → ぱ', 'ha → ba → pa', ['h, b and p', 'h, b e p', 'h, b y p', 'h、b、p', 'h, b और p', 'h وb وp']))
+    ('は → ば → ぱ', 'ha → ba → pa', ['h, b and p', 'h, b e p', 'h, b y p', 'h、b、p', 'h, b और p', 'h وb وp']), art='dakuten')
+
+topic('kanamethod', 'writing', '習',
+    ['Learning the kana row by row', 'Aprendendo o kana linha a linha', 'Aprender el kana fila a fila', '一行一行学假名', 'काना को पंक्ति-पंक्ति सीखना', 'تعلّم الكانا سطرًا سطرًا'],
+    ['Take the table one row of five at a time: a, k, s, t, n, h, m, y, r, then わ を ん. For each kana, hear the sound, link its shape to a picture or a story in your head, then test yourself. Wait a few minutes and test again. At first, reading is enough: writing by hand can wait, since it takes much longer. One or two rows a day is a comfortable pace.',
+     'Estude a tabela uma linha de cinco por vez: a, k, s, t, n, h, m, y, r e depois わ を ん. Para cada kana, ouça o som, ligue o desenho a uma imagem ou história na cabeça e depois teste a si mesmo. Espere alguns minutos e teste de novo. No começo, ler já basta: escrever à mão pode esperar, pois leva muito mais tempo. Uma ou duas linhas por dia é um ritmo confortável.',
+     'Estudia la tabla de cinco en cinco, fila por fila: a, k, s, t, n, h, m, y, r y luego わ を ん. Con cada kana, escucha el sonido, une su forma a una imagen o historia mental y después ponte a prueba. Espera unos minutos y vuelve a probar. Al principio basta con leer: escribir a mano puede esperar, porque lleva mucho más tiempo. Una o dos filas al día es un ritmo cómodo.',
+     '按五个一行来学五十音图：a、k、s、t、n、h、m、y、r，最后是 わ を ん。每个假名先听发音，再把字形和脑中的图像或小故事联系起来，然后自测。隔几分钟再测一次。刚开始只要会认读就够了：手写可以晚点再学，因为它要花多得多的时间。每天学一到两行是比较舒服的节奏。',
+     'तालिका को पाँच-पाँच की एक पंक्ति करके पढ़ें: a, k, s, t, n, h, m, y, r, फिर わ を ん। हर काना की ध्वनि सुनें, उसके आकार को मन में किसी चित्र या कहानी से जोड़ें, फिर ख़ुद को परखें। कुछ मिनट रुककर फिर परखें। शुरू में पढ़ना काफ़ी है: हाथ से लिखना बाद में हो सकता है, क्योंकि उसमें बहुत ज़्यादा समय लगता है। दिन में एक-दो पंक्तियाँ आरामदायक रफ़्तार है।',
+     'تعلّم الجدول خمسةً خمسةً، سطرًا بعد سطر: a وk وs وt وn وh وm وy وr ثم わ を ん. لكل رمز: استمع إلى صوته، واربط شكله بصورة أو قصة في ذهنك، ثم اختبر نفسك. انتظر بضع دقائق واختبر مرة أخرى. في البداية تكفي القراءة: الكتابة باليد يمكن أن تنتظر لأنها تستغرق وقتًا أطول بكثير. سطر أو سطران في اليوم وتيرة مريحة.'])
+
+topic('lookalike', 'writing', '似',
+    ['Look-alikes', 'Parecidos', 'Parecidos', '容易混淆的假名', 'मिलते-जुलते चिह्न', 'رموز متشابهة'],
+    ['A few kana are easy to mix up at first. Look at the small differences: あ and お; ぬ, ね, れ, め and わ; る and ろ; う and つ. In katakana, watch シ and ツ (the strokes lean differently) and ソ and ン. Seeing them side by side a few times is enough to tell them apart.',
+     'Alguns kana são fáceis de confundir no começo. Repare nas pequenas diferenças: あ e お; ぬ, ね, れ, め e わ; る e ろ; う e つ. No katakana, atenção a シ e ツ (os traços se inclinam de modo diferente) e a ソ e ン. Vê-los lado a lado algumas vezes já basta para distingui-los.',
+     'Algunos kana son fáciles de confundir al principio. Fíjate en las pequeñas diferencias: あ y お; ぬ, ね, れ, め y わ; る y ろ; う y つ. En katakana, cuidado con シ y ツ (los trazos se inclinan distinto) y con ソ y ン. Verlos lado a lado unas cuantas veces basta para distinguirlos.',
+     '有些假名一开始很容易混淆，注意它们细微的差别：あ 和 お；ぬ、ね、れ、め 和 わ；る 和 ろ；う 和 つ。片假名里要留意 シ 和 ツ（笔画倾斜方向不同）以及 ソ 和 ン。把它们并排看几次，就能分清。',
+     'कुछ काना शुरू में आसानी से गड़बड़ा जाते हैं। छोटे अंतर देखें: あ और お; ぬ, ね, れ, め और わ; る और ろ; う और つ। काताकाना में シ और ツ (रेखाओं का झुकाव अलग है) तथा ソ और ン पर ध्यान दें। इन्हें कुछ बार साथ-साथ देखना अंतर पहचानने के लिए काफ़ी है।',
+     'تلتبس بعض الرموز في البداية، فانتبه إلى الفروق الصغيرة: あ وお؛ وぬ وね وれ وめ وわ؛ وる وろ؛ وう وつ. وفي الكاتاكانا انتبه إلى シ وツ (يختلف ميل الخطوط) وإلى ソ وン. ومشاهدتها جنبًا إلى جنب بضع مرات تكفي للتمييز بينها.'],
+    art='lookalike')
+
+topic('typing', 'writing', '打',
+    ['Typing in Japanese', 'Digitando em japonês', 'Escribir en japonés', '日语输入', 'जापानी में टाइप करना', 'الكتابة باليابانية'],
+    ['You do not need a special Japanese keyboard. Add Japanese as a language on your phone or computer and type in romaji: typing "nihon" gives にほん, and the suggestion bar offers 日本. Press space or tap the suggestion to turn kana into kanji. Type "nn" for ん before a vowel, and double the consonant for the small っ: "kitte" gives きって.',
+     'Você não precisa de um teclado japonês especial. Adicione o japonês como idioma no celular ou no computador e digite em romaji: "nihon" vira にほん, e a barra de sugestões oferece 日本. Aperte espaço ou toque na sugestão para transformar kana em kanji. Digite "nn" para ん antes de uma vogal e dobre a consoante para o っ pequeno: "kitte" vira きって.',
+     'No necesitas un teclado japonés especial. Añade el japonés como idioma en el móvil o el ordenador y escribe en romaji: «nihon» da にほん, y la barra de sugerencias ofrece 日本. Pulsa espacio o toca la sugerencia para convertir el kana en kanji. Escribe «nn» para ん antes de una vocal y dobla la consonante para la っ pequeña: «kitte» da きって.',
+     '不需要专门的日语键盘。在手机或电脑上添加日语输入法，用罗马字输入：输入 nihon 得到 にほん，候选栏会给出 日本。按空格或点选候选词，就能把假名变成汉字。在元音前输入 nn 得到 ん，重复辅音得到小 っ：输入 kitte 得到 きって。',
+     'आपको अलग जापानी कीबोर्ड की ज़रूरत नहीं। फ़ोन या कंप्यूटर में जापानी भाषा जोड़ें और रोमाजी में टाइप करें: "nihon" से にほん बनता है और सुझाव पट्टी 日本 देती है। काना को कांजी में बदलने के लिए स्पेस दबाएँ या सुझाव छुएँ। स्वर से पहले ん के लिए "nn" लिखें, और छोटे っ के लिए व्यंजन दोहराएँ: "kitte" से きって।',
+     'لا تحتاج إلى لوحة مفاتيح يابانية خاصة. أضف اليابانية كلغة في هاتفك أو حاسوبك واكتب بالروماجي: كتابة nihon تعطي にほん، ويقترح شريط الاقتراحات 日本. اضغط المسافة أو المس الاقتراح لتحويل الكانا إلى كانجي. اكتب nn للحرف ん قبل حركة، وكرّر الحرف الساكن للـ っ الصغيرة: kitte تعطي きって.'],
+    ('日本', 'nihon', ['type nihon, choose 日本', 'digite nihon e escolha 日本', 'escribe nihon y elige 日本', '输入 nihon，选择 日本', 'nihon लिखें और 日本 चुनें', 'اكتب nihon واختر 日本']))
 
 topic('yoon', 'writing', 'ゃ',
     ['Small ゃ ゅ ょ', 'Os pequenos ゃ ゅ ょ', 'Las pequeñas ゃ ゅ ょ', '小写 ゃ ゅ ょ', 'छोटे ゃ ゅ ょ', 'الرموز الصغيرة ゃ ゅ ょ'],
@@ -323,7 +424,7 @@ topic('mora', 'sounds', '拍',
      'जापानी की लय मात्राओं में गिनी जाती है, सब लगभग बराबर। ん, छोटा っ और दीर्घ स्वर, हर एक पूरी मात्रा लेता है। इन्हें मेट्रोनोम की तरह एक-सी गति से बोलें।',
      'يُعدّ إيقاع اليابانية بوحدات متقاربة الطول. تأخذ ん وっ الصغيرة والحركة الطويلة كل منها وحدة كاملة. انطقها بانتظام كأنها مضبوطة على إيقاع.'],
     ('に・ほ・ん', 'ni-ho-n', ['three beats', 'três tempos', 'tres tiempos', '三拍', 'तीन मात्राएँ', 'ثلاث وحدات']),
-    ('が・っ・こ・う', 'ga-k-ko-u', ['four beats: school', 'quatro tempos: escola', 'cuatro tiempos: escuela', '四拍：学校', 'चार मात्राएँ: स्कूल', 'أربع وحدات: مدرسة']))
+    ('が・っ・こ・う', 'ga-k-ko-u', ['four beats: school', 'quatro tempos: escola', 'cuatro tiempos: escuela', '四拍：学校', 'चार मात्राएँ: स्कूल', 'أربع وحدات: مدرسة']), art='beats')
 
 topic('nol', 'sounds', 'ら',
     ['There is no L', 'Não existe "la li lu le lo"', 'No existe «la li lu le lo»', '没有 L 音', 'यहाँ "ल" नहीं है', 'لا توجد لام'],
@@ -351,12 +452,12 @@ topic('sounds5', 'sounds', 'し',
 
 topic('devoicing', 'sounds', 'す',
     ['Vowels that whisper', 'Vogais que somem', 'Vocales que se apagan', '清化的元音', 'फुसफुसाते स्वर', 'حركات تُهمس'],
-    ['In Tokyo speech, i and u often go almost silent between sounds like k, s and t, or at the end of a sentence. です sounds like "dess", すき like "ski". The beat is still there.',
-     'Na fala de Tóquio, o i e o u muitas vezes quase somem entre sons como k, s e t, ou no fim da frase. です soa "dess", すき soa "ski". O tempo da vogal continua lá.',
-     'En el habla de Tokio, la i y la u suelen quedar casi mudas entre sonidos como k, s y t, o al final de la frase. です suena «dess», すき suena «ski». El tiempo sigue ahí.',
-     '在东京话里，i 和 u 在 k、s、t 等清辅音之间或句尾常常几乎听不见：です 听起来像“dess”，すき 像“ski”。但这一拍依然存在。',
-     'टोक्यो की बोली में i और u अक्सर k, s, t जैसी ध्वनियों के बीच या वाक्य के अंत में लगभग गायब हो जाते हैं। です "देस्" और すき "स्की" सुनाई देता है। मात्रा फिर भी रहती है।',
-     'في لهجة طوكيو تكاد i وu لا تُسمعان بين أصوات مثل k وs وt أو في آخر الجملة: です تُسمع «ديس»، وすき «سكي». لكن الوحدة الزمنية تبقى.'],
+    ['In Tokyo speech, the vowels [[i]] and [[u]] often go almost silent between sounds like k, s and t, or at the end of a sentence. です sounds like "dess", すき like "ski". The beat is still there.',
+     'Na fala de Tóquio, as vogais [[i]] e [[u]] muitas vezes quase somem entre sons como k, s e t, ou no fim da frase. です soa "dess", すき soa "ski". O tempo da vogal continua lá.',
+     'En el habla de Tokio, las vocales [[i]] y [[u]] suelen quedar casi mudas entre sonidos como k, s y t, o al final de la frase. です suena «dess», すき suena «ski». El tiempo sigue ahí.',
+     '在东京话里，元音 [[i]] 和 [[u]] 在 k、s、t 等清辅音之间或句尾常常几乎听不见：です 听起来像“dess”，すき 像“ski”。但这一拍依然存在。',
+     'टोक्यो की बोली में स्वर [[i]] और [[u]] अक्सर k, s, t जैसी ध्वनियों के बीच या वाक्य के अंत में लगभग गायब हो जाते हैं। です "देस्" और すき "स्की" सुनाई देता है। मात्रा फिर भी रहती है।',
+     'في لهجة طوكيو تكاد الحركتان [[i]] و[[u]] لا تُسمعان بين أصوات مثل k وs وt أو في آخر الجملة: です تُسمع «ديس»، وすき «سكي». لكن الوحدة الزمنية تبقى.'],
     ('好きです。', 'suki desu', ['I like it.', 'Eu gosto.', 'Me gusta.', '我喜欢。', 'मुझे पसंद है।', 'يعجبني.']))
 
 topic('pitch', 'sounds', '箸',
@@ -368,7 +469,7 @@ topic('pitch', 'sounds', '箸',
      'एक ज़ोरदार अक्षर की जगह जापानी शब्दों में ऊँचे-नीचे सुर की धुन होती है, जो शब्दों में फ़र्क कर सकती है। यह इलाके से बदलती है, तो सुनें और दोहराएँ: पूरी तरह सही न हो तब भी लोग समझते हैं।',
      'بدل المقطع المشدَّد، للكلمات اليابانية لحن من علو وانخفاض قد يميّز بين كلمتين. ويختلف من منطقة لأخرى، فاستمع وقلّد: سيفهمك الناس ولو لم يكن مثاليًا.'],
     ('雨 / 飴', 'áme / amé', ['rain / candy (Tokyo)', 'chuva / bala (em Tóquio)', 'lluvia / caramelo (en Tokio)', '雨 / 糖（东京音）', 'बारिश / टॉफ़ी (टोक्यो)', 'مطر / حلوى (طوكيو)']),
-    ('箸 / 橋', 'háshi / hashí', ['chopsticks / bridge (Tokyo)', 'hashi / ponte (em Tóquio)', 'palillos / puente (en Tokio)', '筷子 / 桥（东京音）', 'चॉपस्टिक / पुल (टोक्यो)', 'عيدان الأكل / جسر (طوكيو)']))
+    ('箸 / 橋', 'háshi / hashí', ['chopsticks / bridge (Tokyo)', 'hashi / ponte (em Tóquio)', 'palillos / puente (en Tokio)', '筷子 / 桥（东京音）', 'चॉपस्टिक / पुल (टोक्यो)', 'عيدان الأكل / جسر (طوكيو)']), art='pitch')
 
 topic('nsound', 'sounds', 'ん',
     ['The shape-shifting ん', 'O ん camaleão', 'La ん camaleónica', '百变的 ん', 'रूप बदलने वाला ん', 'ん المتلوّنة'],

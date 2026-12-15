@@ -1480,4 +1480,58 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get introBonVoyage => 'رحلة موفقة';
+
+  @override
+  String get kanaLessonIntro =>
+      'في اليابانية 46 صوتًا أساسيًا، وكل رمز كانا هو واحد منها. كل درس سطر واحد من الجدول: انظر إلى الرمز، واستمع إليه، ثم تدرّب. يكفي سطر أو سطران في اليوم. انطق كل صوت بصوت عالٍ، وفي اليوم التالي ابدأ بمراجعة سريعة.';
+
+  @override
+  String get kanaTipShi => 'تُنطق shi، مثل «شي».';
+
+  @override
+  String get kanaTipChi => 'تُنطق chi، مثل «تشي».';
+
+  @override
+  String get kanaTipTsu => 'تُنطق tsu: صوت «ts» ثم «و» قصيرة.';
+
+  @override
+  String get kanaTipFu =>
+      'تُنطق fu لكن بخفة: انفخ بين الشفتين دون أن تلمس الأسنان.';
+
+  @override
+  String get kanaTipHa =>
+      'تُنطق ha. وحين تكون أداة تحدّد الموضوع تُنطق wa: watashi wa.';
+
+  @override
+  String get kanaTipHe => 'تُنطق he. وحين تكون أداة الاتجاه تُنطق e.';
+
+  @override
+  String get kanaTipWo =>
+      'تُنطق o مثل お. ولا تظهر تقريبًا إلا أداةً تحدّد المفعول به: hon o yomu.';
+
+  @override
+  String get kanaTipN =>
+      'الرمز الوحيد الذي ليس حركة ولا حرفًا مع حركة. صوت أنفي كالنون أو الميم، ويستغرق وحدة كاملة.';
+
+  @override
+  String get kanaTipJi => 'تُنطق じ وぢ كلتاهما ji، وستصادف じ في الغالب.';
+
+  @override
+  String get kanaTipZu => 'تُنطق ず وづ كلتاهما zu، وستصادف ず في الغالب.';
+
+  @override
+  String get kanaMarkDakuten =>
+      'الشرطتان ゛ (تن-تن) تجعلان الصوت يهتز في الحنجرة.';
+
+  @override
+  String get kanaMarkHandakuten =>
+      'الدائرة الصغيرة ゜ (مارو) تحوّل صوت h إلى p.';
+
+  @override
+  String kanaSameAs(String kana) {
+    return 'الصوت نفسه كما في $kana';
+  }
+
+  @override
+  String get guideStudy => 'طريقة الدراسة';
 }

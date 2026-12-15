@@ -39,6 +39,22 @@ void main() {
     expect(find.byType(CelebrationPage), findsNothing);
   });
 
+  testWidgets('finishing the day cannot be shared, a milestone can', (
+    tester,
+  ) async {
+    await tester.pumpWidget(host(Moment.review(3)));
+    await tester.tap(find.text('go'));
+    await tester.pumpAndSettle();
+    expect(find.text('SHARE'), findsNothing);
+    await tester.tap(find.text('CONTINUE'));
+    await tester.pumpAndSettle();
+
+    await tester.pumpWidget(host(Moment.quiz('Numbers')));
+    await tester.tap(find.text('go'));
+    await tester.pumpAndSettle();
+    expect(find.text('SHARE'), findsOneWidget);
+  });
+
   testWidgets('is not shown when turned off', (tester) async {
     await tester.runAsync(() => AppSettings.instance.setCelebrations(false));
     await tester.pumpWidget(host(Moment.challenge('01:00')));
