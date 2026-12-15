@@ -80,7 +80,9 @@ void main() {
     final S = first.stability, D = first.difficulty;
     final R = math.pow(1 + 19 / 81 * 4 / S, -0.5);
     final expected = math.min(
-      w[11] * math.pow(D, -w[12]) * (math.pow(S + 1, w[13]) - 1) *
+      w[11] *
+          math.pow(D, -w[12]) *
+          (math.pow(S + 1, w[13]) - 1) *
           math.exp((1 - R) * w[14]),
       S,
     );

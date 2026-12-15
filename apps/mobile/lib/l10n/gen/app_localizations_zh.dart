@@ -119,7 +119,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get undoLastAnswer => '撤销上一个答案';
 
   @override
-  String get gestureHint => '↑ 跳过   ↓ 撤销   ← 重来 · 良好 →';
+  String get gestureHint => '↑ 跳过   ↓ 撤销';
+
+  @override
+  String get swipeToAnswer => '拖动卡片';
 
   @override
   String get phaseNew => '新';
@@ -194,13 +197,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ratingAgain => '重来';
 
   @override
-  String get ratingHard => '困难';
-
-  @override
   String get ratingGood => '良好';
-
-  @override
-  String get ratingEasy => '简单';
 
   @override
   String get listen => '收听';
@@ -519,7 +516,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get language => '语言';
 
   @override
-  String get languageHint => '按钮、菜单和汉字释义。词语、故事和例句保持英文，N5 以上的部分释义也是。';
+  String get languageHint => '按钮、菜单、汉字释义和 N5 单元。例句以及 N5 以上的大部分词语仍为英文。';
 
   @override
   String get languageSystem => '跟随系统';
@@ -570,10 +567,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get newPerDayHint => '每天开始学习多少个汉字。';
 
   @override
-  String get reviewsPerSession => '每次复习数量';
+  String get reviewsPerDay => '每天复习数量';
 
   @override
-  String get reviewsPerSessionHint => '限制过长的队列，剩下的留到下次。';
+  String get reviewsPerDayHint => '剩下的留到明天。复习排满时，新汉字会减少。';
 
   @override
   String get limitAll => '全部';
@@ -1193,4 +1190,241 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get quizKnow => '我会这个单元：去测验';
+
+  @override
+  String get breakTitle => '复习完成';
+
+  @override
+  String breakNext(int count) {
+    return '接下来是今天的新汉字：$count';
+  }
+
+  @override
+  String get breakRight => '答对';
+
+  @override
+  String get breakWrong => '答错';
+
+  @override
+  String get breakGo => '开始';
+
+  @override
+  String get reviewsLabel => '复习';
+
+  @override
+  String rightWrong(int right, int wrong) {
+    return '答对 $right · 答错 $wrong';
+  }
+
+  @override
+  String get tutSkip => '跳过';
+
+  @override
+  String get tutNext => '下一步';
+
+  @override
+  String get tutStart => '开始使用';
+
+  @override
+  String get tutWelcomeTitle => '很高兴你来了';
+
+  @override
+  String get tutWelcomeBody =>
+      '学日语是一段旅程，Kippu 就是你的车票：きっぷ（kippu）正是“车票”的意思。不用着急，也不需要任何基础。';
+
+  @override
+  String get tutCardTitle => '卡片怎么用';
+
+  @override
+  String get tutCardFlip => '先看汉字并努力回想，然后点按查看答案。';
+
+  @override
+  String get tutCardThrow => '记得就向右拖，不记得就向左拖。';
+
+  @override
+  String get tutCardMore => '上滑跳过卡片，下滑撤销上一个回答。';
+
+  @override
+  String get tutRepeatTitle => '汉字为什么会再出现';
+
+  @override
+  String get tutRepeatBody => '新汉字当天会再出现一次，然后在第 1、3、7 天。之后间隔越来越长：几周、几个月。';
+
+  @override
+  String get tutRepeatMiss => '答错了也没关系：几分钟后再来，从头开始。';
+
+  @override
+  String get tutUseTitle => '推荐用法';
+
+  @override
+  String get tutUseDaily => '每天完整做一次：先复习，再学新汉字。如果复习已经排满，新汉字会减少。';
+
+  @override
+  String get tutUseHonest => '请如实回答。犹豫了又想不起来，就向左拖，这样复习安排才准确。';
+
+  @override
+  String get tutUseForgiven => '漏了一天？连续记录可以原谅一天。';
+
+  @override
+  String get tutToday => '今天';
+
+  @override
+  String get tutNew => '每天新汉字';
+
+  @override
+  String get tutReviews => '复习上限';
+
+  @override
+  String get tutMoreTitle => '更多功能';
+
+  @override
+  String get tutMoreModules => '打开 N5 可以查看单元、选择学习内容并做测验。已经会了？直接考试通过。';
+
+  @override
+  String get tutMoreKana => '假名道场教你平假名和片假名。还不会读的话，请从这里开始。';
+
+  @override
+  String get tutMoreSettings => '在设置中可以调整每天的汉字数量、外观和声音。';
+
+  @override
+  String get tutReplay => '使用教程';
+
+  @override
+  String get tutReplayHint => '再看一遍应用的用法。';
+
+  @override
+  String get kanaHelpTitle => '平假名和片假名有什么区别？';
+
+  @override
+  String get kanaHelpSame => '它们是同一套读音的两种写法：あ 和 ア 都读 a。和汉字不同，假名本身没有意思。';
+
+  @override
+  String get kanaHelpHira => '笔画圆润。用于日语固有词和连接句子的语法成分。';
+
+  @override
+  String get kanaHelpKata => '笔画硬朗。用于外来语、外国人名、拟声词和强调。';
+
+  @override
+  String get kanaHelpStart => '建议先学平假名，它随处可见。';
+
+  @override
+  String get guideTitle => '日语指南';
+
+  @override
+  String get guideStart => '入门';
+
+  @override
+  String get guideWriting => '书写';
+
+  @override
+  String get guideGrammar => '基础语法';
+
+  @override
+  String get guideAdvanced => '进阶';
+
+  @override
+  String get askKanaTitle => '你会读平假名和片假名吗？';
+
+  @override
+  String get askKanaBody => '它们是日语的两套“字母”，其他一切都建立在它们之上。';
+
+  @override
+  String get askKanaNo => '还不会';
+
+  @override
+  String get askKanaNoHint => '从平假名开始，并用罗马字辅助。';
+
+  @override
+  String get askKanaYes => '会了';
+
+  @override
+  String get askKanaYesHint => '直接学习汉字。';
+
+  @override
+  String get pathStamp => '第一步';
+
+  @override
+  String get pathTitle => '从平假名开始';
+
+  @override
+  String pathProgress(int done, int total) {
+    return '已学 $done / $total';
+  }
+
+  @override
+  String get pathContinue => '平假名课程';
+
+  @override
+  String get pathSkip => '跳过，直接学汉字';
+
+  @override
+  String get pathAsk => '还没学完平假名，先学汉字？';
+
+  @override
+  String get pathAskBody => '读音用假名书写，先学完平假名会让汉字容易很多。现在就去也可以，有罗马字帮忙。';
+
+  @override
+  String get romajiSetting => '罗马字';
+
+  @override
+  String get romajiSettingHint => '在读音下方显示拉丁字母。假名熟练后请关闭。';
+
+  @override
+  String get tutMoreGuide => '(!) 按钮随时为你讲解日语，从基础开始。';
+
+  @override
+  String get guideHistory => '历史';
+
+  @override
+  String get guideSounds => '发音';
+
+  @override
+  String get guideForeign => '外来语';
+
+  @override
+  String get guideCuriosities => '趣闻';
+
+  @override
+  String guideNext(String section) {
+    return '下一部分：$section';
+  }
+
+  @override
+  String get introChapterWelcome => '欢迎';
+
+  @override
+  String get introChapterYou => '关于你';
+
+  @override
+  String get introChapterHow => '使用方法';
+
+  @override
+  String get introChapterGo => '准备就绪';
+
+  @override
+  String get introRouteTitle => '你的旅程';
+
+  @override
+  String get introRouteBody => '三个车站，一站一站来。每天几分钟就够了。';
+
+  @override
+  String get introStopSounds => '读音';
+
+  @override
+  String get introStopSoundsHint => '平假名和片假名，两套表音文字。';
+
+  @override
+  String get introStopKanji => '汉字';
+
+  @override
+  String get introStopKanjiHint => '从 N5 开始，每天学几个新字，适时复习。';
+
+  @override
+  String get introStopLanguage => '语言本身';
+
+  @override
+  String get introStopLanguageHint => '发音、历史、语法和趣闻，都在 (!) 按钮里。';
+
+  @override
+  String get introBonVoyage => '一路顺风';
 }

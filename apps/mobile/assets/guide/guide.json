@@ -1,0 +1,2070 @@
+[
+ {
+  "id": "scripts",
+  "section": "start",
+  "glyph": "文",
+  "title": {
+   "en": "Three ways of writing",
+   "pt": "Três formas de escrever",
+   "es": "Tres formas de escribir",
+   "zh": "三种文字",
+   "hi": "लिखने के तीन तरीके",
+   "ar": "ثلاث طرق للكتابة"
+  },
+  "body": {
+   "en": "A Japanese sentence mixes three scripts: hiragana (grammar and native words), katakana (words from abroad) and kanji (characters that carry meaning). Romaji is Japanese in Latin letters, a support for beginners.",
+   "pt": "Uma frase japonesa mistura três escritas: hiragana (gramática e palavras japonesas), katakana (palavras de fora) e kanji (caracteres que carregam significado). Romaji é o japonês em letras latinas, um apoio para quem começa.",
+   "es": "Una frase japonesa mezcla tres escrituras: hiragana (gramática y palabras japonesas), katakana (palabras de fuera) y kanji (caracteres con significado). El romaji es japonés en letras latinas, un apoyo para empezar.",
+   "zh": "日语句子混合三种文字：平假名（语法和固有词）、片假名（外来语）和汉字（表意）。罗马字是用拉丁字母写的日语，供初学者辅助。",
+   "hi": "जापानी वाक्य में तीन लिपियाँ मिलती हैं: हिरागाना (व्याकरण और जापानी शब्द), काताकाना (विदेशी शब्द) और कांजी (अर्थ वाले चिह्न)। रोमाजी रोमन अक्षरों में जापानी है, शुरुआत करने वालों का सहारा।",
+   "ar": "تمزج الجملة اليابانية ثلاث كتابات: الهيراغانا (القواعد والكلمات الأصلية) والكاتاكانا (الكلمات الدخيلة) والكانجي (رموز تحمل معنى). والروماجي يابانية بحروف لاتينية تعين المبتدئ."
+  },
+  "examples": [
+   {
+    "ja": "私はコーヒーを飲みます。",
+    "romaji": "watashi wa kōhī o nomimasu",
+    "meaning": {
+     "en": "I drink coffee.",
+     "pt": "Eu tomo café.",
+     "es": "Yo tomo café.",
+     "zh": "我喝咖啡。",
+     "hi": "मैं कॉफ़ी पीता हूँ।",
+     "ar": "أنا أشرب القهوة."
+    }
+   }
+  ]
+ },
+ {
+  "id": "kanji",
+  "section": "start",
+  "glyph": "漢",
+  "title": {
+   "en": "What is a kanji?",
+   "pt": "O que é um kanji?",
+   "es": "¿Qué es un kanji?",
+   "zh": "汉字是什么？",
+   "hi": "कांजी क्या है?",
+   "ar": "ما هو الكانجي؟"
+  },
+  "body": {
+   "en": "A character borrowed from Chinese that stands for an idea. Some are pictures that grew simpler, and many are built from smaller parts you will start to recognise.",
+   "pt": "Um caractere que veio do chinês e representa uma ideia. Alguns são desenhos que foram se simplificando, e muitos são montados com partes menores que você vai começar a reconhecer.",
+   "es": "Un carácter venido del chino que representa una idea. Algunos son dibujos que se fueron simplificando y muchos se forman con piezas menores que irás reconociendo.",
+   "zh": "来自中国的文字，表示一个意思。有些由图画简化而来，很多由更小的部件组成，你会慢慢认出它们。",
+   "hi": "चीनी से आया एक चिह्न जो किसी विचार को दर्शाता है। कुछ चित्रों के सरल रूप हैं, और कई छोटे हिस्सों से बने हैं जिन्हें आप पहचानने लगेंगे।",
+   "ar": "رمز أصله صيني يدل على فكرة. بعضها صور تبسطت مع الزمن، وكثير منها مركب من أجزاء أصغر ستبدأ بتمييزها."
+  },
+  "examples": [
+   {
+    "ja": "山",
+    "romaji": "yama",
+    "meaning": {
+     "en": "mountain",
+     "pt": "montanha",
+     "es": "montaña",
+     "zh": "山",
+     "hi": "पहाड़",
+     "ar": "جبل"
+    }
+   },
+   {
+    "ja": "川",
+    "romaji": "kawa",
+    "meaning": {
+     "en": "river",
+     "pt": "rio",
+     "es": "río",
+     "zh": "河",
+     "hi": "नदी",
+     "ar": "نهر"
+    }
+   },
+   {
+    "ja": "休",
+    "romaji": "yasu(mu)",
+    "meaning": {
+     "en": "to rest: a person 亻 by a tree 木",
+     "pt": "descansar: uma pessoa 亻 junto a uma árvore 木",
+     "es": "descansar: una persona 亻 junto a un árbol 木",
+     "zh": "休息：人 亻 靠着树 木",
+     "hi": "आराम करना: पेड़ 木 के पास इंसान 亻",
+     "ar": "يستريح: إنسان 亻 عند شجرة 木"
+    }
+   }
+  ]
+ },
+ {
+  "id": "onkun",
+  "section": "start",
+  "glyph": "読",
+  "title": {
+   "en": "ON and KUN readings",
+   "pt": "Leituras ON e KUN",
+   "es": "Lecturas ON y KUN",
+   "zh": "音读与训读",
+   "hi": "ON और KUN पठन",
+   "ar": "قراءتا ON و KUN"
+  },
+  "body": {
+   "en": "KUN is the Japanese word for the idea, usually used when the kanji is alone. ON came with the character from China and usually appears in words made of two or more kanji. You do not need to memorise the lists: learn the readings through words.",
+   "pt": "KUN é a palavra japonesa para a ideia, usada em geral quando o kanji está sozinho. ON veio junto com o caractere, da China, e aparece em palavras de dois ou mais kanji. Não precisa decorar as listas: aprenda as leituras pelas palavras.",
+   "es": "KUN es la palabra japonesa para la idea, normalmente cuando el kanji va solo. ON llegó con el carácter desde China y suele aparecer en palabras de dos o más kanji. No memorices las listas: aprende las lecturas con palabras.",
+   "zh": "训读是日语固有的读法，一般用于单独的汉字。音读随汉字从中国传来，多用于两个以上汉字组成的词。不必背读音表，通过单词来记。",
+   "hi": "KUN उस विचार का जापानी शब्द है, आम तौर पर जब कांजी अकेला हो। ON चीन से चिह्न के साथ आया और दो या अधिक कांजी वाले शब्दों में दिखता है। सूचियाँ रटने की ज़रूरत नहीं: शब्दों से पढ़ना सीखें।",
+   "ar": "KUN هي الكلمة اليابانية للفكرة، وتستعمل غالبًا حين يأتي الكانجي وحده. أما ON فجاءت مع الرمز من الصين وتظهر في كلمات من رمزين أو أكثر. لا داعي لحفظ القوائم: تعلّم القراءات من خلال الكلمات."
+  },
+  "examples": [
+   {
+    "ja": "人",
+    "romaji": "hito (KUN)",
+    "meaning": {
+     "en": "person",
+     "pt": "pessoa",
+     "es": "persona",
+     "zh": "人",
+     "hi": "व्यक्ति",
+     "ar": "شخص"
+    }
+   },
+   {
+    "ja": "日本人",
+    "romaji": "nihonjin (ON)",
+    "meaning": {
+     "en": "Japanese person",
+     "pt": "pessoa japonesa",
+     "es": "persona japonesa",
+     "zh": "日本人",
+     "hi": "जापानी व्यक्ति",
+     "ar": "ياباني"
+    }
+   }
+  ]
+ },
+ {
+  "id": "jlpt",
+  "section": "start",
+  "glyph": "級",
+  "title": {
+   "en": "N5 to N1",
+   "pt": "Do N5 ao N1",
+   "es": "Del N5 al N1",
+   "zh": "从 N5 到 N1",
+   "hi": "N5 से N1 तक",
+   "ar": "من N5 إلى N1"
+  },
+  "body": {
+   "en": "The levels of the Japanese-Language Proficiency Test (JLPT). N5 is the first and N1 the most advanced. Kippu organises the kanji by them.",
+   "pt": "São os níveis do exame de proficiência em japonês (JLPT). O N5 é o primeiro e o N1 o mais avançado. O Kippu organiza os kanji por eles.",
+   "es": "Son los niveles del examen de japonés (JLPT). El N5 es el primero y el N1 el más avanzado. Kippu ordena los kanji según ellos.",
+   "zh": "日语能力考试（JLPT）的级别。N5 最基础，N1 最高。Kippu 按级别安排汉字。",
+   "hi": "जापानी भाषा दक्षता परीक्षा (JLPT) के स्तर। N5 पहला है और N1 सबसे ऊँचा। Kippu कांजी इन्हीं के अनुसार रखता है।",
+   "ar": "مستويات اختبار الكفاءة في اليابانية (JLPT). ‏N5 هو الأول وN1 الأعلى. ويرتّب Kippu الكانجي بحسبها."
+  },
+  "examples": []
+ },
+ {
+  "id": "vowels",
+  "section": "sounds",
+  "glyph": "あ",
+  "title": {
+   "en": "The five vowels",
+   "pt": "As cinco vogais",
+   "es": "Las cinco vocales",
+   "zh": "五个元音",
+   "hi": "पाँच स्वर",
+   "ar": "الحركات الخمس"
+  },
+  "body": {
+   "en": "a, i, u, e, o: short and always the same, much like in Spanish or Italian. Almost every kana is a consonant plus one of them; ん is the one that stands alone.",
+   "pt": "a, i, u, e, o: curtas e sempre iguais, parecidas com as do português (e e o fechados). Quase todo kana é uma consoante mais uma delas; ん é o único que fica sozinho.",
+   "es": "a, i, u, e, o: cortas y siempre iguales, como en español. Casi todos los kana son consonante más vocal; ん va solo.",
+   "zh": "a、i、u、e、o：短促且发音固定。几乎每个假名都是辅音加元音，只有 ん 单独成音。",
+   "hi": "a, i, u, e, o: छोटे और हमेशा एक जैसे। लगभग हर काना एक व्यंजन और इनमें से एक स्वर है; ん अकेला खड़ा होता है।",
+   "ar": "a وi وu وe وo: قصيرة وثابتة النطق. يكاد كل رمز كانا يكون حرفًا ساكنًا مع إحداها، وحده ん ينفرد بنفسه."
+  },
+  "examples": [
+   {
+    "ja": "あいうえお",
+    "romaji": "a i u e o",
+    "meaning": {
+     "en": "the first line of the table",
+     "pt": "a primeira linha da tabela",
+     "es": "la primera fila de la tabla",
+     "zh": "五十音图第一行",
+     "hi": "तालिका की पहली पंक्ति",
+     "ar": "السطر الأول من الجدول"
+    }
+   }
+  ]
+ },
+ {
+  "id": "dakuten",
+  "section": "writing",
+  "glyph": "゛",
+  "title": {
+   "en": "The marks ゛ and ゜",
+   "pt": "Os sinais ゛ e ゜",
+   "es": "Las marcas ゛ y ゜",
+   "zh": "浊点 ゛ 与半浊点 ゜",
+   "hi": "चिह्न ゛ और ゜",
+   "ar": "العلامتان ゛ و ゜"
+  },
+  "body": {
+   "en": "Two small strokes (dakuten) give the sound a voice: k→g, s→z, t→d, h→b. A small circle (handakuten) turns h into p.",
+   "pt": "Dois tracinhos (dakuten) \"sonorizam\" o som: k→g, s→z, t→d, h→b. Uma bolinha (handakuten) transforma h em p.",
+   "es": "Dos rayitas (dakuten) sonorizan el sonido: k→g, s→z, t→d, h→b. Un circulito (handakuten) convierte h en p.",
+   "zh": "两个小点（浊点）使清音变浊：k→g、s→z、t→d、h→b。小圆圈（半浊点）把 h 变成 p。",
+   "hi": "दो छोटी रेखाएँ (दाकुतेन) ध्वनि को घोष बनाती हैं: k→g, s→z, t→d, h→b। छोटा गोला (हानदाकुतेन) h को p कर देता है।",
+   "ar": "الشرطتان الصغيرتان (داكوتين) تجهران الصوت: k→g وs→z وt→d وh→b. والدائرة الصغيرة (هانداكوتين) تحوّل h إلى p."
+  },
+  "examples": [
+   {
+    "ja": "か → が",
+    "romaji": "ka → ga",
+    "meaning": {
+     "en": "the same shape, voiced",
+     "pt": "o mesmo desenho, sonorizado",
+     "es": "la misma forma, sonora",
+     "zh": "字形相同，变浊音",
+     "hi": "वही आकार, घोष ध्वनि",
+     "ar": "الشكل نفسه بصوت مجهور"
+    }
+   },
+   {
+    "ja": "は → ば → ぱ",
+    "romaji": "ha → ba → pa",
+    "meaning": {
+     "en": "h, b and p",
+     "pt": "h, b e p",
+     "es": "h, b y p",
+     "zh": "h、b、p",
+     "hi": "h, b और p",
+     "ar": "h وb وp"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yoon",
+  "section": "writing",
+  "glyph": "ゃ",
+  "title": {
+   "en": "Small ゃ ゅ ょ",
+   "pt": "Os pequenos ゃ ゅ ょ",
+   "es": "Las pequeñas ゃ ゅ ょ",
+   "zh": "小写 ゃ ゅ ょ",
+   "hi": "छोटे ゃ ゅ ょ",
+   "ar": "الرموز الصغيرة ゃ ゅ ょ"
+  },
+  "body": {
+   "en": "Written small after a kana of the i column, they fuse into one beat: き + ゃ = きゃ (kya). Full size, they are two beats.",
+   "pt": "Escritos pequenos depois de um kana da coluna do i, viram uma sílaba só: き + ゃ = きゃ (kya). Em tamanho normal, são duas.",
+   "es": "Escritas en pequeño tras un kana de la columna i, se funden en un solo golpe: き + ゃ = きゃ (kya). En tamaño normal son dos.",
+   "zh": "写在 i 段假名后面的小字与前字合成一拍：き + ゃ = きゃ（kya）。写成大字则是两拍。",
+   "hi": "i-स्तंभ के काना के बाद छोटे लिखने पर ये एक मात्रा बन जाते हैं: き + ゃ = きゃ (kya)। पूरे आकार में दो मात्राएँ।",
+   "ar": "إذا كُتبت صغيرة بعد رمز من عمود i اندمجت في وحدة واحدة: き + ゃ = きゃ (kya). وبالحجم الكامل تكون وحدتين."
+  },
+  "examples": [
+   {
+    "ja": "びょういん",
+    "romaji": "byōin",
+    "meaning": {
+     "en": "hospital",
+     "pt": "hospital",
+     "es": "hospital",
+     "zh": "医院",
+     "hi": "अस्पताल",
+     "ar": "مستشفى"
+    }
+   },
+   {
+    "ja": "びよういん",
+    "romaji": "biyōin",
+    "meaning": {
+     "en": "beauty salon",
+     "pt": "salão de beleza",
+     "es": "salón de belleza",
+     "zh": "美容院",
+     "hi": "ब्यूटी सैलून",
+     "ar": "صالون تجميل"
+    }
+   }
+  ]
+ },
+ {
+  "id": "sokuon",
+  "section": "writing",
+  "glyph": "っ",
+  "title": {
+   "en": "The small tsu っ",
+   "pt": "O tsu pequeno っ",
+   "es": "La tsu pequeña っ",
+   "zh": "促音 っ",
+   "hi": "छोटा त्सु っ",
+   "ar": "تسو الصغيرة っ"
+  },
+  "body": {
+   "en": "A small っ has no sound of its own: it is a short stop that doubles the next consonant. In romaji it shows as a double letter. In katakana it is ッ.",
+   "pt": "O っ pequeno não tem som próprio: é uma pequena parada que dobra a consoante seguinte. No romaji aparece como letra repetida. Em katakana é ッ.",
+   "es": "La っ pequeña no suena sola: es una breve pausa que dobla la consonante siguiente. En romaji se ve como letra doble. En katakana es ッ.",
+   "zh": "小写的 っ 本身不发音，表示短暂停顿，使下一个辅音双写。罗马字写成重复字母。片假名写作 ッ。",
+   "hi": "छोटे っ की अपनी ध्वनि नहीं: यह छोटा ठहराव है जो अगले व्यंजन को दोहरा करता है। रोमाजी में दोहरा अक्षर दिखता है। काताकाना में ッ।",
+   "ar": "لا صوت لـ っ الصغيرة وحدها: هي وقفة قصيرة تضاعف الحرف التالي، وتظهر في الروماجي حرفًا مكررًا. وفي الكاتاكانا ッ."
+  },
+  "examples": [
+   {
+    "ja": "きて",
+    "romaji": "kite",
+    "meaning": {
+     "en": "come",
+     "pt": "venha",
+     "es": "ven",
+     "zh": "来",
+     "hi": "आओ",
+     "ar": "تعال"
+    }
+   },
+   {
+    "ja": "きって",
+    "romaji": "kitte",
+    "meaning": {
+     "en": "postage stamp",
+     "pt": "selo",
+     "es": "sello",
+     "zh": "邮票",
+     "hi": "डाक टिकट",
+     "ar": "طابع بريد"
+    }
+   },
+   {
+    "ja": "がっこう",
+    "romaji": "gakkō",
+    "meaning": {
+     "en": "school",
+     "pt": "escola",
+     "es": "escuela",
+     "zh": "学校",
+     "hi": "स्कूल",
+     "ar": "مدرسة"
+    }
+   }
+  ]
+ },
+ {
+  "id": "chouon",
+  "section": "writing",
+  "glyph": "ー",
+  "title": {
+   "en": "Long vowels and ー",
+   "pt": "Vogais longas e o ー",
+   "es": "Vocales largas y la ー",
+   "zh": "长音与 ー",
+   "hi": "दीर्घ स्वर और ー",
+   "ar": "الحركات الطويلة وعلامة ー"
+  },
+  "body": {
+   "en": "A long vowel lasts two beats and can change the meaning. Katakana marks it with ー. Hiragana adds a vowel: おかあさん, and おう usually sounds as a long o. Romaji shows ō, ū.",
+   "pt": "A vogal longa dura dois tempos e pode mudar o sentido. No katakana ela é marcada com ー. No hiragana se acrescenta uma vogal: おかあさん; e おう costuma soar como um o longo. No romaji: ō, ū.",
+   "es": "La vocal larga dura dos tiempos y puede cambiar el significado. El katakana la marca con ー. El hiragana añade una vocal: おかあさん; おう suele sonar como o larga. En romaji: ō, ū.",
+   "zh": "长音占两拍，可能改变词义。片假名用 ー 表示，平假名则添加元音：おかあさん；おう 通常读长音 o。罗马字写作 ō、ū。",
+   "hi": "दीर्घ स्वर दो मात्राओं का होता है और अर्थ बदल सकता है। काताकाना इसे ー से दिखाता है। हिरागाना एक स्वर जोड़ता है: おかあさん, और おう प्रायः लंबा o सुनाई देता है। रोमाजी में ō, ū।",
+   "ar": "الحركة الطويلة تستغرق وحدتين وقد تغيّر المعنى. تعلّمها الكاتاكانا بـ ー، وتضيف الهيراغانا حركة: おかあさん، وغالبًا تُنطق おう كـ o طويلة. وفي الروماجي ō وū."
+  },
+  "examples": [
+   {
+    "ja": "コーヒー",
+    "romaji": "kōhī",
+    "meaning": {
+     "en": "coffee",
+     "pt": "café",
+     "es": "café",
+     "zh": "咖啡",
+     "hi": "कॉफ़ी",
+     "ar": "قهوة"
+    }
+   },
+   {
+    "ja": "ビル / ビール",
+    "romaji": "biru / bīru",
+    "meaning": {
+     "en": "building / beer",
+     "pt": "prédio / cerveja",
+     "es": "edificio / cerveza",
+     "zh": "大楼 / 啤酒",
+     "hi": "इमारत / बीयर",
+     "ar": "مبنى / جعة"
+    }
+   },
+   {
+    "ja": "おばさん / おばあさん",
+    "romaji": "obasan / obāsan",
+    "meaning": {
+     "en": "aunt / grandmother",
+     "pt": "tia / avó",
+     "es": "tía / abuela",
+     "zh": "阿姨 / 奶奶",
+     "hi": "चाची / दादी",
+     "ar": "عمة / جدة"
+    }
+   }
+  ]
+ },
+ {
+  "id": "order",
+  "section": "grammar",
+  "glyph": "順",
+  "title": {
+   "en": "The verb comes last",
+   "pt": "O verbo vem no fim",
+   "es": "El verbo va al final",
+   "zh": "动词放在最后",
+   "hi": "क्रिया अंत में आती है",
+   "ar": "الفعل يأتي أخيرًا"
+  },
+  "body": {
+   "en": "The usual order is subject, object, verb. Small particles after each word say what it is doing in the sentence, so the rest can move around. What is obvious is left out, often \"I\" or \"you\".",
+   "pt": "A ordem comum é sujeito, objeto, verbo. Partículas depois de cada palavra dizem a função dela, por isso o resto pode mudar de lugar. O que é óbvio se omite, muitas vezes o \"eu\" e o \"você\".",
+   "es": "El orden habitual es sujeto, objeto, verbo. Unas partículas tras cada palabra indican su función, así que lo demás puede moverse. Lo obvio se omite, muchas veces «yo» o «tú».",
+   "zh": "通常语序是主语、宾语、动词。每个词后的助词表明它的作用，所以其他成分可以移动。显而易见的常省略，如“我”“你”。",
+   "hi": "आम क्रम है कर्ता, कर्म, क्रिया (हिंदी की तरह)। हर शब्द के बाद के कारक-चिह्न उसकी भूमिका बताते हैं। जो स्पष्ट हो, जैसे \"मैं\" या \"आप\", उसे छोड़ देते हैं।",
+   "ar": "الترتيب المعتاد: فاعل ثم مفعول ثم فعل. أدوات صغيرة بعد كل كلمة تبيّن وظيفتها، فيمكن تغيير موضع الباقي. ويُحذف المفهوم، وكثيرًا ما يكون «أنا» أو «أنت»."
+  },
+  "examples": [
+   {
+    "ja": "私は本を読みます。",
+    "romaji": "watashi wa hon o yomimasu",
+    "meaning": {
+     "en": "I read a book.",
+     "pt": "Eu leio um livro.",
+     "es": "Leo un libro.",
+     "zh": "我读书。",
+     "hi": "मैं किताब पढ़ता हूँ।",
+     "ar": "أقرأ كتابًا."
+    }
+   }
+  ]
+ },
+ {
+  "id": "particles",
+  "section": "grammar",
+  "glyph": "は",
+  "title": {
+   "en": "Particles は が を",
+   "pt": "Partículas は が を",
+   "es": "Partículas は が を",
+   "zh": "助词 は が を",
+   "hi": "कारक は が を",
+   "ar": "الأدوات は が を"
+  },
+  "body": {
+   "en": "は (read \"wa\") names the topic: what we are talking about. が points at who or what does or is, often new information. を (read \"o\") marks the object of the action.",
+   "pt": "は (lê-se \"wa\") apresenta o tópico: do que se fala. が aponta quem faz ou é, geralmente uma informação nova. を (lê-se \"o\") marca o objeto da ação.",
+   "es": "は (se lee «wa») presenta el tema: de qué se habla. が señala quién hace o es, a menudo información nueva. を (se lee «o») marca el objeto.",
+   "zh": "は（读 wa）提示话题。が 指出动作或状态的主体，常为新信息。を（读 o）标记宾语。",
+   "hi": "は (\"wa\" पढ़ें) विषय बताता है। が बताता है कि कौन करता या है, अक्सर नई जानकारी। を (\"o\") क्रिया का कर्म दिखाता है।",
+   "ar": "は (تُنطق wa) تحدد موضوع الحديث. وが تشير إلى الفاعل، وغالبًا لمعلومة جديدة. وを (تُنطق o) تعلّم المفعول."
+  },
+  "examples": [
+   {
+    "ja": "私はアナです。",
+    "romaji": "watashi wa Ana desu",
+    "meaning": {
+     "en": "I am Ana.",
+     "pt": "Eu sou a Ana.",
+     "es": "Soy Ana.",
+     "zh": "我是安娜。",
+     "hi": "मैं आना हूँ।",
+     "ar": "أنا آنا."
+    }
+   },
+   {
+    "ja": "雨が降ります。",
+    "romaji": "ame ga furimasu",
+    "meaning": {
+     "en": "It rains.",
+     "pt": "Chove.",
+     "es": "Llueve.",
+     "zh": "下雨。",
+     "hi": "बारिश होती है।",
+     "ar": "تمطر."
+    }
+   },
+   {
+    "ja": "水を飲みます。",
+    "romaji": "mizu o nomimasu",
+    "meaning": {
+     "en": "I drink water.",
+     "pt": "Bebo água.",
+     "es": "Bebo agua.",
+     "zh": "我喝水。",
+     "hi": "मैं पानी पीता हूँ।",
+     "ar": "أشرب الماء."
+    }
+   }
+  ]
+ },
+ {
+  "id": "particles2",
+  "section": "grammar",
+  "glyph": "に",
+  "title": {
+   "en": "Particles に で へ の と も か",
+   "pt": "Partículas に で へ の と も か",
+   "es": "Partículas に で へ の と も か",
+   "zh": "助词 に で へ の と も か",
+   "hi": "कारक に で へ の と も か",
+   "ar": "الأدوات に で へ の と も か"
+  },
+  "body": {
+   "en": "に: time, place where something is, destination. で: where an action happens, or with what. へ (read \"e\"): towards. の: of. と: and, with. も: also. か at the end: a question.",
+   "pt": "に: hora, lugar onde algo está, destino. で: onde a ação acontece, ou com o quê. へ (lê-se \"e\"): em direção a. の: de (posse). と: e, com. も: também. か no fim: pergunta.",
+   "es": "に: hora, lugar donde algo está, destino. で: dónde ocurre la acción, o con qué. へ (se lee «e»): hacia. の: de. と: y, con. も: también. か al final: pregunta.",
+   "zh": "に：时间、存在的地点、目的地。で：动作发生的地点或手段。へ（读 e）：朝向。の：的。と：和。も：也。句末 か：疑问。",
+   "hi": "に: समय, जहाँ कुछ है, मंज़िल। で: जहाँ क्रिया होती है, या किससे। へ (\"e\"): की ओर। の: का। と: और, के साथ। も: भी। अंत में か: प्रश्न।",
+   "ar": "に: الوقت ومكان الوجود والوجهة. で: مكان الفعل أو وسيلته. へ (تُنطق e): نحو. の: الإضافة. と: و/مع. も: أيضًا. か في الآخر: سؤال."
+  },
+  "examples": [
+   {
+    "ja": "七時に学校へ行きます。",
+    "romaji": "shichiji ni gakkō e ikimasu",
+    "meaning": {
+     "en": "I go to school at seven.",
+     "pt": "Vou à escola às sete.",
+     "es": "Voy a la escuela a las siete.",
+     "zh": "我七点去学校。",
+     "hi": "मैं सात बजे स्कूल जाता हूँ।",
+     "ar": "أذهب إلى المدرسة في السابعة."
+    }
+   },
+   {
+    "ja": "これは私の本ですか。",
+    "romaji": "kore wa watashi no hon desu ka",
+    "meaning": {
+     "en": "Is this my book?",
+     "pt": "Este é o meu livro?",
+     "es": "¿Este es mi libro?",
+     "zh": "这是我的书吗？",
+     "hi": "क्या यह मेरी किताब है?",
+     "ar": "أهذا كتابي؟"
+    }
+   }
+  ]
+ },
+ {
+  "id": "desu",
+  "section": "grammar",
+  "glyph": "です",
+  "title": {
+   "en": "です and ます",
+   "pt": "です e ます",
+   "es": "です y ます",
+   "zh": "です 与 ます",
+   "hi": "です और ます",
+   "ar": "です و ます"
+  },
+  "body": {
+   "en": "The polite style, the safe choice with anyone. です closes a sentence with a noun or adjective (\"is\"). ます is the ending of verbs.",
+   "pt": "É o estilo educado, seguro com qualquer pessoa. です fecha frases com substantivo ou adjetivo (\"é/está\"). ます é a terminação dos verbos.",
+   "es": "El estilo cortés, seguro con cualquiera. です cierra frases con sustantivo o adjetivo («es/está»). ます es la terminación de los verbos.",
+   "zh": "礼貌体，对任何人都适用。です 用于名词或形容词句末（“是”）。ます 是动词词尾。",
+   "hi": "विनम्र शैली, हर किसी के साथ सुरक्षित। です संज्ञा या विशेषण वाले वाक्य को पूरा करता है (\"है\")। ます क्रियाओं का अंत है।",
+   "ar": "الأسلوب المهذب، وهو الآمن مع الجميع. تختم です جملة الاسم أو الصفة (بمعنى «يكون»)، وます نهاية الأفعال."
+  },
+  "examples": [
+   {
+    "ja": "学生です。",
+    "romaji": "gakusei desu",
+    "meaning": {
+     "en": "I am a student.",
+     "pt": "Sou estudante.",
+     "es": "Soy estudiante.",
+     "zh": "我是学生。",
+     "hi": "मैं विद्यार्थी हूँ।",
+     "ar": "أنا طالب."
+    }
+   },
+   {
+    "ja": "食べます。",
+    "romaji": "tabemasu",
+    "meaning": {
+     "en": "I eat.",
+     "pt": "Eu como.",
+     "es": "Como.",
+     "zh": "我吃。",
+     "hi": "मैं खाता हूँ।",
+     "ar": "آكل."
+    }
+   }
+  ]
+ },
+ {
+  "id": "tense",
+  "section": "grammar",
+  "glyph": "た",
+  "title": {
+   "en": "Past and negative",
+   "pt": "Passado e negação",
+   "es": "Pasado y negación",
+   "zh": "过去式与否定",
+   "hi": "भूतकाल और नकार",
+   "ar": "الماضي والنفي"
+  },
+  "body": {
+   "en": "Swap the ending of ます: ません (not), ました (did), ませんでした (did not). There is no separate future: context tells.",
+   "pt": "É só trocar o final de ます: ません (não), ました (passado), ませんでした (passado negativo). Não há futuro separado: o contexto diz.",
+   "es": "Basta cambiar el final de ます: ません (no), ました (pasado), ませんでした (pasado negativo). No hay futuro aparte: lo dice el contexto.",
+   "zh": "替换 ます 即可：ません（否定）、ました（过去）、ませんでした（过去否定）。没有单独的将来时，看语境。",
+   "hi": "बस ます का अंत बदलें: ません (नहीं), ました (किया), ませんでした (नहीं किया)। अलग भविष्यकाल नहीं: संदर्भ बताता है।",
+   "ar": "بدّل نهاية ます فقط: ません (نفي)، ました (ماض)، ませんでした (ماض منفي). ولا صيغة مستقلة للمستقبل، فالسياق يبيّنه."
+  },
+  "examples": [
+   {
+    "ja": "行きません",
+    "romaji": "ikimasen",
+    "meaning": {
+     "en": "I do not go",
+     "pt": "não vou",
+     "es": "no voy",
+     "zh": "不去",
+     "hi": "नहीं जाता",
+     "ar": "لا أذهب"
+    }
+   },
+   {
+    "ja": "行きました",
+    "romaji": "ikimashita",
+    "meaning": {
+     "en": "I went",
+     "pt": "fui",
+     "es": "fui",
+     "zh": "去了",
+     "hi": "गया",
+     "ar": "ذهبت"
+    }
+   },
+   {
+    "ja": "行きませんでした",
+    "romaji": "ikimasen deshita",
+    "meaning": {
+     "en": "I did not go",
+     "pt": "não fui",
+     "es": "no fui",
+     "zh": "没去",
+     "hi": "नहीं गया",
+     "ar": "لم أذهب"
+    }
+   }
+  ]
+ },
+ {
+  "id": "adjectives",
+  "section": "grammar",
+  "glyph": "高",
+  "title": {
+   "en": "Two kinds of adjective",
+   "pt": "Dois tipos de adjetivo",
+   "es": "Dos tipos de adjetivo",
+   "zh": "两类形容词",
+   "hi": "दो तरह के विशेषण",
+   "ar": "نوعان من الصفات"
+  },
+  "body": {
+   "en": "い-adjectives end in い and change themselves: 高い → 高くない (not high), 高かった (was high). な-adjectives take な before a noun and otherwise behave like nouns.",
+   "pt": "Os adjetivos em い mudam a própria terminação: 高い → 高くない (não é caro), 高かった (era caro). Os adjetivos em な levam な antes do substantivo e no resto se comportam como substantivos.",
+   "es": "Los adjetivos en い cambian su final: 高い → 高くない (no es caro), 高かった (era caro). Los de な llevan な ante el sustantivo y por lo demás funcionan como sustantivos.",
+   "zh": "い形容词自身变化：高い → 高くない（不贵）、高かった（过去很贵）。な形容词修饰名词时加 な，其余像名词。",
+   "hi": "い-विशेषण खुद बदलते हैं: 高い → 高くない (महँगा नहीं), 高かった (महँगा था)। な-विशेषण संज्ञा से पहले な लेते हैं, बाकी संज्ञा जैसे।",
+   "ar": "صفات い تتغير نهايتها: 高い ← 高くない (ليس غاليًا)، 高かった (كان غاليًا). وصفات な تأخذ な قبل الاسم وتعامل فيما عدا ذلك معاملة الأسماء."
+  },
+  "examples": [
+   {
+    "ja": "高い本",
+    "romaji": "takai hon",
+    "meaning": {
+     "en": "an expensive book",
+     "pt": "um livro caro",
+     "es": "un libro caro",
+     "zh": "贵的书",
+     "hi": "महँगी किताब",
+     "ar": "كتاب غالٍ"
+    }
+   },
+   {
+    "ja": "静かな町",
+    "romaji": "shizuka na machi",
+    "meaning": {
+     "en": "a quiet town",
+     "pt": "uma cidade tranquila",
+     "es": "un pueblo tranquilo",
+     "zh": "安静的城镇",
+     "hi": "शांत शहर",
+     "ar": "بلدة هادئة"
+    }
+   }
+  ]
+ },
+ {
+  "id": "kosoado",
+  "section": "grammar",
+  "glyph": "こ",
+  "title": {
+   "en": "This, that, over there",
+   "pt": "Este, esse, aquele",
+   "es": "Este, ese, aquel",
+   "zh": "这、那、那边",
+   "hi": "यह, वह, वहाँ वाला",
+   "ar": "هذا وذاك وذلك"
+  },
+  "body": {
+   "en": "こ is near me, そ near you, あ far from both, ど asks which. The same four openings give これ (this one), ここ (here), この (this …).",
+   "pt": "こ é perto de mim, そ perto de você, あ longe dos dois, ど pergunta qual. Os mesmos quatro começos formam これ (isto), ここ (aqui), この (este …).",
+   "es": "こ es cerca de mí, そ cerca de ti, あ lejos de ambos, ど pregunta cuál. Los mismos cuatro forman これ (esto), ここ (aquí), この (este …).",
+   "zh": "こ 近称（靠近我），そ 中称（靠近你），あ 远称，ど 疑问。由此组成 これ（这个）、ここ（这里）、この（这……）。",
+   "hi": "こ मेरे पास, そ आपके पास, あ दोनों से दूर, ど कौन-सा पूछता है। इन्हीं से これ (यह), ここ (यहाँ), この (यह …) बनते हैं।",
+   "ar": "こ قريب مني، そ قريب منك، あ بعيد عنا معًا، وど للسؤال. ومنها これ (هذا) وここ (هنا) وこの (هذا الـ…)."
+  },
+  "examples": [
+   {
+    "ja": "これは何ですか。",
+    "romaji": "kore wa nan desu ka",
+    "meaning": {
+     "en": "What is this?",
+     "pt": "O que é isto?",
+     "es": "¿Qué es esto?",
+     "zh": "这是什么？",
+     "hi": "यह क्या है?",
+     "ar": "ما هذا؟"
+    }
+   },
+   {
+    "ja": "駅はどこですか。",
+    "romaji": "eki wa doko desu ka",
+    "meaning": {
+     "en": "Where is the station?",
+     "pt": "Onde fica a estação?",
+     "es": "¿Dónde está la estación?",
+     "zh": "车站在哪里？",
+     "hi": "स्टेशन कहाँ है?",
+     "ar": "أين المحطة؟"
+    }
+   }
+  ]
+ },
+ {
+  "id": "counters",
+  "section": "grammar",
+  "glyph": "数",
+  "title": {
+   "en": "Counting things",
+   "pt": "Como contar coisas",
+   "es": "Cómo contar cosas",
+   "zh": "量词",
+   "hi": "चीज़ें गिनना",
+   "ar": "عدّ الأشياء"
+  },
+  "body": {
+   "en": "Numbers usually take a counter for the kind of thing: 枚 flat things, 本 long ones, 人 people, つ almost anything (1 to 10). Some sounds change.",
+   "pt": "Os números costumam levar um contador conforme a coisa: 枚 para planas, 本 para compridas, 人 para pessoas, つ para quase tudo (de 1 a 10). Alguns sons mudam.",
+   "es": "Los números suelen llevar un contador según la cosa: 枚 planas, 本 alargadas, 人 personas, つ casi todo (del 1 al 10). Algunos sonidos cambian.",
+   "zh": "数数时通常加量词：枚（扁平物）、本（细长物）、人（人）、つ（几乎万能，1 到 10）。有些读音会变。",
+   "hi": "संख्या के साथ चीज़ के अनुसार गणक लगता है: 枚 चपटी, 本 लंबी, 人 लोग, つ लगभग सब (1 से 10)। कुछ ध्वनियाँ बदलती हैं।",
+   "ar": "تأخذ الأعداد عادة أداة عدّ بحسب الشيء: 枚 للمسطحات، 本 للطويلة، 人 للأشخاص، つ لكل شيء تقريبًا (١–١٠). وتتغير بعض الأصوات."
+  },
+  "examples": [
+   {
+    "ja": "一つ、二つ、三つ",
+    "romaji": "hitotsu, futatsu, mittsu",
+    "meaning": {
+     "en": "one, two, three things",
+     "pt": "uma, duas, três coisas",
+     "es": "una, dos, tres cosas",
+     "zh": "一个、两个、三个",
+     "hi": "एक, दो, तीन चीज़ें",
+     "ar": "شيء، شيئان، ثلاثة"
+    }
+   },
+   {
+    "ja": "一本、三本",
+    "romaji": "ippon, sanbon",
+    "meaning": {
+     "en": "one, three long things",
+     "pt": "um, três objetos compridos",
+     "es": "uno, tres objetos largos",
+     "zh": "一根、三根",
+     "hi": "एक, तीन लंबी चीज़ें",
+     "ar": "واحد وثلاثة من الأشياء الطويلة"
+    }
+   }
+  ]
+ },
+ {
+  "id": "teform",
+  "section": "advanced",
+  "glyph": "て",
+  "title": {
+   "en": "The て form",
+   "pt": "A forma て",
+   "es": "La forma て",
+   "zh": "て形",
+   "hi": "て रूप",
+   "ar": "صيغة て"
+  },
+  "body": {
+   "en": "It links actions and builds many patterns: て ください (please do), て います (is doing, or a state), て もいいです (may). The ending depends on the verb group.",
+   "pt": "Liga ações e monta muitas construções: て ください (por favor, faça), て います (está fazendo, ou um estado), て もいいです (pode). A terminação depende do grupo do verbo.",
+   "es": "Une acciones y forma muchas estructuras: て ください (haz, por favor), て います (está haciendo, o un estado), て もいいです (se puede). La terminación depende del grupo verbal.",
+   "zh": "连接动作并构成许多句型：てください（请）、ています（正在或状态）、てもいいです（可以）。词尾随动词类别变化。",
+   "hi": "यह क्रियाओं को जोड़ता है और कई ढाँचे बनाता है: て ください (कृपया करें), て います (कर रहा है), て もいいです (कर सकते हैं)। अंत क्रिया-समूह पर निर्भर है।",
+   "ar": "تربط الأفعال وتبني تراكيب كثيرة: て ください (من فضلك افعل)، て います (يفعل الآن أو حالة)، て もいいです (يجوز). وتختلف النهاية بحسب فئة الفعل."
+  },
+  "examples": [
+   {
+    "ja": "見てください。",
+    "romaji": "mite kudasai",
+    "meaning": {
+     "en": "Please look.",
+     "pt": "Olhe, por favor.",
+     "es": "Mira, por favor.",
+     "zh": "请看。",
+     "hi": "कृपया देखिए।",
+     "ar": "انظر من فضلك."
+    }
+   },
+   {
+    "ja": "本を読んでいます。",
+    "romaji": "hon o yonde imasu",
+    "meaning": {
+     "en": "I am reading a book.",
+     "pt": "Estou lendo um livro.",
+     "es": "Estoy leyendo un libro.",
+     "zh": "我正在看书。",
+     "hi": "मैं किताब पढ़ रहा हूँ।",
+     "ar": "أنا أقرأ كتابًا."
+    }
+   }
+  ]
+ },
+ {
+  "id": "plain",
+  "section": "advanced",
+  "glyph": "友",
+  "title": {
+   "en": "Plain form",
+   "pt": "Forma simples (informal)",
+   "es": "Forma simple (informal)",
+   "zh": "简体（普通形）",
+   "hi": "सादा रूप",
+   "ar": "الصيغة البسيطة"
+  },
+  "body": {
+   "en": "Used with friends and family, and inside longer sentences. です becomes だ, ます verbs return to the dictionary form, ない negates and た marks the past.",
+   "pt": "Usada com amigos e família, e dentro de frases maiores. です vira だ, os verbos com ます voltam à forma do dicionário, ない nega e た marca o passado.",
+   "es": "Se usa con amigos y familia, y dentro de frases largas. です pasa a だ, los verbos con ます vuelven a la forma de diccionario, ない niega y た marca el pasado.",
+   "zh": "用于朋友家人之间，也用在长句内部。です 变 だ，ます 形回到辞书形，ない 表否定，た 表过去。",
+   "hi": "दोस्तों-परिवार में और लंबे वाक्यों के भीतर। です की जगह だ, क्रिया शब्दकोश रूप में, ない नकार और た भूतकाल।",
+   "ar": "تُستعمل مع الأصدقاء والأهل وداخل الجمل الطويلة. تصير です إلى だ، وتعود الأفعال إلى صيغة المعجم، وない للنفي وた للماضي."
+  },
+  "examples": [
+   {
+    "ja": "行く / 行かない / 行った",
+    "romaji": "iku / ikanai / itta",
+    "meaning": {
+     "en": "go / do not go / went",
+     "pt": "ir / não vou / fui",
+     "es": "ir / no voy / fui",
+     "zh": "去 / 不去 / 去了",
+     "hi": "जाना / नहीं जाता / गया",
+     "ar": "أذهب / لا أذهب / ذهبت"
+    }
+   }
+  ]
+ },
+ {
+  "id": "conditions",
+  "section": "advanced",
+  "glyph": "ら",
+  "title": {
+   "en": "Wanting and \"if\"",
+   "pt": "Querer e \"se\"",
+   "es": "Querer y «si»",
+   "zh": "愿望与条件",
+   "hi": "चाह और \"अगर\"",
+   "ar": "الرغبة والشرط"
+  },
+  "body": {
+   "en": "たい on a verb stem says \"want to\". たら says \"if\" or \"when\"; と, ば and なら are other conditionals, each with its own shade.",
+   "pt": "たい junto ao radical do verbo diz \"quero fazer\". たら diz \"se\" ou \"quando\"; と, ば e なら são outros condicionais, cada um com seu matiz.",
+   "es": "たい con la raíz del verbo dice «quiero». たら es «si» o «cuando»; と, ば y なら son otros condicionales, cada uno con su matiz.",
+   "zh": "动词连用形加 たい 表示“想”。たら 表示“如果/当”；と、ば、なら 是其他条件表达，各有语感。",
+   "hi": "क्रिया-धातु पर たい \"करना चाहता हूँ\" कहता है। たら \"अगर/जब\"; と, ば और なら भी शर्त बताते हैं, अपने-अपने भाव के साथ।",
+   "ar": "たい مع جذر الفعل تعني «أريد أن». وたら تعني «إذا/حين»، وと وば وなら صيغ شرط أخرى لكل منها ظلالها."
+  },
+  "examples": [
+   {
+    "ja": "日本へ行きたいです。",
+    "romaji": "nihon e ikitai desu",
+    "meaning": {
+     "en": "I want to go to Japan.",
+     "pt": "Quero ir ao Japão.",
+     "es": "Quiero ir a Japón.",
+     "zh": "我想去日本。",
+     "hi": "मैं जापान जाना चाहता हूँ।",
+     "ar": "أريد الذهاب إلى اليابان."
+    }
+   },
+   {
+    "ja": "雨だったら、行きません。",
+    "romaji": "ame dattara, ikimasen",
+    "meaning": {
+     "en": "If it rains, I will not go.",
+     "pt": "Se chover, não vou.",
+     "es": "Si llueve, no voy.",
+     "zh": "如果下雨，我就不去。",
+     "hi": "अगर बारिश हुई तो नहीं जाऊँगा।",
+     "ar": "إن أمطرت فلن أذهب."
+    }
+   }
+  ]
+ },
+ {
+  "id": "keigo",
+  "section": "advanced",
+  "glyph": "敬",
+  "title": {
+   "en": "Keigo: polite speech",
+   "pt": "Keigo: linguagem de respeito",
+   "es": "Keigo: lenguaje de respeto",
+   "zh": "敬语",
+   "hi": "केइगो: आदर की भाषा",
+   "ar": "كيغو: لغة الاحترام"
+  },
+  "body": {
+   "en": "Beyond です and ます there are respectful forms (to raise the other person) and humble ones (to lower oneself), common in shops and at work. Recognise them first, use them later.",
+   "pt": "Além de です e ます há formas de respeito (que elevam o outro) e de humildade (que rebaixam quem fala), comuns em lojas e no trabalho. Primeiro reconheça, depois use.",
+   "es": "Además de です y ます hay formas de respeto (que elevan al otro) y de humildad (que rebajan al hablante), comunes en tiendas y en el trabajo. Primero reconócelas, después úsalas.",
+   "zh": "除 です、ます 外，还有尊敬语（抬高对方）和谦让语（放低自己），常见于商店和职场。先能听懂，再学着用。",
+   "hi": "です और ます से आगे आदर रूप (दूसरे को ऊँचा) और विनम्र रूप (खुद को नीचा) होते हैं, दुकानों और दफ़्तर में आम। पहले पहचानें, बाद में बोलें।",
+   "ar": "بعد です وます صيغ توقير (ترفع المخاطَب) وصيغ تواضع (تخفض المتكلم)، شائعة في المتاجر والعمل. تعرّف عليها أولًا ثم استعملها."
+  },
+  "examples": [
+   {
+    "ja": "いらっしゃいませ。",
+    "romaji": "irasshaimase",
+    "meaning": {
+     "en": "Welcome (to a shop).",
+     "pt": "Seja bem-vindo (numa loja).",
+     "es": "Bienvenido (en una tienda).",
+     "zh": "欢迎光临。",
+     "hi": "पधारिए (दुकान में)।",
+     "ar": "أهلًا بكم (في متجر)."
+    }
+   },
+   {
+    "ja": "よろしくお願いします。",
+    "romaji": "yoroshiku onegai shimasu",
+    "meaning": {
+     "en": "Pleased to work with you.",
+     "pt": "Prazer; conto com você.",
+     "es": "Encantado; cuento contigo.",
+     "zh": "请多关照。",
+     "hi": "आपसे मिलकर खुशी; सहयोग रखिएगा।",
+     "ar": "سررت بلقائك، وأعوّل عليك."
+    }
+   }
+  ]
+ },
+ {
+  "id": "origin",
+  "section": "history",
+  "glyph": "古",
+  "title": {
+   "en": "Where Japanese comes from",
+   "pt": "De onde vem o japonês",
+   "es": "De dónde viene el japonés",
+   "zh": "日语从哪里来",
+   "hi": "जापानी कहाँ से आई",
+   "ar": "من أين جاءت اليابانية"
+  },
+  "body": {
+   "en": "Japanese belongs to a small family of its own, together with the languages of the Ryukyu islands (Okinawa). No link to any other family has been proven. For a long time it was only spoken: there was no Japanese writing.",
+   "pt": "O japonês forma uma família pequena, junto com as línguas das ilhas Ryukyu (Okinawa). Nenhum parentesco com outra família foi comprovado. Por muito tempo ele foi só falado: não existia escrita japonesa.",
+   "es": "El japonés forma una familia pequeña junto con las lenguas de las islas Ryukyu (Okinawa). No se ha demostrado parentesco con ninguna otra. Durante mucho tiempo solo se habló: no había escritura japonesa.",
+   "zh": "日语和琉球群岛（冲绳）的语言同属一个小语系。它与其他语系的亲缘关系至今没有定论。很长一段时间里日语只有口语，没有自己的文字。",
+   "hi": "जापानी अपना एक छोटा भाषा-परिवार है, रयूक्यू द्वीपों (ओकिनावा) की भाषाओं के साथ। किसी और परिवार से रिश्ता साबित नहीं हुआ। लंबे समय तक यह सिर्फ़ बोली जाती थी: कोई जापानी लिपि नहीं थी।",
+   "ar": "تنتمي اليابانية إلى أسرة لغوية صغيرة مع لغات جزر ريوكيو (أوكيناوا). ولم تثبت صلتها بأي أسرة أخرى. وظلت زمنًا طويلًا لغة منطوقة فقط بلا كتابة."
+  },
+  "examples": [
+   {
+    "ja": "日本語",
+    "romaji": "nihongo",
+    "meaning": {
+     "en": "the Japanese language",
+     "pt": "a língua japonesa",
+     "es": "el idioma japonés",
+     "zh": "日语",
+     "hi": "जापानी भाषा",
+     "ar": "اللغة اليابانية"
+    }
+   }
+  ]
+ },
+ {
+  "id": "arrival",
+  "section": "history",
+  "glyph": "万",
+  "title": {
+   "en": "Chinese characters arrive",
+   "pt": "Os caracteres chineses chegam",
+   "es": "Llegan los caracteres chinos",
+   "zh": "汉字传入",
+   "hi": "चीनी चिह्नों का आगमन",
+   "ar": "وصول الرموز الصينية"
+  },
+  "body": {
+   "en": "Around the 5th century, Chinese writing came by way of Korea and China. The Japanese used characters for their meaning, and some only for their sound. The Man’yōshū, a great poetry collection of the 8th century, is written that way.",
+   "pt": "Por volta do século V, a escrita chinesa chegou através da Coreia e da China. Os japoneses usavam os caracteres pelo significado, e alguns só pelo som. O Man’yōshū, grande coletânea de poemas do século VIII, é escrito assim.",
+   "es": "Hacia el siglo V la escritura china llegó a través de Corea y China. Los japoneses usaban los caracteres por su significado, y algunos solo por su sonido. El Man’yōshū, gran antología del siglo VIII, está escrito así.",
+   "zh": "大约 5 世纪，汉字经朝鲜半岛和中国传入。日本人有时用汉字表意，有时只借其读音。8 世纪的诗歌总集《万叶集》就是这样写成的。",
+   "hi": "लगभग पाँचवीं सदी में चीनी लिपि कोरिया और चीन के रास्ते पहुँची। जापानी चिह्नों को अर्थ के लिए, और कुछ को सिर्फ़ ध्वनि के लिए बरतते थे। आठवीं सदी का काव्य-संग्रह मान्योशू इसी तरह लिखा गया है।",
+   "ar": "نحو القرن الخامس وصلت الكتابة الصينية عبر كوريا والصين. استعمل اليابانيون الرموز لمعناها، وبعضها لصوتها فقط. وهكذا كُتبت «مانيوشو»، المختارات الشعرية الكبرى من القرن الثامن."
+  },
+  "examples": [
+   {
+    "ja": "万葉集",
+    "romaji": "man’yōshū",
+    "meaning": {
+     "en": "Collection of Ten Thousand Leaves",
+     "pt": "Coletânea das Dez Mil Folhas",
+     "es": "Colección de las Diez Mil Hojas",
+     "zh": "万叶集",
+     "hi": "दस हज़ार पत्तों का संग्रह",
+     "ar": "ديوان العشرة آلاف ورقة"
+    }
+   }
+  ]
+ },
+ {
+  "id": "kanabirth",
+  "section": "history",
+  "glyph": "仮",
+  "title": {
+   "en": "The birth of kana",
+   "pt": "O nascimento dos kana",
+   "es": "El nacimiento de los kana",
+   "zh": "假名的诞生",
+   "hi": "काना का जन्म",
+   "ar": "ولادة الكانا"
+  },
+  "body": {
+   "en": "Around the 9th century, simpler signs grew out of kanji. Hiragana came from whole characters written fast and flowing; katakana from a piece of a character, used by monks to annotate texts. In the 11th century The Tale of Genji, by the court lady Murasaki Shikibu, was written mostly in kana.",
+   "pt": "Por volta do século IX, sinais mais simples nasceram dos kanji. O hiragana veio do caractere inteiro escrito depressa, em cursivo; o katakana, de um pedaço do caractere, usado por monges para anotar textos. No século XI, O Conto de Genji, da dama da corte Murasaki Shikibu, foi escrito quase todo em kana.",
+   "es": "Hacia el siglo IX nacieron de los kanji unos signos más simples. El hiragana surgió del carácter entero escrito deprisa, en cursiva; el katakana, de un trozo del carácter, usado por monjes para anotar textos. En el siglo XI La historia de Genji, de la dama Murasaki Shikibu, se escribió sobre todo en kana.",
+   "zh": "大约 9 世纪，从汉字中产生了更简单的符号。平假名来自整个汉字的草书，片假名取自汉字的一部分，僧人用它给经文作注。11 世纪女官紫式部的《源氏物语》大部分用假名写成。",
+   "hi": "लगभग नौवीं सदी में कांजी से सरल चिह्न निकले। हिरागाना पूरे चिह्न की तेज़, घसीट लिखावट से बना; काताकाना चिह्न के एक टुकड़े से, जिससे भिक्षु पाठ पर टिप्पणी लिखते थे। ग्यारहवीं सदी में दरबारी महिला मुरासाकी शिकिबु की \"गेंजी की कथा\" ज़्यादातर काना में लिखी गई।",
+   "ar": "نحو القرن التاسع نشأت من الكانجي علامات أبسط: الهيراغانا من الرمز كاملًا مكتوبًا بخط سريع متصل، والكاتاكانا من جزء من الرمز استعمله الرهبان للتعليق على النصوص. وفي القرن الحادي عشر كُتبت «حكاية غنجي» لسيدة البلاط موراساكي شيكيبو بالكانا في معظمها."
+  },
+  "examples": [
+   {
+    "ja": "安 → あ",
+    "romaji": "a",
+    "meaning": {
+     "en": "the whole character, made flowing",
+     "pt": "o caractere inteiro, em cursivo",
+     "es": "el carácter entero, en cursiva",
+     "zh": "整字草书化",
+     "hi": "पूरा चिह्न, घसीट रूप में",
+     "ar": "الرمز كاملًا بخط متصل"
+    }
+   },
+   {
+    "ja": "阿 → ア",
+    "romaji": "a",
+    "meaning": {
+     "en": "only the left part of the character",
+     "pt": "só a parte esquerda do caractere",
+     "es": "solo la parte izquierda del carácter",
+     "zh": "只取左边偏旁",
+     "hi": "चिह्न का केवल बायाँ हिस्सा",
+     "ar": "الجزء الأيسر من الرمز فقط"
+    }
+   }
+  ]
+ },
+ {
+  "id": "modern",
+  "section": "history",
+  "glyph": "今",
+  "title": {
+   "en": "The Japanese of today",
+   "pt": "O japonês de hoje",
+   "es": "El japonés de hoy",
+   "zh": "现代日语",
+   "hi": "आज की जापानी",
+   "ar": "يابانية اليوم"
+  },
+  "body": {
+   "en": "From 1868, in the Meiji era, the country opened up: western words poured in and new ones were built with kanji. Writing moved closer to speech, and after 1945 spelling was reformed. Schools today teach a list of 2,136 everyday kanji, the jōyō kanji.",
+   "pt": "A partir de 1868, na era Meiji, o país se abriu: palavras do Ocidente chegaram em massa e outras foram criadas com kanji. A escrita se aproximou da fala e, depois de 1945, a ortografia foi reformada. Hoje as escolas ensinam uma lista de 2.136 kanji de uso comum, os jōyō kanji.",
+   "es": "Desde 1868, en la era Meiji, el país se abrió: llegaron en masa palabras de Occidente y se crearon otras con kanji. La escritura se acercó al habla y después de 1945 se reformó la ortografía. Hoy la escuela enseña una lista de 2136 kanji de uso común, los jōyō kanji.",
+   "zh": "1868 年明治维新以后，国家开放，大量西方词汇传入，也用汉字造了许多新词。书面语逐渐接近口语，1945 年以后又改革了假名拼写。如今学校教授 2136 个常用汉字。",
+   "hi": "1868 से, मेइजी युग में, देश खुला: पश्चिमी शब्दों की बाढ़ आई और कांजी से नए शब्द बने। लिखाई बोली के करीब आई और 1945 के बाद वर्तनी सुधारी गई। आज स्कूल 2136 आम कांजी (जोयो कांजी) सिखाते हैं।",
+   "ar": "منذ 1868، في عهد ميجي، انفتحت البلاد فتدفقت كلمات الغرب وصيغت أخرى بالكانجي. واقتربت الكتابة من الكلام، وبعد 1945 أُصلح الإملاء. وتدرّس المدارس اليوم قائمة من 2136 رمزًا شائعًا تسمى «جويو كانجي»."
+  },
+  "examples": [
+   {
+    "ja": "電話",
+    "romaji": "denwa",
+    "meaning": {
+     "en": "telephone: \"electric talk\"",
+     "pt": "telefone: \"conversa elétrica\"",
+     "es": "teléfono: «habla eléctrica»",
+     "zh": "电话",
+     "hi": "टेलीफ़ोन: \"बिजली की बात\"",
+     "ar": "هاتف: «حديث كهربائي»"
+    }
+   },
+   {
+    "ja": "科学",
+    "romaji": "kagaku",
+    "meaning": {
+     "en": "science",
+     "pt": "ciência",
+     "es": "ciencia",
+     "zh": "科学",
+     "hi": "विज्ञान",
+     "ar": "علم"
+    }
+   }
+  ]
+ },
+ {
+  "id": "mora",
+  "section": "sounds",
+  "glyph": "拍",
+  "title": {
+   "en": "One kana, one beat",
+   "pt": "Um kana, um tempo",
+   "es": "Un kana, un tiempo",
+   "zh": "一个假名一拍",
+   "hi": "एक काना, एक मात्रा",
+   "ar": "رمز واحد، وحدة واحدة"
+  },
+  "body": {
+   "en": "Japanese rhythm is counted in beats, all about the same length. ん, the small っ and a long vowel each take a whole beat of their own. Say them evenly, like a metronome.",
+   "pt": "O ritmo do japonês se conta em tempos, todos com mais ou menos a mesma duração. O ん, o っ pequeno e a vogal longa ocupam cada um um tempo inteiro. Fale de forma regular, como um metrônomo.",
+   "es": "El ritmo japonés se cuenta en tiempos de duración muy parecida. ん, la っ pequeña y la vocal larga ocupan cada uno un tiempo entero. Pronúncialos con regularidad, como un metrónomo.",
+   "zh": "日语的节奏按“拍”计算，每拍长度大致相同。拨音 ん、促音 っ 和长音各占一整拍。要像节拍器一样均匀地读。",
+   "hi": "जापानी की लय मात्राओं में गिनी जाती है, सब लगभग बराबर। ん, छोटा っ और दीर्घ स्वर, हर एक पूरी मात्रा लेता है। इन्हें मेट्रोनोम की तरह एक-सी गति से बोलें।",
+   "ar": "يُعدّ إيقاع اليابانية بوحدات متقاربة الطول. تأخذ ん وっ الصغيرة والحركة الطويلة كل منها وحدة كاملة. انطقها بانتظام كأنها مضبوطة على إيقاع."
+  },
+  "examples": [
+   {
+    "ja": "に・ほ・ん",
+    "romaji": "ni-ho-n",
+    "meaning": {
+     "en": "three beats",
+     "pt": "três tempos",
+     "es": "tres tiempos",
+     "zh": "三拍",
+     "hi": "तीन मात्राएँ",
+     "ar": "ثلاث وحدات"
+    }
+   },
+   {
+    "ja": "が・っ・こ・う",
+    "romaji": "ga-k-ko-u",
+    "meaning": {
+     "en": "four beats: school",
+     "pt": "quatro tempos: escola",
+     "es": "cuatro tiempos: escuela",
+     "zh": "四拍：学校",
+     "hi": "चार मात्राएँ: स्कूल",
+     "ar": "أربع وحدات: مدرسة"
+    }
+   }
+  ]
+ },
+ {
+  "id": "nol",
+  "section": "sounds",
+  "glyph": "ら",
+  "title": {
+   "en": "There is no L",
+   "pt": "Não existe \"la li lu le lo\"",
+   "es": "No existe «la li lu le lo»",
+   "zh": "没有 L 音",
+   "hi": "यहाँ \"ल\" नहीं है",
+   "ar": "لا توجد لام"
+  },
+  "body": {
+   "en": "Japanese has no separate L. ら り る れ ろ are written ra ri ru re ro and sound like one quick tap of the tongue, between R and L, as in the \"r\" of Spanish \"pero\". So foreign L and R both end up in this same line: \"rice\" and \"lice\" sound alike.",
+   "pt": "O japonês não tem um L separado. ら り る れ ろ se escrevem ra ri ru re ro e soam como um toque rápido da língua, entre o R e o L, parecido com o \"r\" de \"caro\". Por isso o L e o R de palavras estrangeiras caem na mesma linha: \"Lima\" e \"rima\" ficam iguais.",
+   "es": "El japonés no tiene una L aparte. ら り る れ ろ se escriben ra ri ru re ro y suenan como un toque rápido de la lengua, entre R y L, como la «r» de «pero». Por eso la L y la R extranjeras acaban en la misma fila: «lima» y «rima» suenan igual.",
+   "zh": "日语没有单独的 L。ら り る れ ろ 写作 ra ri ru re ro，发音是舌尖轻轻一弹，介于 R 和 L 之间。所以外语里的 L 和 R 都归到这一行：rice 和 lice 听起来一样。",
+   "hi": "जापानी में अलग \"ल\" नहीं है। ら り る れ ろ को ra ri ru re ro लिखते हैं और जीभ की एक हल्की थपकी से बोलते हैं, \"र\" और \"ल\" के बीच। इसलिए विदेशी \"ल\" और \"र\" दोनों इसी पंक्ति में आते हैं।",
+   "ar": "ليس في اليابانية لام مستقلة. تُكتب ら り る れ ろ بالروماجي ra ri ru re ro وتُنطق بنقرة سريعة من اللسان بين الراء واللام. لذلك تقع اللام والراء الأجنبيتان في السطر نفسه."
+  },
+  "examples": [
+   {
+    "ja": "ラーメン",
+    "romaji": "rāmen",
+    "meaning": {
+     "en": "ramen",
+     "pt": "lámen",
+     "es": "ramen",
+     "zh": "拉面",
+     "hi": "रामेन",
+     "ar": "رامن"
+    }
+   },
+   {
+    "ja": "レモン",
+    "romaji": "remon",
+    "meaning": {
+     "en": "lemon",
+     "pt": "limão-siciliano",
+     "es": "limón",
+     "zh": "柠檬",
+     "hi": "नींबू",
+     "ar": "ليمون"
+    }
+   },
+   {
+    "ja": "ロンドン",
+    "romaji": "Rondon",
+    "meaning": {
+     "en": "London",
+     "pt": "Londres",
+     "es": "Londres",
+     "zh": "伦敦",
+     "hi": "लंदन",
+     "ar": "لندن"
+    }
+   }
+  ]
+ },
+ {
+  "id": "sounds5",
+  "section": "sounds",
+  "glyph": "し",
+  "title": {
+   "en": "shi, chi, tsu, fu",
+   "pt": "shi, chi, tsu, fu",
+   "es": "shi, chi, tsu, fu",
+   "zh": "shi、chi、tsu、fu",
+   "hi": "shi, chi, tsu, fu",
+   "ar": "shi وchi وtsu وfu"
+  },
+  "body": {
+   "en": "A few boxes of the table break the pattern. し is \"shi\" (as in \"she\"), ち is \"chi\" (as in \"cheese\"), つ is \"tsu\" (the end of \"cats\"), and ふ is a soft \"fu\" blown between the lips, without the teeth.",
+   "pt": "Algumas casas da tabela quebram o padrão. し é \"shi\" (como o \"x\" de \"xícara\"), ち é \"chi\" (como \"tch\" em \"tchau\"), つ é \"tsu\" (como em \"tsunami\"), e ふ é um \"fu\" suave, soprado entre os lábios, sem encostar os dentes.",
+   "es": "Algunas casillas de la tabla rompen el patrón. し es «shi» (como «sh» inglesa), ち es «chi» (como en «chico»), つ es «tsu» (como en «tsunami») y ふ es un «fu» suave, soplado entre los labios, sin los dientes.",
+   "zh": "五十音图里有几个例外：し 读 shi（近似“西”），ち 读 chi（近似“七”），つ 读 tsu（近似“刺”），ふ 是双唇轻吹的 fu，上齿不碰下唇。",
+   "hi": "तालिका के कुछ खाने ढर्रा तोड़ते हैं। し \"शि\" है, ち \"चि\", つ \"त्सु\" (जैसे \"त्सुनामी\"), और ふ होंठों के बीच से फूँका हल्का \"फ़ु\", बिना दाँत लगाए।",
+   "ar": "بعض خانات الجدول تخرج عن النمط: し تُنطق «شي»، وち «تشي»، وつ «تسو» (كما في «تسونامي»)، وふ «فو» خفيفة تُنفخ من بين الشفتين دون الأسنان."
+  },
+  "examples": [
+   {
+    "ja": "すし",
+    "romaji": "sushi",
+    "meaning": {
+     "en": "sushi",
+     "pt": "sushi",
+     "es": "sushi",
+     "zh": "寿司",
+     "hi": "सुशी",
+     "ar": "سوشي"
+    }
+   },
+   {
+    "ja": "つなみ",
+    "romaji": "tsunami",
+    "meaning": {
+     "en": "tsunami",
+     "pt": "tsunami",
+     "es": "tsunami",
+     "zh": "海啸",
+     "hi": "सुनामी",
+     "ar": "تسونامي"
+    }
+   },
+   {
+    "ja": "ふじさん",
+    "romaji": "Fujisan",
+    "meaning": {
+     "en": "Mount Fuji",
+     "pt": "monte Fuji",
+     "es": "monte Fuji",
+     "zh": "富士山",
+     "hi": "फ़ूजी पर्वत",
+     "ar": "جبل فوجي"
+    }
+   }
+  ]
+ },
+ {
+  "id": "devoicing",
+  "section": "sounds",
+  "glyph": "す",
+  "title": {
+   "en": "Vowels that whisper",
+   "pt": "Vogais que somem",
+   "es": "Vocales que se apagan",
+   "zh": "清化的元音",
+   "hi": "फुसफुसाते स्वर",
+   "ar": "حركات تُهمس"
+  },
+  "body": {
+   "en": "In Tokyo speech, i and u often go almost silent between sounds like k, s and t, or at the end of a sentence. です sounds like \"dess\", すき like \"ski\". The beat is still there.",
+   "pt": "Na fala de Tóquio, o i e o u muitas vezes quase somem entre sons como k, s e t, ou no fim da frase. です soa \"dess\", すき soa \"ski\". O tempo da vogal continua lá.",
+   "es": "En el habla de Tokio, la i y la u suelen quedar casi mudas entre sonidos como k, s y t, o al final de la frase. です suena «dess», すき suena «ski». El tiempo sigue ahí.",
+   "zh": "在东京话里，i 和 u 在 k、s、t 等清辅音之间或句尾常常几乎听不见：です 听起来像“dess”，すき 像“ski”。但这一拍依然存在。",
+   "hi": "टोक्यो की बोली में i और u अक्सर k, s, t जैसी ध्वनियों के बीच या वाक्य के अंत में लगभग गायब हो जाते हैं। です \"देस्\" और すき \"स्की\" सुनाई देता है। मात्रा फिर भी रहती है।",
+   "ar": "في لهجة طوكيو تكاد i وu لا تُسمعان بين أصوات مثل k وs وt أو في آخر الجملة: です تُسمع «ديس»، وすき «سكي». لكن الوحدة الزمنية تبقى."
+  },
+  "examples": [
+   {
+    "ja": "好きです。",
+    "romaji": "suki desu",
+    "meaning": {
+     "en": "I like it.",
+     "pt": "Eu gosto.",
+     "es": "Me gusta.",
+     "zh": "我喜欢。",
+     "hi": "मुझे पसंद है।",
+     "ar": "يعجبني."
+    }
+   }
+  ]
+ },
+ {
+  "id": "pitch",
+  "section": "sounds",
+  "glyph": "箸",
+  "title": {
+   "en": "High and low",
+   "pt": "Alto e baixo",
+   "es": "Alto y bajo",
+   "zh": "高低音调",
+   "hi": "ऊँचा और नीचा सुर",
+   "ar": "العلو والانخفاض"
+  },
+  "body": {
+   "en": "Instead of one strong syllable, Japanese words have a melody of high and low pitch. It can tell words apart. It changes from region to region, so listen and imitate: people understand you even when it is not perfect.",
+   "pt": "Em vez de uma sílaba forte (tônica), as palavras japonesas têm uma melodia de tons altos e baixos, que pode diferenciar palavras. Muda de região para região, então ouça e imite: entendem você mesmo sem sair perfeito.",
+   "es": "En vez de una sílaba fuerte, las palabras japonesas tienen una melodía de tonos altos y bajos, que puede distinguir palabras. Cambia según la región, así que escucha e imita: te entienden aunque no salga perfecto.",
+   "zh": "日语单词靠高低音调，而不是重音强弱，音调有时能区别词义。各地读法不同，多听多模仿即可：不完美别人也听得懂。",
+   "hi": "एक ज़ोरदार अक्षर की जगह जापानी शब्दों में ऊँचे-नीचे सुर की धुन होती है, जो शब्दों में फ़र्क कर सकती है। यह इलाके से बदलती है, तो सुनें और दोहराएँ: पूरी तरह सही न हो तब भी लोग समझते हैं।",
+   "ar": "بدل المقطع المشدَّد، للكلمات اليابانية لحن من علو وانخفاض قد يميّز بين كلمتين. ويختلف من منطقة لأخرى، فاستمع وقلّد: سيفهمك الناس ولو لم يكن مثاليًا."
+  },
+  "examples": [
+   {
+    "ja": "雨 / 飴",
+    "romaji": "áme / amé",
+    "meaning": {
+     "en": "rain / candy (Tokyo)",
+     "pt": "chuva / bala (em Tóquio)",
+     "es": "lluvia / caramelo (en Tokio)",
+     "zh": "雨 / 糖（东京音）",
+     "hi": "बारिश / टॉफ़ी (टोक्यो)",
+     "ar": "مطر / حلوى (طوكيو)"
+    }
+   },
+   {
+    "ja": "箸 / 橋",
+    "romaji": "háshi / hashí",
+    "meaning": {
+     "en": "chopsticks / bridge (Tokyo)",
+     "pt": "hashi / ponte (em Tóquio)",
+     "es": "palillos / puente (en Tokio)",
+     "zh": "筷子 / 桥（东京音）",
+     "hi": "चॉपस्टिक / पुल (टोक्यो)",
+     "ar": "عيدان الأكل / جسر (طوكيو)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "nsound",
+  "section": "sounds",
+  "glyph": "ん",
+  "title": {
+   "en": "The shape-shifting ん",
+   "pt": "O ん camaleão",
+   "es": "La ん camaleónica",
+   "zh": "百变的 ん",
+   "hi": "रूप बदलने वाला ん",
+   "ar": "ん المتلوّنة"
+  },
+  "body": {
+   "en": "ん copies the sound that comes after it. Before m, b and p it sounds like m; before k and g, like the \"ng\" of \"sing\". You do not have to think about it: your mouth does it by itself.",
+   "pt": "O ん imita o som que vem depois. Antes de m, b e p soa como m; antes de k e g, como o \"n\" de \"manga\". Não precisa pensar nisso: a boca faz sozinha.",
+   "es": "La ん copia el sonido que viene después. Ante m, b y p suena como m; ante k y g, como la «n» de «tengo». No hace falta pensarlo: la boca lo hace sola.",
+   "zh": "ん 的发音随后面的音变化：在 m、b、p 前读作 m，在 k、g 前读作 ng。不用刻意去想，嘴巴会自然做到。",
+   "hi": "ん अपने बाद की ध्वनि के अनुसार ढलता है। m, b, p से पहले \"म\", और k, g से पहले \"ङ\" जैसा। सोचने की ज़रूरत नहीं: मुँह अपने आप कर लेता है।",
+   "ar": "تتشكل ん بحسب الصوت الذي يليها: قبل m وb وp تُنطق ميمًا، وقبل k وg كالنون الخيشومية. لا حاجة للتفكير فيها، ففمك يفعل ذلك تلقائيًا."
+  },
+  "examples": [
+   {
+    "ja": "さんぽ",
+    "romaji": "sanpo",
+    "meaning": {
+     "en": "a walk (sounds \"sampo\")",
+     "pt": "passeio (soa \"sampo\")",
+     "es": "paseo (suena «sampo»)",
+     "zh": "散步（听如 sampo）",
+     "hi": "सैर (\"साम्पो\" सुनाई देता है)",
+     "ar": "نزهة (تُسمع sampo)"
+    }
+   },
+   {
+    "ja": "げんき",
+    "romaji": "genki",
+    "meaning": {
+     "en": "well, full of energy",
+     "pt": "bem, com energia",
+     "es": "bien, con energía",
+     "zh": "精神、健康",
+     "hi": "स्वस्थ, ऊर्जावान",
+     "ar": "بخير ونشيط"
+    }
+   }
+  ]
+ },
+ {
+  "id": "gairaigo",
+  "section": "foreign",
+  "glyph": "カ",
+  "title": {
+   "en": "Katakana for words from abroad",
+   "pt": "Katakana: as palavras de fora",
+   "es": "Katakana: palabras de fuera",
+   "zh": "片假名与外来语",
+   "hi": "विदेशी शब्दों का काताकाना",
+   "ar": "الكاتاكانا للكلمات الدخيلة"
+  },
+  "body": {
+   "en": "A foreign word is rebuilt with Japanese sounds: vowels are added between consonants, L becomes R and long sounds get ー. Read it aloud and you will often recognise it.",
+   "pt": "A palavra estrangeira é remontada com os sons do japonês: entram vogais entre as consoantes, o L vira R e os sons longos ganham ー. Leia em voz alta e muitas vezes você vai reconhecer.",
+   "es": "La palabra extranjera se reconstruye con sonidos japoneses: se meten vocales entre las consonantes, la L pasa a R y los sonidos largos llevan ー. Léela en voz alta y muchas veces la reconocerás.",
+   "zh": "外来词要用日语的音重新拼：辅音之间插入元音，L 变成 R，长音用 ー。大声读出来，常常就能认出原词。",
+   "hi": "विदेशी शब्द जापानी ध्वनियों से दोबारा बनता है: व्यंजनों के बीच स्वर जुड़ते हैं, L की जगह R आता है और लंबी ध्वनि पर ー लगता है। ज़ोर से पढ़ें, अक्सर पहचान लेंगे।",
+   "ar": "تُعاد صياغة الكلمة الأجنبية بأصوات يابانية: تُزاد حركات بين السواكن، وتصير اللام راءً، وتأخذ الأصوات الطويلة ー. اقرأها بصوت عالٍ وستعرفها في الغالب."
+  },
+  "examples": [
+   {
+    "ja": "コンピューター",
+    "romaji": "konpyūtā",
+    "meaning": {
+     "en": "computer",
+     "pt": "computador",
+     "es": "computadora",
+     "zh": "电脑",
+     "hi": "कंप्यूटर",
+     "ar": "حاسوب"
+    }
+   },
+   {
+    "ja": "テレビ",
+    "romaji": "terebi",
+    "meaning": {
+     "en": "television",
+     "pt": "televisão",
+     "es": "televisión",
+     "zh": "电视",
+     "hi": "टेलीविज़न",
+     "ar": "تلفاز"
+    }
+   },
+   {
+    "ja": "アイスクリーム",
+    "romaji": "aisukurīmu",
+    "meaning": {
+     "en": "ice cream",
+     "pt": "sorvete",
+     "es": "helado",
+     "zh": "冰淇淋",
+     "hi": "आइसक्रीम",
+     "ar": "مثلجات"
+    }
+   }
+  ]
+ },
+ {
+  "id": "brands",
+  "section": "foreign",
+  "glyph": "マ",
+  "title": {
+   "en": "Famous brands",
+   "pt": "Marcas famosas",
+   "es": "Marcas famosas",
+   "zh": "知名品牌",
+   "hi": "मशहूर ब्रांड",
+   "ar": "علامات تجارية مشهورة"
+  },
+  "body": {
+   "en": "Signs in Japan are a good katakana lesson. McDonald’s is マクドナルド, six beats long, so people shorten it: マック in Tokyo, マクド around Osaka. Try reading these before looking at the romaji.",
+   "pt": "As placas no Japão são uma boa aula de katakana. McDonald’s vira マクドナルド, seis tempos, e por isso ganha apelido: マック em Tóquio, マクド na região de Osaka. Tente ler estas antes de olhar o romaji.",
+   "es": "Los carteles en Japón son una buena clase de katakana. McDonald’s es マクドナルド, seis tiempos, así que se abrevia: マック en Tokio, マクド en la zona de Osaka. Intenta leerlas antes de mirar el romaji.",
+   "zh": "日本街头的招牌就是片假名课本。麦当劳是 マクドナルド，共六拍，所以常简称：东京说 マック，大阪一带说 マクド。先自己读，再看罗马字。",
+   "hi": "जापान के साइनबोर्ड काताकाना का अच्छा पाठ हैं। McDonald’s बनता है マクドナルド, छह मात्राएँ, इसलिए छोटा नाम चलता है: टोक्यो में マック, ओसाका के आसपास マクド। रोमाजी देखने से पहले पढ़कर देखें।",
+   "ar": "لافتات اليابان درس جيد في الكاتاكانا. ماكدونالدز تصير マクドナルド بست وحدات، فيختصرها الناس: マック في طوكيو وマクド في نواحي أوساكا. حاول قراءتها قبل النظر إلى الروماجي."
+  },
+  "examples": [
+   {
+    "ja": "マクドナルド",
+    "romaji": "Makudonarudo",
+    "meaning": {
+     "en": "McDonald’s",
+     "pt": "McDonald’s",
+     "es": "McDonald’s",
+     "zh": "麦当劳",
+     "hi": "मैकडॉनल्ड्स",
+     "ar": "ماكدونالدز"
+    }
+   },
+   {
+    "ja": "スターバックス",
+    "romaji": "Sutābakkusu",
+    "meaning": {
+     "en": "Starbucks (スタバ)",
+     "pt": "Starbucks (スタバ)",
+     "es": "Starbucks (スタバ)",
+     "zh": "星巴克（スタバ）",
+     "hi": "स्टारबक्स (スタバ)",
+     "ar": "ستاربكس (スタバ)"
+    }
+   },
+   {
+    "ja": "コカ・コーラ",
+    "romaji": "Koka Kōra",
+    "meaning": {
+     "en": "Coca-Cola",
+     "pt": "Coca-Cola",
+     "es": "Coca-Cola",
+     "zh": "可口可乐",
+     "hi": "कोका-कोला",
+     "ar": "كوكا كولا"
+    }
+   },
+   {
+    "ja": "グーグル",
+    "romaji": "Gūguru",
+    "meaning": {
+     "en": "Google",
+     "pt": "Google",
+     "es": "Google",
+     "zh": "谷歌",
+     "hi": "गूगल",
+     "ar": "غوغل"
+    }
+   },
+   {
+    "ja": "ナイキ",
+    "romaji": "Naiki",
+    "meaning": {
+     "en": "Nike",
+     "pt": "Nike",
+     "es": "Nike",
+     "zh": "耐克",
+     "hi": "नाइकी",
+     "ar": "نايكي"
+    }
+   }
+  ]
+ },
+ {
+  "id": "short",
+  "section": "foreign",
+  "glyph": "ス",
+  "title": {
+   "en": "Cut short",
+   "pt": "Palavras encurtadas",
+   "es": "Palabras recortadas",
+   "zh": "缩略语",
+   "hi": "काट-छाँटकर बने शब्द",
+   "ar": "كلمات مختصرة"
+  },
+  "body": {
+   "en": "Long loanwords are often clipped, taking the first two beats of each part. Some of them would puzzle an English speaker.",
+   "pt": "Palavras de fora muito longas costumam ser cortadas, ficando com os dois primeiros tempos de cada parte. Algumas deixariam um falante de inglês sem entender nada.",
+   "es": "Las palabras extranjeras largas suelen recortarse, quedándose con los dos primeros tiempos de cada parte. Algunas desconcertarían a un anglohablante.",
+   "zh": "较长的外来语常常缩略，一般取每部分的前两拍。有些连英语母语者也猜不出来。",
+   "hi": "लंबे विदेशी शब्द अक्सर काटे जाते हैं, हर हिस्से की पहली दो मात्राएँ लेकर। कुछ तो अंग्रेज़ी बोलने वाले भी न समझें।",
+   "ar": "كثيرًا ما تُقص الكلمات الدخيلة الطويلة، فيؤخذ أول وحدتين من كل جزء. وبعضها يحيّر متحدث الإنجليزية نفسه."
+  },
+  "examples": [
+   {
+    "ja": "スマホ",
+    "romaji": "sumaho",
+    "meaning": {
+     "en": "smartphone",
+     "pt": "smartphone",
+     "es": "smartphone",
+     "zh": "智能手机",
+     "hi": "स्मार्टफ़ोन",
+     "ar": "هاتف ذكي"
+    }
+   },
+   {
+    "ja": "コンビニ",
+    "romaji": "konbini",
+    "meaning": {
+     "en": "convenience store",
+     "pt": "loja de conveniência",
+     "es": "tienda de conveniencia",
+     "zh": "便利店",
+     "hi": "सुविधा स्टोर",
+     "ar": "متجر صغير"
+    }
+   },
+   {
+    "ja": "パソコン",
+    "romaji": "pasokon",
+    "meaning": {
+     "en": "personal computer",
+     "pt": "computador pessoal",
+     "es": "ordenador personal",
+     "zh": "个人电脑",
+     "hi": "निजी कंप्यूटर",
+     "ar": "حاسوب شخصي"
+    }
+   }
+  ]
+ },
+ {
+  "id": "wasei",
+  "section": "foreign",
+  "glyph": "和",
+  "title": {
+   "en": "English made in Japan",
+   "pt": "Inglês inventado no Japão",
+   "es": "Inglés inventado en Japón",
+   "zh": "和制英语",
+   "hi": "जापान में बनी अंग्रेज़ी",
+   "ar": "إنجليزية صُنعت في اليابان"
+  },
+  "body": {
+   "en": "Some words look English but mean something else, or do not exist in English at all. Do not guess: learn them as Japanese words.",
+   "pt": "Algumas palavras parecem inglês, mas significam outra coisa, ou nem existem em inglês. Não adivinhe: aprenda como palavra japonesa.",
+   "es": "Algunas palabras parecen inglés pero significan otra cosa, o ni siquiera existen en inglés. No adivines: apréndelas como palabras japonesas.",
+   "zh": "有些词看着像英语，意思却不同，甚至英语里根本没有。别靠猜，把它们当日语词来记。",
+   "hi": "कुछ शब्द अंग्रेज़ी लगते हैं पर अर्थ कुछ और होता है, या अंग्रेज़ी में होते ही नहीं। अंदाज़ा न लगाएँ: जापानी शब्द की तरह सीखें।",
+   "ar": "بعض الكلمات تبدو إنجليزية لكن معناها مختلف أو لا وجود لها في الإنجليزية. لا تخمّن، بل تعلّمها كلمات يابانية."
+  },
+  "examples": [
+   {
+    "ja": "サラリーマン",
+    "romaji": "sararīman",
+    "meaning": {
+     "en": "salaried office worker",
+     "pt": "funcionário assalariado de escritório",
+     "es": "oficinista asalariado",
+     "zh": "上班族",
+     "hi": "वेतनभोगी दफ़्तर कर्मचारी",
+     "ar": "موظف مكتب"
+    }
+   },
+   {
+    "ja": "コンセント",
+    "romaji": "konsento",
+    "meaning": {
+     "en": "wall socket (not \"consent\")",
+     "pt": "tomada (não é \"consentimento\")",
+     "es": "enchufe (no «consentimiento»)",
+     "zh": "插座（不是“同意”）",
+     "hi": "दीवार का सॉकेट (\"सहमति\" नहीं)",
+     "ar": "مقبس كهرباء (لا «موافقة»)"
+    }
+   },
+   {
+    "ja": "マンション",
+    "romaji": "manshon",
+    "meaning": {
+     "en": "apartment building (not a mansion)",
+     "pt": "prédio de apartamentos (não é mansão)",
+     "es": "edificio de pisos (no mansión)",
+     "zh": "公寓楼（不是豪宅）",
+     "hi": "अपार्टमेंट इमारत (हवेली नहीं)",
+     "ar": "عمارة سكنية (لا قصر)"
+    }
+   }
+  ]
+ },
+ {
+  "id": "oldloans",
+  "section": "foreign",
+  "glyph": "パ",
+  "title": {
+   "en": "Not only from English",
+   "pt": "Nem tudo vem do inglês",
+   "es": "No todo viene del inglés",
+   "zh": "不只来自英语",
+   "hi": "सिर्फ़ अंग्रेज़ी से नहीं",
+   "ar": "ليست من الإنجليزية وحدها"
+  },
+  "body": {
+   "en": "Portuguese sailors and missionaries arrived in the 16th century and left words that are still used. Dutch and German left others.",
+   "pt": "Os portugueses chegaram no século XVI e deixaram palavras usadas até hoje. O holandês e o alemão deixaram outras.",
+   "es": "Los portugueses llegaron en el siglo XVI y dejaron palabras que aún se usan. El neerlandés y el alemán dejaron otras.",
+   "zh": "16 世纪葡萄牙人来到日本，留下了一些沿用至今的词。荷兰语和德语也留下了一些。",
+   "hi": "पुर्तगाली सोलहवीं सदी में आए और ऐसे शब्द छोड़ गए जो आज भी चलते हैं। डच और जर्मन ने भी कुछ शब्द दिए।",
+   "ar": "وصل البرتغاليون في القرن السادس عشر وتركوا كلمات ما زالت مستعملة، وتركت الهولندية والألمانية غيرها."
+  },
+  "examples": [
+   {
+    "ja": "パン",
+    "romaji": "pan",
+    "meaning": {
+     "en": "bread, from Portuguese \"pão\"",
+     "pt": "pão, do português \"pão\"",
+     "es": "pan, del portugués «pão»",
+     "zh": "面包（葡语 pão）",
+     "hi": "रोटी, पुर्तगाली \"pão\" से",
+     "ar": "خبز، من البرتغالية pão"
+    }
+   },
+   {
+    "ja": "ボタン",
+    "romaji": "botan",
+    "meaning": {
+     "en": "button, from \"botão\"",
+     "pt": "botão, de \"botão\"",
+     "es": "botón, de «botão»",
+     "zh": "纽扣（葡语 botão）",
+     "hi": "बटन, \"botão\" से",
+     "ar": "زر، من botão"
+    }
+   },
+   {
+    "ja": "アルバイト",
+    "romaji": "arubaito",
+    "meaning": {
+     "en": "part-time job, from German \"Arbeit\"",
+     "pt": "bico, meio período, do alemão \"Arbeit\"",
+     "es": "trabajo por horas, del alemán «Arbeit»",
+     "zh": "打工（德语 Arbeit）",
+     "hi": "पार्ट-टाइम काम, जर्मन \"Arbeit\" से",
+     "ar": "عمل جزئي، من الألمانية Arbeit"
+    }
+   }
+  ]
+ },
+ {
+  "id": "names",
+  "section": "foreign",
+  "glyph": "名",
+  "title": {
+   "en": "Countries and names",
+   "pt": "Países e nomes",
+   "es": "Países y nombres",
+   "zh": "国名与人名",
+   "hi": "देश और नाम",
+   "ar": "البلدان والأسماء"
+  },
+  "body": {
+   "en": "Foreign countries and people are written in katakana too, so your own name has a katakana form, based on how it sounds and not on how it is spelled.",
+   "pt": "Países e nomes estrangeiros também vão em katakana. Seu nome tem uma forma em katakana, feita pelo som e não pela grafia.",
+   "es": "Los países y nombres extranjeros también van en katakana. Tu nombre tiene una forma en katakana, hecha según el sonido y no la ortografía.",
+   "zh": "外国国名和人名也用片假名。你的名字也有片假名写法，按读音而不是按拼写来定。",
+   "hi": "विदेशी देश और नाम भी काताकाना में लिखे जाते हैं। आपके नाम का भी काताकाना रूप है, जो वर्तनी से नहीं, उच्चारण से बनता है।",
+   "ar": "تُكتب البلدان والأسماء الأجنبية بالكاتاكانا أيضًا، ولاسمك صيغة بها مبنية على النطق لا على الإملاء."
+  },
+  "examples": [
+   {
+    "ja": "ブラジル",
+    "romaji": "Burajiru",
+    "meaning": {
+     "en": "Brazil",
+     "pt": "Brasil",
+     "es": "Brasil",
+     "zh": "巴西",
+     "hi": "ब्राज़ील",
+     "ar": "البرازيل"
+    }
+   },
+   {
+    "ja": "アメリカ",
+    "romaji": "Amerika",
+    "meaning": {
+     "en": "America (the USA)",
+     "pt": "Estados Unidos",
+     "es": "Estados Unidos",
+     "zh": "美国",
+     "hi": "अमेरिका",
+     "ar": "أمريكا"
+    }
+   },
+   {
+    "ja": "マリア",
+    "romaji": "Maria",
+    "meaning": {
+     "en": "Maria",
+     "pt": "Maria",
+     "es": "María",
+     "zh": "玛丽亚",
+     "hi": "मारिया",
+     "ar": "ماريا"
+    }
+   }
+  ]
+ },
+ {
+  "id": "arigato",
+  "section": "curiosities",
+  "glyph": "謝",
+  "title": {
+   "en": "Arigatō is not \"obrigado\"",
+   "pt": "Arigatō não veio de \"obrigado\"",
+   "es": "Arigatō no viene de «obrigado»",
+   "zh": "arigatō 并非来自葡萄牙语",
+   "hi": "arigatō पुर्तगाली से नहीं आया",
+   "ar": "arigatō ليست من البرتغالية"
+  },
+  "body": {
+   "en": "They sound alike, but it is a coincidence. ありがとう comes from the old Japanese word ありがたい, \"rare, hard to exist\", and was in use before the Portuguese arrived.",
+   "pt": "Parecem, mas é coincidência. ありがとう vem da palavra japonesa antiga ありがたい, \"raro, difícil de existir\", e já existia antes de os portugueses chegarem.",
+   "es": "Se parecen, pero es casualidad. ありがとう viene de la antigua palabra japonesa ありがたい, «raro, difícil de que exista», y ya se usaba antes de la llegada de los portugueses.",
+   "zh": "两者读音相似纯属巧合。ありがとう 来自日语古词 ありがたい，意为“难得的”，在葡萄牙人到来之前就已使用。",
+   "hi": "सुनने में मिलते हैं, पर यह संयोग है। ありがとう पुराने जापानी शब्द ありがたい (\"दुर्लभ, मुश्किल से होने वाला\") से बना है और पुर्तगालियों के आने से पहले से चलता था।",
+   "ar": "تتشابهان في السمع لكنها مصادفة. تأتي ありがとう من الكلمة اليابانية القديمة ありがたい أي «نادر، عسير الوجود»، وكانت مستعملة قبل وصول البرتغاليين."
+  },
+  "examples": [
+   {
+    "ja": "ありがとう",
+    "romaji": "arigatō",
+    "meaning": {
+     "en": "thank you",
+     "pt": "obrigado",
+     "es": "gracias",
+     "zh": "谢谢",
+     "hi": "धन्यवाद",
+     "ar": "شكرًا"
+    }
+   }
+  ]
+ },
+ {
+  "id": "lucky",
+  "section": "curiosities",
+  "glyph": "四",
+  "title": {
+   "en": "Unlucky 4 and 9",
+   "pt": "Os azarados 4 e 9",
+   "es": "El 4 y el 9, de mala suerte",
+   "zh": "不吉利的 4 和 9",
+   "hi": "अशुभ 4 और 9",
+   "ar": "الرقمان 4 و9 المشؤومان"
+  },
+  "body": {
+   "en": "四 can be read \"shi\", like 死, death; 九 can be read \"ku\", like 苦, suffering. Many hotels and hospitals skip room 4. 八, eight, is lucky: its shape widens towards the bottom, like growing fortune.",
+   "pt": "四 pode ser lido \"shi\", como 死, morte; 九 pode ser lido \"ku\", como 苦, sofrimento. Muitos hotéis e hospitais pulam o quarto 4. Já o 八, oito, dá sorte: ele se abre para baixo, como a fortuna que cresce.",
+   "es": "四 puede leerse «shi», como 死, muerte; 九 puede leerse «ku», como 苦, sufrimiento. Muchos hoteles y hospitales se saltan la habitación 4. 八, ocho, da suerte: se ensancha hacia abajo, como la fortuna que crece.",
+   "zh": "四可读 shi，与“死”同音；九可读 ku，与“苦”同音。很多酒店和医院不设 4 号房。八则吉利，字形下宽，寓意越来越兴旺。",
+   "hi": "四 को \"shi\" पढ़ सकते हैं, जैसे 死 (मृत्यु); 九 को \"ku\", जैसे 苦 (कष्ट)। कई होटल और अस्पताल कमरा 4 छोड़ देते हैं। 八 (आठ) शुभ है: नीचे की ओर फैलता आकार, बढ़ती समृद्धि जैसा।",
+   "ar": "يمكن قراءة 四 «shi» مثل 死 أي الموت، و九 «ku» مثل 苦 أي المعاناة. وكثير من الفنادق والمستشفيات تتخطى الغرفة 4. أما 八 فرقم حظ لأنه يتسع نحو الأسفل كالرزق المتنامي."
+  },
+  "examples": [
+   {
+    "ja": "四 / 死",
+    "romaji": "shi",
+    "meaning": {
+     "en": "four / death",
+     "pt": "quatro / morte",
+     "es": "cuatro / muerte",
+     "zh": "四 / 死",
+     "hi": "चार / मृत्यु",
+     "ar": "أربعة / موت"
+    }
+   },
+   {
+    "ja": "八",
+    "romaji": "hachi",
+    "meaning": {
+     "en": "eight",
+     "pt": "oito",
+     "es": "ocho",
+     "zh": "八",
+     "hi": "आठ",
+     "ar": "ثمانية"
+    }
+   }
+  ]
+ },
+ {
+  "id": "onomatopoeia",
+  "section": "curiosities",
+  "glyph": "ド",
+  "title": {
+   "en": "A sound for everything",
+   "pt": "Um som para tudo",
+   "es": "Un sonido para todo",
+   "zh": "万物皆有拟声词",
+   "hi": "हर चीज़ की एक ध्वनि",
+   "ar": "لكل شيء صوت"
+  },
+  "body": {
+   "en": "Japanese has a huge stock of words that imitate sounds, and also feelings and states that make no noise at all. There is even one for silence: シーン. You will meet them all the time in manga.",
+   "pt": "O japonês tem um estoque enorme de palavras que imitam sons, e também sensações e estados que não fazem barulho nenhum. Existe até uma para o silêncio: シーン. Nos mangás você vai ver o tempo todo.",
+   "es": "El japonés tiene muchísimas palabras que imitan sonidos, y también sensaciones y estados que no suenan. Hay hasta una para el silencio: シーン. En los manga aparecen todo el tiempo.",
+   "zh": "日语的拟声拟态词极其丰富，连不发声的感觉和状态也有。甚至寂静也有一个词：シーン。漫画里随处可见。",
+   "hi": "जापानी में ध्वनि की नकल करने वाले शब्दों का भंडार है, और ऐसी भावनाओं व अवस्थाओं के लिए भी जिनमें कोई आवाज़ नहीं। सन्नाटे के लिए भी एक है: シーン। मांगा में ये हर जगह मिलेंगे।",
+   "ar": "في اليابانية مخزون ضخم من الكلمات التي تحاكي الأصوات، بل وحتى المشاعر والأحوال الصامتة. وللصمت نفسه كلمة: シーン. وستجدها في المانغا باستمرار."
+  },
+  "examples": [
+   {
+    "ja": "ドキドキ",
+    "romaji": "dokidoki",
+    "meaning": {
+     "en": "a racing heart",
+     "pt": "coração disparado",
+     "es": "el corazón acelerado",
+     "zh": "心扑通扑通",
+     "hi": "धड़कता दिल",
+     "ar": "خفقان القلب"
+    }
+   },
+   {
+    "ja": "キラキラ",
+    "romaji": "kirakira",
+    "meaning": {
+     "en": "sparkling",
+     "pt": "brilhando",
+     "es": "centelleante",
+     "zh": "闪闪发光",
+     "hi": "चमचमाता",
+     "ar": "يتلألأ"
+    }
+   },
+   {
+    "ja": "ニャー",
+    "romaji": "nyā",
+    "meaning": {
+     "en": "meow",
+     "pt": "miau",
+     "es": "miau",
+     "zh": "喵",
+     "hi": "म्याऊँ",
+     "ar": "مواء"
+    }
+   }
+  ]
+ },
+ {
+  "id": "direction",
+  "section": "curiosities",
+  "glyph": "縦",
+  "title": {
+   "en": "No spaces, two directions",
+   "pt": "Sem espaços, duas direções",
+   "es": "Sin espacios, dos direcciones",
+   "zh": "不空格，两种方向",
+   "hi": "बिना ख़ाली जगह, दो दिशाएँ",
+   "ar": "بلا فراغات وباتجاهين"
+  },
+  "body": {
+   "en": "Words are not separated by spaces: the change between kanji and kana shows where they begin. Text runs left to right, or top to bottom with the columns going right to left, as in novels and manga.",
+   "pt": "As palavras não têm espaço entre si: a alternância entre kanji e kana mostra onde começam. O texto corre da esquerda para a direita, ou de cima para baixo com as colunas da direita para a esquerda, como em romances e mangás.",
+   "es": "Las palabras no llevan espacios: el cambio entre kanji y kana muestra dónde empiezan. El texto va de izquierda a derecha, o de arriba abajo con las columnas de derecha a izquierda, como en novelas y manga.",
+   "zh": "日语词与词之间不空格，靠汉字和假名的交替来分词。可以从左到右横写，也可以从上到下竖写、列从右向左排，小说和漫画常如此。",
+   "hi": "शब्दों के बीच खाली जगह नहीं होती: कांजी और काना का बदलना बताता है कि शब्द कहाँ शुरू हुआ। लिखाई बाएँ से दाएँ, या ऊपर से नीचे और स्तंभ दाएँ से बाएँ चलती है, जैसे उपन्यास और मांगा में।",
+   "ar": "لا تُفصل الكلمات بفراغات، فالتناوب بين الكانجي والكانا يبيّن بدايتها. ويُكتب النص من اليسار إلى اليمين، أو من أعلى إلى أسفل بأعمدة من اليمين إلى اليسار كما في الروايات والمانغا."
+  },
+  "examples": [
+   {
+    "ja": "漫画",
+    "romaji": "manga",
+    "meaning": {
+     "en": "comics",
+     "pt": "história em quadrinhos",
+     "es": "historieta",
+     "zh": "漫画",
+     "hi": "कॉमिक्स",
+     "ar": "قصص مصورة"
+    }
+   }
+  ]
+ },
+ {
+  "id": "emoji",
+  "section": "curiosities",
+  "glyph": "絵",
+  "title": {
+   "en": "\"Emoji\" is Japanese",
+   "pt": "\"Emoji\" é japonês",
+   "es": "«Emoji» es japonés",
+   "zh": "emoji 是日语词",
+   "hi": "\"इमोजी\" जापानी है",
+   "ar": "«إيموجي» كلمة يابانية"
+  },
+  "body": {
+   "en": "絵 (e) is picture and 文字 (moji) is character. The likeness to \"emotion\" is pure chance.",
+   "pt": "絵 (e) é desenho e 文字 (moji) é letra, caractere. A semelhança com \"emoção\" é puro acaso.",
+   "es": "絵 (e) es dibujo y 文字 (moji) es letra, carácter. El parecido con «emoción» es pura casualidad.",
+   "zh": "絵（e）是图画，文字（moji）就是字。它和英语 emotion 相像纯属巧合。",
+   "hi": "絵 (e) यानी चित्र और 文字 (moji) यानी अक्षर। \"इमोशन\" से समानता महज़ संयोग है।",
+   "ar": "絵 (e) تعني صورة، و文字 (moji) تعني حرفًا. وشبهها بكلمة «عاطفة» بالإنجليزية مصادفة محضة."
+  },
+  "examples": [
+   {
+    "ja": "絵文字",
+    "romaji": "emoji",
+    "meaning": {
+     "en": "picture character",
+     "pt": "caractere-desenho",
+     "es": "carácter-dibujo",
+     "zh": "绘文字",
+     "hi": "चित्र-अक्षर",
+     "ar": "حرف مصوَّر"
+    }
+   }
+  ]
+ },
+ {
+  "id": "karaoke",
+  "section": "curiosities",
+  "glyph": "空",
+  "title": {
+   "en": "Karaoke: empty orchestra",
+   "pt": "Karaokê: orquestra vazia",
+   "es": "Karaoke: orquesta vacía",
+   "zh": "卡拉OK：空乐队",
+   "hi": "कराओके: ख़ाली ऑर्केस्ट्रा",
+   "ar": "كاريوكي: الأوركسترا الفارغة"
+  },
+  "body": {
+   "en": "カラ is 空, empty, and オケ is short for オーケストラ, orchestra: music with the singer missing. The same 空 is the kara of karate, \"empty hand\".",
+   "pt": "カラ é 空, vazio, e オケ é o começo de オーケストラ, orquestra: música sem o cantor. O mesmo 空 é o kara de karatê, \"mão vazia\".",
+   "es": "カラ es 空, vacío, y オケ es el recorte de オーケストラ, orquesta: música sin cantante. El mismo 空 es el kara de karate, «mano vacía».",
+   "zh": "カラ 即“空”，オケ 是 オーケストラ（管弦乐队）的缩略：没有歌手的伴奏。空手道的“空”也是这个 kara。",
+   "hi": "カラ यानी 空 (ख़ाली) और オケ, オーケストラ का छोटा रूप: बिना गायक का संगीत। कराटे (\"ख़ाली हाथ\") का kara भी यही 空 है।",
+   "ar": "カラ هي 空 أي فارغ، وオケ اختصار オーケストラ: موسيقى بلا مغنٍّ. و空 نفسها هي kara في «كاراتيه» أي اليد الفارغة."
+  },
+  "examples": [
+   {
+    "ja": "カラオケ",
+    "romaji": "karaoke",
+    "meaning": {
+     "en": "karaoke",
+     "pt": "karaokê",
+     "es": "karaoke",
+     "zh": "卡拉OK",
+     "hi": "कराओके",
+     "ar": "كاريوكي"
+    }
+   },
+   {
+    "ja": "空手",
+    "romaji": "karate",
+    "meaning": {
+     "en": "karate: empty hand",
+     "pt": "karatê: mão vazia",
+     "es": "karate: mano vacía",
+     "zh": "空手道",
+     "hi": "कराटे: ख़ाली हाथ",
+     "ar": "كاراتيه: اليد الفارغة"
+    }
+   }
+  ]
+ }
+]

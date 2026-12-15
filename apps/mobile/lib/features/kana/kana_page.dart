@@ -1,3 +1,4 @@
+import '../guide/guide_page.dart';
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:kippu_kana/kippu_kana.dart';
@@ -7,6 +8,7 @@ import '../study/speech.dart';
 import '../study/widgets/card_parts.dart';
 import '../study/widgets/ticket.dart';
 import 'kana_game_page.dart';
+import 'kana_help.dart';
 import 'kana_learn_page.dart';
 import 'kana_progress.dart';
 import 'kana_widgets.dart';
@@ -43,6 +45,7 @@ class _KanaPageState extends State<KanaPage> {
           icon: Icons.arrow_back,
           onPressed: () => Navigator.of(context).pop(),
         ),
+        actions: const [GuideButton(topic: 'dakuten')],
       ),
       body: SafeArea(
         child: Center(
@@ -55,6 +58,8 @@ class _KanaPageState extends State<KanaPage> {
               builder: (context, box, _) => ListView(
                 padding: const EdgeInsets.fromLTRB(20, 12, 22, 48),
                 children: [
+                  const KanaHelp(),
+                  const SizedBox(height: 20),
                   _mode(
                     title: tr.timeAttack,
                     blurb: tr.timeAttackBlurb,

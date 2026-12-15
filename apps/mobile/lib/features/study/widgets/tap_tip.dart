@@ -1,3 +1,4 @@
+import '../../settings/app_settings.dart';
 import 'package:flutter/material.dart';
 import '../../../l10n/locale_controller.dart';
 import 'package:kippu_kana/kippu_kana.dart';
@@ -179,10 +180,25 @@ class ReadingChip extends StatelessWidget {
               bottom: BorderSide(color: KColors.inkFaint, width: 1.5),
             ),
           ),
-          child: Text(
-            reading,
-            style: style ?? KText.serif(size: 19, height: 1.2),
-          ),
+          child: AppSettings.instance.romaji
+              ? Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      reading,
+                      style: style ?? KText.serif(size: 19, height: 1.2),
+                    ),
+                    Text(
+                      toRomaji(reading),
+                      style: KText.mono(size: 11, color: KColors.inkSoft),
+                    ),
+                  ],
+                )
+              : Text(
+                  reading,
+                  style: style ?? KText.serif(size: 19, height: 1.2),
+                ),
         ),
       ),
     );

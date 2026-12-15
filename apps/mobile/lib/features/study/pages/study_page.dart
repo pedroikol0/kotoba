@@ -1,3 +1,4 @@
+import '../../guide/guide_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:kippu_srs/kippu_srs.dart';
@@ -13,6 +14,7 @@ import '../models/kanji.dart';
 import '../repositories/kanji_repository.dart';
 import '../repositories/srs_repository.dart';
 import '../speech.dart';
+import '../widgets/review_break.dart';
 import '../widgets/flashcard.dart';
 import '../widgets/ticket.dart';
 import 'module_quiz_page.dart';
@@ -47,9 +49,27 @@ class _StudyPageState extends State<StudyPage> {
   /// Whether this session's end has already been celebrated.
   bool _cheered = false;
 
+  /// Whether the pause between reviews and new kanji was already taken.
+  bool _paused = false;
+
   void _onUpdate() {
     if (!mounted) return;
     setState(() {});
+    if (_c.isLoading) _paused = false;
+    final fresh = _c.newAfterReviews;
+    if (fresh > 0 && !_paused) {
+      _paused = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        if (!mounted) return;
+        await showReviewBreak(
+          context,
+          right: _c.reviewsRight,
+          wrong: _c.reviewsWrong,
+          fresh: fresh,
+        );
+        if (mounted) _keys.requestFocus();
+      });
+    }
     if (!_c.isFinished) {
       _cheered = false;
     } else if (!_cheered && !_c.loadFailed && _c.answered > 0) {
@@ -117,16 +137,14 @@ class _StudyPageState extends State<StudyPage> {
 
   static final _ratingKeys = <LogicalKeyboardKey, Rating>{
     LogicalKeyboardKey.digit1: Rating.again,
-    LogicalKeyboardKey.digit2: Rating.hard,
-    LogicalKeyboardKey.digit3: Rating.good,
-    LogicalKeyboardKey.digit4: Rating.easy,
+    LogicalKeyboardKey.digit2: Rating.good,
     LogicalKeyboardKey.numpad1: Rating.again,
-    LogicalKeyboardKey.numpad2: Rating.hard,
-    LogicalKeyboardKey.numpad3: Rating.good,
-    LogicalKeyboardKey.numpad4: Rating.easy,
+    LogicalKeyboardKey.numpad2: Rating.good,
+    LogicalKeyboardKey.arrowLeft: Rating.again,
+    LogicalKeyboardKey.arrowRight: Rating.good,
   };
 
-  /// Space or Enter turns the card, 1–4 answer, Z undoes, S skips.
+  /// Space or Enter turns the card, ← → or 1 2 answer, Z undoes, S skips.
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
     // Held keys repeat: one press, one answer.
     if (event is! KeyDownEvent || _c.isLoading || _c.isFinished) {
@@ -190,6 +208,7 @@ class _StudyPageState extends State<StudyPage> {
                 icon: Icon(Icons.undo, color: KColors.ink, size: 22),
                 onPressed: _undo,
               ),
+            const GuideButton(topic: 'onkun'),
           ],
         ),
         body: _body(),
@@ -475,6 +494,15 @@ class _Finished extends StatelessWidget {
                             tr.answeredSummary(
                               controller.answered,
                               controller.newStarted,
+                            ),
+                          ),
+                        if (controller.reviewsRight + controller.reviewsWrong >
+                            0)
+                          _row(
+                            tr.reviewsLabel.toUpperCase(),
+                            tr.rightWrong(
+                              controller.reviewsRight,
+                              controller.reviewsWrong,
                             ),
                           ),
                         if (controller.lockedNote != null)

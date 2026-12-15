@@ -1,3 +1,5 @@
+import '../../guide/guide_page.dart';
+import '../../settings/app_settings.dart';
 import '../../celebrate/celebration_page.dart';
 import '../../celebrate/moment.dart';
 import '../../notebook/word_sheet.dart';
@@ -118,6 +120,7 @@ class _ModuleQuizPageState extends State<ModuleQuizPage> {
         scrolledUnderElevation: 0,
         iconTheme: IconThemeData(color: KColors.ink),
         centerTitle: true,
+        actions: const [GuideButton(topic: 'particles')],
         title: Text(
           tr.quizTitle(_module.name).toUpperCase(),
           style: KText.mono(
@@ -223,8 +226,44 @@ class _ModuleQuizPageState extends State<ModuleQuizPage> {
   Widget _storyCard() => Container(
     padding: const EdgeInsets.fromLTRB(20, 14, 20, 14),
     decoration: paperDecoration(shadowOffset: 4, radius: 0),
-    child: WordText(builder: _storySpans),
+    child: AppSettings.instance.romaji
+        ? RubyText(builder: _storyRuby)
+        : WordText(builder: _storySpans),
   );
+
+  /// The same story with romaji under every line. A blank only spells out
+  /// what it already shows: a reading being asked stays unsaid.
+  List<Ruby> _storyRuby() {
+    final style = KText.serif(size: 22, height: 1.4);
+    var blankNo = -1;
+    final out = <Ruby>[];
+    for (final s in _story.segments) {
+      final b = s.blank;
+      if (b == null) {
+        for (final w in s.words.isEmpty ? [s.text!] : s.words) {
+          out.add(
+            rubyWord(
+              context,
+              w,
+              style,
+              source: _module.name,
+              enabled: s.words.isNotEmpty && !_givesAway(w),
+            ),
+          );
+        }
+        continue;
+      }
+      blankNo++;
+      final answered = blankNo < _current || (blankNo == _current && _revealed);
+      out.add(
+        Ruby(
+          _blank(blankNo, b, style, under: rubyPadding.bottom),
+          answered || b.type == BlankType.kanji ? toRomaji(b.reading) : '···',
+        ),
+      );
+    }
+    return out;
+  }
 
   List<InlineSpan> _storySpans(WordSpans words) {
     var blankNo = -1;
@@ -243,52 +282,68 @@ class _ModuleQuizPageState extends State<ModuleQuizPage> {
         continue;
       }
       blankNo++;
-      final isCurrent = blankNo == _current;
-      final answered = blankNo < _current || (isCurrent && _revealed);
-      final correct = _chosen[blankNo] == _questions[blankNo].correct;
-      // Kanji blanks hide their kanji until answered.
-      final shown = b.type == BlankType.kanji && !answered ? b.reading : b.word;
-
       spans.add(
         WidgetSpan(
           alignment: PlaceholderAlignment.middle,
-          child: Pressable(
-            onTap: answered ? () => _openBlank(b) : null,
-            child: Container(
-              margin: const EdgeInsets.symmetric(horizontal: 3),
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-              decoration: BoxDecoration(
-                color: isCurrent && !answered ? KColors.ink : null,
-                border: isCurrent && !answered
-                    ? null
-                    : Border(
-                        bottom: BorderSide(
-                          color: answered && !correct
-                              ? KColors.inkFaint
-                              : KColors.ink,
-                          width: answered ? 3 : 1.5,
-                        ),
-                      ),
-              ),
-              child: Text(
-                shown + (answered && !correct ? ' ✗' : ''),
-                style: base.copyWith(
-                  height: 1.4,
-                  fontWeight: isCurrent || answered
-                      ? FontWeight.w700
-                      : FontWeight.w400,
-                  color: isCurrent && !answered ? KColors.card : null,
-                  decoration: answered && !correct
-                      ? TextDecoration.lineThrough
-                      : null,
-                ),
-              ),
-            ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 3),
+            child: _blank(blankNo, b, base),
           ),
         ),
       );
     }
     return spans;
+  }
+
+  /// The box of blank [no]. The line under it takes up the same room as the
+  /// words around it, however thick it is.
+  Widget _blank(int no, Blank b, TextStyle base, {double? under}) {
+    final isCurrent = no == _current;
+    final answered = no < _current || (isCurrent && _revealed);
+    final correct = _chosen[no] == _questions[no].correct;
+    // Kanji blanks hide their kanji until answered.
+    final shown = b.type == BlankType.kanji && !answered ? b.reading : b.word;
+    final line = answered ? 3.0 : 1.5;
+    final asked = isCurrent && !answered;
+
+    return Pressable(
+      onTap: answered ? () => _openBlank(b) : null,
+      child: Container(
+        padding: EdgeInsets.only(
+          left: 6,
+          right: 6,
+          top: 1,
+          // The line is part of the room under the word, when one is set.
+          bottom: under == null ? 1 : under - (asked ? 0 : line),
+        ),
+        decoration: BoxDecoration(
+          color: asked ? KColors.ink : null,
+          border: asked
+              ? null
+              : Border(
+                  bottom: BorderSide(
+                    color: answered && !correct
+                        ? KColors.inkFaint
+                        : KColors.ink,
+                    width: line,
+                  ),
+                ),
+        ),
+        child: Text(
+          shown + (answered && !correct ? ' ✗' : ''),
+          style: base.copyWith(
+            height: 1.4,
+            fontWeight: isCurrent || answered
+                ? FontWeight.w700
+                : FontWeight.w400,
+            color: asked ? KColors.card : null,
+            decoration: answered && !correct
+                ? TextDecoration.lineThrough
+                : null,
+          ),
+        ),
+      ),
+    );
   }
 
   Future<void> _review() => openPractice(context, _module.kanji);
@@ -313,9 +368,22 @@ class _ModuleQuizPageState extends State<ModuleQuizPage> {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        Text(
-          big,
-          style: KText.serif(size: 38, weight: FontWeight.w700, height: 1),
+        // A reading to be matched with its word may be spelled out; a word
+        // whose reading is the question may not.
+        Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              big,
+              style: KText.serif(size: 38, weight: FontWeight.w700, height: 1),
+            ),
+            if (AppSettings.instance.romaji && b.type == BlankType.kanji)
+              Text(
+                toRomaji(big),
+                style: KText.mono(size: 12, color: KColors.inkSoft),
+              ),
+          ],
         ),
         const SizedBox(width: 16),
         Expanded(
@@ -390,21 +458,42 @@ class _ModuleQuizPageState extends State<ModuleQuizPage> {
                 ),
                 const SizedBox(width: 18),
                 Expanded(
-                  child: Text(
-                    q.options[i],
-                    style:
-                        KText.serif(
-                          size: 22,
-                          weight: FontWeight.w500,
-                          color: filled
-                              ? KColors.card
-                              : wrong
-                              ? KColors.inkFaint
-                              : null,
-                          height: 1.2,
-                        ).copyWith(
-                          decoration: wrong ? TextDecoration.lineThrough : null,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        q.options[i],
+                        style:
+                            KText.serif(
+                              size: 22,
+                              weight: FontWeight.w500,
+                              color: filled
+                                  ? KColors.card
+                                  : wrong
+                                  ? KColors.inkFaint
+                                  : null,
+                              height: 1.2,
+                            ).copyWith(
+                              decoration: wrong
+                                  ? TextDecoration.lineThrough
+                                  : null,
+                            ),
+                      ),
+                      // Kana answers are spelled out on the line below.
+                      if (AppSettings.instance.romaji &&
+                          q.blank.type == BlankType.reading)
+                        Text(
+                          toRomaji(q.options[i]),
+                          style: KText.mono(
+                            size: 12,
+                            color: filled
+                                ? KColors.card
+                                : wrong
+                                ? KColors.inkFaint
+                                : KColors.inkSoft,
+                          ),
                         ),
+                    ],
                   ),
                 ),
                 if (show && isRight)
@@ -449,6 +538,31 @@ class _ModuleQuizPageState extends State<ModuleQuizPage> {
   }
 
   // ───────────────────────── result ─────────────────────────
+
+  /// The whole story, filled in, with its romaji.
+  List<Ruby> _resultRuby() {
+    final style = KText.serif(size: 22, height: 1.4);
+    return [
+      for (final s in _story.segments)
+        if (s.blank case final b?)
+          rubyWord(
+            context,
+            b.word,
+            style,
+            reading: b.reading,
+            source: _module.name,
+          )
+        else
+          for (final w in s.words.isEmpty ? [s.text!] : s.words)
+            rubyWord(
+              context,
+              w,
+              style,
+              source: _module.name,
+              enabled: s.words.isNotEmpty,
+            ),
+    ];
+  }
 
   Widget _buildResult() {
     final score = _score;
@@ -523,26 +637,29 @@ class _ModuleQuizPageState extends State<ModuleQuizPage> {
         const SizedBox(height: 40),
         KSectionLabel(tr.theStory.toUpperCase()),
         const SizedBox(height: 18),
-        WordText(
-          builder: (words) {
-            final style = KText.serif(size: 22, height: 1.8);
-            return [
-              for (final s in _story.segments)
-                if (s.blank case final b?)
-                  ...words(
-                    b.word,
-                    style,
-                    reading: b.reading,
-                    source: _module.name,
-                  )
-                else if (s.words.isEmpty)
-                  TextSpan(text: s.text, style: style)
-                else
-                  for (final w in s.words)
-                    ...words(w, style, source: _module.name),
-            ];
-          },
-        ),
+        if (AppSettings.instance.romaji)
+          RubyText(builder: _resultRuby)
+        else
+          WordText(
+            builder: (words) {
+              final style = KText.serif(size: 22, height: 1.8);
+              return [
+                for (final s in _story.segments)
+                  if (s.blank case final b?)
+                    ...words(
+                      b.word,
+                      style,
+                      reading: b.reading,
+                      source: _module.name,
+                    )
+                  else if (s.words.isEmpty)
+                    TextSpan(text: s.text, style: style)
+                  else
+                    for (final w in s.words)
+                      ...words(w, style, source: _module.name),
+              ];
+            },
+          ),
         const TapWordsHint(),
         const SizedBox(height: 16),
         Text(

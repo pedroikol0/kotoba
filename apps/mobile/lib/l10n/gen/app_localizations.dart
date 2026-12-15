@@ -301,8 +301,14 @@ abstract class AppLocalizations {
   /// No description provided for @gestureHint.
   ///
   /// In en, this message translates to:
-  /// **'↑ skip   ↓ undo   ← again · good →'**
+  /// **'↑ skip   ↓ undo'**
   String get gestureHint;
+
+  /// No description provided for @swipeToAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the card'**
+  String get swipeToAnswer;
 
   /// No description provided for @phaseNew.
   ///
@@ -424,23 +430,11 @@ abstract class AppLocalizations {
   /// **'Again'**
   String get ratingAgain;
 
-  /// No description provided for @ratingHard.
-  ///
-  /// In en, this message translates to:
-  /// **'Hard'**
-  String get ratingHard;
-
   /// No description provided for @ratingGood.
   ///
   /// In en, this message translates to:
   /// **'Good'**
   String get ratingGood;
-
-  /// No description provided for @ratingEasy.
-  ///
-  /// In en, this message translates to:
-  /// **'Easy'**
-  String get ratingEasy;
 
   /// No description provided for @listen.
   ///
@@ -973,7 +967,7 @@ abstract class AppLocalizations {
   /// No description provided for @languageHint.
   ///
   /// In en, this message translates to:
-  /// **'Buttons, menus and kanji meanings. Words, stories and examples stay in English, as do some meanings above N5.'**
+  /// **'Buttons, menus, kanji meanings and the N5 modules. Example sentences and most words above N5 stay in English.'**
   String get languageHint;
 
   /// No description provided for @languageSystem.
@@ -1072,17 +1066,17 @@ abstract class AppLocalizations {
   /// **'How many kanji you start each day.'**
   String get newPerDayHint;
 
-  /// No description provided for @reviewsPerSession.
+  /// No description provided for @reviewsPerDay.
   ///
   /// In en, this message translates to:
-  /// **'Reviews per session'**
-  String get reviewsPerSession;
+  /// **'Reviews per day'**
+  String get reviewsPerDay;
 
-  /// No description provided for @reviewsPerSessionHint.
+  /// No description provided for @reviewsPerDayHint.
   ///
   /// In en, this message translates to:
-  /// **'Caps a long pile. What is left stays due for next time.'**
-  String get reviewsPerSessionHint;
+  /// **'What is left waits for tomorrow. Fewer new kanji come while the day is full.'**
+  String get reviewsPerDayHint;
 
   /// No description provided for @limitAll.
   ///
@@ -1177,7 +1171,7 @@ abstract class AppLocalizations {
   /// No description provided for @showIntervalsHint.
   ///
   /// In en, this message translates to:
-  /// **'The 10m / 1d / 4d under each answer.'**
+  /// **'The 10m / 4d under each answer.'**
   String get showIntervalsHint;
 
   /// No description provided for @gestureHints.
@@ -2169,6 +2163,462 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I know this module: take the quiz'**
   String get quizKnow;
+
+  /// No description provided for @breakTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews done'**
+  String get breakTitle;
+
+  /// No description provided for @breakNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Now for today\'s new kanji: {count}'**
+  String breakNext(int count);
+
+  /// No description provided for @breakRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Right'**
+  String get breakRight;
+
+  /// No description provided for @breakWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get breakWrong;
+
+  /// No description provided for @breakGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s go'**
+  String get breakGo;
+
+  /// No description provided for @reviewsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get reviewsLabel;
+
+  /// No description provided for @rightWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'{right} right · {wrong} missed'**
+  String rightWrong(int right, int wrong);
+
+  /// No description provided for @tutSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get tutSkip;
+
+  /// No description provided for @tutNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get tutNext;
+
+  /// No description provided for @tutStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get tutStart;
+
+  /// No description provided for @tutWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'So glad you are here'**
+  String get tutWelcomeTitle;
+
+  /// No description provided for @tutWelcomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning Japanese is a journey, and Kippu is your ticket: きっぷ (kippu) means just that. No rush, and nothing to know beforehand.'**
+  String get tutWelcomeBody;
+
+  /// No description provided for @tutCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The card'**
+  String get tutCardTitle;
+
+  /// No description provided for @tutCardFlip.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at the kanji, try to remember it, then tap to see the answer.'**
+  String get tutCardFlip;
+
+  /// No description provided for @tutCardThrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag right if you remembered, left if you did not.'**
+  String get tutCardThrow;
+
+  /// No description provided for @tutCardMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe up to skip a card and down to undo your last answer.'**
+  String get tutCardMore;
+
+  /// No description provided for @tutRepeatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Why it comes back'**
+  String get tutRepeatTitle;
+
+  /// No description provided for @tutRepeatBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A new kanji returns the same day, then 1, 3 and 7 days later. After that the gaps grow: weeks, then months.'**
+  String get tutRepeatBody;
+
+  /// No description provided for @tutRepeatMiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed it? No problem: it comes back in a few minutes and starts over.'**
+  String get tutRepeatMiss;
+
+  /// No description provided for @tutUseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How to use it well'**
+  String get tutUseTitle;
+
+  /// No description provided for @tutUseDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Once a day, do the whole session: reviews first, then the new kanji. If reviews fill the day, fewer new ones come.'**
+  String get tutUseDaily;
+
+  /// No description provided for @tutUseHonest.
+  ///
+  /// In en, this message translates to:
+  /// **'Be honest. If you hesitated and it did not come, drag left: that is what makes the schedule work.'**
+  String get tutUseHonest;
+
+  /// No description provided for @tutUseForgiven.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed a day? Your streak forgives one.'**
+  String get tutUseForgiven;
+
+  /// No description provided for @tutToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get tutToday;
+
+  /// No description provided for @tutNew.
+  ///
+  /// In en, this message translates to:
+  /// **'new a day'**
+  String get tutNew;
+
+  /// No description provided for @tutReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'reviews at most'**
+  String get tutReviews;
+
+  /// No description provided for @tutMoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'There is more'**
+  String get tutMoreTitle;
+
+  /// No description provided for @tutMoreModules.
+  ///
+  /// In en, this message translates to:
+  /// **'Open N5 to see the modules, choose what to study and take their quizzes. Already know it? Take the exam and move on.'**
+  String get tutMoreModules;
+
+  /// No description provided for @tutMoreKana.
+  ///
+  /// In en, this message translates to:
+  /// **'The kana dojo teaches hiragana and katakana. If you cannot read them yet, start there.'**
+  String get tutMoreKana;
+
+  /// No description provided for @tutMoreSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'In settings you change how many kanji a day, the look and the sound.'**
+  String get tutMoreSettings;
+
+  /// No description provided for @tutReplay.
+  ///
+  /// In en, this message translates to:
+  /// **'Tutorial'**
+  String get tutReplay;
+
+  /// No description provided for @tutReplayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'How the app works, once more.'**
+  String get tutReplayHint;
+
+  /// No description provided for @kanaHelpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hiragana or katakana?'**
+  String get kanaHelpTitle;
+
+  /// No description provided for @kanaHelpSame.
+  ///
+  /// In en, this message translates to:
+  /// **'They are two ways of writing the same sounds: あ and ア are both \"a\". Neither carries a meaning of its own, unlike kanji.'**
+  String get kanaHelpSame;
+
+  /// No description provided for @kanaHelpHira.
+  ///
+  /// In en, this message translates to:
+  /// **'Rounded shapes. For Japanese words and the grammar that ties a sentence together.'**
+  String get kanaHelpHira;
+
+  /// No description provided for @kanaHelpKata.
+  ///
+  /// In en, this message translates to:
+  /// **'Angular shapes. For words from other languages, foreign names, sounds and emphasis.'**
+  String get kanaHelpKata;
+
+  /// No description provided for @kanaHelpStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with hiragana: you will see it everywhere.'**
+  String get kanaHelpStart;
+
+  /// No description provided for @guideTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Japanese guide'**
+  String get guideTitle;
+
+  /// No description provided for @guideStart.
+  ///
+  /// In en, this message translates to:
+  /// **'First steps'**
+  String get guideStart;
+
+  /// No description provided for @guideWriting.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing'**
+  String get guideWriting;
+
+  /// No description provided for @guideGrammar.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic grammar'**
+  String get guideGrammar;
+
+  /// No description provided for @guideAdvanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Going further'**
+  String get guideAdvanced;
+
+  /// No description provided for @askKanaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Can you read hiragana and katakana?'**
+  String get askKanaTitle;
+
+  /// No description provided for @askKanaBody.
+  ///
+  /// In en, this message translates to:
+  /// **'They are the two Japanese alphabets. Everything else builds on them.'**
+  String get askKanaBody;
+
+  /// No description provided for @askKanaNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get askKanaNo;
+
+  /// No description provided for @askKanaNoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with hiragana, with romaji to help you.'**
+  String get askKanaNoHint;
+
+  /// No description provided for @askKanaYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, I can'**
+  String get askKanaYes;
+
+  /// No description provided for @askKanaYesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Go straight to the kanji.'**
+  String get askKanaYesHint;
+
+  /// No description provided for @pathStamp.
+  ///
+  /// In en, this message translates to:
+  /// **'First step'**
+  String get pathStamp;
+
+  /// No description provided for @pathTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with hiragana'**
+  String get pathTitle;
+
+  /// No description provided for @pathProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} learned'**
+  String pathProgress(int done, int total);
+
+  /// No description provided for @pathContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Hiragana lessons'**
+  String get pathContinue;
+
+  /// No description provided for @pathSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip to the kanji'**
+  String get pathSkip;
+
+  /// No description provided for @pathAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Kanji before hiragana?'**
+  String get pathAsk;
+
+  /// No description provided for @pathAskBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Readings are written in kana, so finishing hiragana first makes kanji much easier. You can still go now: romaji will help.'**
+  String get pathAskBody;
+
+  /// No description provided for @romajiSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Romaji'**
+  String get romajiSetting;
+
+  /// No description provided for @romajiSettingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Latin letters under the readings. Turn it off once you read kana well.'**
+  String get romajiSettingHint;
+
+  /// No description provided for @tutMoreGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'The (!) button explains Japanese, from the basics on, whenever you want.'**
+  String get tutMoreGuide;
+
+  /// No description provided for @guideHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get guideHistory;
+
+  /// No description provided for @guideSounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Pronunciation'**
+  String get guideSounds;
+
+  /// No description provided for @guideForeign.
+  ///
+  /// In en, this message translates to:
+  /// **'Foreign words'**
+  String get guideForeign;
+
+  /// No description provided for @guideCuriosities.
+  ///
+  /// In en, this message translates to:
+  /// **'Curiosities'**
+  String get guideCuriosities;
+
+  /// No description provided for @guideNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {section}'**
+  String guideNext(String section);
+
+  /// No description provided for @introChapterWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome'**
+  String get introChapterWelcome;
+
+  /// No description provided for @introChapterYou.
+  ///
+  /// In en, this message translates to:
+  /// **'About you'**
+  String get introChapterYou;
+
+  /// No description provided for @introChapterHow.
+  ///
+  /// In en, this message translates to:
+  /// **'How it works'**
+  String get introChapterHow;
+
+  /// No description provided for @introChapterGo.
+  ///
+  /// In en, this message translates to:
+  /// **'All set'**
+  String get introChapterGo;
+
+  /// No description provided for @introRouteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your journey'**
+  String get introRouteTitle;
+
+  /// No description provided for @introRouteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Three stops, one at a time. A few minutes a day are enough.'**
+  String get introRouteBody;
+
+  /// No description provided for @introStopSounds.
+  ///
+  /// In en, this message translates to:
+  /// **'The sounds'**
+  String get introStopSounds;
+
+  /// No description provided for @introStopSoundsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hiragana and katakana, the two sound alphabets.'**
+  String get introStopSoundsHint;
+
+  /// No description provided for @introStopKanji.
+  ///
+  /// In en, this message translates to:
+  /// **'The kanji'**
+  String get introStopKanji;
+
+  /// No description provided for @introStopKanjiHint.
+  ///
+  /// In en, this message translates to:
+  /// **'From N5 on, a few new a day, reviewed at the right time.'**
+  String get introStopKanjiHint;
+
+  /// No description provided for @introStopLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'The language'**
+  String get introStopLanguage;
+
+  /// No description provided for @introStopLanguageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pronunciation, history, grammar and curiosities, under the (!) button.'**
+  String get introStopLanguageHint;
+
+  /// No description provided for @introBonVoyage.
+  ///
+  /// In en, this message translates to:
+  /// **'have a good trip'**
+  String get introBonVoyage;
 }
 
 class _AppLocalizationsDelegate

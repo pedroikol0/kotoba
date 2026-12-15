@@ -39,6 +39,9 @@ class SrsRepository {
   static DateTime endOfDay(DateTime now) =>
       DateTime(now.year, now.month, now.day + 1);
 
+  static DateTime startOfDay(DateTime now) =>
+      DateTime(now.year, now.month, now.day);
+
   static const _knownStability = 21.0;
 
   SrsCard get(String kanji) {
@@ -64,6 +67,36 @@ class SrsRepository {
         'new_count': count < 0 ? 0 : count,
       });
 
+  /// Whether answering [card] now is a review of something met on an earlier
+  /// day. Coming back to it again the same day is not another one.
+  static bool isReview(SrsCard card, DateTime now) =>
+      !card.isNew && (card.lastReview?.isBefore(startOfDay(now)) ?? true);
+
+  /// How many of those were answered today.
+  int reviewsToday(DateTime now) => _meta.get('rev_day') == _dayKey(now)
+      ? (readInt(_meta.get('rev_count')) ?? 0)
+      : 0;
+
+  Future<void> setReviewsToday(DateTime now, int count) => _meta.putAll({
+    'rev_day': _dayKey(now),
+    'rev_count': count < 0 ? 0 : count,
+  });
+
+  /// Reviews from earlier days still waiting today.
+  int reviewsWaiting(DateTime now) {
+    final end = endOfDay(now);
+    final out = skipped;
+    var n = 0;
+    for (final key in _cards.keys) {
+      if (out.contains(key)) continue;
+      final v = _cards.get(key);
+      if (v is! Map) continue;
+      final card = SrsCard.fromJson(v);
+      if (isReview(card, now) && (card.due?.isBefore(end) ?? false)) n++;
+    }
+    return n;
+  }
+
   /// How many kanji you asked for today on top of the daily limit.
   int bonusToday(DateTime now) => _meta.get('bonus_day') == _dayKey(now)
       ? (readInt(_meta.get('bonus_count')) ?? 0)
@@ -85,8 +118,13 @@ class SrsRepository {
   }
 
   /// Whether adding more today is likely to pile up reviews.
-  bool heavyDay(DateTime now, {required int newPerDay}) =>
-      newToday(now) >= 2 * newPerDay || stats(now).dueToday >= 50;
+  bool heavyDay(
+    DateTime now, {
+    required int newPerDay,
+    required int maxReviews,
+  }) =>
+      newToday(now) >= 2 * newPerDay ||
+      stats(now).dueToday >= (maxReviews > 0 ? maxReviews : 50);
 
   // ── What is left out ─────────────────────────────────────────────────
 

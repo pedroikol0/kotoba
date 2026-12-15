@@ -125,8 +125,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get undoLastAnswer => 'تراجع عن آخر إجابة';
 
   @override
-  String get gestureHint =>
-      'أعلى: تخطٍّ · أسفل: تراجع · يسارًا: إعادة · يمينًا: جيد';
+  String get gestureHint => 'أعلى: تخطٍّ · أسفل: تراجع';
+
+  @override
+  String get swipeToAnswer => 'اسحب البطاقة';
 
   @override
   String get phaseNew => 'جديدة';
@@ -201,13 +203,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ratingAgain => 'مجددًا';
 
   @override
-  String get ratingHard => 'صعب';
-
-  @override
   String get ratingGood => 'جيد';
-
-  @override
-  String get ratingEasy => 'سهل';
 
   @override
   String get listen => 'استمع';
@@ -534,7 +530,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get languageHint =>
-      'الأزرار والقوائم ومعاني الكانجي. تبقى الكلمات والقصص والأمثلة بالإنجليزية، وكذلك بعض المعاني فوق N5.';
+      'الأزرار والقوائم ومعاني الكانجي ووحدات N5. تبقى جمل الأمثلة ومعظم الكلمات فوق N5 بالإنجليزية.';
 
   @override
   String get languageSystem => 'النظام';
@@ -585,11 +581,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get newPerDayHint => 'عدد الكانجي التي تبدأها كل يوم.';
 
   @override
-  String get reviewsPerSession => 'المراجعات في كل جلسة';
+  String get reviewsPerDay => 'المراجعات في اليوم';
 
   @override
-  String get reviewsPerSessionHint =>
-      'يحدّ من الكومة الطويلة. ما يتبقى يظل مستحقًا للمرة القادمة.';
+  String get reviewsPerDayHint =>
+      'ما يتبقى ينتظر إلى الغد. حين يمتلئ اليوم تقل الكانجي الجديدة.';
 
   @override
   String get limitAll => 'الكل';
@@ -1229,4 +1225,259 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get quizKnow => 'أعرف هذه الوحدة: ابدأ الاختبار';
+
+  @override
+  String get breakTitle => 'انتهت المراجعة';
+
+  @override
+  String breakNext(int count) {
+    return 'والآن إلى كانجي اليوم الجديدة: $count';
+  }
+
+  @override
+  String get breakRight => 'صحيحة';
+
+  @override
+  String get breakWrong => 'خاطئة';
+
+  @override
+  String get breakGo => 'هيا';
+
+  @override
+  String get reviewsLabel => 'المراجعات';
+
+  @override
+  String rightWrong(int right, int wrong) {
+    return '$right صحيحة · $wrong خاطئة';
+  }
+
+  @override
+  String get tutSkip => 'تخطٍّ';
+
+  @override
+  String get tutNext => 'التالي';
+
+  @override
+  String get tutStart => 'ابدأ';
+
+  @override
+  String get tutWelcomeTitle => 'يسعدنا وجودك';
+
+  @override
+  String get tutWelcomeBody =>
+      'تعلّم اليابانية رحلة، وKippu تذكرتك: فكلمة きっぷ (kippu) تعني ذلك تمامًا. بلا استعجال ودون أي معرفة مسبقة.';
+
+  @override
+  String get tutCardTitle => 'كيف تستخدم البطاقة';
+
+  @override
+  String get tutCardFlip =>
+      'انظر إلى الكانجي وحاول تذكّره، ثم المس البطاقة لترى الإجابة.';
+
+  @override
+  String get tutCardThrow =>
+      'اسحب إلى اليمين إن تذكّرت، وإلى اليسار إن لم تتذكّر.';
+
+  @override
+  String get tutCardMore =>
+      'اسحب لأعلى لتخطي البطاقة ولأسفل للتراجع عن آخر إجابة.';
+
+  @override
+  String get tutRepeatTitle => 'لماذا تعود الكانجي';
+
+  @override
+  String get tutRepeatBody =>
+      'تعود الكانجي الجديدة في اليوم نفسه، ثم بعد يوم و3 و7 أيام. بعدها تطول الفترات: أسابيع ثم شهور.';
+
+  @override
+  String get tutRepeatMiss => 'أخطأت؟ لا بأس: تعود بعد دقائق وتبدأ من جديد.';
+
+  @override
+  String get tutUseTitle => 'الاستخدام الموصى به';
+
+  @override
+  String get tutUseDaily =>
+      'أكمل الجلسة مرة في اليوم: المراجعات أولًا ثم الكانجي الجديدة. وإذا امتلأ اليوم بالمراجعات قلّت الجديدة.';
+
+  @override
+  String get tutUseHonest =>
+      'كن صادقًا. إن تردّدت ولم تأتِ الإجابة فاسحب إلى اليسار، فبهذا ينجح التكرار.';
+
+  @override
+  String get tutUseForgiven => 'فاتك يوم؟ يُغتفر لك يوم واحد.';
+
+  @override
+  String get tutToday => 'اليوم';
+
+  @override
+  String get tutNew => 'جديدة يوميًا';
+
+  @override
+  String get tutReviews => 'مراجعات كحد أقصى';
+
+  @override
+  String get tutMoreTitle => 'وهناك المزيد';
+
+  @override
+  String get tutMoreModules =>
+      'افتح N5 لترى الوحدات وتختار ما تدرسه وتؤدي اختباراتها. تعرفها سلفًا؟ أدِّ الامتحان وتقدّم.';
+
+  @override
+  String get tutMoreKana =>
+      'دوجو الكانا يعلّمك الهيراغانا والكاتاكانا. إن كنت لا تقرؤها بعد فابدأ منه.';
+
+  @override
+  String get tutMoreSettings =>
+      'من الإعدادات تغيّر عدد الكانجي يوميًا والمظهر والصوت.';
+
+  @override
+  String get tutReplay => 'الدليل التعليمي';
+
+  @override
+  String get tutReplayHint => 'كيف يعمل التطبيق، مرة أخرى.';
+
+  @override
+  String get kanaHelpTitle => 'ما الفرق بين الهيراغانا والكاتاكانا؟';
+
+  @override
+  String get kanaHelpSame =>
+      'هما طريقتان لكتابة الأصوات نفسها: あ و ア كلاهما \"a\". وليس لأي منهما معنى في ذاته بخلاف الكانجي.';
+
+  @override
+  String get kanaHelpHira =>
+      'أشكال مستديرة. للكلمات اليابانية وللقواعد التي تربط الجملة.';
+
+  @override
+  String get kanaHelpKata =>
+      'أشكال حادة. للكلمات الدخيلة والأسماء الأجنبية والأصوات والتوكيد.';
+
+  @override
+  String get kanaHelpStart => 'ابدأ بالهيراغانا، فهي في كل مكان.';
+
+  @override
+  String get guideTitle => 'دليل اليابانية';
+
+  @override
+  String get guideStart => 'البداية';
+
+  @override
+  String get guideWriting => 'الكتابة';
+
+  @override
+  String get guideGrammar => 'قواعد أساسية';
+
+  @override
+  String get guideAdvanced => 'مستوى متقدم';
+
+  @override
+  String get askKanaTitle => 'هل تقرأ الهيراغانا والكاتاكانا؟';
+
+  @override
+  String get askKanaBody =>
+      'هما \"أبجديتا\" اليابانية، وكل ما عداهما يقوم عليهما.';
+
+  @override
+  String get askKanaNo => 'ليس بعد';
+
+  @override
+  String get askKanaNoHint => 'ابدأ بالهيراغانا مع الروماجي للمساعدة.';
+
+  @override
+  String get askKanaYes => 'نعم، أقرؤها';
+
+  @override
+  String get askKanaYesHint => 'انتقل مباشرة إلى الكانجي.';
+
+  @override
+  String get pathStamp => 'الخطوة الأولى';
+
+  @override
+  String get pathTitle => 'ابدأ بالهيراغانا';
+
+  @override
+  String pathProgress(int done, int total) {
+    return 'تعلمت $done من $total';
+  }
+
+  @override
+  String get pathContinue => 'دروس الهيراغانا';
+
+  @override
+  String get pathSkip => 'تخطَّ إلى الكانجي';
+
+  @override
+  String get pathAsk => 'الكانجي قبل الهيراغانا؟';
+
+  @override
+  String get pathAskBody =>
+      'القراءات تُكتب بالكانا، لذا فإتمام الهيراغانا أولًا يسهّل الكانجي كثيرًا. وإن أردت الانتقال الآن فسيساعدك الروماجي.';
+
+  @override
+  String get romajiSetting => 'روماجي';
+
+  @override
+  String get romajiSettingHint =>
+      'حروف لاتينية تحت القراءات. أوقفه حين تقرأ الكانا جيدًا.';
+
+  @override
+  String get tutMoreGuide => 'زر (!) يشرح اليابانية من الأساسيات متى شئت.';
+
+  @override
+  String get guideHistory => 'التاريخ';
+
+  @override
+  String get guideSounds => 'النطق';
+
+  @override
+  String get guideForeign => 'كلمات دخيلة';
+
+  @override
+  String get guideCuriosities => 'طرائف';
+
+  @override
+  String guideNext(String section) {
+    return 'التالي: $section';
+  }
+
+  @override
+  String get introChapterWelcome => 'أهلًا';
+
+  @override
+  String get introChapterYou => 'عنك';
+
+  @override
+  String get introChapterHow => 'طريقة العمل';
+
+  @override
+  String get introChapterGo => 'كل شيء جاهز';
+
+  @override
+  String get introRouteTitle => 'رحلتك';
+
+  @override
+  String get introRouteBody =>
+      'ثلاث محطات، واحدة تلو الأخرى. تكفي دقائق قليلة كل يوم.';
+
+  @override
+  String get introStopSounds => 'الأصوات';
+
+  @override
+  String get introStopSoundsHint => 'الهيراغانا والكاتاكانا، كتابتا الأصوات.';
+
+  @override
+  String get introStopKanji => 'الكانجي';
+
+  @override
+  String get introStopKanjiHint =>
+      'من N5 فصاعدًا، قليل من الجديد يوميًا مع مراجعة في وقتها.';
+
+  @override
+  String get introStopLanguage => 'اللغة';
+
+  @override
+  String get introStopLanguageHint =>
+      'النطق والتاريخ والقواعد والطرائف، في الزر (!).';
+
+  @override
+  String get introBonVoyage => 'رحلة موفقة';
 }

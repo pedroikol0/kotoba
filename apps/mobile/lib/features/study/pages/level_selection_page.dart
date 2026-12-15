@@ -1,3 +1,5 @@
+import '../../guide/guide_page.dart';
+import '../../kana/kana_path.dart';
 import '../../notebook/notebook_page.dart';
 import '../repositories/kanji_meanings.dart';
 import 'package:flutter/material.dart';
@@ -190,6 +192,18 @@ class _TopBar extends StatelessWidget {
               ),
             ),
           ),
+          ListenableBuilder(
+            listenable: AppSettings.instance,
+            builder: (context, _) => Beckon(
+              on: !AppSettings.instance.guideSeen,
+              child: _BarButton(
+                icon: Icons.priority_high,
+                label: tr.guideTitle,
+                onTap: () => openGuide(context),
+              ),
+            ),
+          ),
+          const SizedBox(width: 10),
           _BarButton(
             icon: Icons.bookmark_border,
             label: tr.notebook,
@@ -273,6 +287,7 @@ class _TodayPanel extends StatelessWidget {
   );
 
   Widget _panel(BuildContext context, _Catalog? data) {
+    if (KanaPath.waiting) return const KanaPathPanel();
     final srs = SrsRepository();
     final now = DateTime.now();
     final settings = AppSettings.instance;
@@ -394,7 +409,11 @@ class _TodayPanel extends StatelessWidget {
                           srs.learnMore(now, newPerDay: settings.newPerDay),
                       child: StubButton(tr.learnMore(SrsRepository.extraBatch)),
                     ),
-                    if (srs.heavyDay(now, newPerDay: settings.newPerDay))
+                    if (srs.heavyDay(
+                      now,
+                      newPerDay: settings.newPerDay,
+                      maxReviews: settings.maxReviews,
+                    ))
                       Padding(
                         padding: const EdgeInsets.only(top: 8),
                         child: Container(
@@ -851,7 +870,17 @@ class _LevelTile extends StatelessWidget {
             opacity: list == null || ready ? 1 : 0.5,
             child: Pressable(
               behavior: HitTestBehavior.opaque,
-              onTap: locked || ready ? () => _tap(context, data, locked) : null,
+              onTap: locked || ready
+                  ? () async {
+                      // Kanji before hiragana is a choice, not an accident.
+                      if (level == 'N5' &&
+                          KanaPath.waiting &&
+                          !await KanaPath.confirmKanji(context)) {
+                        return;
+                      }
+                      if (context.mounted) _tap(context, data, locked);
+                    }
+                  : null,
               child: Ticket(
                 shadow: 5,
                 body: wide

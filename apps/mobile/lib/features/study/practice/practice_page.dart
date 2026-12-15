@@ -65,12 +65,12 @@ class _PracticePageState extends State<PracticePage> {
 
   static final _ratingKeys = <LogicalKeyboardKey, Rating>{
     LogicalKeyboardKey.digit1: Rating.again,
-    LogicalKeyboardKey.digit2: Rating.hard,
-    LogicalKeyboardKey.digit3: Rating.good,
-    LogicalKeyboardKey.digit4: Rating.easy,
+    LogicalKeyboardKey.digit2: Rating.good,
+    LogicalKeyboardKey.arrowLeft: Rating.again,
+    LogicalKeyboardKey.arrowRight: Rating.good,
   };
 
-  /// As in a study session: Space turns, 1–4 answer, S skips.
+  /// As in a study session: Space turns, ← → or 1 2 answer, S skips.
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
     final kanji = _session.current;
     if (event is! KeyDownEvent || kanji == null) return KeyEventResult.ignored;

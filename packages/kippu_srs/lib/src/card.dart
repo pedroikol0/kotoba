@@ -26,6 +26,7 @@ class SrsCard {
     this.lastReview,
     this.reps = 0,
     this.lapses = 0,
+    this.rung = 0,
   });
 
   /// A card that has never been reviewed.
@@ -43,6 +44,10 @@ class SrsCard {
   final int reps;
   final int lapses;
 
+  /// Which of the scheduler's fixed early reviews the card is waiting for,
+  /// from 1; 0 once it is off the ladder.
+  final int rung;
+
   bool get isNew => phase == CardPhase.newCard;
 
   SrsCard copyWith({
@@ -53,6 +58,7 @@ class SrsCard {
     DateTime? lastReview,
     int? reps,
     int? lapses,
+    int? rung,
   }) =>
       SrsCard(
         phase: phase ?? this.phase,
@@ -62,6 +68,7 @@ class SrsCard {
         lastReview: lastReview ?? this.lastReview,
         reps: reps ?? this.reps,
         lapses: lapses ?? this.lapses,
+        rung: rung ?? this.rung,
       );
 
   Map<String, dynamic> toJson() => {
@@ -72,6 +79,7 @@ class SrsCard {
         'lastReview': lastReview?.millisecondsSinceEpoch,
         'reps': reps,
         'lapses': lapses,
+        if (rung > 0) 'rung': rung,
       };
 
   /// Reads a stored card. A value of the wrong type is read as missing
@@ -97,6 +105,7 @@ class SrsCard {
       lastReview: date(json['lastReview']),
       reps: integer(json['reps']) ?? 0,
       lapses: integer(json['lapses']) ?? 0,
+      rung: integer(json['rung']) ?? 0,
     );
   }
 
@@ -116,6 +125,7 @@ class SrsCard {
         date(json['due']) &&
         date(json['lastReview']) &&
         count(json['reps']) &&
-        count(json['lapses']);
+        count(json['lapses']) &&
+        count(json['rung']);
   }
 }
