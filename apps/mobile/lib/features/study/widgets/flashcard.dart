@@ -8,7 +8,6 @@ import 'package:flutter/services.dart';
 import 'package:kippu_srs/kippu_srs.dart';
 import '../../../l10n/locale_controller.dart';
 import '../../../theme/app_theme.dart';
-import '../../../theme/motion.dart';
 import '../models/kanji.dart';
 import '../pages/kanji_detail_page.dart';
 import 'card_parts.dart';
@@ -32,7 +31,8 @@ class FlashcardController {
 }
 
 /// The study card. Front: the kanji, huge and cropped by the frame. Back: a
-/// technical sheet with a tear-off strip holding the four answers.
+/// technical sheet whose tear-off strip says which way to throw it: left for
+/// "again", right for "good".
 class Flashcard extends StatefulWidget {
   final Kanji kanji;
   final VoidCallback? onSwipeUp;
@@ -153,8 +153,16 @@ class _FlashcardState extends State<Flashcard>
           CustomSemanticsAction(label: tr.skipCard): widget.onSwipeUp!,
         if (widget.onSwipeDown != null)
           CustomSemanticsAction(label: tr.undoAnswer): widget.onSwipeDown!,
+        // What the throw does, for those who cannot drag.
+        if (_throwable) ...{
+          CustomSemanticsAction(label: _answerLabel(Rating.again)): () =>
+              widget.onRate!(Rating.again),
+          CustomSemanticsAction(label: _answerLabel(Rating.good)): () =>
+              widget.onRate!(Rating.good),
+        },
       },
       child: GestureDetector(
+        onHorizontalDragStart: (_) => _pull = 0,
         onHorizontalDragUpdate: (details) {
           if (!_throwable || _controller.isAnimating) return;
           final was = _pull.abs() >= _enough;
@@ -672,45 +680,63 @@ class _FlashcardState extends State<Flashcard>
     );
   }
 
-  /// Tear-off strip with the four answers, split by a dashed perforation.
+  String _answerLabel(Rating rating) {
+    final name = rating == Rating.good ? tr.ratingGood : tr.ratingAgain;
+    final preview = widget.previews[rating];
+    return preview == null ? name : '$name, $preview';
+  }
+
+  /// Leans the card towards [rating] and back: a tap on the strip shows the
+  /// gesture instead of answering.
+  void _nudge(Rating rating) async {
+    if (_pulling) return;
+    final lean = rating == Rating.good ? 64.0 : -64.0;
+    _buzz();
+    setState(() => _pull = lean);
+    await Future<void>.delayed(const Duration(milliseconds: 380));
+    if (mounted && !_pulling && _pull == lean) setState(() => _pull = 0);
+  }
+
+  /// Tear-off strip: where each throw leads and when the card comes back.
   Widget _tearOff() {
     return Stack(
       clipBehavior: Clip.none,
       children: [
-        Container(
-          padding: EdgeInsets.fromLTRB(
-            16,
-            _compact ? 16 : 22,
-            16,
-            _compact ? 10 : 16,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: _answer(tr.ratingAgain.toUpperCase(), Rating.again),
+        SizedBox(
+          height: _stripHeight,
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: _compact ? 10 : 16,
+            ),
+            child: Column(
+              children: [
+                Expanded(
+                  // Left and right are where the finger goes, in any language.
+                  child: Row(
+                    textDirection: TextDirection.ltr,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(child: _direction(Rating.again)),
+                      Container(width: 1, color: KColors.ink),
+                      Expanded(child: _direction(Rating.good)),
+                    ],
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: _answer(tr.ratingHard.toUpperCase(), Rating.hard),
+                ),
+                const SizedBox(height: 6),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    tr.swipeToAnswer.toUpperCase(),
+                    style: KText.mono(
+                      size: 10,
+                      letterSpacing: 2,
+                      color: KColors.inkSoft,
+                    ),
                   ),
-                ],
-              ),
-              SizedBox(height: _compact ? 8 : 12),
-              Row(
-                children: [
-                  Expanded(
-                    child: _answer(tr.ratingGood.toUpperCase(), Rating.good),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: _answer(tr.ratingEasy.toUpperCase(), Rating.easy),
-                  ),
-                ],
-              ),
-            ],
+                ),
+              ],
+            ),
           ),
         ),
         const Positioned(
@@ -723,56 +749,41 @@ class _FlashcardState extends State<Flashcard>
     );
   }
 
-  Widget _answer(String label, Rating rating) {
-    final dark = rating == Rating.again;
-    final fg = dark ? KColors.card : KColors.ink;
+  Widget _direction(Rating rating) {
+    final good = rating == Rating.good;
     final preview = widget.previews[rating];
     return Semantics(
-      button: true,
       excludeSemantics: true,
-      label: preview == null ? label : '$label, $preview',
-      onTap: () => widget.onRate?.call(rating),
-      child: Pressable(
-        haptic: false,
-        onTap: () {
-          _buzz(heavy: true);
-          widget.onRate?.call(rating);
-        },
-        child: Container(
-          height: _compact ? 46 : 60,
-          decoration: BoxDecoration(
-            color: dark ? KColors.ink : KColors.card,
-            border: Border.all(color: KColors.ink, width: 3),
-            boxShadow: [
-              BoxShadow(
-                color: KColors.ink,
-                offset: const Offset(3, 3),
-                blurRadius: 0,
-              ),
-            ],
-          ),
+      label: _answerLabel(rating),
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => _nudge(rating),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8),
           child: FittedBox(
             fit: BoxFit.scaleDown,
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
               children: [
+                Icon(
+                  good ? Icons.east : Icons.west,
+                  size: 30,
+                  color: KColors.ink,
+                ),
+                const SizedBox(height: 4),
                 Text(
-                  label,
+                  (good ? tr.ratingGood : tr.ratingAgain).toUpperCase(),
                   style: KText.mono(
-                    size: 12,
+                    size: 14,
                     weight: FontWeight.w700,
                     letterSpacing: 2.5,
-                    color: fg,
                   ),
                 ),
                 if (preview != null) ...[
                   const SizedBox(height: 3),
                   Text(
                     preview,
-                    style: KText.mono(
-                      size: 12,
-                      color: dark ? KColors.card : KColors.inkSoft,
-                    ),
+                    style: KText.mono(size: 12, color: KColors.inkSoft),
                   ),
                 ],
               ],

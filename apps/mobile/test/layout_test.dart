@@ -1,5 +1,6 @@
 // Renders every screen on a range of phone and tablet sizes, in every language
 // and with larger text, and fails on any overflow or layout error.
+import 'package:kippu/features/guide/guide_page.dart';
 import 'dart:io';
 import 'dart:math';
 import 'package:flutter/material.dart';
@@ -10,7 +11,12 @@ import 'package:hive/hive.dart';
 import 'package:kippu_kana/kippu_kana.dart';
 import 'package:kippu/features/celebrate/celebration_page.dart';
 import 'package:kippu/features/celebrate/moment.dart';
+import 'package:kippu/features/notebook/content_text.dart';
+import 'package:kippu/features/notebook/glossary.dart';
 import 'package:kippu/features/notebook/notebook_page.dart';
+import 'package:kippu/features/kana/kana_help.dart';
+import 'package:kippu/features/study/widgets/review_break.dart';
+import 'package:kippu/features/tutorial/tutorial_page.dart';
 import 'package:kippu/features/notebook/notebook_repository.dart';
 import 'package:kippu/brand/brand_page.dart';
 import 'package:kippu/features/share/certificate_page.dart';
@@ -135,6 +141,8 @@ void main() {
       await repo.loadJLPT(level);
     }
     await KanjiIndex.instance.load();
+    await Glossary.load();
+    await ContentText.load();
     final moduleRepo = ModuleRepository(loadAsset: rootBundle.loadString);
     final modules = await moduleRepo.load();
     final kanji = (await repo.loadJLPT('N5')).first;
@@ -187,6 +195,12 @@ void main() {
         'celebration ${look.name}': () =>
             CelebrationPage(moment: Moment.review(128), look: look),
       'kanji practice': () => PracticePage(kanji: [kanji]),
+      'review break': () =>
+          const ReviewBreakPage(right: 18, wrong: 12, fresh: 5),
+      'tutorial': () => const TutorialPage(),
+      'guide': () => const GuidePage(topic: 'sokuon'),
+      'guide advanced': () => const GuidePage(topic: 'keigo'),
+      'kana help': () => const KanaPage(),
       'notebook': () => const NotebookPage(),
       'word sheet': () =>
           ModuleQuizPage(modules: modules, index: 0, repo: moduleRepo),
@@ -207,6 +221,30 @@ void main() {
     );
 
     extra = {
+      'tutorial': (t) async {
+        for (var i = 0; i < 6; i++) {
+          await _scrollThrough(t);
+          if (i == 2) {
+            // The question moves on by itself once answered. The answer is
+            // written to disk, so it needs real time to finish.
+            final answer = find.text(tr.askKanaYes);
+            await t.ensureVisible(answer);
+            await t.pump();
+            await t.runAsync(() async {
+              await t.tap(answer);
+              await Future<void>.delayed(const Duration(milliseconds: 450));
+            });
+            await t.pump();
+          } else {
+            await _press(t, find.text(tr.tutNext.toUpperCase()));
+          }
+          await t.pump(const Duration(milliseconds: 500));
+        }
+      },
+      'kana help': (t) async {
+        await _press(t, find.text(tr.kanaHelpTitle));
+        expect(find.byType(KanaHelp), findsOneWidget);
+      },
       'skip sheet': (t) async {
         await _reach(t, find.text('N2'));
       },

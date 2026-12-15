@@ -125,7 +125,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get undoLastAnswer => 'पिछला उत्तर वापस लें';
 
   @override
-  String get gestureHint => '↑ छोड़ें   ↓ पूर्ववत   ← फिर · अच्छा →';
+  String get gestureHint => '↑ छोड़ें   ↓ पूर्ववत';
+
+  @override
+  String get swipeToAnswer => 'कार्ड खींचें';
 
   @override
   String get phaseNew => 'नया';
@@ -200,13 +203,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get ratingAgain => 'फिर से';
 
   @override
-  String get ratingHard => 'कठिन';
-
-  @override
   String get ratingGood => 'अच्छा';
-
-  @override
-  String get ratingEasy => 'आसान';
 
   @override
   String get listen => 'सुनें';
@@ -534,7 +531,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get languageHint =>
-      'बटन, मेनू और कांजी के अर्थ। शब्द, कहानियाँ और उदाहरण अंग्रेज़ी में रहते हैं, और N5 से ऊपर के कुछ अर्थ भी।';
+      'बटन, मेनू, कांजी के अर्थ और N5 मॉड्यूल। उदाहरण वाक्य और N5 से ऊपर के ज़्यादातर शब्द अंग्रेज़ी में रहते हैं।';
 
   @override
   String get languageSystem => 'सिस्टम';
@@ -587,11 +584,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String get newPerDayHint => 'आप हर दिन कितने कांजी शुरू करते हैं।';
 
   @override
-  String get reviewsPerSession => 'प्रति सत्र दोहराव';
+  String get reviewsPerDay => 'प्रतिदिन दोहराव';
 
   @override
-  String get reviewsPerSessionHint =>
-      'लंबी कतार को सीमित करता है। जो बचता है वह अगली बार के लिए बाकी रहता है।';
+  String get reviewsPerDayHint =>
+      'जो बचता है वह कल के लिए रहता है। दिन भरा हो तो कम नए कांजी आते हैं।';
 
   @override
   String get limitAll => 'सभी';
@@ -1234,4 +1231,260 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get quizKnow => 'यह मॉड्यूल आता है: क्विज़ दें';
+
+  @override
+  String get breakTitle => 'दोहराव पूरा';
+
+  @override
+  String breakNext(int count) {
+    return 'अब आज के नए कांजी: $count';
+  }
+
+  @override
+  String get breakRight => 'सही';
+
+  @override
+  String get breakWrong => 'गलत';
+
+  @override
+  String get breakGo => 'चलिए';
+
+  @override
+  String get reviewsLabel => 'दोहराव';
+
+  @override
+  String rightWrong(int right, int wrong) {
+    return '$right सही · $wrong गलत';
+  }
+
+  @override
+  String get tutSkip => 'छोड़ें';
+
+  @override
+  String get tutNext => 'आगे';
+
+  @override
+  String get tutStart => 'शुरू करें';
+
+  @override
+  String get tutWelcomeTitle => 'आपका आना अच्छा लगा';
+
+  @override
+  String get tutWelcomeBody =>
+      'जापानी सीखना एक सफ़र है और Kippu आपका टिकट: きっぷ (kippu) का मतलब यही है। न कोई जल्दी, न पहले से कुछ जानना ज़रूरी।';
+
+  @override
+  String get tutCardTitle => 'कार्ड कैसे इस्तेमाल करें';
+
+  @override
+  String get tutCardFlip =>
+      'कांजी देखें, याद करने की कोशिश करें, फिर जवाब देखने के लिए टैप करें।';
+
+  @override
+  String get tutCardThrow => 'याद था तो दाईं ओर खींचें, नहीं था तो बाईं ओर।';
+
+  @override
+  String get tutCardMore =>
+      'कार्ड छोड़ने के लिए ऊपर और पिछला जवाब वापस लेने के लिए नीचे स्वाइप करें।';
+
+  @override
+  String get tutRepeatTitle => 'कांजी वापस क्यों आता है';
+
+  @override
+  String get tutRepeatBody =>
+      'नया कांजी उसी दिन लौटता है, फिर 1, 3 और 7 दिन बाद। उसके बाद अंतर बढ़ता जाता है: हफ़्ते, फिर महीने।';
+
+  @override
+  String get tutRepeatMiss =>
+      'भूल गए? कोई बात नहीं: वह कुछ मिनट में लौटकर फिर से शुरू होता है।';
+
+  @override
+  String get tutUseTitle => 'बेहतर इस्तेमाल का तरीका';
+
+  @override
+  String get tutUseDaily =>
+      'दिन में एक बार पूरा सत्र करें: पहले दोहराव, फिर नए कांजी। दोहराव से दिन भर जाए तो नए कम आते हैं।';
+
+  @override
+  String get tutUseHonest =>
+      'ईमानदार रहें। अटक गए और जवाब नहीं आया, तो बाईं ओर खींचें: तभी दोहराव सही चलता है।';
+
+  @override
+  String get tutUseForgiven => 'एक दिन छूट गया? एक दिन माफ़ है।';
+
+  @override
+  String get tutToday => 'आज';
+
+  @override
+  String get tutNew => 'रोज़ नए';
+
+  @override
+  String get tutReviews => 'अधिकतम दोहराव';
+
+  @override
+  String get tutMoreTitle => 'और भी';
+
+  @override
+  String get tutMoreModules =>
+      'मॉड्यूल देखने, क्या पढ़ना है चुनने और क्विज़ देने के लिए N5 खोलें। पहले से आता है? परीक्षा देकर आगे बढ़ें।';
+
+  @override
+  String get tutMoreKana =>
+      'काना डोजो हिरागाना और काताकाना सिखाता है। अभी पढ़ना नहीं आता तो वहीं से शुरू करें।';
+
+  @override
+  String get tutMoreSettings =>
+      'सेटिंग में रोज़ के कांजी, रूप और आवाज़ बदल सकते हैं।';
+
+  @override
+  String get tutReplay => 'ट्यूटोरियल';
+
+  @override
+  String get tutReplayHint => 'ऐप कैसे काम करता है, एक बार फिर।';
+
+  @override
+  String get kanaHelpTitle => 'हिरागाना और काताकाना में क्या फ़र्क है?';
+
+  @override
+  String get kanaHelpSame =>
+      'ये एक ही ध्वनियों को लिखने के दो तरीके हैं: あ और ア दोनों \"a\" हैं। कांजी के उलट, इनका अपना कोई अर्थ नहीं।';
+
+  @override
+  String get kanaHelpHira =>
+      'गोल आकार। जापानी शब्दों और वाक्य को जोड़ने वाले व्याकरण के लिए।';
+
+  @override
+  String get kanaHelpKata =>
+      'सीधे-कोणीय आकार। दूसरी भाषाओं के शब्द, विदेशी नाम, आवाज़ें और ज़ोर देने के लिए।';
+
+  @override
+  String get kanaHelpStart => 'हिरागाना से शुरू करें: वह हर जगह दिखता है।';
+
+  @override
+  String get guideTitle => 'जापानी गाइड';
+
+  @override
+  String get guideStart => 'शुरुआत';
+
+  @override
+  String get guideWriting => 'लिखावट';
+
+  @override
+  String get guideGrammar => 'मूल व्याकरण';
+
+  @override
+  String get guideAdvanced => 'आगे बढ़ें';
+
+  @override
+  String get askKanaTitle => 'क्या आप हिरागाना और काताकाना पढ़ लेते हैं?';
+
+  @override
+  String get askKanaBody =>
+      'ये जापानी की दो \"वर्णमालाएँ\" हैं। बाकी सब इन्हीं पर टिका है।';
+
+  @override
+  String get askKanaNo => 'अभी नहीं';
+
+  @override
+  String get askKanaNoHint => 'रोमाजी की मदद से हिरागाना से शुरू करें।';
+
+  @override
+  String get askKanaYes => 'हाँ, पढ़ लेता हूँ';
+
+  @override
+  String get askKanaYesHint => 'सीधे कांजी पर जाएँ।';
+
+  @override
+  String get pathStamp => 'पहला कदम';
+
+  @override
+  String get pathTitle => 'हिरागाना से शुरू करें';
+
+  @override
+  String pathProgress(int done, int total) {
+    return '$total में से $done सीखे';
+  }
+
+  @override
+  String get pathContinue => 'हिरागाना के पाठ';
+
+  @override
+  String get pathSkip => 'छोड़कर कांजी पर जाएँ';
+
+  @override
+  String get pathAsk => 'हिरागाना से पहले कांजी?';
+
+  @override
+  String get pathAskBody =>
+      'पढ़ने के तरीके काना में लिखे होते हैं, इसलिए पहले हिरागाना पूरा करने से कांजी बहुत आसान हो जाते हैं। अभी जाना चाहें तो रोमाजी मदद करेगा।';
+
+  @override
+  String get romajiSetting => 'रोमाजी';
+
+  @override
+  String get romajiSettingHint =>
+      'पढ़ने के नीचे रोमन अक्षर। काना अच्छे से पढ़ने लगें तो बंद कर दें।';
+
+  @override
+  String get tutMoreGuide => '(!) बटन जब चाहें जापानी को शुरू से समझाता है।';
+
+  @override
+  String get guideHistory => 'इतिहास';
+
+  @override
+  String get guideSounds => 'उच्चारण';
+
+  @override
+  String get guideForeign => 'विदेशी शब्द';
+
+  @override
+  String get guideCuriosities => 'रोचक बातें';
+
+  @override
+  String guideNext(String section) {
+    return 'आगे: $section';
+  }
+
+  @override
+  String get introChapterWelcome => 'स्वागत';
+
+  @override
+  String get introChapterYou => 'आपके बारे में';
+
+  @override
+  String get introChapterHow => 'यह कैसे चलता है';
+
+  @override
+  String get introChapterGo => 'सब तैयार';
+
+  @override
+  String get introRouteTitle => 'आपका सफ़र';
+
+  @override
+  String get introRouteBody =>
+      'तीन पड़ाव, एक-एक करके। रोज़ कुछ मिनट काफ़ी हैं।';
+
+  @override
+  String get introStopSounds => 'ध्वनियाँ';
+
+  @override
+  String get introStopSoundsHint =>
+      'हिरागाना और काताकाना, ध्वनियों की दो लिपियाँ।';
+
+  @override
+  String get introStopKanji => 'कांजी';
+
+  @override
+  String get introStopKanjiHint =>
+      'N5 से आगे, रोज़ कुछ नए, सही समय पर दोहराए गए।';
+
+  @override
+  String get introStopLanguage => 'भाषा';
+
+  @override
+  String get introStopLanguageHint =>
+      'उच्चारण, इतिहास, व्याकरण और रोचक बातें, (!) बटन में।';
+
+  @override
+  String get introBonVoyage => 'यात्रा शुभ हो';
 }

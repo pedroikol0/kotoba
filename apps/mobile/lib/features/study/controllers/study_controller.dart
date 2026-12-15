@@ -13,16 +13,29 @@ import '../repositories/srs_repository.dart';
 const jlptLevels = ['N5', 'N4', 'N3', 'N2', 'N1'];
 
 class _Undo {
-  _Undo(this.kanji, this.before, {this.counted = false, this.added = const []});
+  _Undo(
+    this.kanji,
+    this.before, {
+    this.counted = false,
+    this.right,
+    this.added = const [],
+  });
   final Kanji kanji;
   final SrsCard before;
 
   /// The answer used up one of today's new kanji.
   final bool counted;
 
+  /// Whether the kanji was remembered, when the answer was one of today's
+  /// reviews; null when it was not.
+  final bool? right;
+
   /// Kanji the answer brought into the session.
   final List<String> added;
 }
+
+/// The first reviews of a new kanji, in days after it is learned.
+const earlyReviews = [1, 3, 7];
 
 /// Runs one study session: due reviews first, then new kanji (up to the
 /// daily limit). Cards you miss come back later in the same session.
@@ -57,6 +70,7 @@ class StudyController extends ChangeNotifier {
   Scheduler _fromSettings() => Scheduler(
     desiredRetention: _settings.retention,
     learningStep: Duration(minutes: _settings.learningStep),
+    ladder: earlyReviews,
   );
 
   final List<PlanItem> _queue = [];
@@ -65,6 +79,8 @@ class StudyController extends ChangeNotifier {
   int _total = 0;
   int _answered = 0;
   int _newStarted = 0;
+  int _right = 0;
+  int _wrong = 0;
   SessionPlan _plan = const SessionPlan();
   List<StudyModule> _moduleList = const [];
   String? _level;
@@ -86,6 +102,21 @@ class StudyController extends ChangeNotifier {
   int get total => _total;
   int get answered => _answered;
   int get newStarted => _newStarted;
+
+  /// Reviews of this session remembered and forgotten, on the first try.
+  int get reviewsRight => _right;
+  int get reviewsWrong => _wrong;
+
+  /// How many new kanji are up, at the moment the last review is behind: the
+  /// place for a pause. Zero at any other time.
+  int get newAfterReviews {
+    if (_loading || _right + _wrong == 0) return 0;
+    if (_queue.isEmpty || !_queue.first.card.isNew) return 0;
+    final now = _clock();
+    if (_queue.any((i) => SrsRepository.isReview(i.card, now))) return 0;
+    return _queue.where((i) => i.card.isNew).length;
+  }
+
   bool get canUndo => _undo.isNotEmpty;
 
   /// Why new kanji are being held back, if they are.
@@ -114,7 +145,11 @@ class StudyController extends ChangeNotifier {
   /// to "learn more" of.
   bool get canLearnMore => !_loading && _planNow().limitReached;
 
-  bool get heavyDay => _srs.heavyDay(_clock(), newPerDay: newPerDay);
+  bool get heavyDay => _srs.heavyDay(
+    _clock(),
+    newPerDay: newPerDay,
+    maxReviews: _settings.maxReviews,
+  );
 
   /// Allows a few more new kanji today and starts a session with them.
   Future<void> learnMore() async {
@@ -139,6 +174,8 @@ class StudyController extends ChangeNotifier {
     _undo.clear();
     _answered = 0;
     _newStarted = 0;
+    _right = 0;
+    _wrong = 0;
     notifyListeners();
 
     _level = level;
@@ -203,7 +240,13 @@ class StudyController extends ChangeNotifier {
       _srs.setNewToday(now, _srs.newToday(now) + 1);
       _newStarted++;
     }
-    _undo.add(_Undo(item.kanji, item.card, counted: wasNew));
+    final wasReview = SrsRepository.isReview(item.card, now);
+    final right = wasReview ? rating != Rating.again : null;
+    if (right != null) {
+      _srs.setReviewsToday(now, _srs.reviewsToday(now) + 1);
+      right ? _right++ : _wrong++;
+    }
+    _undo.add(_Undo(item.kanji, item.card, counted: wasNew, right: right));
     _answered++;
     _srs.markStudied(now);
 
@@ -212,7 +255,10 @@ class StudyController extends ChangeNotifier {
         updated.phase == CardPhase.learning ||
         updated.phase == CardPhase.relearning;
     if (stillLearning) {
-      final at = _queue.length < 3 ? _queue.length : 3;
+      // A miss comes back after a few others; a first sight, at the end.
+      final at = rating == Rating.again && _queue.length >= 3
+          ? 3
+          : _queue.length;
       _queue.insert(at, PlanItem(item.kanji, updated));
     }
     notifyListeners();
@@ -288,6 +334,10 @@ class StudyController extends ChangeNotifier {
     if (last.counted) {
       _srs.setNewToday(now, _srs.newToday(now) - 1);
       _newStarted--;
+    }
+    if (last.right case final right?) {
+      _srs.setReviewsToday(now, _srs.reviewsToday(now) - 1);
+      right ? _right-- : _wrong--;
     }
     _queue.insert(0, PlanItem(last.kanji, last.before));
     _answered--;

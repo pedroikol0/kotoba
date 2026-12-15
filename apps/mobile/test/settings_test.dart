@@ -29,8 +29,8 @@ void main() {
   group('AppSettings', () {
     test('a fresh install uses the defaults', () {
       final s = AppSettings(meta);
-      expect(s.newPerDay, 10);
-      expect(s.maxReviews, 0);
+      expect(s.newPerDay, 5);
+      expect(s.maxReviews, 20);
       expect(s.order, SessionOrder.dueFirst);
       expect(s.retention, 0.90);
       expect(s.learningStep, 10);
@@ -66,7 +66,7 @@ void main() {
       await meta.put('s.newPerDay', 'many');
       await meta.put('s.order', 'sideways');
       final s = AppSettings(meta);
-      expect(s.newPerDay, 10);
+      expect(s.newPerDay, 5);
       expect(s.order, SessionOrder.dueFirst);
     });
 
@@ -75,7 +75,7 @@ void main() {
       final s = AppSettings(meta);
       await s.setNewPerDay(50);
       await s.reset();
-      expect(s.newPerDay, 10);
+      expect(s.newPerDay, 5);
       expect(meta.get('study_days'), ['2026-01-01']);
     });
   });

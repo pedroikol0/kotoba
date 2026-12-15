@@ -125,7 +125,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get undoLastAnswer => 'Undo last answer';
 
   @override
-  String get gestureHint => '↑ skip   ↓ undo   ← again · good →';
+  String get gestureHint => '↑ skip   ↓ undo';
+
+  @override
+  String get swipeToAnswer => 'Drag the card';
 
   @override
   String get phaseNew => 'New';
@@ -200,13 +203,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ratingAgain => 'Again';
 
   @override
-  String get ratingHard => 'Hard';
-
-  @override
   String get ratingGood => 'Good';
-
-  @override
-  String get ratingEasy => 'Easy';
 
   @override
   String get listen => 'Listen';
@@ -533,7 +530,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageHint =>
-      'Buttons, menus and kanji meanings. Words, stories and examples stay in English, as do some meanings above N5.';
+      'Buttons, menus, kanji meanings and the N5 modules. Example sentences and most words above N5 stay in English.';
 
   @override
   String get languageSystem => 'System';
@@ -586,11 +583,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get newPerDayHint => 'How many kanji you start each day.';
 
   @override
-  String get reviewsPerSession => 'Reviews per session';
+  String get reviewsPerDay => 'Reviews per day';
 
   @override
-  String get reviewsPerSessionHint =>
-      'Caps a long pile. What is left stays due for next time.';
+  String get reviewsPerDayHint =>
+      'What is left waits for tomorrow. Fewer new kanji come while the day is full.';
 
   @override
   String get limitAll => 'All';
@@ -640,7 +637,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get showIntervals => 'Show next review time';
 
   @override
-  String get showIntervalsHint => 'The 10m / 1d / 4d under each answer.';
+  String get showIntervalsHint => 'The 10m / 4d under each answer.';
 
   @override
   String get gestureHints => 'Gesture hints';
@@ -1234,4 +1231,263 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quizKnow => 'I know this module: take the quiz';
+
+  @override
+  String get breakTitle => 'Reviews done';
+
+  @override
+  String breakNext(int count) {
+    return 'Now for today\'s new kanji: $count';
+  }
+
+  @override
+  String get breakRight => 'Right';
+
+  @override
+  String get breakWrong => 'Missed';
+
+  @override
+  String get breakGo => 'Let\'s go';
+
+  @override
+  String get reviewsLabel => 'Reviews';
+
+  @override
+  String rightWrong(int right, int wrong) {
+    return '$right right · $wrong missed';
+  }
+
+  @override
+  String get tutSkip => 'Skip';
+
+  @override
+  String get tutNext => 'Next';
+
+  @override
+  String get tutStart => 'Start';
+
+  @override
+  String get tutWelcomeTitle => 'So glad you are here';
+
+  @override
+  String get tutWelcomeBody =>
+      'Learning Japanese is a journey, and Kippu is your ticket: きっぷ (kippu) means just that. No rush, and nothing to know beforehand.';
+
+  @override
+  String get tutCardTitle => 'The card';
+
+  @override
+  String get tutCardFlip =>
+      'Look at the kanji, try to remember it, then tap to see the answer.';
+
+  @override
+  String get tutCardThrow =>
+      'Drag right if you remembered, left if you did not.';
+
+  @override
+  String get tutCardMore =>
+      'Swipe up to skip a card and down to undo your last answer.';
+
+  @override
+  String get tutRepeatTitle => 'Why it comes back';
+
+  @override
+  String get tutRepeatBody =>
+      'A new kanji returns the same day, then 1, 3 and 7 days later. After that the gaps grow: weeks, then months.';
+
+  @override
+  String get tutRepeatMiss =>
+      'Missed it? No problem: it comes back in a few minutes and starts over.';
+
+  @override
+  String get tutUseTitle => 'How to use it well';
+
+  @override
+  String get tutUseDaily =>
+      'Once a day, do the whole session: reviews first, then the new kanji. If reviews fill the day, fewer new ones come.';
+
+  @override
+  String get tutUseHonest =>
+      'Be honest. If you hesitated and it did not come, drag left: that is what makes the schedule work.';
+
+  @override
+  String get tutUseForgiven => 'Missed a day? Your streak forgives one.';
+
+  @override
+  String get tutToday => 'Today';
+
+  @override
+  String get tutNew => 'new a day';
+
+  @override
+  String get tutReviews => 'reviews at most';
+
+  @override
+  String get tutMoreTitle => 'There is more';
+
+  @override
+  String get tutMoreModules =>
+      'Open N5 to see the modules, choose what to study and take their quizzes. Already know it? Take the exam and move on.';
+
+  @override
+  String get tutMoreKana =>
+      'The kana dojo teaches hiragana and katakana. If you cannot read them yet, start there.';
+
+  @override
+  String get tutMoreSettings =>
+      'In settings you change how many kanji a day, the look and the sound.';
+
+  @override
+  String get tutReplay => 'Tutorial';
+
+  @override
+  String get tutReplayHint => 'How the app works, once more.';
+
+  @override
+  String get kanaHelpTitle => 'Hiragana or katakana?';
+
+  @override
+  String get kanaHelpSame =>
+      'They are two ways of writing the same sounds: あ and ア are both \"a\". Neither carries a meaning of its own, unlike kanji.';
+
+  @override
+  String get kanaHelpHira =>
+      'Rounded shapes. For Japanese words and the grammar that ties a sentence together.';
+
+  @override
+  String get kanaHelpKata =>
+      'Angular shapes. For words from other languages, foreign names, sounds and emphasis.';
+
+  @override
+  String get kanaHelpStart =>
+      'Start with hiragana: you will see it everywhere.';
+
+  @override
+  String get guideTitle => 'Japanese guide';
+
+  @override
+  String get guideStart => 'First steps';
+
+  @override
+  String get guideWriting => 'Writing';
+
+  @override
+  String get guideGrammar => 'Basic grammar';
+
+  @override
+  String get guideAdvanced => 'Going further';
+
+  @override
+  String get askKanaTitle => 'Can you read hiragana and katakana?';
+
+  @override
+  String get askKanaBody =>
+      'They are the two Japanese alphabets. Everything else builds on them.';
+
+  @override
+  String get askKanaNo => 'Not yet';
+
+  @override
+  String get askKanaNoHint => 'Start with hiragana, with romaji to help you.';
+
+  @override
+  String get askKanaYes => 'Yes, I can';
+
+  @override
+  String get askKanaYesHint => 'Go straight to the kanji.';
+
+  @override
+  String get pathStamp => 'First step';
+
+  @override
+  String get pathTitle => 'Start with hiragana';
+
+  @override
+  String pathProgress(int done, int total) {
+    return '$done of $total learned';
+  }
+
+  @override
+  String get pathContinue => 'Hiragana lessons';
+
+  @override
+  String get pathSkip => 'Skip to the kanji';
+
+  @override
+  String get pathAsk => 'Kanji before hiragana?';
+
+  @override
+  String get pathAskBody =>
+      'Readings are written in kana, so finishing hiragana first makes kanji much easier. You can still go now: romaji will help.';
+
+  @override
+  String get romajiSetting => 'Romaji';
+
+  @override
+  String get romajiSettingHint =>
+      'Latin letters under the readings. Turn it off once you read kana well.';
+
+  @override
+  String get tutMoreGuide =>
+      'The (!) button explains Japanese, from the basics on, whenever you want.';
+
+  @override
+  String get guideHistory => 'History';
+
+  @override
+  String get guideSounds => 'Pronunciation';
+
+  @override
+  String get guideForeign => 'Foreign words';
+
+  @override
+  String get guideCuriosities => 'Curiosities';
+
+  @override
+  String guideNext(String section) {
+    return 'Next: $section';
+  }
+
+  @override
+  String get introChapterWelcome => 'Welcome';
+
+  @override
+  String get introChapterYou => 'About you';
+
+  @override
+  String get introChapterHow => 'How it works';
+
+  @override
+  String get introChapterGo => 'All set';
+
+  @override
+  String get introRouteTitle => 'Your journey';
+
+  @override
+  String get introRouteBody =>
+      'Three stops, one at a time. A few minutes a day are enough.';
+
+  @override
+  String get introStopSounds => 'The sounds';
+
+  @override
+  String get introStopSoundsHint =>
+      'Hiragana and katakana, the two sound alphabets.';
+
+  @override
+  String get introStopKanji => 'The kanji';
+
+  @override
+  String get introStopKanjiHint =>
+      'From N5 on, a few new a day, reviewed at the right time.';
+
+  @override
+  String get introStopLanguage => 'The language';
+
+  @override
+  String get introStopLanguageHint =>
+      'Pronunciation, history, grammar and curiosities, under the (!) button.';
+
+  @override
+  String get introBonVoyage => 'have a good trip';
 }

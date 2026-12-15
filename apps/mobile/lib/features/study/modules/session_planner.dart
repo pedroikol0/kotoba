@@ -22,7 +22,8 @@ class SessionPlan {
     this.limitReached = false,
   });
 
-  /// Cards due by the end of today, oldest first, up to the daily cap.
+  /// Cards due by the end of today, oldest first. Those from earlier days
+  /// stop at the daily cap; the rest wait.
   final List<PlanItem> reviews;
 
   /// New kanji that would be introduced.
@@ -62,7 +63,15 @@ SessionPlan planSession({
 
   final due = <PlanItem>[];
   final fresh = <PlanItem>[];
-  var budget = newPerDay + srs.bonusToday(now) - srs.newToday(now);
+  // [maxReviews] is for the whole day; 0 means no limit.
+  final done = srs.reviewsToday(now);
+  var allowance = newPerDay;
+  if (maxReviews > 0) {
+    // Reviews come first: new kanji only fill the room they leave.
+    final room = maxReviews - done - srs.reviewsWaiting(now);
+    if (room < allowance) allowance = room < 0 ? 0 : room;
+  }
+  var budget = allowance + srs.bonusToday(now) - srs.newToday(now);
   if (budget < 0) budget = 0;
   var held = false;
   var overLimit = false;
@@ -97,6 +106,11 @@ SessionPlan planSession({
     }
   }
   due.sort((a, b) => a.card.due!.compareTo(b.card.due!));
+  // What was already seen today always comes back; the cap is on the rest.
+  var places = maxReviews > 0 ? maxReviews - done : due.length;
+  due.removeWhere(
+    (item) => SrsRepository.isReview(item.card, now) && places-- <= 0,
+  );
 
   int? quizIndex;
   if (held) {
@@ -112,9 +126,7 @@ SessionPlan planSession({
   }
 
   return SessionPlan(
-    reviews: maxReviews > 0 && due.length > maxReviews
-        ? due.sublist(0, maxReviews)
-        : due,
+    reviews: due,
     fresh: fresh,
     quizIndex: quizIndex,
     levelLocked: !n5Done && !kanji.containsKey('N5'),

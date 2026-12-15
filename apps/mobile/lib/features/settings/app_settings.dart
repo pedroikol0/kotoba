@@ -32,7 +32,7 @@ class AppSettings extends ChangeNotifier {
   static const newPerDayOptions = [3, 5, 10, 15, 20, 30, 50];
 
   /// 0 means no limit.
-  static const maxReviewOptions = [0, 25, 50, 100, 200];
+  static const maxReviewOptions = [0, 20, 30, 50, 100, 200];
   static const retentionOptions = [0.80, 0.85, 0.90, 0.95];
   static const learningStepOptions = [1, 5, 10, 30];
 
@@ -49,11 +49,12 @@ class AppSettings extends ChangeNotifier {
   // ── study ─────────────────────────────────────────────────────────────
 
   /// New kanji to start per day.
-  int get newPerDay => _get('newPerDay', 10);
+  int get newPerDay => _get('newPerDay', 5);
   Future<void> setNewPerDay(int v) => _set('newPerDay', v);
 
-  /// Most reviews per session; 0 for no limit. Reviews left out stay due.
-  int get maxReviews => _get('maxReviews', 0);
+  /// Most reviews per day; 0 for no limit. Reviews left out stay due, and
+  /// new kanji wait while the day is full.
+  int get maxReviews => _get('maxReviews', 20);
   Future<void> setMaxReviews(int v) => _set('maxReviews', v);
 
   SessionOrder get order {
@@ -74,6 +75,28 @@ class AppSettings extends ChangeNotifier {
   /// Minutes before a card you missed comes back.
   int get learningStep => _get('learningStep', 10);
   Future<void> setLearningStep(int v) => _set('learningStep', v);
+
+  /// The first-access tutorial was finished or skipped.
+  bool get tutorialSeen => _get('tutorialSeen', false);
+  Future<void> setTutorialSeen() => _set('tutorialSeen', true);
+
+  // ── someone new to Japanese ──────────────────────────────────────────
+
+  /// The answer to "can you read kana?": "new", "reads", or "" unanswered.
+  String get kanaLevel => _get('kanaLevel', '');
+  Future<void> setKanaLevel(String v) => _set('kanaLevel', v);
+
+  /// Latin letters under the readings. On by default for who cannot read
+  /// kana yet.
+  bool get romaji => _get('romaji', kanaLevel == 'new');
+  Future<void> setRomaji(bool v) => _set('romaji', v);
+
+  /// Went on to the kanji before finishing the hiragana.
+  bool get kanaPathSkipped => _get('kanaPathSkipped', false);
+  Future<void> setKanaPathSkipped() => _set('kanaPathSkipped', true);
+
+  bool get guideSeen => _get('guideSeen', false);
+  Future<void> setGuideSeen() => _set('guideSeen', true);
 
   // ── look ──────────────────────────────────────────────────────────────
 

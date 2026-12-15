@@ -1,3 +1,7 @@
+import '../../../l10n/locale_controller.dart';
+import '../../notebook/content_text.dart';
+import '../../notebook/glossary.dart';
+
 /// What a blank in a story asks for.
 enum BlankType {
   /// Pick how the word is read.
@@ -14,14 +18,19 @@ class Blank {
   const Blank({
     required this.word,
     required this.reading,
-    required this.gloss,
+    required this._gloss,
     required this.type,
   });
 
   final String word;
   final String reading;
-  final String gloss;
   final BlankType type;
+  final String _gloss;
+
+  /// What the word means, in the language of the interface.
+  String get gloss => KLocale.instance.resolved.languageCode == 'en'
+      ? _gloss
+      : Glossary.of(word, reading)?.meaning ?? _gloss;
 }
 
 /// A piece of a story: plain text, or a blank to answer.
@@ -38,14 +47,16 @@ class Segment {
 
 class Story {
   Story({
-    required this.title,
-    required this.translation,
+    required this._title,
+    required this._translation,
     required String raw,
     List<String> words = const [],
   }) : segments = parseStory(raw, words);
 
-  final String title;
-  final String translation;
+  final String _title;
+  final String _translation;
+  String get title => ContentText.of(_title);
+  String get translation => ContentText.of(_translation);
   final List<Segment> segments;
 
   List<Blank> get blanks => [
@@ -97,15 +108,17 @@ List<Segment> parseStory(String raw, [List<String> words = const []]) {
 class StudyModule {
   const StudyModule({
     required this.id,
-    required this.name,
-    required this.blurb,
+    required this._name,
+    required this._blurb,
     required this.kanji,
     required this.stories,
   });
 
   final String id;
-  final String name;
-  final String blurb;
+  final String _name;
+  final String _blurb;
+  String get name => ContentText.of(_name);
+  String get blurb => ContentText.of(_blurb);
   final List<String> kanji;
   final List<Story> stories;
 

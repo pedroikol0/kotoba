@@ -76,6 +76,7 @@ flutter:
     - assets/modules/
     - assets/exams/
     - assets/meanings/
+    - assets/guide/
   fonts:
     # Kana only (M PLUS 1 Code); everything else falls back to the other fonts.
     - family: KanaDigital

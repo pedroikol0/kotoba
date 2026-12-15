@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'features/notebook/content_text.dart';
+import 'features/notebook/glossary.dart';
 import 'features/settings/app_settings.dart';
 import 'features/study/pages/level_selection_page.dart';
+import 'features/tutorial/tutorial_page.dart';
 import 'l10n/gen/app_localizations.dart';
 import 'l10n/locale_controller.dart';
 import 'theme/app_theme.dart';
@@ -24,6 +27,8 @@ void main() async {
   );
   KThemeController.instance.select(settings.themeName);
   kanaDigital = settings.kanaFont == 'digital';
+
+  await Future.wait([Glossary.load(), ContentText.load()]);
 
   runApp(const KippuApp());
 }
@@ -99,7 +104,7 @@ class _KippuAppState extends State<KippuApp> with WidgetsBindingObserver {
             child: KBackground(child: child!),
           );
         },
-        home: const LevelSelectionPage(),
+        home: const FirstRun(child: LevelSelectionPage()),
       ),
     );
   }

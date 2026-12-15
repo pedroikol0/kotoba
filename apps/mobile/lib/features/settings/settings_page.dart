@@ -12,6 +12,7 @@ import '../study/pages/credits_page.dart';
 import '../study/speech.dart';
 import '../study/widgets/voice_picker.dart';
 import 'app_settings.dart';
+import '../tutorial/tutorial_page.dart';
 import 'progress_backup.dart';
 import '../../theme/motion.dart';
 
@@ -116,8 +117,8 @@ class SettingsPage extends StatelessWidget {
                     onChanged: s.setNewPerDay,
                   ),
                   _Choice<int>(
-                    title: tr.reviewsPerSession,
-                    hint: tr.reviewsPerSessionHint,
+                    title: tr.reviewsPerDay,
+                    hint: tr.reviewsPerDayHint,
                     value: s.maxReviews,
                     options: [
                       for (final n in AppSettings.maxReviewOptions)
@@ -179,6 +180,12 @@ class SettingsPage extends StatelessWidget {
                     hint: tr.gestureHintsHint,
                     value: s.showHints,
                     onChanged: s.setShowHints,
+                  ),
+                  _Toggle(
+                    title: tr.romajiSetting,
+                    hint: tr.romajiSettingHint,
+                    value: s.romaji,
+                    onChanged: s.setRomaji,
                   ),
                   _Toggle(
                     title: tr.vibration,
@@ -311,6 +318,12 @@ class SettingsPage extends StatelessWidget {
                     ),
 
                   _Heading(tr.sectionAbout),
+                  _Action(
+                    title: tr.tutReplay,
+                    hint: tr.tutReplayHint,
+                    label: tr.open,
+                    onTap: () => openTutorial(context),
+                  ),
                   _Action(
                     title: tr.credits,
                     hint: 'KANJIDIC2 · JMdict · KanjiVG · Tatoeba',

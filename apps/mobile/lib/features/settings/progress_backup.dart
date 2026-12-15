@@ -65,8 +65,8 @@ class ProgressBackup {
     bool mapOfMaps(bool Function(Map<dynamic, dynamic>) ok) =>
         v is Map && v.values.every((x) => x is Map && ok(x));
     return switch (k) {
-      'new_day' || 'bonus_day' => v is String,
-      'new_count' || 'bonus_count' => v is int,
+      'new_day' || 'bonus_day' || 'rev_day' => v is String,
+      'new_count' || 'bonus_count' || 'rev_count' => v is int,
       'study_days' ||
       'skipped_kanji' => v is List && v.every((d) => d is String),
       'modules' => mapOfMaps(

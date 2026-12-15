@@ -25,6 +25,7 @@ class Scheduler {
     List<double> weights = fsrs45Weights,
     this.learningStep = const Duration(minutes: 10),
     this.maxIntervalDays = 36500,
+    this.ladder = const [],
   }) : w = List.unmodifiable(weights) {
     assert(desiredRetention > 0.5 && desiredRetention < 1);
     assert(w.length == 17);
@@ -36,6 +37,12 @@ class Scheduler {
   /// How soon a failed card comes back within the same session.
   final Duration learningStep;
   final int maxIntervalDays;
+
+  /// Fixed days, counted from the day a card is learned, on which it comes
+  /// back before the memory model takes over. With a ladder a new card is
+  /// also shown once more the same day. Empty: the model decides from the
+  /// start.
+  final List<int> ladder;
 
   static const _decay = -0.5;
   static const _factor = 19 / 81;
@@ -52,8 +59,7 @@ class Scheduler {
 
   double _initStability(Rating r) => math.max(w[r.index], 0.1);
 
-  double _initDifficulty(Rating r) =>
-      _clampD(w[4] - w[5] * (_grade(r) - 3));
+  double _initDifficulty(Rating r) => _clampD(w[4] - w[5] * (_grade(r) - 3));
 
   double _nextDifficulty(double d, Rating r) {
     final moved = d - w[6] * (_grade(r) - 3);
@@ -86,6 +92,40 @@ class Scheduler {
 
   /// The card after being reviewed at [now] with [rating].
   SrsCard review(SrsCard card, Rating rating, DateTime now) {
+    final next = _modelled(card, rating, now);
+    // "Easy" means the card needs no drilling.
+    if (ladder.isEmpty || rating == Rating.easy) return next.copyWith(rung: 0);
+
+    SrsCard onRung(int rung, int days) => next.copyWith(
+          phase: CardPhase.review,
+          due: now.add(Duration(days: days)),
+          rung: rung,
+        );
+
+    switch (card.phase) {
+      case CardPhase.newCard:
+        // Seen once: once more today before it counts as learned.
+        return next.copyWith(
+          phase: CardPhase.learning,
+          due: now.add(learningStep),
+          rung: 0,
+        );
+      case CardPhase.learning:
+        return rating == Rating.again ? next : onRung(1, ladder.first);
+      case CardPhase.review:
+        // A mature card is left to the model, forgotten or not.
+        if (card.rung == 0) return next;
+        // Missed on the ladder: climb it again from the bottom.
+        if (rating == Rating.again) return next.copyWith(rung: 1);
+        if (card.rung >= ladder.length) return next.copyWith(rung: 0);
+        return onRung(card.rung + 1, ladder[card.rung] - ladder[card.rung - 1]);
+      case CardPhase.relearning:
+        if (card.rung == 0 || rating == Rating.again) return next;
+        return onRung(1, ladder.first);
+    }
+  }
+
+  SrsCard _modelled(SrsCard card, Rating rating, DateTime now) {
     final reps = card.reps + 1;
 
     switch (card.phase) {

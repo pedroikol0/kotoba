@@ -277,12 +277,7 @@ class BrandPage extends StatelessWidget {
                 child: Flashcard(
                   kanji: _sample,
                   phaseLabel: 'New',
-                  previews: const {
-                    Rating.again: '10m',
-                    Rating.hard: '1d',
-                    Rating.good: '4d',
-                    Rating.easy: '14d',
-                  },
+                  previews: const {Rating.again: '10m', Rating.good: '4d'},
                 ),
               ),
             ),

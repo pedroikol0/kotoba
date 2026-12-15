@@ -1,0 +1,1227 @@
+{
+ "Numbers & money": {
+  "pt": "Números e dinheiro",
+  "es": "Números y dinero",
+  "zh": "数字与金钱",
+  "hi": "संख्याएँ और पैसे",
+  "ar": "الأعداد والنقود"
+ },
+ "Count things and read prices.": {
+  "pt": "Conte coisas e leia preços.",
+  "es": "Cuenta cosas y lee precios.",
+  "zh": "数东西，看价格。",
+  "hi": "चीज़ें गिनें और दाम पढ़ें।",
+  "ar": "عُدّ الأشياء واقرأ الأسعار."
+ },
+ "At the shop": {
+  "pt": "Na loja",
+  "es": "En la tienda",
+  "zh": "在商店",
+  "hi": "दुकान पर",
+  "ar": "في المتجر"
+ },
+ "Today I bought two apples. An apple is 100 yen each. In all it was 200 yen. I had 1,000 yen in my wallet. The change is 800 yen.": {
+  "pt": "Hoje comprei duas maçãs. Cada maçã custa 100 ienes. Ao todo foram 200 ienes. Eu tinha 1.000 ienes na carteira. O troco é de 800 ienes.",
+  "es": "Hoy compré dos manzanas. Cada manzana cuesta 100 yenes. En total fueron 200 yenes. Tenía 1.000 yenes en la cartera. El cambio son 800 yenes.",
+  "zh": "今天我买了两个苹果。一个苹果100日元。一共200日元。钱包里有1000日元。找回800日元。",
+  "hi": "आज मैंने दो सेब खरीदे। एक सेब 100 येन का है। कुल 200 येन हुए। मेरे बटुए में 1,000 येन थे। बाकी 800 येन मिले।",
+  "ar": "اشتريت اليوم تفاحتين. التفاحة الواحدة بمئة ين. المجموع مئتا ين. كان في محفظتي ألف ين. والباقي ثمانمئة ين."
+ },
+ "Our house": {
+  "pt": "Nossa casa",
+  "es": "Nuestra casa",
+  "zh": "我们的家",
+  "hi": "हमारा घर",
+  "ar": "بيتنا"
+ },
+ "The house has four rooms. There are nine windows. There are six chairs and two desks. There are ten books. I have 500 yen.": {
+  "pt": "A casa tem quatro cômodos. Há nove janelas. Há seis cadeiras e duas mesas. Há dez livros. Eu tenho 500 ienes.",
+  "es": "La casa tiene cuatro habitaciones. Hay nueve ventanas. Hay seis sillas y dos escritorios. Hay diez libros. Tengo 500 yenes.",
+  "zh": "房子有四个房间。有九扇窗户。有六把椅子和两张桌子。有十本书。我有500日元。",
+  "hi": "घर में चार कमरे हैं। नौ खिड़कियाँ हैं। छह कुर्सियाँ और दो मेज़ें हैं। दस किताबें हैं। मेरे पास 500 येन हैं।",
+  "ar": "في البيت أربع غرف. فيه تسع نوافذ. فيه ستة كراسي ومكتبان. فيه عشرة كتب. معي خمسمئة ين."
+ },
+ "The bank": {
+  "pt": "O banco",
+  "es": "El banco",
+  "zh": "银行",
+  "hi": "बैंक",
+  "ar": "المصرف"
+ },
+ "At the bank I took out 10,000 yen. I bought a 3,000-yen book. 7,000 yen is left. Tomorrow I will use only 5,000 yen. Then 2,000 yen will remain. Of that, 1,000 yen will go on snacks.": {
+  "pt": "No banco, saquei 10.000 ienes. Comprei um livro de 3.000 ienes. Sobraram 7.000 ienes. Amanhã vou usar só 5.000. Então vão sobrar 2.000. Desse valor, 1.000 vão para lanches.",
+  "es": "En el banco saqué 10.000 yenes. Compré un libro de 3.000 yenes. Quedan 7.000 yenes. Mañana usaré solo 5.000. Entonces quedarán 2.000. De eso, 1.000 serán para dulces.",
+  "zh": "我在银行取了1万日元。买了一本3000日元的书。还剩7000日元。明天只用5000日元。那样会剩2000日元。其中1000日元用来买零食。",
+  "hi": "बैंक से मैंने 10,000 येन निकाले। 3,000 येन की एक किताब खरीदी। 7,000 येन बचे हैं। कल मैं सिर्फ़ 5,000 येन खर्च करूँगा। तब 2,000 येन बचेंगे। उनमें से 1,000 येन नाश्ते पर जाएँगे।",
+  "ar": "سحبت من المصرف عشرة آلاف ين. اشتريت كتابًا بثلاثة آلاف ين. بقيت سبعة آلاف. غدًا سأنفق خمسة آلاف فقط. فيبقى ألفان، منهما ألف للوجبات الخفيفة."
+ },
+ "The bus": {
+  "pt": "O ônibus",
+  "es": "El autobús",
+  "zh": "公交车",
+  "hi": "बस",
+  "ar": "الحافلة"
+ },
+ "The two of us took the bus. It is 150 yen each. We paid 300 yen for both. I handed over 500 yen, so the change was 200 yen. We got off at the eighth stop. With 10 yen of the change I bought gum.": {
+  "pt": "Nós dois pegamos o ônibus. São 150 ienes cada. Pagamos 300 ienes pelos dois. Entreguei 500 ienes, então o troco foi de 200. Descemos no oitavo ponto. Com 10 ienes do troco comprei chiclete.",
+  "es": "Los dos tomamos el autobús. Son 150 yenes cada uno. Pagamos 300 yenes por los dos. Entregué 500 yenes, así que el cambio fue de 200. Bajamos en la octava parada. Con 10 yenes del cambio compré chicle.",
+  "zh": "我们两个人坐了公交车。每人150日元。两个人付了300日元。我给了500日元，所以找回200日元。我们在第八站下车。我用找回的10日元买了口香糖。",
+  "hi": "हम दोनों बस में चढ़े। किराया 150 येन प्रति व्यक्ति है। दोनों के 300 येन दिए। मैंने 500 येन दिए, तो 200 येन वापस मिले। हम आठवें स्टॉप पर उतरे। बचे पैसों के 10 येन से मैंने च्युइंग गम ली।",
+  "ar": "ركبنا الحافلة نحن الاثنين. الأجرة مئة وخمسون ينًا للشخص. دفعنا ثلاثمئة ين عنا معًا. أعطيت خمسمئة ين فكان الباقي مئتين. نزلنا في المحطة الثامنة. واشتريت علكة بعشرة ينات من الباقي."
+ },
+ "Lucky numbers": {
+  "pt": "Números da sorte",
+  "es": "Números de la suerte",
+  "zh": "幸运数字",
+  "hi": "भाग्यशाली अंक",
+  "ar": "أرقام الحظ"
+ },
+ "My favorite number is seven. My friend likes eight. I do not like nine. In the lottery I chose the numbers three, five and four.": {
+  "pt": "Meu número favorito é o sete. Meu amigo gosta do oito. Eu não gosto do nove. Na loteria, escolhi os números três, cinco e quatro.",
+  "es": "Mi número favorito es el siete. A mi amigo le gusta el ocho. A mí no me gusta el nueve. En la lotería elegí los números tres, cinco y cuatro.",
+  "zh": "我最喜欢的数字是七。我的朋友喜欢八。我不喜欢九。买彩票时我选了三、五、四。",
+  "hi": "मेरा पसंदीदा अंक सात है। मेरे दोस्त को आठ पसंद है। मुझे नौ पसंद नहीं। लॉटरी में मैंने तीन, पाँच और चार चुने।",
+  "ar": "رقمي المفضل سبعة. وصديقي يحب الثمانية. وأنا لا أحب التسعة. في اليانصيب اخترت ثلاثة وخمسة وأربعة."
+ },
+ "Time": {
+  "pt": "Tempo",
+  "es": "El tiempo",
+  "zh": "时间",
+  "hi": "समय",
+  "ar": "الوقت"
+ },
+ "Hours, days, months and years.": {
+  "pt": "Horas, dias, meses e anos.",
+  "es": "Horas, días, meses y años.",
+  "zh": "小时、日子、月和年。",
+  "hi": "घंटे, दिन, महीने और साल।",
+  "ar": "الساعات والأيام والشهور والسنون."
+ },
+ "My day": {
+  "pt": "Meu dia",
+  "es": "Mi día",
+  "zh": "我的一天",
+  "hi": "मेरा दिन",
+  "ar": "يومي"
+ },
+ "Every day I get up at seven. At half past seven I eat breakfast, and at nine in the morning I go to school. At four in the afternoon I come home.": {
+  "pt": "Todo dia eu me levanto às sete. Às sete e meia tomo café da manhã e às nove vou para a escola. Às quatro da tarde volto para casa.",
+  "es": "Todos los días me levanto a las siete. A las siete y media desayuno y a las nueve voy a la escuela. A las cuatro de la tarde vuelvo a casa.",
+  "zh": "我每天七点起床。七点半吃早饭，上午九点去学校。下午四点回家。",
+  "hi": "मैं रोज़ सात बजे उठता हूँ। साढ़े सात बजे नाश्ता करता हूँ और सुबह नौ बजे स्कूल जाता हूँ। शाम चार बजे घर लौटता हूँ।",
+  "ar": "أستيقظ كل يوم في السابعة. أتناول الفطور في السابعة والنصف وأذهب إلى المدرسة في التاسعة صباحًا. وأعود إلى البيت في الرابعة عصرًا."
+ },
+ "Dates": {
+  "pt": "Datas",
+  "es": "Fechas",
+  "zh": "日期",
+  "hi": "तारीखें",
+  "ar": "التواريخ"
+ },
+ "Today is March 3rd. On the 5th it is my friend's birthday. The 10th is a day off. This month is busy.": {
+  "pt": "Hoje é 3 de março. Dia 5 é o aniversário do meu amigo. Dia 10 é folga. Este mês está corrido.",
+  "es": "Hoy es 3 de marzo. El día 5 es el cumpleaños de mi amigo. El 10 es día libre. Este mes hay mucho que hacer.",
+  "zh": "今天是3月3日。5号是朋友的生日。10号是休息日。这个月很忙。",
+  "hi": "आज 3 मार्च है। 5 तारीख को मेरे दोस्त का जन्मदिन है। 10 तारीख को छुट्टी है। इस महीने बहुत व्यस्तता है।",
+  "ar": "اليوم الثالث من مارس. في الخامس عيد ميلاد صديقي. والعاشر يوم عطلة. هذا الشهر مزدحم."
+ },
+ "The year ahead": {
+  "pt": "O ano que vem aí",
+  "es": "El año que viene",
+  "zh": "新的一年",
+  "hi": "आने वाला साल",
+  "ar": "العام المقبل"
+ },
+ "This year is almost over. Every year I take ten days off in December. I stay home until January 2nd.": {
+  "pt": "Este ano está quase acabando. Todo ano tiro dez dias de folga em dezembro. Fico em casa até 2 de janeiro.",
+  "es": "Este año casi termina. Cada año me tomo diez días libres en diciembre. Me quedo en casa hasta el 2 de enero.",
+  "zh": "今年快要过完了。每年12月我都休十天假。我在家待到1月2日。",
+  "hi": "यह साल लगभग खत्म हो गया है। हर साल दिसंबर में मैं दस दिन की छुट्टी लेता हूँ। 2 जनवरी तक घर पर रहता हूँ।",
+  "ar": "أوشك هذا العام على الانتهاء. آخذ كل عام عشرة أيام إجازة في ديسمبر. وأبقى في البيت حتى الثاني من يناير."
+ },
+ "Meeting a friend": {
+  "pt": "Encontro com um amigo",
+  "es": "Quedar con un amigo",
+  "zh": "和朋友见面",
+  "hi": "दोस्त से मिलना",
+  "ar": "لقاء صديق"
+ },
+ "We are meeting at one in the afternoon. I left home an hour before. It ended before two o'clock. After that we chatted until four.": {
+  "pt": "Vamos nos encontrar à uma da tarde. Saí de casa uma hora antes. Terminou antes das duas. Depois conversamos até as quatro.",
+  "es": "Quedamos a la una de la tarde. Salí de casa una hora antes. Terminó antes de las dos. Después charlamos hasta las cuatro.",
+  "zh": "我们下午一点见面。我提前一个小时出了家门。两点前就结束了。之后我们一直聊到四点。",
+  "hi": "हम दोपहर एक बजे मिलने वाले हैं। मैं एक घंटा पहले घर से निकला। दो बजे से पहले काम खत्म हो गया। उसके बाद हम चार बजे तक बातें करते रहे।",
+  "ar": "موعدنا في الواحدة ظهرًا. خرجت من البيت قبل ساعة. انتهى الأمر قبل الثانية. ثم تحادثنا حتى الرابعة."
+ },
+ "Study time": {
+  "pt": "Hora de estudar",
+  "es": "Hora de estudiar",
+  "zh": "学习时间",
+  "hi": "पढ़ाई का समय",
+  "ar": "وقت الدراسة"
+ },
+ "It is half past nine now. Every day I study at this time. I do two hours and go to bed at half past eleven. I plan to keep it up for half a year.": {
+  "pt": "Agora são nove e meia. Todo dia estudo neste horário. Estudo duas horas e vou dormir às onze e meia. Pretendo continuar assim por meio ano.",
+  "es": "Ahora son las nueve y media. Todos los días estudio a esta hora. Estudio dos horas y me acuesto a las once y media. Pienso seguir así medio año.",
+  "zh": "现在九点半。我每天这个时间学习。学两个小时，十一点半睡觉。我打算坚持半年。",
+  "hi": "अभी साढ़े नौ बजे हैं। मैं रोज़ इसी समय पढ़ता हूँ। दो घंटे पढ़कर साढ़े ग्यारह बजे सोता हूँ। आधे साल तक ऐसा जारी रखने का इरादा है।",
+  "ar": "الساعة الآن التاسعة والنصف. أدرس كل يوم في هذا الوقت. أدرس ساعتين وأنام في الحادية عشرة والنصف. أنوي المواظبة نصف سنة."
+ },
+ "People": {
+  "pt": "Pessoas",
+  "es": "Personas",
+  "zh": "人物",
+  "hi": "लोग",
+  "ar": "الناس"
+ },
+ "Family, friends and names.": {
+  "pt": "Família, amigos e nomes.",
+  "es": "Familia, amigos y nombres.",
+  "zh": "家人、朋友和名字。",
+  "hi": "परिवार, दोस्त और नाम।",
+  "ar": "العائلة والأصدقاء والأسماء."
+ },
+ "My family": {
+  "pt": "Minha família",
+  "es": "Mi familia",
+  "zh": "我的家人",
+  "hi": "मेरा परिवार",
+  "ar": "عائلتي"
+ },
+ "My family has five people. There are my father and mother, and two girls and one boy. Everyone has a different name.": {
+  "pt": "Minha família tem cinco pessoas. São meu pai e minha mãe, duas meninas e um menino. Cada um tem um nome diferente.",
+  "es": "Mi familia tiene cinco personas. Están mi padre y mi madre, dos niñas y un niño. Cada uno tiene un nombre distinto.",
+  "zh": "我家有五口人。有爸爸妈妈、两个女孩和一个男孩。每个人名字都不一样。",
+  "hi": "मेरे परिवार में पाँच लोग हैं। पिता और माँ, दो लड़कियाँ और एक लड़का। सबके नाम अलग हैं।",
+  "ar": "عائلتي خمسة أفراد. أبي وأمي، وبنتان وولد واحد. لكل منا اسم مختلف."
+ },
+ "A new friend": {
+  "pt": "Um novo amigo",
+  "es": "Una nueva amiga",
+  "zh": "新朋友",
+  "hi": "नया दोस्त",
+  "ar": "صديقة جديدة"
+ },
+ "Today I made a new friend. She is a woman and her name is Hana. The two of us chatted until the afternoon.": {
+  "pt": "Hoje fiz uma nova amizade. É uma mulher e se chama Hana. Nós duas conversamos até a tarde.",
+  "es": "Hoy hice una nueva amiga. Es una mujer y se llama Hana. Las dos charlamos hasta la tarde.",
+  "zh": "今天我交了一个新朋友。她是女生，名叫花。我们两个聊到了下午。",
+  "hi": "आज मेरी एक नई दोस्ती हुई। वह महिला है और उसका नाम हाना है। हम दोनों दोपहर बाद तक बातें करते रहे।",
+  "ar": "تعرفت اليوم على صديقة جديدة. هي امرأة واسمها هانا. تحادثنا نحن الاثنتين حتى العصر."
+ },
+ "Mother and father": {
+  "pt": "Mãe e pai",
+  "es": "Madre y padre",
+  "zh": "妈妈和爸爸",
+  "hi": "माँ और पिता",
+  "ar": "أمي وأبي"
+ },
+ "My mother gets up early every day. My father leaves at nine. I, the child, go to school at half past eight.": {
+  "pt": "Minha mãe acorda cedo todo dia. Meu pai sai às nove. Eu, o filho, vou para a escola às oito e meia.",
+  "es": "Mi madre se levanta temprano cada día. Mi padre sale a las nueve. Yo, el hijo, voy a la escuela a las ocho y media.",
+  "zh": "妈妈每天起得很早。爸爸九点出门。作为孩子的我八点半去上学。",
+  "hi": "मेरी माँ रोज़ जल्दी उठती हैं। पिता नौ बजे निकलते हैं। मैं, उनका बच्चा, साढ़े आठ बजे स्कूल जाता हूँ।",
+  "ar": "تستيقظ أمي مبكرًا كل يوم. ويخرج أبي في التاسعة. وأنا ابنهما أذهب إلى المدرسة في الثامنة والنصف."
+ },
+ "Introducing myself": {
+  "pt": "Apresentação",
+  "es": "Me presento",
+  "zh": "自我介绍",
+  "hi": "अपना परिचय",
+  "ar": "أعرّف بنفسي"
+ },
+ "My name is Ken. I am a boy, in a class of ten people. I have lots of friends and every day is fun.": {
+  "pt": "Meu nome é Ken. Sou um menino, numa turma de dez pessoas. Tenho muitos amigos e todo dia é divertido.",
+  "es": "Me llamo Ken. Soy un niño, en una clase de diez personas. Tengo muchos amigos y cada día es divertido.",
+  "zh": "我叫健。我是男孩，班里有十个人。我有很多朋友，每天都很开心。",
+  "hi": "मेरा नाम केन है। मैं लड़का हूँ, दस लोगों की कक्षा में। मेरे बहुत दोस्त हैं और हर दिन मज़ेदार है।",
+  "ar": "اسمي كين. أنا ولد في صف من عشرة أشخاص. لي أصدقاء كثيرون وكل يوم ممتع."
+ },
+ "Who is it?": {
+  "pt": "Quem é?",
+  "es": "¿Quién es?",
+  "zh": "那是谁？",
+  "hi": "वह कौन है?",
+  "ar": "من هذا؟"
+ },
+ "There is one woman. There are also two men. That woman is my mother, who came to pick up her child.": {
+  "pt": "Há uma mulher. Também há dois homens. Aquela mulher é minha mãe, que veio buscar o filho.",
+  "es": "Hay una mujer. También hay dos hombres. Esa mujer es mi madre, que vino a recoger a su hijo.",
+  "zh": "有一个女人。还有两个男人。那个女人是我妈妈，来接孩子的。",
+  "hi": "एक महिला है। दो पुरुष भी हैं। वह महिला मेरी माँ है, जो अपने बच्चे को लेने आई है।",
+  "ar": "هناك امرأة واحدة. وهناك رجلان أيضًا. تلك المرأة أمي وقد جاءت لتأخذ ابنها."
+ },
+ "Nature & weather": {
+  "pt": "Natureza e clima",
+  "es": "Naturaleza y clima",
+  "zh": "自然与天气",
+  "hi": "प्रकृति और मौसम",
+  "ar": "الطبيعة والطقس"
+ },
+ "Mountains, rivers and the sky.": {
+  "pt": "Montanhas, rios e o céu.",
+  "es": "Montañas, ríos y el cielo.",
+  "zh": "山、河和天空。",
+  "hi": "पहाड़, नदियाँ और आकाश।",
+  "ar": "الجبال والأنهار والسماء."
+ },
+ "Rainy weather": {
+  "pt": "Tempo chuvoso",
+  "es": "Tiempo lluvioso",
+  "zh": "下雨天",
+  "hi": "बरसात का मौसम",
+  "ar": "طقس ماطر"
+ },
+ "Today's weather is rain. The mountain cannot be seen for the clouds. I hear the sound of water. The river has risen.": {
+  "pt": "O tempo hoje é de chuva. A montanha não aparece por causa das nuvens. Ouço o som da água. O rio subiu.",
+  "es": "Hoy llueve. La montaña no se ve por las nubes. Oigo el sonido del agua. El río ha subido.",
+  "zh": "今天下雨。云挡住了山，看不见。我听到水声。河水涨了。",
+  "hi": "आज बारिश है। बादलों के कारण पहाड़ दिखाई नहीं देता। पानी की आवाज़ सुनाई देती है। नदी चढ़ गई है।",
+  "ar": "طقس اليوم ماطر. الجبل محجوب بالغيوم. أسمع صوت الماء. ارتفع النهر."
+ },
+ "Picnic": {
+  "pt": "Piquenique",
+  "es": "Pícnic",
+  "zh": "野餐",
+  "hi": "पिकनिक",
+  "ar": "نزهة"
+ },
+ "We went on a picnic to the mountain. By the river we lit a fire. We drank water and rested in the shade of a tree. The weather was good and it was perfect.": {
+  "pt": "Fomos fazer um piquenique na montanha. À beira do rio acendemos uma fogueira. Bebemos água e descansamos à sombra de uma árvore. O tempo estava bom, foi perfeito.",
+  "es": "Fuimos de pícnic a la montaña. Junto al río encendimos un fuego. Bebimos agua y descansamos a la sombra de un árbol. Hacía buen tiempo, fue perfecto.",
+  "zh": "我们去山上野餐。在河边生了火。喝了水，在树荫下休息。天气很好，一切刚刚好。",
+  "hi": "हम पहाड़ पर पिकनिक पर गए। नदी किनारे आग जलाई। पानी पिया और पेड़ की छाँव में आराम किया। मौसम अच्छा था, सब बढ़िया रहा।",
+  "ar": "ذهبنا في نزهة إلى الجبل. أشعلنا نارًا عند النهر. شربنا الماء واسترحنا في ظل شجرة. كان الطقس جميلًا وكل شيء على ما يرام."
+ },
+ "The gold mountain": {
+  "pt": "A montanha de ouro",
+  "es": "La montaña de oro",
+  "zh": "金山",
+  "hi": "सोने का पहाड़",
+  "ar": "جبل الذهب"
+ },
+ "Long ago, gold came out of the soil of the mountain. The villagers got a lot of money. But the water ran out and the fire went out too.": {
+  "pt": "Há muito tempo, saiu ouro da terra da montanha. Os moradores ganharam muito dinheiro. Mas a água acabou e o fogo também se apagou.",
+  "es": "Hace mucho tiempo salió oro de la tierra de la montaña. Los aldeanos ganaron mucho dinero. Pero se acabó el agua y también se apagó el fuego.",
+  "zh": "很久以前，山里的土中出了金子。村民们赚了很多钱。可是水用完了，火也熄了。",
+  "hi": "बहुत पहले पहाड़ की मिट्टी से सोना निकला। गाँव वालों ने बहुत पैसा कमाया। पर पानी खत्म हो गया और आग भी बुझ गई।",
+  "ar": "في قديم الزمان خرج الذهب من تراب الجبل. فنال أهل القرية مالًا كثيرًا. لكن الماء نفد وانطفأت النار أيضًا."
+ },
+ "A rainy day": {
+  "pt": "Um dia de chuva",
+  "es": "Un día de lluvia",
+  "zh": "雨中的一天",
+  "hi": "बारिश का एक दिन",
+  "ar": "يوم ماطر"
+ },
+ "On a rainy day I walked by the river with my mother. A lot of water was flowing. The forecast says it will rain every day.": {
+  "pt": "Num dia de chuva, caminhei à beira do rio com minha mãe. Corria muita água. A previsão diz que vai chover todos os dias.",
+  "es": "Un día de lluvia caminé junto al río con mi madre. Corría mucha agua. El pronóstico dice que lloverá todos los días.",
+  "zh": "下雨天，我和妈妈沿着河边走。河里水很多。天气预报说每天都会下雨。",
+  "hi": "एक बरसाती दिन मैं माँ के साथ नदी किनारे टहला। बहुत पानी बह रहा था। पूर्वानुमान है कि रोज़ बारिश होगी।",
+  "ar": "في يوم ماطر مشيت مع أمي بمحاذاة النهر. كان الماء يجري غزيرًا. تقول النشرة إن المطر سيهطل كل يوم."
+ },
+ "Five things": {
+  "pt": "Cinco elementos",
+  "es": "Cinco elementos",
+  "zh": "五行",
+  "hi": "पाँच तत्व",
+  "ar": "خمسة أشياء"
+ },
+ "Tree, fire, earth, metal, water. These are the names of five things people thought of long ago. The weather is nice today, so I will study outside.": {
+  "pt": "Árvore, fogo, terra, metal, água. São os nomes de cinco coisas que as pessoas imaginaram há muito tempo. O tempo está bom hoje, então vou estudar ao ar livre.",
+  "es": "Árbol, fuego, tierra, metal, agua. Son los nombres de cinco cosas que la gente ideó hace mucho. Hoy hace buen tiempo, así que estudiaré fuera.",
+  "zh": "木、火、土、金、水。这是古人想出的五样东西的名称。今天天气好，我要在外面学习。",
+  "hi": "पेड़, आग, मिट्टी, धातु, पानी। ये पाँच चीज़ों के नाम हैं जो लोगों ने बहुत पहले सोचे थे। आज मौसम अच्छा है, इसलिए मैं बाहर पढ़ूँगा।",
+  "ar": "الشجر والنار والتراب والمعدن والماء. هذه أسماء خمسة أشياء تصورها الناس قديمًا. الطقس جميل اليوم، فسأدرس في الخارج."
+ },
+ "Directions & places": {
+  "pt": "Direções e lugares",
+  "es": "Direcciones y lugares",
+  "zh": "方向与地点",
+  "hi": "दिशाएँ और जगहें",
+  "ar": "الاتجاهات والأماكن"
+ },
+ "Up, down, left, right and the compass.": {
+  "pt": "Cima, baixo, esquerda, direita e os pontos cardeais.",
+  "es": "Arriba, abajo, izquierda, derecha y los puntos cardinales.",
+  "zh": "上下左右和东南西北。",
+  "hi": "ऊपर, नीचे, बाएँ, दाएँ और चारों दिशाएँ।",
+  "ar": "فوق وتحت ويسار ويمين والجهات الأربع."
+ },
+ "Where is it?": {
+  "pt": "Onde está?",
+  "es": "¿Dónde está?",
+  "zh": "在哪里？",
+  "hi": "वह कहाँ है?",
+  "ar": "أين هو؟"
+ },
+ "There is a book on the desk. There is a bag under the chair. From the right window I see a mountain, from the left one a river. It is warm inside and cold outside.": {
+  "pt": "Há um livro em cima da mesa. Há uma bolsa embaixo da cadeira. Da janela direita vejo uma montanha; da esquerda, um rio. Dentro está quente e fora está frio.",
+  "es": "Hay un libro sobre el escritorio. Hay un bolso debajo de la silla. Por la ventana derecha veo una montaña; por la izquierda, un río. Dentro hace calor y fuera hace frío.",
+  "zh": "桌子上有一本书。椅子下面有一个包。从右边的窗户能看到山，从左边的能看到河。里面暖和，外面很冷。",
+  "hi": "मेज़ पर एक किताब है। कुर्सी के नीचे एक थैला है। दाईं खिड़की से पहाड़ दिखता है, बाईं से नदी। अंदर गर्म है और बाहर ठंड है।",
+  "ar": "على المكتب كتاب. وتحت الكرسي حقيبة. من النافذة اليمنى أرى جبلًا ومن اليسرى نهرًا. الجو دافئ في الداخل وبارد في الخارج."
+ },
+ "The compass": {
+  "pt": "A bússola",
+  "es": "La brújula",
+  "zh": "指南针",
+  "hi": "कम्पास",
+  "ar": "البوصلة"
+ },
+ "On a map north is up and south is down. East is right and west is left. If you turn right, the station is on the left.": {
+  "pt": "No mapa, o norte fica em cima e o sul embaixo. O leste é à direita e o oeste à esquerda. Virando à direita, a estação fica à esquerda.",
+  "es": "En el mapa el norte está arriba y el sur abajo. El este es la derecha y el oeste la izquierda. Si giras a la derecha, la estación está a la izquierda.",
+  "zh": "地图上北在上，南在下。东在右，西在左。向右转，车站就在左边。",
+  "hi": "नक्शे में उत्तर ऊपर और दक्षिण नीचे होता है। पूर्व दाईं ओर और पश्चिम बाईं ओर। दाएँ मुड़ें तो स्टेशन बाईं ओर है।",
+  "ar": "في الخريطة الشمال فوق والجنوب تحت. الشرق يمين والغرب يسار. إذا انعطفت يمينًا فالمحطة على يسارك."
+ },
+ "Countries": {
+  "pt": "Países",
+  "es": "Países",
+  "zh": "国家",
+  "hi": "देश",
+  "ar": "البلدان"
+ },
+ "My country is in the south. Neighboring China is in the north. I go abroad every year.": {
+  "pt": "Meu país fica no sul. A vizinha China fica ao norte. Vou ao exterior todo ano.",
+  "es": "Mi país está en el sur. La vecina China está al norte. Voy al extranjero todos los años.",
+  "zh": "我的国家在南边。邻国中国在北边。我每年都出国。",
+  "hi": "मेरा देश दक्षिण में है। पड़ोसी चीन उत्तर में है। मैं हर साल विदेश जाता हूँ।",
+  "ar": "بلدي في الجنوب. والصين المجاورة في الشمال. أسافر إلى الخارج كل عام."
+ },
+ "At the park": {
+  "pt": "No parque",
+  "es": "En el parque",
+  "zh": "在公园",
+  "hi": "पार्क में",
+  "ar": "في الحديقة"
+ },
+ "Inside the park there is a tree. Under the tree is a girl. To the right is a boy, and above there is a bird.": {
+  "pt": "Dentro do parque há uma árvore. Embaixo da árvore há uma menina. À direita há um menino e, em cima, um pássaro.",
+  "es": "Dentro del parque hay un árbol. Debajo del árbol hay una niña. A la derecha hay un niño y arriba un pájaro.",
+  "zh": "公园里有一棵树。树下有一个女孩。右边有一个男孩，上面有一只鸟。",
+  "hi": "पार्क के अंदर एक पेड़ है। पेड़ के नीचे एक लड़की है। दाईं ओर एक लड़का है और ऊपर एक पक्षी।",
+  "ar": "داخل الحديقة شجرة. وتحت الشجرة بنت. وإلى اليمين ولد، وفي الأعلى طائر."
+ },
+ "Across the country": {
+  "pt": "Cruzando o país",
+  "es": "Por todo el país",
+  "zh": "横穿全国",
+  "hi": "देश के आर-पार",
+  "ar": "عبر البلاد"
+ },
+ "From east to west we cross one country by bus. The north had rain, but the south had good weather.": {
+  "pt": "De leste a oeste, atravessamos um país de ônibus. No norte choveu, mas no sul o tempo estava bom.",
+  "es": "De este a oeste cruzamos un país en autobús. En el norte llovió, pero en el sur hacía buen tiempo.",
+  "zh": "我们坐公交车从东到西穿越一个国家。北边下了雨，南边天气很好。",
+  "hi": "हम बस से एक देश को पूर्व से पश्चिम तक पार करते हैं। उत्तर में बारिश थी, पर दक्षिण में मौसम अच्छा था।",
+  "ar": "نعبر بلدًا بالحافلة من شرقه إلى غربه. أمطرت في الشمال، أما الجنوب فكان طقسه جميلًا."
+ },
+ "Describing things": {
+  "pt": "Descrevendo coisas",
+  "es": "Describir cosas",
+  "zh": "描述事物",
+  "hi": "चीज़ों का वर्णन",
+  "ar": "وصف الأشياء"
+ },
+ "Big, small, tall, long, white; cars and what.": {
+  "pt": "Grande, pequeno, alto, longo, branco; carros e \"o quê\".",
+  "es": "Grande, pequeño, alto, largo, blanco; coches y «qué».",
+  "zh": "大、小、高、长、白；汽车和“什么”。",
+  "hi": "बड़ा, छोटा, ऊँचा, लंबा, सफ़ेद; गाड़ियाँ और \"क्या\"।",
+  "ar": "كبير وصغير وعالٍ وطويل وأبيض؛ والسيارات و«ماذا»."
+ },
+ "My town": {
+  "pt": "Minha cidade",
+  "es": "Mi ciudad",
+  "zh": "我的小镇",
+  "hi": "मेरा शहर",
+  "ar": "مدينتي"
+ },
+ "My town has a big park. There are also small shops. Next to the tall building there is a long road and a white house. There are few cars.": {
+  "pt": "Minha cidade tem um parque grande. Também há lojas pequenas. Ao lado do prédio alto há uma rua longa e uma casa branca. Há poucos carros.",
+  "es": "Mi ciudad tiene un parque grande. También hay tiendas pequeñas. Junto al edificio alto hay una calle larga y una casa blanca. Hay pocos coches.",
+  "zh": "我的小镇有一个大公园。也有一些小店。高楼旁边有一条长路和一座白房子。车很少。",
+  "hi": "मेरे शहर में एक बड़ा पार्क है। छोटी दुकानें भी हैं। ऊँची इमारत के पास एक लंबी सड़क और एक सफ़ेद घर है। गाड़ियाँ कम हैं।",
+  "ar": "في مدينتي حديقة كبيرة. وفيها متاجر صغيرة أيضًا. بجانب المبنى العالي طريق طويل وبيت أبيض. السيارات قليلة."
+ },
+ "Shopping": {
+  "pt": "Compras",
+  "es": "De compras",
+  "zh": "买东西",
+  "hi": "खरीदारी",
+  "ar": "التسوق"
+ },
+ "What will you buy? I want a small white bag. How many yen is it? That is expensive. The big one is 5,000 yen.": {
+  "pt": "O que você vai comprar? Quero uma bolsa branca pequena. Quantos ienes é? É caro. A grande custa 5.000 ienes.",
+  "es": "¿Qué vas a comprar? Quiero un bolso blanco pequeño. ¿Cuántos yenes cuesta? Es caro. El grande cuesta 5.000 yenes.",
+  "zh": "你要买什么？我想要一个白色的小包。多少日元？好贵。大的要5000日元。",
+  "hi": "आप क्या खरीदेंगे? मुझे एक छोटा सफ़ेद थैला चाहिए। कितने येन का है? यह महँगा है। बड़ा वाला 5,000 येन का है।",
+  "ar": "ماذا ستشتري؟ أريد حقيبة بيضاء صغيرة. بكم ين هي؟ إنها غالية. الكبيرة بخمسة آلاف ين."
+ },
+ "The train": {
+  "pt": "O trem",
+  "es": "El tren",
+  "zh": "电车",
+  "hi": "रेलगाड़ी",
+  "ar": "القطار"
+ },
+ "In the morning I take the train. What time is it? Eight o'clock. It is faster than a car. I learned the long station name. It runs on electricity.": {
+  "pt": "De manhã pego o trem. Que horas são? Oito horas. É mais rápido que o carro. Aprendi o nome comprido da estação. Ele funciona com eletricidade.",
+  "es": "Por la mañana tomo el tren. ¿Qué hora es? Las ocho. Es más rápido que el coche. Aprendí el nombre largo de la estación. Funciona con electricidad.",
+  "zh": "早上我坐电车。几点了？八点。电车比汽车快。我记住了长长的站名。它靠电运行。",
+  "hi": "सुबह मैं ट्रेन पकड़ता हूँ। कितने बजे हैं? आठ बजे। यह कार से तेज़ है। मैंने स्टेशन का लंबा नाम याद कर लिया। यह बिजली से चलती है।",
+  "ar": "أركب القطار صباحًا. كم الساعة؟ الثامنة. إنه أسرع من السيارة. حفظت اسم المحطة الطويل. وهو يسير بالكهرباء."
+ },
+ "Dog and cat": {
+  "pt": "Cachorro e gato",
+  "es": "Perro y gato",
+  "zh": "狗和猫",
+  "hi": "कुत्ता और बिल्ली",
+  "ar": "كلب وقط"
+ },
+ "There is a big dog and a small cat. The dog is white and the cat is black. They stroll along a long road together. Whatever they are up to, they walk together every day.": {
+  "pt": "Há um cachorro grande e um gato pequeno. O cachorro é branco e o gato é preto. Passeiam juntos por uma rua longa. Façam o que fizerem, andam juntos todo dia.",
+  "es": "Hay un perro grande y un gato pequeño. El perro es blanco y el gato negro. Pasean juntos por una calle larga. Hagan lo que hagan, caminan juntos cada día.",
+  "zh": "有一只大狗和一只小猫。狗是白色的，猫是黑色的。它们一起在长长的路上散步。不管做什么，每天都走在一起。",
+  "hi": "एक बड़ा कुत्ता और एक छोटी बिल्ली है। कुत्ता सफ़ेद है और बिल्ली काली। वे एक लंबी सड़क पर साथ टहलते हैं। कुछ भी हो, रोज़ साथ चलते हैं।",
+  "ar": "هناك كلب كبير وقط صغير. الكلب أبيض والقط أسود. يتمشيان معًا في طريق طويل. مهما فعلا، يمشيان معًا كل يوم."
+ },
+ "A drive": {
+  "pt": "Um passeio de carro",
+  "es": "Un paseo en coche",
+  "zh": "兜风",
+  "hi": "गाड़ी की सैर",
+  "ar": "جولة بالسيارة"
+ },
+ "We came to a high mountain by car. The road was long. There was a white house with nothing around it.": {
+  "pt": "Chegamos de carro a uma montanha alta. A estrada era longa. Havia uma casa branca sem nada em volta.",
+  "es": "Llegamos en coche a una montaña alta. El camino era largo. Había una casa blanca sin nada alrededor.",
+  "zh": "我们开车来到一座高山。路很长。有一座白房子，周围什么也没有。",
+  "hi": "हम गाड़ी से एक ऊँचे पहाड़ पर पहुँचे। रास्ता लंबा था। एक सफ़ेद घर था जिसके आसपास कुछ नहीं था।",
+  "ar": "وصلنا بالسيارة إلى جبل عالٍ. كان الطريق طويلًا. وكان هناك بيت أبيض لا شيء حوله."
+ },
+ "Everyday verbs": {
+  "pt": "Verbos do dia a dia",
+  "es": "Verbos cotidianos",
+  "zh": "日常动词",
+  "hi": "रोज़ की क्रियाएँ",
+  "ar": "أفعال يومية"
+ },
+ "Go, come, eat, see, read, write, talk.": {
+  "pt": "Ir, vir, comer, ver, ler, escrever, falar.",
+  "es": "Ir, venir, comer, ver, leer, escribir, hablar.",
+  "zh": "去、来、吃、看、读、写、说。",
+  "hi": "जाना, आना, खाना, देखना, पढ़ना, लिखना, बोलना।",
+  "ar": "يذهب ويأتي ويأكل ويرى ويقرأ ويكتب ويتكلم."
+ },
+ "My morning": {
+  "pt": "Minha manhã",
+  "es": "Mi mañana",
+  "zh": "我的早晨",
+  "hi": "मेरी सुबह",
+  "ar": "صباحي"
+ },
+ "Every day I eat breakfast at seven. After that I go out. On the train I read a book.": {
+  "pt": "Todo dia tomo café da manhã às sete. Depois saio. No trem, leio um livro.",
+  "es": "Todos los días desayuno a las siete. Después salgo. En el tren leo un libro.",
+  "zh": "我每天七点吃早饭。之后出门。在电车上看书。",
+  "hi": "मैं रोज़ सात बजे नाश्ता करता हूँ। फिर बाहर निकलता हूँ। ट्रेन में किताब पढ़ता हूँ।",
+  "ar": "أتناول الفطور كل يوم في السابعة. ثم أخرج. وأقرأ كتابًا في القطار."
+ },
+ "A visitor": {
+  "pt": "Uma visita",
+  "es": "Una visita",
+  "zh": "来客",
+  "hi": "एक मेहमान",
+  "ar": "ضيف"
+ },
+ "A friend is coming to my place tomorrow. We will eat lunch together and watch TV. In the afternoon we will rest.": {
+  "pt": "Um amigo vem à minha casa amanhã. Vamos almoçar juntos e ver TV. À tarde vamos descansar.",
+  "es": "Un amigo viene mañana a mi casa. Almorzaremos juntos y veremos la tele. Por la tarde descansaremos.",
+  "zh": "明天朋友要来我家。我们一起吃午饭、看电视。下午休息。",
+  "hi": "कल एक दोस्त मेरे घर आएगा। हम साथ दोपहर का खाना खाएँगे और टीवी देखेंगे। दोपहर बाद आराम करेंगे।",
+  "ar": "سيأتي صديق إلى بيتي غدًا. سنتغدى معًا ونشاهد التلفاز. وسنستريح بعد الظهر."
+ },
+ "Writing and talking": {
+  "pt": "Escrever e conversar",
+  "es": "Escribir y hablar",
+  "zh": "写和说",
+  "hi": "लिखना और बोलना",
+  "ar": "الكتابة والحديث"
+ },
+ "I write emails to my friends. Talking on the phone is hard for me. But I like listening. By reading and writing a little every day, I got better.": {
+  "pt": "Escrevo e-mails para os amigos. Falar ao telefone é difícil para mim. Mas gosto de ouvir. Lendo e escrevendo um pouco todo dia, melhorei.",
+  "es": "Escribo correos a mis amigos. Hablar por teléfono me cuesta. Pero me gusta escuchar. Leyendo y escribiendo un poco cada día, mejoré.",
+  "zh": "我给朋友写邮件。打电话对我来说很难。但我喜欢听。每天读一点、写一点，我进步了。",
+  "hi": "मैं दोस्तों को ईमेल लिखता हूँ। फ़ोन पर बात करना मेरे लिए कठिन है। पर सुनना पसंद है। रोज़ थोड़ा पढ़-लिखकर मैं बेहतर हो गया।",
+  "ar": "أكتب رسائل إلكترونية لأصدقائي. الحديث في الهاتف صعب علي. لكنني أحب الاستماع. تحسنت بالقراءة والكتابة قليلًا كل يوم."
+ },
+ "A mountain trip": {
+  "pt": "Viagem à montanha",
+  "es": "Viaje a la montaña",
+  "zh": "登山之旅",
+  "hi": "पहाड़ की यात्रा",
+  "ar": "رحلة إلى الجبل"
+ },
+ "Tomorrow I am going to the mountain. I leave by train at seven. I will rest at the top of the tall mountain.": {
+  "pt": "Amanhã vou à montanha. Saio de trem às sete. Vou descansar no alto da montanha.",
+  "es": "Mañana voy a la montaña. Salgo en tren a las siete. Descansaré en lo alto de la montaña.",
+  "zh": "明天我要去山上。七点坐电车出发。我会在高山顶上休息。",
+  "hi": "कल मैं पहाड़ पर जाऊँगा। सात बजे ट्रेन से निकलूँगा। ऊँचे पहाड़ की चोटी पर आराम करूँगा।",
+  "ar": "سأذهب غدًا إلى الجبل. أنطلق بالقطار في السابعة. وسأستريح على قمة الجبل العالي."
+ },
+ "In the shop": {
+  "pt": "Na loja",
+  "es": "En la tienda",
+  "zh": "在店里",
+  "hi": "दुकान में",
+  "ar": "في الدكان"
+ },
+ "I enter the shop. I look at a white bag. I ask how many yen it is. It is expensive, so I leave without buying anything.": {
+  "pt": "Entro na loja. Olho uma bolsa branca. Pergunto quantos ienes é. É cara, então saio sem comprar nada.",
+  "es": "Entro en la tienda. Miro un bolso blanco. Pregunto cuántos yenes cuesta. Es caro, así que salgo sin comprar nada.",
+  "zh": "我走进商店。看一个白色的包。问多少日元。太贵了，所以什么也没买就出来了。",
+  "hi": "मैं दुकान में जाता हूँ। एक सफ़ेद थैला देखता हूँ। पूछता हूँ कि कितने येन का है। महँगा है, इसलिए कुछ खरीदे बिना निकल आता हूँ।",
+  "ar": "أدخل الدكان. أنظر إلى حقيبة بيضاء. أسأل بكم ين هي. إنها غالية، فأخرج دون أن أشتري شيئًا."
+ },
+ "School & language": {
+  "pt": "Escola e língua",
+  "es": "Escuela e idioma",
+  "zh": "学校与语言",
+  "hi": "स्कूल और भाषा",
+  "ar": "المدرسة واللغة"
+ },
+ "School, teachers, books and Japanese.": {
+  "pt": "Escola, professores, livros e japonês.",
+  "es": "Escuela, profesores, libros y japonés.",
+  "zh": "学校、老师、书和日语。",
+  "hi": "स्कूल, शिक्षक, किताबें और जापानी।",
+  "ar": "المدرسة والمعلمون والكتب واليابانية."
+ },
+ "My school": {
+  "pt": "Minha escola",
+  "es": "Mi escuela",
+  "zh": "我的学校",
+  "hi": "मेरा स्कूल",
+  "ar": "مدرستي"
+ },
+ "I go to school every day. The teacher is a woman and her name is Saki.": {
+  "pt": "Vou à escola todo dia. A professora é uma mulher e se chama Saki.",
+  "es": "Voy a la escuela todos los días. La profesora es una mujer y se llama Saki.",
+  "zh": "我每天去学校。老师是一位女性，名叫咲。",
+  "hi": "मैं रोज़ स्कूल जाता हूँ। शिक्षक एक महिला हैं और उनका नाम साकी है।",
+  "ar": "أذهب إلى المدرسة كل يوم. المعلمة امرأة واسمها ساكي."
+ },
+ "Japanese class": {
+  "pt": "Aula de japonês",
+  "es": "Clase de japonés",
+  "zh": "日语课",
+  "hi": "जापानी की कक्षा",
+  "ar": "درس اليابانية"
+ },
+ "It is Japanese class. The teacher speaks. The students listen and read their books.": {
+  "pt": "É aula de japonês. O professor fala. Os alunos escutam e leem seus livros.",
+  "es": "Es la clase de japonés. El profesor habla. Los alumnos escuchan y leen sus libros.",
+  "zh": "现在是日语课。老师讲话。学生们一边听一边看书。",
+  "hi": "यह जापानी की कक्षा है। शिक्षक बोलते हैं। छात्र सुनते हैं और अपनी किताबें पढ़ते हैं।",
+  "ar": "إنه درس اليابانية. المعلم يتكلم. والطلاب يصغون ويقرؤون كتبهم."
+ },
+ "The library": {
+  "pt": "A biblioteca",
+  "es": "La biblioteca",
+  "zh": "图书馆",
+  "hi": "पुस्तकालय",
+  "ar": "المكتبة"
+ },
+ "The school library has lots of books. Every afternoon I come and read for two hours.": {
+  "pt": "A biblioteca da escola tem muitos livros. Toda tarde venho e leio por duas horas.",
+  "es": "La biblioteca de la escuela tiene muchos libros. Cada tarde vengo y leo dos horas.",
+  "zh": "学校图书馆有很多书。我每天下午来读两个小时。",
+  "hi": "स्कूल के पुस्तकालय में बहुत किताबें हैं। मैं हर दोपहर आकर दो घंटे पढ़ता हूँ।",
+  "ar": "في مكتبة المدرسة كتب كثيرة. آتي كل عصر وأقرأ ساعتين."
+ },
+ "Test day": {
+  "pt": "Dia de prova",
+  "es": "Día de examen",
+  "zh": "考试日",
+  "hi": "परीक्षा का दिन",
+  "ar": "يوم الاختبار"
+ },
+ "Today is the Japanese test. The students read the questions the teacher wrote, and everyone is quiet.": {
+  "pt": "Hoje é a prova de japonês. Os alunos leem as perguntas que o professor escreveu, e todos ficam em silêncio.",
+  "es": "Hoy es el examen de japonés. Los alumnos leen las preguntas que escribió el profesor y todos guardan silencio.",
+  "zh": "今天是日语考试。学生们读老师写的题目，大家都很安静。",
+  "hi": "आज जापानी की परीक्षा है। छात्र शिक्षक के लिखे प्रश्न पढ़ते हैं और सब चुप हैं।",
+  "ar": "اليوم اختبار اليابانية. يقرأ الطلاب الأسئلة التي كتبها المعلم، والجميع صامتون."
+ },
+ "School years": {
+  "pt": "Anos de escola",
+  "es": "Años de escuela",
+  "zh": "求学时光",
+  "hi": "स्कूल के साल",
+  "ar": "سنوات الدراسة"
+ },
+ "First-graders in elementary school listen to the teacher's stories every day. In junior high school they study more.": {
+  "pt": "Os alunos do primeiro ano do fundamental ouvem as histórias do professor todo dia. No ginásio estudam mais.",
+  "es": "Los niños de primer curso escuchan cada día las historias del profesor. En secundaria estudian más.",
+  "zh": "小学一年级学生每天听老师讲故事。到了初中学得更多。",
+  "hi": "प्राथमिक स्कूल की पहली कक्षा के बच्चे रोज़ शिक्षक की कहानियाँ सुनते हैं। माध्यमिक स्कूल में वे और पढ़ते हैं।",
+  "ar": "تلاميذ الصف الأول الابتدائي يصغون كل يوم إلى حكايات المعلم. وفي المرحلة المتوسطة يدرسون أكثر."
+ },
+ "Sunday": {
+  "pt": "domingo",
+  "es": "domingo",
+  "zh": "星期日",
+  "hi": "रविवार",
+  "ar": "الأحد"
+ },
+ "our country; our land": {
+  "pt": "nosso país; nossa terra",
+  "es": "nuestro país; nuestra tierra",
+  "zh": "我国；本国",
+  "hi": "हमारा देश; हमारी भूमि",
+  "ar": "بلدنا؛ أرضنا"
+ },
+ "Japanese person": {
+  "pt": "pessoa japonesa",
+  "es": "persona japonesa",
+  "zh": "日本人",
+  "hi": "जापानी व्यक्ति",
+  "ar": "شخص ياباني"
+ },
+ "year": {
+  "pt": "ano",
+  "es": "año",
+  "zh": "年；年份",
+  "hi": "साल",
+  "ar": "سنة"
+ },
+ "October": {
+  "pt": "outubro",
+  "es": "octubre",
+  "zh": "十月",
+  "hi": "अक्तूबर",
+  "ar": "أكتوبر"
+ },
+ "February": {
+  "pt": "fevereiro",
+  "es": "febrero",
+  "zh": "二月",
+  "hi": "फ़रवरी",
+  "ar": "فبراير"
+ },
+ "headquarters; head office": {
+  "pt": "sede; matriz",
+  "es": "sede; oficina central",
+  "zh": "总部；总公司",
+  "hi": "मुख्यालय",
+  "ar": "المقر الرئيسي"
+ },
+ "centre; center": {
+  "pt": "centro",
+  "es": "centro",
+  "zh": "中心",
+  "hi": "केंद्र",
+  "ar": "المركز"
+ },
+ "eldest son (may be the only son); first-born son": {
+  "pt": "filho mais velho (pode ser o único); primogênito",
+  "es": "hijo mayor (puede ser el único); primogénito",
+  "zh": "长子（可能是独子）；第一个儿子",
+  "hi": "सबसे बड़ा बेटा (इकलौता भी हो सकता है); पहला बेटा",
+  "ar": "الابن الأكبر (قد يكون الوحيد)؛ البكر"
+ },
+ "first-born son": {
+  "pt": "primogênito",
+  "es": "primogénito",
+  "zh": "长子",
+  "hi": "पहला बेटा",
+  "ar": "الابن البكر"
+ },
+ "lending; loaning": {
+  "pt": "empréstimo",
+  "es": "préstamo",
+  "zh": "出借；贷款",
+  "hi": "उधार देना",
+  "ar": "إقراض"
+ },
+ "at that time; in those days": {
+  "pt": "naquela época; naqueles dias",
+  "es": "en aquel tiempo; en aquellos días",
+  "zh": "当时；那时",
+  "hi": "उस समय; उन दिनों",
+  "ar": "في ذلك الوقت؛ في تلك الأيام"
+ },
+ "bank; banking institution": {
+  "pt": "banco; instituição financeira",
+  "es": "banco; entidad bancaria",
+  "zh": "银行；金融机构",
+  "hi": "बैंक; वित्तीय संस्था",
+  "ar": "مصرف؛ مؤسسة مصرفية"
+ },
+ "to see; to look": {
+  "pt": "ver; olhar",
+  "es": "ver; mirar",
+  "zh": "看；观看",
+  "hi": "देखना; निहारना",
+  "ar": "يرى؛ ينظر"
+ },
+ "Monday": {
+  "pt": "segunda-feira",
+  "es": "lunes",
+  "zh": "星期一",
+  "hi": "सोमवार",
+  "ar": "الاثنين"
+ },
+ "behind; rear": {
+  "pt": "atrás; parte de trás",
+  "es": "detrás; parte trasera",
+  "zh": "后面；背后",
+  "hi": "पीछे; पिछला भाग",
+  "ar": "خلف؛ المؤخرة"
+ },
+ "May": {
+  "pt": "maio",
+  "es": "mayo",
+  "zh": "五月",
+  "hi": "मई",
+  "ar": "مايو"
+ },
+ "period; term": {
+  "pt": "período; prazo",
+  "es": "período; plazo",
+  "zh": "期间；期限",
+  "hi": "अवधि; मियाद",
+  "ar": "مدة؛ فترة"
+ },
+ "amount sold; sales": {
+  "pt": "total vendido; vendas",
+  "es": "total vendido; ventas",
+  "zh": "销售额；销量",
+  "hi": "बिक्री की रकम; बिक्री",
+  "ar": "قيمة المبيعات؛ المبيعات"
+ },
+ "April": {
+  "pt": "abril",
+  "es": "abril",
+  "zh": "四月",
+  "hi": "अप्रैल",
+  "ar": "أبريل"
+ },
+ "Friday": {
+  "pt": "sexta-feira",
+  "es": "viernes",
+  "zh": "星期五",
+  "hi": "शुक्रवार",
+  "ar": "الجمعة"
+ },
+ "September": {
+  "pt": "setembro",
+  "es": "septiembre",
+  "zh": "九月",
+  "hi": "सितंबर",
+  "ar": "سبتمبر"
+ },
+ "import; importation": {
+  "pt": "importação",
+  "es": "importación",
+  "zh": "进口",
+  "hi": "आयात",
+  "ar": "استيراد"
+ },
+ "senior high school; high school": {
+  "pt": "ensino médio",
+  "es": "bachillerato",
+  "zh": "高中",
+  "hi": "हाई स्कूल",
+  "ar": "المدرسة الثانوية"
+ },
+ "appreciation of the yen; strong yen": {
+  "pt": "valorização do iene; iene forte",
+  "es": "apreciación del yen; yen fuerte",
+  "zh": "日元升值；日元走强",
+  "hi": "येन की मज़बूती; मज़बूत येन",
+  "ar": "ارتفاع قيمة الين؛ الين القوي"
+ },
+ "Child": {
+  "pt": "criança",
+  "es": "niño",
+  "zh": "孩子",
+  "hi": "बच्चा",
+  "ar": "طفل"
+ },
+ "August": {
+  "pt": "agosto",
+  "es": "agosto",
+  "zh": "八月",
+  "hi": "अगस्त",
+  "ar": "أغسطس"
+ },
+ "June": {
+  "pt": "junho",
+  "es": "junio",
+  "zh": "六月",
+  "hi": "जून",
+  "ar": "يونيو"
+ },
+ "alighting (from a train, bus, etc.); getting off": {
+  "pt": "desembarque (de trem, ônibus etc.); descida",
+  "es": "bajada (de tren, autobús, etc.); apearse",
+  "zh": "下车；下（火车、公交车等）",
+  "hi": "(ट्रेन, बस आदि से) उतरना",
+  "ar": "النزول (من قطار أو حافلة ونحوهما)"
+ },
+ "next year": {
+  "pt": "o ano que vem",
+  "es": "el año que viene",
+  "zh": "明年",
+  "hi": "अगला साल",
+  "ar": "العام المقبل"
+ },
+ "spirit; mind": {
+  "pt": "espírito; mente",
+  "es": "espíritu; mente",
+  "zh": "精神；心神",
+  "hi": "मन; आत्मा",
+  "ar": "الروح؛ العقل"
+ },
+ "July": {
+  "pt": "julho",
+  "es": "julio",
+  "zh": "七月",
+  "hi": "जुलाई",
+  "ar": "يوليو"
+ },
+ "Mt. Fuji": {
+  "pt": "Monte Fuji",
+  "es": "monte Fuji",
+  "zh": "富士山",
+  "hi": "फ़ूजी पर्वत",
+  "ar": "جبل فوجي"
+ },
+ "hundred; 100": {
+  "pt": "cem; 100",
+  "es": "cien; 100",
+  "zh": "一百；100",
+  "hi": "सौ; 100",
+  "ar": "مئة؛ 100"
+ },
+ "clerk; secretary": {
+  "pt": "escrivão; secretário",
+  "es": "escribano; secretario",
+  "zh": "书记员；秘书",
+  "hi": "लिपिक; सचिव",
+  "ar": "كاتب؛ أمين سر"
+ },
+ "last month": {
+  "pt": "mês passado",
+  "es": "el mes pasado",
+  "zh": "上个月",
+  "hi": "पिछला महीना",
+  "ar": "الشهر الماضي"
+ },
+ "name; given name": {
+  "pt": "nome; primeiro nome",
+  "es": "nombre; nombre de pila",
+  "zh": "名字",
+  "hi": "नाम; पहला नाम",
+  "ar": "اسم؛ الاسم الأول"
+ },
+ "Stream": {
+  "pt": "riacho",
+  "es": "arroyo",
+  "zh": "小河",
+  "hi": "जलधारा",
+  "ar": "جدول ماء"
+ },
+ "thousand; 1,000": {
+  "pt": "mil; 1.000",
+  "es": "mil; 1.000",
+  "zh": "一千；1000",
+  "hi": "हज़ार; 1,000",
+  "ar": "ألف؛ 1000"
+ },
+ "Wednesday": {
+  "pt": "quarta-feira",
+  "es": "miércoles",
+  "zh": "星期三",
+  "hi": "बुधवार",
+  "ar": "الأربعاء"
+ },
+ "half; semi-": {
+  "pt": "metade; semi-",
+  "es": "mitad; semi-",
+  "zh": "一半；半",
+  "hi": "आधा; अर्ध-",
+  "ar": "نصف؛ شبه"
+ },
+ "English (language)": {
+  "pt": "inglês (língua)",
+  "es": "inglés (idioma)",
+  "zh": "英语",
+  "hi": "अंग्रेज़ी (भाषा)",
+  "ar": "الإنجليزية (اللغة)"
+ },
+ "Saturday": {
+  "pt": "sábado",
+  "es": "sábado",
+  "zh": "星期六",
+  "hi": "शनिवार",
+  "ar": "السبت"
+ },
+ "Thursday": {
+  "pt": "quinta-feira",
+  "es": "jueves",
+  "zh": "星期四",
+  "hi": "गुरुवार",
+  "ar": "الخميس"
+ },
+ "newspaper": {
+  "pt": "jornal",
+  "es": "periódico",
+  "zh": "报纸",
+  "hi": "अख़बार",
+  "ar": "صحيفة"
+ },
+ "food; food products": {
+  "pt": "comida; alimentos",
+  "es": "comida; alimentos",
+  "zh": "食物；食品",
+  "hi": "भोजन; खाद्य पदार्थ",
+  "ar": "طعام؛ مواد غذائية"
+ },
+ "(wheeled) vehicle; car": {
+  "pt": "veículo (de rodas); carro",
+  "es": "vehículo (con ruedas); coche",
+  "zh": "车辆；车",
+  "hi": "पहियों वाला वाहन; गाड़ी",
+  "ar": "مركبة (ذات عجلات)؛ سيارة"
+ },
+ "something; some": {
+  "pt": "alguma coisa; algum",
+  "es": "algo; algún",
+  "zh": "什么；某些",
+  "hi": "कुछ; कोई",
+  "ar": "شيء ما؛ بعض"
+ },
+ "100,000; hundred thousand": {
+  "pt": "100.000; cem mil",
+  "es": "100.000; cien mil",
+  "zh": "十万",
+  "hi": "1,00,000; एक लाख",
+  "ar": "100,000؛ مئة ألف"
+ },
+ "white": {
+  "pt": "branco",
+  "es": "blanco",
+  "zh": "白色",
+  "hi": "सफ़ेद",
+  "ar": "أبيض"
+ },
+ "sky": {
+  "pt": "céu",
+  "es": "cielo",
+  "zh": "天空",
+  "hi": "आकाश",
+  "ar": "سماء"
+ },
+ "aunt": {
+  "pt": "tia",
+  "es": "tía",
+  "zh": "姑姑；阿姨",
+  "hi": "चाची; मौसी",
+  "ar": "عمة؛ خالة"
+ },
+ "Tuesday": {
+  "pt": "terça-feira",
+  "es": "martes",
+  "zh": "星期二",
+  "hi": "मंगलवार",
+  "ar": "الثلاثاء"
+ },
+ "reader": {
+  "pt": "leitor",
+  "es": "lector",
+  "zh": "读者",
+  "hi": "पाठक",
+  "ar": "قارئ"
+ },
+ "friend; companion": {
+  "pt": "amigo; companheiro",
+  "es": "amigo; compañero",
+  "zh": "朋友；伙伴",
+  "hi": "दोस्त; साथी",
+  "ar": "صديق؛ رفيق"
+ },
+ "holiday; day off": {
+  "pt": "feriado; folga",
+  "es": "festivo; día libre",
+  "zh": "假日；休息日",
+  "hi": "छुट्टी; अवकाश",
+  "ar": "عطلة؛ يوم راحة"
+ },
+ "uncle": {
+  "pt": "tio",
+  "es": "tío",
+  "zh": "叔叔；舅舅",
+  "hi": "चाचा; मामा",
+  "ar": "عم؛ خال"
+ },
+ "January": {
+  "pt": "janeiro",
+  "es": "enero",
+  "zh": "一月",
+  "hi": "जनवरी",
+  "ar": "يناير"
+ },
+ "Big": {
+  "pt": "grande",
+  "es": "grande",
+  "zh": "大",
+  "hi": "बड़ा",
+  "ar": "كبير"
+ },
+ "March": {
+  "pt": "março",
+  "es": "marzo",
+  "zh": "三月",
+  "hi": "मार्च",
+  "ar": "مارس"
+ },
+ "morning; a.m.": {
+  "pt": "de manhã (antes do meio-dia)",
+  "es": "por la mañana (a. m.)",
+  "zh": "上午",
+  "hi": "पूर्वाह्न",
+  "ar": "صباحًا"
+ },
+ "student (esp. a university student)": {
+  "pt": "estudante",
+  "es": "estudiante",
+  "zh": "学生",
+  "hi": "विद्यार्थी",
+  "ar": "طالب"
+ },
+ "east": {
+  "pt": "leste",
+  "es": "este",
+  "zh": "东",
+  "hi": "पूर्व",
+  "ar": "شرق"
+ },
+ "this month": {
+  "pt": "este mês",
+  "es": "este mes",
+  "zh": "这个月",
+  "hi": "इस महीने",
+  "ar": "هذا الشهر"
+ },
+ "school": {
+  "pt": "escola",
+  "es": "escuela",
+  "zh": "学校",
+  "hi": "स्कूल",
+  "ar": "مدرسة"
+ },
+ "outside; exterior": {
+  "pt": "fora",
+  "es": "fuera",
+  "zh": "外面",
+  "hi": "बाहर",
+  "ar": "خارج"
+ },
+ "Small": {
+  "pt": "pequeno",
+  "es": "pequeño",
+  "zh": "小",
+  "hi": "छोटा",
+  "ar": "صغير"
+ },
+ "talk; speech": {
+  "pt": "conversa, história",
+  "es": "charla, historia",
+  "zh": "话、故事",
+  "hi": "बात, कहानी",
+  "ar": "حديث، حكاية"
+ },
+ "Girl": {
+  "pt": "menina",
+  "es": "niña",
+  "zh": "女孩",
+  "hi": "लड़की",
+  "ar": "بنت"
+ },
+ "north": {
+  "pt": "norte",
+  "es": "norte",
+  "zh": "北",
+  "hi": "उत्तर",
+  "ar": "شمال"
+ },
+ "afternoon; p.m.": {
+  "pt": "à tarde (p.m.)",
+  "es": "por la tarde (p. m.)",
+  "zh": "下午",
+  "hi": "अपराह्न",
+  "ar": "بعد الظهر"
+ },
+ "Boy": {
+  "pt": "menino",
+  "es": "niño",
+  "zh": "男孩",
+  "hi": "लड़का",
+  "ar": "ولد"
+ },
+ "west": {
+  "pt": "oeste",
+  "es": "oeste",
+  "zh": "西",
+  "hi": "पश्चिम",
+  "ar": "غرب"
+ },
+ "telephone call; phone call": {
+  "pt": "telefone, ligação",
+  "es": "teléfono, llamada",
+  "zh": "电话",
+  "hi": "फ़ोन",
+  "ar": "هاتف"
+ },
+ "south": {
+  "pt": "sul",
+  "es": "sur",
+  "zh": "南",
+  "hi": "दक्षिण",
+  "ar": "جنوب"
+ },
+ "every day; daily": {
+  "pt": "todos os dias",
+  "es": "todos los días",
+  "zh": "每天",
+  "hi": "हर दिन",
+  "ar": "كل يوم"
+ },
+ "right; right-hand side": {
+  "pt": "direita",
+  "es": "derecha",
+  "zh": "右",
+  "hi": "दायाँ",
+  "ar": "يمين"
+ },
+ "left; left-hand side": {
+  "pt": "esquerda",
+  "es": "izquierda",
+  "zh": "左",
+  "hi": "बायाँ",
+  "ar": "يسار"
+ },
+ "rain": {
+  "pt": "chuva",
+  "es": "lluvia",
+  "zh": "雨",
+  "hi": "बारिश",
+  "ar": "مطر"
+ }
+}

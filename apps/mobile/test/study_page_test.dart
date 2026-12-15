@@ -75,12 +75,12 @@ void main() {
     int rated() => Hive.box('srs_cards').length;
 
     // A number does nothing until the answer is showing.
-    await press(LogicalKeyboardKey.digit3);
+    await press(LogicalKeyboardKey.digit2);
     expect(rated(), 0);
 
     await press(LogicalKeyboardKey.space);
     expect(find.text(tr.ratingGood.toUpperCase()), findsOneWidget);
-    await press(LogicalKeyboardKey.digit3);
+    await press(LogicalKeyboardKey.digit2);
     expect(rated(), 1);
 
     await press(LogicalKeyboardKey.keyZ);
@@ -89,11 +89,11 @@ void main() {
     await press(LogicalKeyboardKey.keyS);
     expect(rated(), 0);
     await press(LogicalKeyboardKey.enter);
-    await press(LogicalKeyboardKey.digit4);
+    await press(LogicalKeyboardKey.arrowRight);
     expect(rated(), 1);
   });
 
-  testWidgets('a double tap on an answer rates one card', (tester) async {
+  testWidgets('a tap on the strip answers nothing', (tester) async {
     await Hive.box('srs_cards').clear();
     await Hive.box('srs_meta').clear();
     tester.view.physicalSize = const Size(390, 844);
@@ -108,14 +108,11 @@ void main() {
     await tester.tapAt(tester.getCenter(find.byType(Scaffold).last));
     await settle();
 
-    final good = find.text(tr.ratingGood.toUpperCase());
-    final at = tester.getCenter(good);
-    await tester.tapAt(at);
-    await tester.pump(const Duration(milliseconds: 80));
-    await tester.tapAt(at);
+    await tester.tap(find.text(tr.ratingGood.toUpperCase()).first);
+    await tester.pump(const Duration(milliseconds: 500));
     await settle();
 
-    expect(Hive.box('srs_cards').length, 1);
+    expect(Hive.box('srs_cards').length, 0);
   });
 
   testWidgets('the answered card can be thrown aside', (tester) async {
