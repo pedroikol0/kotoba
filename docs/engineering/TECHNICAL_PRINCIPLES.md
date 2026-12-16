@@ -1,6 +1,9 @@
 # Technical principles
 
-1. **Offline first.** Nothing is fetched at runtime.
+1. **The content ships with the app.** No study data is fetched at runtime and
+   there is no server. The Android app works offline. The web build still loads
+   its engine and fallback fonts from Google, and does not open without a
+   connection (see the roadmap).
 2. **The learner's progress is the most valuable thing here.** Validate before
    writing, keep a way back, never drop data silently.
 3. **Say what is true.** The home screen and the session share one planner.

@@ -1,8 +1,8 @@
 # Data sources
 
-Kippu ships all its content inside the app. Nothing is fetched at runtime, so
-the app works offline and needs no server. Content is built ahead of time by
-scripts in `tools/content/`.
+Kippu ships all its content inside the app. Nothing is fetched from these
+sources at runtime, so there is no server. Content is built ahead of time by the
+scripts in `tools/`.
 
 ## Kanji and words (done)
 
@@ -68,13 +68,33 @@ scripts in `tools/content/`.
   user-contributed, so a reading can occasionally be wrong.
 - **Hand-written examples** in `curated/` still win.
 
+## Kanji meanings in other languages
+
+`python3 tools/content/build_meanings.py path/to/kanjidic2.xml.gz` writes
+`apps/mobile/assets/meanings/<lang>.json`. Spanish and Portuguese come from
+KANJIDIC2 (CC BY-SA 4.0). Chinese, Hindi and Arabic are hand written in
+`tools/content/curated/meanings.json` and cover N5.
+
+## Written for this app
+
+| Content | Where |
+| --- | --- |
+| N5 modules and stories (8 modules, 40 stories) | `tools/build_modules.py` writes `assets/modules/n5.json` |
+| Guide notes (53, in six languages) | `tools/build_guide.py` writes `assets/guide/guide.json` |
+| Level exam questions (N5 to N2) | `assets/exams/` |
+| Kana memory stories and reading texts | `lib/features/kana/` |
+
+Kana stroke order (`assets/kana/strokes.json`, 92 kana) comes from KanjiVG.
+`tools/subset_fonts.py` cuts Shippori Mincho to the characters the app shows;
+run it after adding Japanese text.
+
 ## Planned
 
 | Need | Source | Licence | Notes |
 |---|---|---|---|
 | Sentence audio | Tatoeba `sentences_with_audio` | varies per recording | Some Japanese sentences have recordings. Licences differ per file, so check before use. |
 | Vocabulary lists | JMdict + frequency tags | CC BY-SA 4.0 | For words beyond "words of a kanji". |
-| Audio | On-device text-to-speech first | n/a | See the audio notes in the project discussion. |
+| Recorded audio | To be chosen | to check | The app uses the device's voices today (see below). |
 
 ## Credits the app must show
 
@@ -87,7 +107,8 @@ scripts in `tools/content/`.
 ## Audio
 
 Text-to-speech uses `flutter_tts` with the voices already installed on the device
-or browser (ja-JP, rate 0.42). No audio files, no network, no cost. Speaker
+or browser (ja-JP, rate 0.42). No audio files and no cost. Some browser voices are online ones; the voice
+picker marks them. Speaker
 buttons: kanji reading on the card back, each word, each example sentence.
 Quality depends on the installed Japanese voice (iOS/Android ship good ones).
 

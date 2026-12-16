@@ -11,6 +11,8 @@ Black-and-white technical print. The interface is made of tickets.
 - One filled (ink) action per screen; the rest are outlined.
 - Layout must hold from 320 px wide, at text scale 1.6, in all six languages.
   `test/layout_test.dart` checks it: add new screens there.
+- Motion has a still version: respect `stillness(context)` (the reduced motion
+  setting and the system's).
 
 ## Pieces
 
@@ -25,6 +27,8 @@ Black-and-white technical print. The interface is made of tickets.
 | `BoldGlyph` | A large heavy kanji or kana |
 | `KSectionLabel` | A section heading with a rule |
 | `KippuMark`, `KippuLogo` | The brand. See [Brand](../brand/BRAND.md) |
+| `GuideButton` | The (!) that opens a note; it pulses a few times while the note is unread |
+| `Pressable` | Anything tapped sinks into its shadow |
 
 Type: Shippori Mincho for titles and Japanese, IBM Plex Mono for labels and
 numbers, M PLUS 1 Code as the default kana typeface (the brush one is a setting).
