@@ -95,6 +95,15 @@ class AppSettings extends ChangeNotifier {
   bool get kanaPathSkipped => _get('kanaPathSkipped', false);
   Future<void> setKanaPathSkipped() => _set('kanaPathSkipped', true);
 
+  /// Guide notes whose (!) has been opened: it pulses only until then.
+  bool hintSeen(String topic) =>
+      _get('hintsSeen', '').split(',').contains(topic);
+  Future<void> setHintSeen(String topic) {
+    if (hintSeen(topic)) return Future.value();
+    final seen = _get('hintsSeen', '');
+    return _set('hintsSeen', seen.isEmpty ? topic : '$seen,$topic');
+  }
+
   bool get guideSeen => _get('guideSeen', false);
   Future<void> setGuideSeen() => _set('guideSeen', true);
 

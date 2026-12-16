@@ -1534,4 +1534,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get guideStudy => 'طريقة الدراسة';
+
+  @override
+  String kanaOrigin(String kanji) {
+    return 'نشأ من الكانجي $kanji';
+  }
 }

@@ -433,5 +433,6 @@
   "kanaMarkDakuten": "Las dos rayitas ゛ (ten-ten) hacen vibrar el sonido en la garganta.",
   "kanaMarkHandakuten": "El circulito ゜ (maru) convierte el sonido h en p.",
   "kanaSameAs": "El mismo sonido que {kana}",
-  "guideStudy": "Cómo estudiar"
+  "guideStudy": "Cómo estudiar",
+  "kanaOrigin": "Nació del kanji {kanji}"
 }

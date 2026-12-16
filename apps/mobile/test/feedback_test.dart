@@ -1,12 +1,15 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hive/hive.dart';
 import 'package:kippu/features/guide/guide.dart';
 import 'package:kippu/features/guide/guide_art.dart';
 import 'package:kippu/features/guide/guide_page.dart';
 import 'package:kippu/features/kana/kana_words.dart';
+import 'package:kippu/features/settings/app_settings.dart';
 import 'package:kippu/l10n/locale_controller.dart';
 import 'package:kippu_kana/kippu_kana.dart';
 
@@ -88,9 +91,7 @@ void main() {
   });
 
   test('every drawing named by a note exists', () {
-    final rows = jsonDecode(
-      File('assets/guide/guide.json').readAsStringSync(),
-    );
+    final rows = jsonDecode(File('assets/guide/guide.json').readAsStringSync());
     final named = {
       for (final t in rows as List)
         if (t['art'] != null) t['art'] as String,
@@ -103,5 +104,81 @@ void main() {
 
   test('the study section is there, before the sounds', () {
     expect(guideSections.indexOf('study'), 1);
+  });
+
+  test('every basic kana has a kanji it came from, in every language', () {
+    for (final script in KanaScript.values) {
+      for (final g in allKana({script})) {
+        expect(originOf(g.char), isNotNull, reason: g.char);
+      }
+    }
+    for (final l in ['en', 'pt', 'es', 'zh', 'hi', 'ar']) {
+      KLocale.instance.resolved = Locale(l);
+      expect(tr.kanaOrigin('安'), contains('安'), reason: l);
+    }
+  });
+
+  test('the traps of the table point at notes that exist', () async {
+    final ids = (await loadGuide()).map((t) => t.id).toSet();
+    for (final g in allKana({
+      KanaScript.hiragana,
+      KanaScript.katakana,
+    }, marked: true)) {
+      final topic = hintTopicFor(g.char);
+      if (topic != null) expect(ids, contains(topic), reason: g.char);
+    }
+    expect(hintTopicFor('ふ'), 'sounds5');
+    expect(hintTopicFor('ぱ'), 'dakuten');
+    expect(hintTopicFor('ら'), 'nol');
+    expect(hintTopicFor('ソ'), 'lookalike');
+    expect(hintTopicFor('あ'), isNull);
+  });
+
+  group('the (!) that pulses', () {
+    late Box meta;
+    setUpAll(() async {
+      meta = await Hive.openBox('srs_meta', bytes: Uint8List(0));
+    });
+    setUp(() => meta.clear());
+
+    Widget host(Widget bar) => MaterialApp(
+      home: Scaffold(appBar: AppBar(actions: [bar])),
+    );
+
+    testWidgets('beats until its note has been opened', (tester) async {
+      await tester.pumpWidget(
+        host(const GuideButton(topic: 'dakuten', hint: true)),
+      );
+      expect(
+        find.byWidgetPredicate(
+          (w) =>
+              w is CustomPaint &&
+              w.painter.runtimeType.toString() == '_BeatPainter',
+        ),
+        findsOneWidget,
+      );
+      await tester.runAsync(() => AppSettings.instance.setHintSeen('dakuten'));
+      await tester.pump();
+      expect(
+        find.byWidgetPredicate(
+          (w) =>
+              w is CustomPaint &&
+              w.painter.runtimeType.toString() == '_BeatPainter',
+        ),
+        findsNothing,
+      );
+    });
+
+    testWidgets('stays quiet without a hint', (tester) async {
+      await tester.pumpWidget(host(const GuideButton(topic: 'dakuten')));
+      expect(
+        find.byWidgetPredicate(
+          (w) =>
+              w is CustomPaint &&
+              w.painter.runtimeType.toString() == '_BeatPainter',
+        ),
+        findsNothing,
+      );
+    });
   });
 }

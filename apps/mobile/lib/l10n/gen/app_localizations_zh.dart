@@ -1475,4 +1475,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get guideStudy => '学习方法';
+
+  @override
+  String kanaOrigin(String kanji) {
+    return '源自汉字「$kanji」';
+  }
 }

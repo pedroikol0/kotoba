@@ -433,5 +433,6 @@
   "kanaMarkDakuten": "الشرطتان ゛ (تن-تن) تجعلان الصوت يهتز في الحنجرة.",
   "kanaMarkHandakuten": "الدائرة الصغيرة ゜ (مارو) تحوّل صوت h إلى p.",
   "kanaSameAs": "الصوت نفسه كما في {kana}",
-  "guideStudy": "طريقة الدراسة"
+  "guideStudy": "طريقة الدراسة",
+  "kanaOrigin": "نشأ من الكانجي {kanji}"
 }

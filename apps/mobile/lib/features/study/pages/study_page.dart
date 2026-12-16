@@ -208,7 +208,7 @@ class _StudyPageState extends State<StudyPage> {
                 icon: Icon(Icons.undo, color: KColors.ink, size: 22),
                 onPressed: _undo,
               ),
-            const GuideButton(topic: 'onkun'),
+            const GuideButton(topic: 'onkun', hint: true),
           ],
         ),
         body: _body(),

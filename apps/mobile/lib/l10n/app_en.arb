@@ -864,5 +864,13 @@
       }
     }
   },
-  "guideStudy": "How to study"
+  "guideStudy": "How to study",
+  "kanaOrigin": "Born from the kanji {kanji}",
+  "@kanaOrigin": {
+    "placeholders": {
+      "kanji": {
+        "type": "String"
+      }
+    }
+  }
 }

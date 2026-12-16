@@ -433,5 +433,6 @@
   "kanaMarkDakuten": "दो छोटी रेखाएँ ゛ (तेन-तेन) ध्वनि में गले का कंपन ला देती हैं।",
   "kanaMarkHandakuten": "छोटा गोला ゜ (मारु) h ध्वनि को p बना देता है।",
   "kanaSameAs": "{kana} के समान ध्वनि",
-  "guideStudy": "कैसे पढ़ें"
+  "guideStudy": "कैसे पढ़ें",
+  "kanaOrigin": "कांजी {kanji} से बना"
 }

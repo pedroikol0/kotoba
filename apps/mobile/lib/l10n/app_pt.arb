@@ -433,5 +433,6 @@
   "kanaMarkDakuten": "Os dois tracinhos ゛ (ten-ten) fazem o som vibrar na garganta.",
   "kanaMarkHandakuten": "A bolinha ゜ (maru) transforma o som de h em p.",
   "kanaSameAs": "Mesmo som que {kana}",
-  "guideStudy": "Como estudar"
+  "guideStudy": "Como estudar",
+  "kanaOrigin": "Nasceu do kanji {kanji}"
 }

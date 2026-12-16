@@ -1544,4 +1544,9 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get guideStudy => 'कैसे पढ़ें';
+
+  @override
+  String kanaOrigin(String kanji) {
+    return 'कांजी $kanji से बना';
+  }
 }

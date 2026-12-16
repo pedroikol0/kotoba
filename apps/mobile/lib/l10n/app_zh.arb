@@ -433,5 +433,6 @@
   "kanaMarkDakuten": "两个小点 ゛（ten-ten）让声带振动，变成浊音。",
   "kanaMarkHandakuten": "小圆圈 ゜（maru）把 h 音变成 p 音。",
   "kanaSameAs": "与 {kana} 同音",
-  "guideStudy": "学习方法"
+  "guideStudy": "学习方法",
+  "kanaOrigin": "源自汉字「{kanji}」"
 }

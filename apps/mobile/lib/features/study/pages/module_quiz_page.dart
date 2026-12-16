@@ -120,7 +120,7 @@ class _ModuleQuizPageState extends State<ModuleQuizPage> {
         scrolledUnderElevation: 0,
         iconTheme: IconThemeData(color: KColors.ink),
         centerTitle: true,
-        actions: const [GuideButton(topic: 'particles')],
+        actions: const [GuideButton(topic: 'particles', hint: true)],
         title: Text(
           tr.quizTitle(_module.name).toUpperCase(),
           style: KText.mono(

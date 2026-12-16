@@ -4,6 +4,7 @@ import 'package:kippu_kana/kippu_kana.dart';
 import '../../l10n/locale_controller.dart';
 import '../../theme/app_theme.dart';
 import '../study/widgets/ticket.dart';
+import '../guide/guide_page.dart';
 import 'kana_game_page.dart';
 import 'kana_progress.dart';
 import 'kana_widgets.dart';
@@ -35,6 +36,12 @@ class _KanaLearnPageState extends State<KanaLearnPage> {
           icon: Icons.arrow_back,
           onPressed: () => Navigator.of(context).pop(),
         ),
+        actions: [
+          GuideButton(
+            topic: _script == KanaScript.katakana ? 'gairaigo' : 'kanamethod',
+            hint: true,
+          ),
+        ],
       ),
       body: SafeArea(
         child: Center(

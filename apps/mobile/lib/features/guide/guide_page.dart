@@ -32,10 +32,75 @@ String _sectionName(String section) => switch (section) {
 };
 
 /// The (!) of an app bar: the guide, at the topic that fits the screen.
-class GuideButton extends StatelessWidget {
-  const GuideButton({super.key, this.topic});
+///
+/// With [hint] it pulses twice, like a heartbeat, the first time the screen
+/// has something the note explains; opening it puts the pulse to rest for
+/// good.
+class GuideButton extends StatefulWidget {
+  const GuideButton({super.key, this.topic, this.hint = false});
 
   final String? topic;
+  final bool hint;
+
+  @override
+  State<GuideButton> createState() => _GuideButtonState();
+}
+
+class _GuideButtonState extends State<GuideButton>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _beat = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 2200),
+  );
+
+  bool get _pulsing =>
+      widget.hint &&
+      widget.topic != null &&
+      !AppSettings.instance.hintSeen(widget.topic!);
+
+  @override
+  void initState() {
+    super.initState();
+    AppSettings.instance.addListener(_changed);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _start();
+  }
+
+  @override
+  void didUpdateWidget(GuideButton old) {
+    super.didUpdateWidget(old);
+    if (old.topic != widget.topic || old.hint != widget.hint) _start();
+  }
+
+  void _changed() {
+    if (mounted) setState(_start);
+  }
+
+  /// A few beats, then the dot alone: enough to be noticed, never a loop.
+  void _start() {
+    if (_pulsing && !stillness(context)) {
+      if (!_beat.isAnimating) _beat.repeat(count: 4);
+    } else {
+      _beat.stop();
+    }
+  }
+
+  @override
+  void dispose() {
+    AppSettings.instance.removeListener(_changed);
+    _beat.dispose();
+    super.dispose();
+  }
+
+  void _open() {
+    final topic = widget.topic;
+    if (topic != null) AppSettings.instance.setHintSeen(topic);
+    openGuide(context, topic: topic);
+  }
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -48,19 +113,86 @@ class GuideButton extends StatelessWidget {
           label: tr.guideTitle,
           child: Pressable(
             behavior: HitTestBehavior.opaque,
-            onTap: () => openGuide(context, topic: topic),
-            child: Container(
+            onTap: _open,
+            child: SizedBox(
               width: 36,
               height: 36,
-              alignment: Alignment.center,
-              decoration: framed(width: 3, shadow: 2),
-              child: Icon(Icons.priority_high, size: 20, color: KColors.ink),
+              child: Stack(
+                clipBehavior: Clip.none,
+                alignment: Alignment.center,
+                children: [
+                  if (_pulsing)
+                    Positioned.fill(
+                      child: IgnorePointer(
+                        child: AnimatedBuilder(
+                          animation: _beat,
+                          builder: (_, _) => CustomPaint(
+                            painter: _BeatPainter(_beat.value, KColors.ink),
+                          ),
+                        ),
+                      ),
+                    ),
+                  Container(
+                    width: 36,
+                    height: 36,
+                    alignment: Alignment.center,
+                    decoration: framed(width: 3, shadow: 2),
+                    child: Icon(
+                      Icons.priority_high,
+                      size: 20,
+                      color: KColors.ink,
+                    ),
+                  ),
+                  if (_pulsing)
+                    PositionedDirectional(
+                      top: -3,
+                      end: -3,
+                      child: Container(
+                        width: 10,
+                        height: 10,
+                        decoration: BoxDecoration(
+                          color: KColors.ink,
+                          shape: BoxShape.circle,
+                          border: Border.all(color: KColors.card, width: 1.5),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
             ),
           ),
         ),
       ),
     ),
   );
+}
+
+/// Two black rings spreading from the button, one after the other: tum-tum.
+class _BeatPainter extends CustomPainter {
+  _BeatPainter(this.t, this.color);
+
+  final double t;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = size.center(Offset.zero);
+    for (final start in const [0.0, 0.2]) {
+      final p = ((t - start) / 0.3).clamp(0.0, 1.0);
+      if (p <= 0 || p >= 1) continue;
+      canvas.drawCircle(
+        c,
+        18 + 22 * Curves.easeOut.transform(p),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 3
+          ..color = color.withValues(alpha: 1 - p),
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_BeatPainter old) => old.t != t || old.color != color;
 }
 
 /// Pulses a few times to say "there is something here", until [on] is false.

@@ -2709,6 +2709,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How to study'**
   String get guideStudy;
+
+  /// No description provided for @kanaOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'Born from the kanji {kanji}'**
+  String kanaOrigin(String kanji);
 }
 
 class _AppLocalizationsDelegate

@@ -1552,4 +1552,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get guideStudy => 'Como estudar';
+
+  @override
+  String kanaOrigin(String kanji) {
+    return 'Nasceu do kanji $kanji';
+  }
 }

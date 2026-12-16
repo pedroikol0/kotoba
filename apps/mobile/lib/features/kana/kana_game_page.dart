@@ -11,6 +11,7 @@ import '../study/speech.dart';
 import '../study/widgets/card_parts.dart';
 import '../study/widgets/speak_button.dart';
 import '../study/widgets/ticket.dart';
+import '../guide/guide_page.dart';
 import 'kana_progress.dart';
 import 'kana_words.dart';
 import 'kana_widgets.dart';
@@ -194,6 +195,11 @@ class _KanaGamePageState extends State<KanaGamePage> {
           icon: Icons.close,
           onPressed: () => Navigator.of(context).pop(),
         ),
+        actions: [
+          // In a lesson the (!) follows the kana on the card: it pulses when
+          // this one has a trap the guide explains.
+          if (_isDrill && _stage == _Stage.setup) _lessonHelp(),
+        ],
       ),
       body: SafeArea(
         child: Center(
@@ -211,6 +217,15 @@ class _KanaGamePageState extends State<KanaGamePage> {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _lessonHelp() {
+    final char = widget.drill!.gana[_card].char;
+    final topic = hintTopicFor(char);
+    return GuideButton(
+      topic: topic ?? 'kanamethod',
+      hint: topic != null || _card == 0,
     );
   }
 
@@ -300,6 +315,7 @@ class _KanaGamePageState extends State<KanaGamePage> {
     final katakana = isKatakana(g.char);
     final word = wordFor(hira);
     final tip = tipFor(hira);
+    final origin = originOf(g.char);
     Widget note(String text, {bool soft = true}) => Padding(
       padding: const EdgeInsets.only(top: 12),
       child: Text(
@@ -314,6 +330,7 @@ class _KanaGamePageState extends State<KanaGamePage> {
     );
     return [
       if (katakana) note(tr.kanaSameAs(hira), soft: false),
+      if (origin != null) note(tr.kanaOrigin(origin)),
       if (marked != null) ...[
         Padding(
           padding: const EdgeInsets.only(top: 14),

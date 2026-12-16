@@ -45,7 +45,7 @@ class _KanaPageState extends State<KanaPage> {
           icon: Icons.arrow_back,
           onPressed: () => Navigator.of(context).pop(),
         ),
-        actions: const [GuideButton(topic: 'dakuten')],
+        actions: const [GuideButton(topic: 'kanamethod', hint: true)],
       ),
       body: SafeArea(
         child: Center(
