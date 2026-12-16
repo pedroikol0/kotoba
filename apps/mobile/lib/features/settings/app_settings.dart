@@ -41,13 +41,26 @@ class AppSettings extends ChangeNotifier {
   static const learningStepOptions = [1, 5, 10, 30];
 
   T _get<T>(String key, T fallback) {
-    final v = _box.get('s.$key');
+    final v = _pending.containsKey('s.$key')
+        ? _pending['s.$key']
+        : _box.get('s.$key');
     return v is T ? v : fallback;
   }
 
+  /// Values being written. On an iPhone the browser can leave a write to its
+  /// database waiting for a long time, or refuse it (private tabs); the app
+  /// goes on with the value in hand instead of waiting for the disk.
+  final _pending = <String, Object>{};
+
   Future<void> _set(String key, Object value) async {
-    await _box.put('s.$key', value);
+    _pending['s.$key'] = value;
     notifyListeners();
+    try {
+      await _box.put('s.$key', value).timeout(const Duration(seconds: 2));
+      _pending.remove('s.$key');
+    } catch (_) {
+      // Kept for this session only.
+    }
   }
 
   // ── study ─────────────────────────────────────────────────────────────

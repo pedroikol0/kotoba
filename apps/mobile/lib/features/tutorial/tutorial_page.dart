@@ -69,7 +69,7 @@ class _TutorialPageState extends State<TutorialPage> {
 
   Future<void> _answer(String level) async {
     setState(() => _kana = level);
-    await AppSettings.instance.setKanaLevel(level);
+    AppSettings.instance.setKanaLevel(level);
     // Long enough to see the choice taken.
     await Future<void>.delayed(const Duration(milliseconds: 320));
     if (mounted && _at == _question) _next();
@@ -81,10 +81,11 @@ class _TutorialPageState extends State<TutorialPage> {
     super.dispose();
   }
 
-  Future<void> _close() async {
-    final navigator = Navigator.of(context);
-    await AppSettings.instance.setTutorialSeen();
-    navigator.maybePop();
+  /// Leaves at once: what is saved does not hold the button back. Written
+  /// first and awaited, a database that answers late kept the tutorial open.
+  void _close() {
+    AppSettings.instance.setTutorialSeen();
+    Navigator.of(context).maybePop();
   }
 
   void _next() {
