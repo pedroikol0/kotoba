@@ -37,6 +37,7 @@ class DotsPainter extends CustomPainter {
     this.gap = 8,
     this.amount = 1,
     this.phase = 0,
+    this.arrive = 1,
   });
 
   final Dots style;
@@ -50,6 +51,22 @@ class DotsPainter extends CustomPainter {
 
   /// Moves the waves, from 0 to 1 and around again.
   final double phase;
+
+  /// How far a wave of growth has travelled across the page, from 0 (no dot
+  /// yet) to 1 (all of them full size). Dots grow as the wavy front reaches
+  /// them, from the top left to the bottom right.
+  final double arrive;
+
+  /// How grown the dot at [p] is while the wave of [arrive] passes.
+  double _arrival(Offset p, Size s) {
+    if (arrive >= 1) return 1;
+    final x = p.dx / s.width, y = p.dy / s.height;
+    // The front is not straight: it ripples as it goes.
+    final front =
+        x * 0.55 + y * 0.35 + 0.07 * math.sin(y * 4 * math.pi + x * 3);
+    final local = ((arrive * 1.5 - front) / 0.45).clamp(0.0, 1.0);
+    return Curves.easeOutBack.transform(local).clamp(0.0, 1.15);
+  }
 
   /// How big the dot at [p] is, from 0 to 1.
   double _size(Offset p, Size s) {
@@ -76,7 +93,12 @@ class DotsPainter extends CustomPainter {
     for (var y = gap / 2; y < size.height + gap; y += gap * 0.87) {
       for (var x = odd ? gap : gap / 2; x < size.width + gap; x += gap) {
         final p = Offset(x, y);
-        final radius = gap * 0.42 * amount * _size(p, size).clamp(0.0, 1.0);
+        final radius =
+            gap *
+            0.42 *
+            amount *
+            _arrival(p, size) *
+            _size(p, size).clamp(0.0, 1.0);
         if (radius > 0.25) canvas.drawCircle(p, radius, paint);
       }
       odd = !odd;
@@ -89,5 +111,6 @@ class DotsPainter extends CustomPainter {
       old.color != color ||
       old.gap != gap ||
       old.amount != amount ||
-      old.phase != phase;
+      old.phase != phase ||
+      old.arrive != arrive;
 }

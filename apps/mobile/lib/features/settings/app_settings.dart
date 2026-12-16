@@ -27,6 +27,10 @@ class AppSettings extends ChangeNotifier {
   static AppSettings get instance =>
       _instance ??= AppSettings(Hive.box('srs_meta'));
 
+  /// Forgets the shared settings, so a test can open its own box.
+  @visibleForTesting
+  static void forget() => _instance = null;
+
   final Box _box;
 
   static const newPerDayOptions = [3, 5, 10, 15, 20, 30, 50];
@@ -94,6 +98,18 @@ class AppSettings extends ChangeNotifier {
   /// Went on to the kanji before finishing the hiragana.
   bool get kanaPathSkipped => _get('kanaPathSkipped', false);
   Future<void> setKanaPathSkipped() => _set('kanaPathSkipped', true);
+
+  /// Guide notes whose (!) has been opened: it pulses only until then.
+  bool hintSeen(String topic) =>
+      _get('hintsSeen', '').split(',').contains(topic);
+  Future<void> setHintSeen(String topic) {
+    if (hintSeen(topic)) return Future.value();
+    final seen = _get('hintsSeen', '');
+    return _set('hintsSeen', seen.isEmpty ? topic : '$seen,$topic');
+  }
+
+  bool get kanaExamPassed => _get('kanaExamPassed', false);
+  Future<void> setKanaExamPassed() => _set('kanaExamPassed', true);
 
   bool get guideSeen => _get('guideSeen', false);
   Future<void> setGuideSeen() => _set('guideSeen', true);

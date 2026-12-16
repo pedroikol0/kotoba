@@ -10,7 +10,10 @@ import '../settings/app_settings.dart';
 import '../study/speech.dart';
 import '../study/widgets/card_parts.dart';
 import '../study/widgets/ticket.dart';
+import '../guide/guide_page.dart';
 import 'kana_progress.dart';
+import 'kana_extras.dart';
+import 'kana_words.dart';
 import 'kana_widgets.dart';
 import '../../theme/motion.dart';
 
@@ -54,7 +57,7 @@ class _KanaGamePageState extends State<KanaGamePage> {
   var _card = 0;
 
   bool get _isDrill => widget.drill != null;
-  bool get _typing => !_isDrill && _typed;
+  bool get _typing => _typed;
   Duration get _time => _clock.elapsed + _round.penalties;
   String get _bestKey =>
       KanaProgress.bestKey(_scripts, marked: _marked, typed: _typed);
@@ -130,8 +133,14 @@ class _KanaGamePageState extends State<KanaGamePage> {
   void _answer(String reading) {
     final gana = _round.current;
     if (gana == null || _stage != _Stage.play) return;
+    final firstTry = !_round.missed.any((m) => m.char == gana.char);
     final right = _round.answer(reading);
-    _progress.record(gana.char, right: right);
+    _progress.record(
+      gana.char,
+      right: right,
+      lesson: _isDrill,
+      firstTry: firstTry,
+    );
     if (AppSettings.instance.haptics) {
       right ? HapticFeedback.selectionClick() : HapticFeedback.heavyImpact();
     }
@@ -186,6 +195,11 @@ class _KanaGamePageState extends State<KanaGamePage> {
           icon: Icons.close,
           onPressed: () => Navigator.of(context).pop(),
         ),
+        actions: [
+          // In a lesson the (!) follows the kana on the card: it pulses when
+          // this one has a trap the guide explains.
+          if (_isDrill && _stage == _Stage.setup) _lessonHelp(),
+        ],
       ),
       body: SafeArea(
         child: Center(
@@ -203,6 +217,15 @@ class _KanaGamePageState extends State<KanaGamePage> {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _lessonHelp() {
+    final char = widget.drill!.gana[_card].char;
+    final topic = hintTopicFor(char);
+    return GuideButton(
+      topic: topic ?? 'kanamethod',
+      hint: topic != null || _card == 0,
     );
   }
 
@@ -261,6 +284,7 @@ class _KanaGamePageState extends State<KanaGamePage> {
                         style: FontStyle.italic,
                       ),
                     ),
+                    ...kanaExtras(g),
                   ],
                 ),
               ),
@@ -278,6 +302,29 @@ class _KanaGamePageState extends State<KanaGamePage> {
           tr.kanaPrevious.toUpperCase(),
           onTap: _card == 0 ? null : () => _show(_card - 1),
         ),
+        if (last) ...[
+          const SizedBox(height: 22),
+          // How to practise: pick the reading, or write it.
+          Row(
+            children: [
+              Expanded(
+                child: KanaButton(
+                  tr.kanaTap.toUpperCase(),
+                  filled: !_typed,
+                  onTap: () => setState(() => _typed = false),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: KanaButton(
+                  tr.kanaType.toUpperCase(),
+                  filled: _typed,
+                  onTap: () => setState(() => _typed = true),
+                ),
+              ),
+            ],
+          ),
+        ],
       ],
     );
   }

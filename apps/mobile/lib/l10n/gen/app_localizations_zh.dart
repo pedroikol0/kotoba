@@ -825,7 +825,27 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kanaLearnBlurb => '一次一行：先看、先听，再练习。';
 
   @override
-  String get kanaLearnHint => '打开课程后才显示假名。';
+  String get kanaPracticeMix => '其中包含前几行中仍不稳的几个假名。';
+
+  @override
+  String get kanaLineKnown => '这一行你已经掌握了。明天再来看看，保持新鲜。';
+
+  @override
+  String get kanaLineNotYet => '还不够牢。再无错完成一轮就掌握了。';
+
+  @override
+  String get kanaMore => '更多';
+
+  @override
+  String get kanaLess => '收起';
+
+  @override
+  String kanaKnownOf(int known, int total) {
+    return '已掌握 $known / $total';
+  }
+
+  @override
+  String get kanaLearnHint => '点一行即可展开，所有内容都在这一页。';
 
   @override
   String get kanaShowTable => '显示假名表';
@@ -1427,4 +1447,113 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get introBonVoyage => '一路顺风';
+
+  @override
+  String get kanaLessonIntro =>
+      '日语有 46 个基本音，每个假名对应一个音。每课学五十音图的一行：先看假名，听发音，再练习。每天学一到两行就足够。请大声读出每个音，第二天先快速复习。';
+
+  @override
+  String get kanaTipShi => '读 shi，近似汉语的“西”。';
+
+  @override
+  String get kanaTipChi => '读 chi，近似汉语的“七”。';
+
+  @override
+  String get kanaTipTsu => '读 tsu：先发“ts”，再接短促的 u。';
+
+  @override
+  String get kanaTipFu => '读 fu，但很轻：双唇之间吹气，牙齿不碰嘴唇。';
+
+  @override
+  String get kanaTipHa => '读 ha。作为表示主题的助词时读 wa：watashi wa。';
+
+  @override
+  String get kanaTipHe => '读 he。作为表示方向的助词时读 e。';
+
+  @override
+  String get kanaTipWo => '读 o，与 お 相同。几乎只用作表示宾语的助词：hon o yomu。';
+
+  @override
+  String get kanaTipN => '唯一既不是元音、也不是辅音加元音的假名。它是鼻音，像 n 或 m，占一整拍。';
+
+  @override
+  String get kanaTipJi => 'じ 和 ぢ 都读 ji，几乎总是用 じ。';
+
+  @override
+  String get kanaTipZu => 'ず 和 づ 都读 zu，几乎总是用 ず。';
+
+  @override
+  String get kanaMarkDakuten => '两个小点 ゛（ten-ten）让声带振动，变成浊音。';
+
+  @override
+  String get kanaMarkHandakuten => '小圆圈 ゜（maru）把 h 音变成 p 音。';
+
+  @override
+  String kanaSameAs(String kana) {
+    return '与 $kana 同音';
+  }
+
+  @override
+  String get guideStudy => '学习方法';
+
+  @override
+  String kanaOrigin(String kanji) {
+    return '源自汉字「$kanji」';
+  }
+
+  @override
+  String get kanaStrokes => '笔顺';
+
+  @override
+  String get kanaReadTitle => '阅读';
+
+  @override
+  String get kanaReadBlurb => '只用假名写成的短文。先读,再核对。';
+
+  @override
+  String get kanaReadSound => '读音';
+
+  @override
+  String get kanaReadMeaning => '意思';
+
+  @override
+  String get kanaExamTitle => '假名考试';
+
+  @override
+  String get kanaExamBlurb => '24 道平假名和片假名题,答对 20 题即通过。';
+
+  @override
+  String get kanaExamAskSound => '这个读什么?';
+
+  @override
+  String kanaExamAskKana(String sound) {
+    return '哪个假名读作“$sound”?';
+  }
+
+  @override
+  String get kanaExamAskWord => '这个词怎么读?';
+
+  @override
+  String kanaExamProgress(int n, int total) {
+    return '第 $n 题,共 $total 题';
+  }
+
+  @override
+  String kanaExamPassedText(int score, int total) {
+    return '通过:$total 题答对 $score 题。你已经会读假名了!';
+  }
+
+  @override
+  String kanaExamFailedText(int score, int total, int need) {
+    return '$total 题答对 $score 题,需要 $need 题才能通过。复习课程后再试一次。';
+  }
+
+  @override
+  String get kanaExamRetry => '再试一次';
+
+  @override
+  String get kanaExamDone => '完成';
+
+  @override
+  String get kanaExamPassedBadge => '已通过';
 }

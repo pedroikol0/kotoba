@@ -5,6 +5,9 @@ external _Synth get _synth;
 
 extension type _Synth._(JSObject _) implements JSObject {
   external void cancel();
+  external void resume();
+  external bool get speaking;
+  external bool get pending;
   external void speak(_Utterance u);
   external JSArray<_Voice> getVoices();
 }
@@ -57,6 +60,10 @@ Future<List<String>> voicesImpl() async {
   return [];
 }
 
+/// The utterance being said. Safari drops one nothing refers to any more,
+/// and then stays silent.
+final _alive = <_Utterance>[];
+
 /// Browser implementation: the Web Speech API called directly (the extra
 /// volume/pitch options of flutter_tts made Chrome play silently).
 Future<bool> speakImpl(String text, {String? voice}) async {
@@ -71,7 +78,13 @@ Future<bool> speakImpl(String text, {String? voice}) async {
       break;
     }
   }
-  _synth.cancel();
+  // Safari loses an utterance asked for right after a cancel, and can be left
+  // paused by an earlier one: cancel only what is really going on, and wake
+  // the speaker before asking.
+  if (_synth.speaking || _synth.pending) _synth.cancel();
+  _synth.resume();
+  _alive.add(u);
+  if (_alive.length > 3) _alive.removeAt(0);
   _synth.speak(u);
   // An empty list means the voices are not loaded yet, not that none exist.
   return all.isEmpty || all.any((v) => v.lang.toLowerCase().startsWith('ja'));

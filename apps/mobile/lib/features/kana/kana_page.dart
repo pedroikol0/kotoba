@@ -7,7 +7,10 @@ import '../../theme/app_theme.dart';
 import '../study/speech.dart';
 import '../study/widgets/card_parts.dart';
 import '../study/widgets/ticket.dart';
+import '../settings/app_settings.dart';
+import 'kana_exam.dart';
 import 'kana_game_page.dart';
+import 'kana_read_page.dart';
 import 'kana_help.dart';
 import 'kana_learn_page.dart';
 import 'kana_progress.dart';
@@ -45,7 +48,7 @@ class _KanaPageState extends State<KanaPage> {
           icon: Icons.arrow_back,
           onPressed: () => Navigator.of(context).pop(),
         ),
-        actions: const [GuideButton(topic: 'dakuten')],
+        actions: const [GuideButton(topic: 'kanamethod', hint: true)],
       ),
       body: SafeArea(
         child: Center(
@@ -73,6 +76,25 @@ class _KanaPageState extends State<KanaPage> {
                     blurb: tr.kanaLearnBlurb,
                     glyph: '学',
                     open: const KanaLearnPage(),
+                  ),
+                  const SizedBox(height: 24),
+                  _mode(
+                    title: tr.kanaReadTitle,
+                    blurb: tr.kanaReadBlurb,
+                    glyph: '読',
+                    open: const KanaReadPage(),
+                  ),
+                  const SizedBox(height: 24),
+                  ListenableBuilder(
+                    listenable: AppSettings.instance,
+                    builder: (context, _) => _mode(
+                      title: AppSettings.instance.kanaExamPassed
+                          ? '${tr.kanaExamTitle} · ${tr.kanaExamPassedBadge}'
+                          : tr.kanaExamTitle,
+                      blurb: tr.kanaExamBlurb,
+                      glyph: '試',
+                      open: const KanaExamPage(),
+                    ),
                   ),
                   const SizedBox(height: 32),
                   KanaButton(

@@ -856,7 +856,31 @@ class AppLocalizationsHi extends AppLocalizations {
       'एक बार में एक पंक्ति: देखें, सुनें, फिर अभ्यास करें।';
 
   @override
-  String get kanaLearnHint => 'पाठ खोलने तक काना छिपे रहते हैं।';
+  String get kanaPracticeMix =>
+      'इसमें पिछली पंक्तियों के कुछ ऐसे काना भी हैं जिन्हें अभी और अभ्यास चाहिए।';
+
+  @override
+  String get kanaLineKnown =>
+      'आप यह पंक्ति जानते हैं। ताज़ा रखने के लिए कल फिर आएँ।';
+
+  @override
+  String get kanaLineNotYet =>
+      'अभी पक्की नहीं हुई। बिना गलती एक और दौर और यह आपकी है।';
+
+  @override
+  String get kanaMore => 'और';
+
+  @override
+  String get kanaLess => 'कम';
+
+  @override
+  String kanaKnownOf(int known, int total) {
+    return '$total में से $known याद';
+  }
+
+  @override
+  String get kanaLearnHint =>
+      'किसी पंक्ति पर टैप करके उसे खोलें। सब कुछ इसी पेज पर है।';
 
   @override
   String get kanaShowTable => 'काना तालिका दिखाएँ';
@@ -1487,4 +1511,124 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get introBonVoyage => 'यात्रा शुभ हो';
+
+  @override
+  String get kanaLessonIntro =>
+      'जापानी में 46 मूल ध्वनियाँ हैं और हर काना उनमें से एक है। हर पाठ तालिका की एक पंक्ति है: काना देखें, उसे सुनें, फिर अभ्यास करें। दिन में एक-दो पंक्तियाँ काफ़ी हैं। हर ध्वनि ज़ोर से बोलें और अगले दिन पहले एक छोटा दोहराव करें।';
+
+  @override
+  String get kanaTipShi => '\"शि\" पढ़ें, जैसे \"शिक्षक\" का पहला अक्षर।';
+
+  @override
+  String get kanaTipChi => '\"चि\" पढ़ें, जैसे \"चिड़िया\" का पहला अक्षर।';
+
+  @override
+  String get kanaTipTsu => '\"त्सु\" पढ़ें: \"त्स\" के बाद छोटा \"उ\"।';
+
+  @override
+  String get kanaTipFu =>
+      '\"फ़ु\" पढ़ें, पर हल्का: होंठों के बीच से फूँकें, दाँत न छुएँ।';
+
+  @override
+  String get kanaTipHa =>
+      '\"हा\" पढ़ें। विषय बताने वाले कण के रूप में इसे \"वा\" पढ़ते हैं: watashi wa।';
+
+  @override
+  String get kanaTipHe =>
+      '\"हे\" पढ़ें। दिशा बताने वाले कण के रूप में इसे \"ए\" पढ़ते हैं।';
+
+  @override
+  String get kanaTipWo =>
+      '\"ओ\" पढ़ें, お के समान। यह लगभग सिर्फ़ कर्म बताने वाले कण के रूप में आता है: hon o yomu।';
+
+  @override
+  String get kanaTipN =>
+      'यह एकमात्र काना है जो न स्वर है, न व्यंजन + स्वर। यह नासिक्य ध्वनि है, \"न\" या \"म\" जैसी, और पूरी एक मात्रा लेती है।';
+
+  @override
+  String get kanaTipJi =>
+      'じ और ぢ दोनों \"जि\" पढ़े जाते हैं। आपको लगभग हमेशा じ ही मिलेगा।';
+
+  @override
+  String get kanaTipZu =>
+      'ず और づ दोनों \"ज़ु\" पढ़े जाते हैं। आपको लगभग हमेशा ず ही मिलेगा।';
+
+  @override
+  String get kanaMarkDakuten =>
+      'दो छोटी रेखाएँ ゛ (तेन-तेन) ध्वनि में गले का कंपन ला देती हैं।';
+
+  @override
+  String get kanaMarkHandakuten =>
+      'छोटा गोला ゜ (मारु) h ध्वनि को p बना देता है।';
+
+  @override
+  String kanaSameAs(String kana) {
+    return '$kana के समान ध्वनि';
+  }
+
+  @override
+  String get guideStudy => 'कैसे पढ़ें';
+
+  @override
+  String kanaOrigin(String kanji) {
+    return 'कांजी $kanji से बना';
+  }
+
+  @override
+  String get kanaStrokes => 'लिखने का क्रम';
+
+  @override
+  String get kanaReadTitle => 'पढ़ें';
+
+  @override
+  String get kanaReadBlurb =>
+      'सिर्फ़ काना में लिखे छोटे पाठ। पहले पढ़ें, फिर जाँचें।';
+
+  @override
+  String get kanaReadSound => 'उच्चारण';
+
+  @override
+  String get kanaReadMeaning => 'अर्थ';
+
+  @override
+  String get kanaExamTitle => 'काना परीक्षा';
+
+  @override
+  String get kanaExamBlurb =>
+      'हिरागाना और काताकाना के 24 प्रश्न। पास होने के लिए 20 सही करें।';
+
+  @override
+  String get kanaExamAskSound => 'यह कौन-सी ध्वनि है?';
+
+  @override
+  String kanaExamAskKana(String sound) {
+    return '“$sound” कौन-सा काना है?';
+  }
+
+  @override
+  String get kanaExamAskWord => 'इस शब्द को कैसे पढ़ते हैं?';
+
+  @override
+  String kanaExamProgress(int n, int total) {
+    return 'प्रश्न $n / $total';
+  }
+
+  @override
+  String kanaExamPassedText(int score, int total) {
+    return 'पास: $total में से $score। आप काना पढ़ सकते हैं!';
+  }
+
+  @override
+  String kanaExamFailedText(int score, int total, int need) {
+    return '$total में से $score। पास होने के लिए $need चाहिए: पाठ दोहराकर फिर कोशिश करें।';
+  }
+
+  @override
+  String get kanaExamRetry => 'फिर से कोशिश करें';
+
+  @override
+  String get kanaExamDone => 'पूरा';
+
+  @override
+  String get kanaExamPassedBadge => 'पास';
 }

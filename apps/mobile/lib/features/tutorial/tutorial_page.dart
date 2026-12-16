@@ -61,7 +61,9 @@ class _TutorialPageState extends State<TutorialPage> {
   int _at = 0;
   static const _count = 7;
 
-  /// The sheet with the question about kana: it has to be answered to go on.
+  /// The sheet with the question about kana. Going on without answering is
+  /// the same as saying "I am new to this": the gentler start. A button that
+  /// does nothing looked like a broken app.
   static const _question = 2;
   late String _kana = AppSettings.instance.kanaLevel;
 
@@ -86,7 +88,10 @@ class _TutorialPageState extends State<TutorialPage> {
   }
 
   void _next() {
-    if (_at == _question && _kana.isEmpty) return;
+    if (_at == _question && _kana.isEmpty) {
+      _kana = 'new';
+      AppSettings.instance.setKanaLevel('new');
+    }
     if (_at == _count - 1) {
       _close();
     } else if (stillness(context)) {
@@ -162,11 +167,14 @@ class _TutorialPageState extends State<TutorialPage> {
                 Expanded(
                   child: PageView(
                     controller: _pages,
-                    // The question is not one to swipe past.
-                    physics: _at == _question && _kana.isEmpty
-                        ? const NeverScrollableScrollPhysics()
-                        : null,
-                    onPageChanged: (i) => setState(() => _at = i),
+                    onPageChanged: (i) {
+                      // Swiping past the question is also an answer.
+                      if (_at == _question && _kana.isEmpty && i > _question) {
+                        _kana = 'new';
+                        AppSettings.instance.setKanaLevel('new');
+                      }
+                      setState(() => _at = i);
+                    },
                     children: sheets,
                   ),
                 ),
@@ -193,25 +201,21 @@ class _TutorialPageState extends State<TutorialPage> {
                   padding: const EdgeInsets.fromLTRB(24, 16, 27, 18),
                   child: Semantics(
                     button: true,
-                    child: AnimatedOpacity(
-                      duration: const Duration(milliseconds: 200),
-                      opacity: _at == _question && _kana.isEmpty ? 0.35 : 1,
-                      child: Pressable(
-                        onTap: _next,
-                        child: Container(
-                          width: double.infinity,
-                          padding: const EdgeInsets.symmetric(vertical: 17),
-                          alignment: Alignment.center,
-                          decoration: framed(filled: true),
-                          child: Text(
-                            (_at == _count - 1 ? tr.tutStart : tr.tutNext)
-                                .toUpperCase(),
-                            style: KText.mono(
-                              size: 13,
-                              weight: FontWeight.w700,
-                              letterSpacing: 3,
-                              color: KColors.card,
-                            ),
+                    child: Pressable(
+                      onTap: _next,
+                      child: Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.symmetric(vertical: 17),
+                        alignment: Alignment.center,
+                        decoration: framed(filled: true),
+                        child: Text(
+                          (_at == _count - 1 ? tr.tutStart : tr.tutNext)
+                              .toUpperCase(),
+                          style: KText.mono(
+                            size: 13,
+                            weight: FontWeight.w700,
+                            letterSpacing: 3,
+                            color: KColors.card,
                           ),
                         ),
                       ),

@@ -850,7 +850,28 @@ class AppLocalizationsAr extends AppLocalizations {
   String get kanaLearnBlurb => 'صفًا بصف: انظر واستمع ثم تدرّب.';
 
   @override
-  String get kanaLearnHint => 'تظل الكانا مخفية حتى تفتح درسًا.';
+  String get kanaPracticeMix =>
+      'تتضمن بعض رموز الكانا من أسطر سابقة ما زالت تحتاج إلى تثبيت.';
+
+  @override
+  String get kanaLineKnown => 'أنت تعرف هذا السطر. عُد إليه غدًا ليبقى حاضرًا.';
+
+  @override
+  String get kanaLineNotYet => 'لم يثبت بعد. جولة أخرى بلا أخطاء ويصبح لك.';
+
+  @override
+  String get kanaMore => 'المزيد';
+
+  @override
+  String get kanaLess => 'أقل';
+
+  @override
+  String kanaKnownOf(int known, int total) {
+    return '$known من $total معروف';
+  }
+
+  @override
+  String get kanaLearnHint => 'المس سطرًا لفتحه. كل شيء في هذه الصفحة.';
 
   @override
   String get kanaShowTable => 'إظهار جدول الكانا';
@@ -1480,4 +1501,120 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get introBonVoyage => 'رحلة موفقة';
+
+  @override
+  String get kanaLessonIntro =>
+      'في اليابانية 46 صوتًا أساسيًا، وكل رمز كانا هو واحد منها. كل درس سطر واحد من الجدول: انظر إلى الرمز، واستمع إليه، ثم تدرّب. يكفي سطر أو سطران في اليوم. انطق كل صوت بصوت عالٍ، وفي اليوم التالي ابدأ بمراجعة سريعة.';
+
+  @override
+  String get kanaTipShi => 'تُنطق shi، مثل «شي».';
+
+  @override
+  String get kanaTipChi => 'تُنطق chi، مثل «تشي».';
+
+  @override
+  String get kanaTipTsu => 'تُنطق tsu: صوت «ts» ثم «و» قصيرة.';
+
+  @override
+  String get kanaTipFu =>
+      'تُنطق fu لكن بخفة: انفخ بين الشفتين دون أن تلمس الأسنان.';
+
+  @override
+  String get kanaTipHa =>
+      'تُنطق ha. وحين تكون أداة تحدّد الموضوع تُنطق wa: watashi wa.';
+
+  @override
+  String get kanaTipHe => 'تُنطق he. وحين تكون أداة الاتجاه تُنطق e.';
+
+  @override
+  String get kanaTipWo =>
+      'تُنطق o مثل お. ولا تظهر تقريبًا إلا أداةً تحدّد المفعول به: hon o yomu.';
+
+  @override
+  String get kanaTipN =>
+      'الرمز الوحيد الذي ليس حركة ولا حرفًا مع حركة. صوت أنفي كالنون أو الميم، ويستغرق وحدة كاملة.';
+
+  @override
+  String get kanaTipJi => 'تُنطق じ وぢ كلتاهما ji، وستصادف じ في الغالب.';
+
+  @override
+  String get kanaTipZu => 'تُنطق ず وづ كلتاهما zu، وستصادف ず في الغالب.';
+
+  @override
+  String get kanaMarkDakuten =>
+      'الشرطتان ゛ (تن-تن) تجعلان الصوت يهتز في الحنجرة.';
+
+  @override
+  String get kanaMarkHandakuten =>
+      'الدائرة الصغيرة ゜ (مارو) تحوّل صوت h إلى p.';
+
+  @override
+  String kanaSameAs(String kana) {
+    return 'الصوت نفسه كما في $kana';
+  }
+
+  @override
+  String get guideStudy => 'طريقة الدراسة';
+
+  @override
+  String kanaOrigin(String kanji) {
+    return 'نشأ من الكانجي $kanji';
+  }
+
+  @override
+  String get kanaStrokes => 'ترتيب الخطوط';
+
+  @override
+  String get kanaReadTitle => 'القراءة';
+
+  @override
+  String get kanaReadBlurb => 'نصوص قصيرة مكتوبة بالكانا فقط. اقرأها ثم تحقق.';
+
+  @override
+  String get kanaReadSound => 'النطق';
+
+  @override
+  String get kanaReadMeaning => 'المعنى';
+
+  @override
+  String get kanaExamTitle => 'اختبار الكانا';
+
+  @override
+  String get kanaExamBlurb =>
+      '24 سؤالًا عن الهيراغانا والكاتاكانا. أجب عن 20 بشكل صحيح لتنجح.';
+
+  @override
+  String get kanaExamAskSound => 'ما هذا الصوت؟';
+
+  @override
+  String kanaExamAskKana(String sound) {
+    return 'أي كانا هو “$sound”؟';
+  }
+
+  @override
+  String get kanaExamAskWord => 'كيف تُقرأ هذه الكلمة؟';
+
+  @override
+  String kanaExamProgress(int n, int total) {
+    return 'السؤال $n من $total';
+  }
+
+  @override
+  String kanaExamPassedText(int score, int total) {
+    return 'نجحت: $score من $total. صرت تقرأ الكانا!';
+  }
+
+  @override
+  String kanaExamFailedText(int score, int total, int need) {
+    return '$score من $total. تحتاج إلى $need لتنجح: راجع الدروس وحاول مجددًا.';
+  }
+
+  @override
+  String get kanaExamRetry => 'حاول مجددًا';
+
+  @override
+  String get kanaExamDone => 'تم';
+
+  @override
+  String get kanaExamPassedBadge => 'ناجح';
 }

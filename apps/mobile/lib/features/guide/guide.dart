@@ -21,6 +21,7 @@ class GuideTopic {
     required this._title,
     required this._body,
     required this.examples,
+    this.art,
   });
 
   final String id;
@@ -29,6 +30,9 @@ class GuideTopic {
   final Map<String, String> _title;
   final Map<String, String> _body;
   final List<GuideExample> examples;
+
+  /// The drawing that goes with the note, if it has one.
+  final String? art;
 
   String get title => _say(_title);
   String get body => _say(_body);
@@ -40,6 +44,7 @@ String _say(Map<String, String> texts) =>
 /// The sections, in the order a beginner would read them.
 const guideSections = [
   'start',
+  'study',
   'history',
   'sounds',
   'writing',
@@ -59,6 +64,7 @@ Future<List<GuideTopic>> loadGuide() async {
     for (final t in rows as List)
       GuideTopic(
         id: t['id'] as String,
+        art: t['art'] as String?,
         section: t['section'] as String,
         glyph: t['glyph'] as String,
         title: Map<String, String>.from(t['title'] as Map),

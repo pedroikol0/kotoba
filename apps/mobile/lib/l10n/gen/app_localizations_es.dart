@@ -859,7 +859,31 @@ class AppLocalizationsEs extends AppLocalizations {
   String get kanaLearnBlurb => 'Fila por fila: mira, escucha y practica.';
 
   @override
-  String get kanaLearnHint => 'Los kana se muestran al abrir una lección.';
+  String get kanaPracticeMix =>
+      'Incluye algunos kana de filas anteriores que aún necesitan refuerzo.';
+
+  @override
+  String get kanaLineKnown =>
+      'Ya sabes esta fila. Vuelve mañana para que no se enfríe.';
+
+  @override
+  String get kanaLineNotYet =>
+      'Aún no está firme. Otra ronda sin errores y será tuya.';
+
+  @override
+  String get kanaMore => 'Más';
+
+  @override
+  String get kanaLess => 'Menos';
+
+  @override
+  String kanaKnownOf(int known, int total) {
+    return '$known de $total conocidos';
+  }
+
+  @override
+  String get kanaLearnHint =>
+      'Toca una fila para abrirla. Todo está en esta página.';
 
   @override
   String get kanaShowTable => 'Ver la tabla de kana';
@@ -1495,4 +1519,123 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get introBonVoyage => 'buen viaje';
+
+  @override
+  String get kanaLessonIntro =>
+      'El japonés tiene 46 sonidos básicos y cada kana es uno de ellos. Cada lección es una fila de la tabla: mira el kana, escúchalo y después practica. Con una o dos filas al día basta. Repite cada sonido en voz alta y, al día siguiente, empieza con un repaso rápido.';
+
+  @override
+  String get kanaTipShi => 'Se lee «shi», como la «sh» del inglés «she».';
+
+  @override
+  String get kanaTipChi => 'Se lee «chi», como en «chico».';
+
+  @override
+  String get kanaTipTsu =>
+      'Se lee «tsu»: la «ts» de «tsunami» y una «u» corta.';
+
+  @override
+  String get kanaTipFu =>
+      'Se lee «fu», pero suave: sopla entre los labios, sin tocar los dientes.';
+
+  @override
+  String get kanaTipHa =>
+      'Se lee «ha». Como partícula que marca el tema se lee «wa»: watashi wa.';
+
+  @override
+  String get kanaTipHe =>
+      'Se lee «he». Como partícula de dirección se lee «e».';
+
+  @override
+  String get kanaTipWo =>
+      'Se lee «o», igual que お. Casi solo aparece como la partícula que marca el objeto: hon o yomu.';
+
+  @override
+  String get kanaTipN =>
+      'El único kana que no es vocal ni consonante + vocal. Es un sonido nasal, como «n» o «m», y ocupa un tiempo entero.';
+
+  @override
+  String get kanaTipJi => 'じ y ぢ se leen «ji». Casi siempre verás じ.';
+
+  @override
+  String get kanaTipZu => 'ず y づ se leen «zu». Casi siempre verás ず.';
+
+  @override
+  String get kanaMarkDakuten =>
+      'Las dos rayitas ゛ (ten-ten) hacen vibrar el sonido en la garganta.';
+
+  @override
+  String get kanaMarkHandakuten =>
+      'El circulito ゜ (maru) convierte el sonido h en p.';
+
+  @override
+  String kanaSameAs(String kana) {
+    return 'El mismo sonido que $kana';
+  }
+
+  @override
+  String get guideStudy => 'Cómo estudiar';
+
+  @override
+  String kanaOrigin(String kanji) {
+    return 'Nació del kanji $kanji';
+  }
+
+  @override
+  String get kanaStrokes => 'Orden de los trazos';
+
+  @override
+  String get kanaReadTitle => 'Leer';
+
+  @override
+  String get kanaReadBlurb =>
+      'Textos cortos escritos solo con kana. Léelos y luego comprueba.';
+
+  @override
+  String get kanaReadSound => 'Sonidos';
+
+  @override
+  String get kanaReadMeaning => 'Significado';
+
+  @override
+  String get kanaExamTitle => 'Examen de kana';
+
+  @override
+  String get kanaExamBlurb =>
+      '24 preguntas de hiragana y katakana. Acierta 20 para graduarte.';
+
+  @override
+  String get kanaExamAskSound => '¿Qué sonido es este?';
+
+  @override
+  String kanaExamAskKana(String sound) {
+    return '¿Qué kana es “$sound”?';
+  }
+
+  @override
+  String get kanaExamAskWord => '¿Cómo se lee esta palabra?';
+
+  @override
+  String kanaExamProgress(int n, int total) {
+    return 'Pregunta $n de $total';
+  }
+
+  @override
+  String kanaExamPassedText(int score, int total) {
+    return 'Aprobado: $score de $total. ¡Ya sabes leer kana!';
+  }
+
+  @override
+  String kanaExamFailedText(int score, int total, int need) {
+    return '$score de $total. Necesitas $need para aprobar: repasa las lecciones e inténtalo otra vez.';
+  }
+
+  @override
+  String get kanaExamRetry => 'Intentar otra vez';
+
+  @override
+  String get kanaExamDone => 'Terminar';
+
+  @override
+  String get kanaExamPassedBadge => 'Aprobado';
 }

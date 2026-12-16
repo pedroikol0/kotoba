@@ -29,9 +29,18 @@ class KanaProgress {
     return kana.where((g) => (s[g.char] ?? 0) >= mastered).length;
   }
 
-  Future<void> record(String char, {required bool right}) {
+  /// Records an answer. In a lesson ([lesson]) the kana has just been shown
+  /// and explained, so getting it right the first time of asking counts
+  /// double: two clean rounds make it known, instead of three. A kana missed
+  /// in the lesson starts over.
+  Future<void> record(
+    String char, {
+    required bool right,
+    bool lesson = false,
+    bool firstTry = true,
+  }) {
     final s = _streaks;
-    final next = right ? (s[char] ?? 0) + 1 : 0;
+    final next = !right ? 0 : (s[char] ?? 0) + (lesson && firstTry ? 2 : 1);
     s[char] = next > mastered ? mastered : next;
     return _box.put(masteryKey, s);
   }

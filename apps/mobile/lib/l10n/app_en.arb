@@ -475,7 +475,19 @@
   "kanaBackToDojo": "Back to dojo",
   "kanaLearn": "Learn",
   "kanaLearnBlurb": "One line at a time: see it, hear it, then practise.",
-  "kanaLearnHint": "The kana stay hidden until you open a lesson.",
+  "kanaPracticeMix": "Includes a few kana from earlier lines that still need work.",
+  "kanaLineKnown": "You know this line. Come back to it tomorrow to keep it fresh.",
+  "kanaLineNotYet": "Not firm yet. One more round with no mistakes and it is yours.",
+  "kanaMore": "More",
+  "kanaLess": "Less",
+  "kanaKnownOf": "{known} of {total} known",
+  "@kanaKnownOf": {
+    "placeholders": {
+      "known": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "kanaLearnHint": "Tap a line to open it. Everything is on this page.",
   "kanaShowTable": "Show the kana table",
   "kanaHideTable": "Hide the table",
   "kanaNext": "Next",
@@ -842,5 +854,91 @@
   "introStopKanjiHint": "From N5 on, a few new a day, reviewed at the right time.",
   "introStopLanguage": "The language",
   "introStopLanguageHint": "Pronunciation, history, grammar and curiosities, under the (!) button.",
-  "introBonVoyage": "have a good trip"
+  "introBonVoyage": "have a good trip",
+  "kanaLessonIntro": "Japanese has 46 basic sounds, and each kana is one of them. Each lesson is one line of the table: see the kana, hear it, then practise. One or two lines a day is plenty. Say every sound out loud, and the next day start with a quick review.",
+  "kanaTipShi": "Read \"shi\", like the start of \"sheep\".",
+  "kanaTipChi": "Read \"chi\", like the start of \"cheese\".",
+  "kanaTipTsu": "Read \"tsu\": the \"ts\" of \"cats\" and a short \"u\".",
+  "kanaTipFu": "Read \"fu\", but soft: blow between the lips, without touching the teeth.",
+  "kanaTipHa": "Read \"ha\". As the particle that marks the topic it is read \"wa\": watashi wa.",
+  "kanaTipHe": "Read \"he\". As the particle for direction it is read \"e\".",
+  "kanaTipWo": "Read \"o\", the same as お. It is used almost only as the particle that marks the object: hon o yomu.",
+  "kanaTipN": "The only kana that is neither a vowel nor a consonant plus a vowel. It is a nasal sound, like \"n\" or \"m\", and takes a whole beat.",
+  "kanaTipJi": "じ and ぢ are both read \"ji\". You will almost always meet じ.",
+  "kanaTipZu": "ず and づ are both read \"zu\". You will almost always meet ず.",
+  "kanaMarkDakuten": "The two strokes ゛ (ten-ten) make the sound buzz in the throat.",
+  "kanaMarkHandakuten": "The small circle ゜ (maru) turns the h sound into p.",
+  "kanaSameAs": "Same sound as {kana}",
+  "@kanaSameAs": {
+    "placeholders": {
+      "kana": {
+        "type": "String"
+      }
+    }
+  },
+  "guideStudy": "How to study",
+  "kanaOrigin": "Born from the kanji {kanji}",
+  "@kanaOrigin": {
+    "placeholders": {
+      "kanji": {
+        "type": "String"
+      }
+    }
+  },
+  "kanaStrokes": "Stroke order",
+  "kanaReadTitle": "Read",
+  "kanaReadBlurb": "Short texts written only in kana. Read them, then check.",
+  "kanaReadSound": "Sounds",
+  "kanaReadMeaning": "Meaning",
+  "kanaExamTitle": "Kana exam",
+  "kanaExamBlurb": "24 questions on hiragana and katakana. Get 20 right to graduate.",
+  "kanaExamAskSound": "What sound is this?",
+  "kanaExamAskKana": "Which kana is “{sound}”?",
+  "@kanaExamAskKana": {
+    "placeholders": {
+      "sound": {
+        "type": "String"
+      }
+    }
+  },
+  "kanaExamAskWord": "How is this word read?",
+  "kanaExamProgress": "Question {n} of {total}",
+  "@kanaExamProgress": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "kanaExamPassedText": "Passed: {score} of {total}. You can read kana!",
+  "@kanaExamPassedText": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "kanaExamFailedText": "{score} of {total}. You need {need} to pass: go over the lessons and try again.",
+  "@kanaExamFailedText": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "need": {
+        "type": "int"
+      }
+    }
+  },
+  "kanaExamRetry": "Try again",
+  "kanaExamDone": "Done",
+  "kanaExamPassedBadge": "Passed"
 }
