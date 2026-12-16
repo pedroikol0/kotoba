@@ -13,6 +13,8 @@ import '../study/widgets/speak_button.dart';
 import '../study/widgets/ticket.dart';
 import '../guide/guide_page.dart';
 import 'kana_progress.dart';
+import 'kana_stories.dart';
+import 'kana_strokes.dart';
 import 'kana_words.dart';
 import 'kana_widgets.dart';
 import '../../theme/motion.dart';
@@ -57,7 +59,7 @@ class _KanaGamePageState extends State<KanaGamePage> {
   var _card = 0;
 
   bool get _isDrill => widget.drill != null;
-  bool get _typing => !_isDrill && _typed;
+  bool get _typing => _typed;
   Duration get _time => _clock.elapsed + _round.penalties;
   String get _bestKey =>
       KanaProgress.bestKey(_scripts, marked: _marked, typed: _typed);
@@ -302,6 +304,29 @@ class _KanaGamePageState extends State<KanaGamePage> {
           tr.kanaPrevious.toUpperCase(),
           onTap: _card == 0 ? null : () => _show(_card - 1),
         ),
+        if (last) ...[
+          const SizedBox(height: 22),
+          // How to practise: pick the reading, or write it.
+          Row(
+            children: [
+              Expanded(
+                child: KanaButton(
+                  tr.kanaTap.toUpperCase(),
+                  filled: !_typed,
+                  onTap: () => setState(() => _typed = false),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: KanaButton(
+                  tr.kanaType.toUpperCase(),
+                  filled: _typed,
+                  onTap: () => setState(() => _typed = true),
+                ),
+              ),
+            ],
+          ),
+        ],
       ],
     );
   }
@@ -331,6 +356,7 @@ class _KanaGamePageState extends State<KanaGamePage> {
     return [
       if (katakana) note(tr.kanaSameAs(hira), soft: false),
       if (origin != null) note(tr.kanaOrigin(origin)),
+      if (storyOf(g.char) != null) note(storyOf(g.char)!, soft: false),
       if (marked != null) ...[
         Padding(
           padding: const EdgeInsets.only(top: 14),
@@ -344,6 +370,7 @@ class _KanaGamePageState extends State<KanaGamePage> {
         note(marked.mark == '゛' ? tr.kanaMarkDakuten : tr.kanaMarkHandakuten),
       ],
       if (tip != null) note(tip, soft: false),
+      KanaStrokes(g.char, key: ValueKey('strokes-${g.char}')),
       // Katakana words are for later: the word shown is hiragana.
       if (word != null && !katakana)
         Padding(

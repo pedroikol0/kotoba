@@ -434,5 +434,21 @@
   "kanaMarkHandakuten": "小圆圈 ゜（maru）把 h 音变成 p 音。",
   "kanaSameAs": "与 {kana} 同音",
   "guideStudy": "学习方法",
-  "kanaOrigin": "源自汉字「{kanji}」"
+  "kanaOrigin": "源自汉字「{kanji}」",
+  "kanaStrokes": "笔顺",
+  "kanaReadTitle": "阅读",
+  "kanaReadBlurb": "只用假名写成的短文。先读,再核对。",
+  "kanaReadSound": "读音",
+  "kanaReadMeaning": "意思",
+  "kanaExamTitle": "假名考试",
+  "kanaExamBlurb": "24 道平假名和片假名题,答对 20 题即通过。",
+  "kanaExamAskSound": "这个读什么?",
+  "kanaExamAskKana": "哪个假名读作“{sound}”?",
+  "kanaExamAskWord": "这个词怎么读?",
+  "kanaExamProgress": "第 {n} 题,共 {total} 题",
+  "kanaExamPassedText": "通过:{total} 题答对 {score} 题。你已经会读假名了!",
+  "kanaExamFailedText": "{total} 题答对 {score} 题,需要 {need} 题才能通过。复习课程后再试一次。",
+  "kanaExamRetry": "再试一次",
+  "kanaExamDone": "完成",
+  "kanaExamPassedBadge": "已通过"
 }

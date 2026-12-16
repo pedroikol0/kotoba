@@ -2715,6 +2715,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Born from the kanji {kanji}'**
   String kanaOrigin(String kanji);
+
+  /// No description provided for @kanaStrokes.
+  ///
+  /// In en, this message translates to:
+  /// **'Stroke order'**
+  String get kanaStrokes;
+
+  /// No description provided for @kanaReadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get kanaReadTitle;
+
+  /// No description provided for @kanaReadBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'Short texts written only in kana. Read them, then check.'**
+  String get kanaReadBlurb;
+
+  /// No description provided for @kanaReadSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Sounds'**
+  String get kanaReadSound;
+
+  /// No description provided for @kanaReadMeaning.
+  ///
+  /// In en, this message translates to:
+  /// **'Meaning'**
+  String get kanaReadMeaning;
+
+  /// No description provided for @kanaExamTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Kana exam'**
+  String get kanaExamTitle;
+
+  /// No description provided for @kanaExamBlurb.
+  ///
+  /// In en, this message translates to:
+  /// **'24 questions on hiragana and katakana. Get 20 right to graduate.'**
+  String get kanaExamBlurb;
+
+  /// No description provided for @kanaExamAskSound.
+  ///
+  /// In en, this message translates to:
+  /// **'What sound is this?'**
+  String get kanaExamAskSound;
+
+  /// No description provided for @kanaExamAskKana.
+  ///
+  /// In en, this message translates to:
+  /// **'Which kana is “{sound}”?'**
+  String kanaExamAskKana(String sound);
+
+  /// No description provided for @kanaExamAskWord.
+  ///
+  /// In en, this message translates to:
+  /// **'How is this word read?'**
+  String get kanaExamAskWord;
+
+  /// No description provided for @kanaExamProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {n} of {total}'**
+  String kanaExamProgress(int n, int total);
+
+  /// No description provided for @kanaExamPassedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Passed: {score} of {total}. You can read kana!'**
+  String kanaExamPassedText(int score, int total);
+
+  /// No description provided for @kanaExamFailedText.
+  ///
+  /// In en, this message translates to:
+  /// **'{score} of {total}. You need {need} to pass: go over the lessons and try again.'**
+  String kanaExamFailedText(int score, int total, int need);
+
+  /// No description provided for @kanaExamRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get kanaExamRetry;
+
+  /// No description provided for @kanaExamDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get kanaExamDone;
+
+  /// No description provided for @kanaExamPassedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Passed'**
+  String get kanaExamPassedBadge;
 }
 
 class _AppLocalizationsDelegate

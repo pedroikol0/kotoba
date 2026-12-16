@@ -8,6 +8,9 @@ import 'package:hive/hive.dart';
 import 'package:kippu/features/guide/guide.dart';
 import 'package:kippu/features/guide/guide_art.dart';
 import 'package:kippu/features/guide/guide_page.dart';
+import 'package:kippu/features/kana/kana_exam.dart';
+import 'package:kippu/features/kana/kana_stories.dart';
+import 'package:kippu/features/kana/kana_texts.dart';
 import 'package:kippu/features/kana/kana_words.dart';
 import 'package:kippu/features/settings/app_settings.dart';
 import 'package:kippu/l10n/locale_controller.dart';
@@ -180,5 +183,54 @@ void main() {
         findsNothing,
       );
     });
+  });
+
+  test('every kana has a story in the three languages written for it', () {
+    for (final script in KanaScript.values) {
+      for (final g in allKana({script})) {
+        expect(hasStory(g.char), isTrue, reason: g.char);
+      }
+    }
+    for (final l in ['en', 'pt', 'es', 'zh']) {
+      KLocale.instance.resolved = Locale(l);
+      expect(storyOf('あ'), isNotEmpty, reason: l);
+    }
+  });
+
+  test('every kana has its strokes, in order', () {
+    final all =
+        jsonDecode(File('assets/kana/strokes.json').readAsStringSync())
+            as Map<String, dynamic>;
+    for (final script in KanaScript.values) {
+      for (final g in allKana({script})) {
+        expect((all[g.char] as List).isNotEmpty, isTrue, reason: g.char);
+      }
+    }
+    expect((all['あ'] as List), hasLength(3));
+    expect((all['ん'] as List), hasLength(1));
+  });
+
+  test('the reading texts say something in every language', () {
+    for (final l in ['en', 'pt', 'es', 'zh', 'hi', 'ar']) {
+      KLocale.instance.resolved = Locale(l);
+      for (final t in kanaTexts) {
+        expect(t.title, isNotEmpty, reason: l);
+        for (final line in t.lines) {
+          expect(line.meaning, isNotEmpty, reason: '$l ${line.japanese}');
+        }
+      }
+    }
+    expect(kanaTexts.where((t) => t.katakana), isNotEmpty);
+  });
+
+  test('an exam has 24 questions, each with its answer among the choices', () {
+    for (var i = 0; i < 20; i++) {
+      final exam = buildExam();
+      expect(exam, hasLength(examLength));
+      for (final q in exam) {
+        expect(q.choices, contains(q.answer));
+        expect(q.choices.toSet(), hasLength(q.choices.length));
+      }
+    }
   });
 }

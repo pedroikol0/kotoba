@@ -434,5 +434,21 @@
   "kanaMarkHandakuten": "A bolinha ゜ (maru) transforma o som de h em p.",
   "kanaSameAs": "Mesmo som que {kana}",
   "guideStudy": "Como estudar",
-  "kanaOrigin": "Nasceu do kanji {kanji}"
+  "kanaOrigin": "Nasceu do kanji {kanji}",
+  "kanaStrokes": "Ordem dos traços",
+  "kanaReadTitle": "Ler",
+  "kanaReadBlurb": "Textos curtos escritos só com kana. Leia e depois confira.",
+  "kanaReadSound": "Sons",
+  "kanaReadMeaning": "Significado",
+  "kanaExamTitle": "Prova de kana",
+  "kanaExamBlurb": "24 perguntas de hiragana e katakana. Acerte 20 para se formar.",
+  "kanaExamAskSound": "Que som é este?",
+  "kanaExamAskKana": "Qual kana é “{sound}”?",
+  "kanaExamAskWord": "Como se lê esta palavra?",
+  "kanaExamProgress": "Pergunta {n} de {total}",
+  "kanaExamPassedText": "Aprovado: {score} de {total}. Você sabe ler kana!",
+  "kanaExamFailedText": "{score} de {total}. Você precisa de {need} para passar: revise as lições e tente de novo.",
+  "kanaExamRetry": "Tentar de novo",
+  "kanaExamDone": "Concluir",
+  "kanaExamPassedBadge": "Aprovado"
 }

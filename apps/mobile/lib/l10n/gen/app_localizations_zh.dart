@@ -1480,4 +1480,60 @@ class AppLocalizationsZh extends AppLocalizations {
   String kanaOrigin(String kanji) {
     return '源自汉字「$kanji」';
   }
+
+  @override
+  String get kanaStrokes => '笔顺';
+
+  @override
+  String get kanaReadTitle => '阅读';
+
+  @override
+  String get kanaReadBlurb => '只用假名写成的短文。先读,再核对。';
+
+  @override
+  String get kanaReadSound => '读音';
+
+  @override
+  String get kanaReadMeaning => '意思';
+
+  @override
+  String get kanaExamTitle => '假名考试';
+
+  @override
+  String get kanaExamBlurb => '24 道平假名和片假名题,答对 20 题即通过。';
+
+  @override
+  String get kanaExamAskSound => '这个读什么?';
+
+  @override
+  String kanaExamAskKana(String sound) {
+    return '哪个假名读作“$sound”?';
+  }
+
+  @override
+  String get kanaExamAskWord => '这个词怎么读?';
+
+  @override
+  String kanaExamProgress(int n, int total) {
+    return '第 $n 题,共 $total 题';
+  }
+
+  @override
+  String kanaExamPassedText(int score, int total) {
+    return '通过:$total 题答对 $score 题。你已经会读假名了!';
+  }
+
+  @override
+  String kanaExamFailedText(int score, int total, int need) {
+    return '$total 题答对 $score 题,需要 $need 题才能通过。复习课程后再试一次。';
+  }
+
+  @override
+  String get kanaExamRetry => '再试一次';
+
+  @override
+  String get kanaExamDone => '完成';
+
+  @override
+  String get kanaExamPassedBadge => '已通过';
 }

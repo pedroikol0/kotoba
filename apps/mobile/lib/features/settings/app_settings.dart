@@ -104,6 +104,9 @@ class AppSettings extends ChangeNotifier {
     return _set('hintsSeen', seen.isEmpty ? topic : '$seen,$topic');
   }
 
+  bool get kanaExamPassed => _get('kanaExamPassed', false);
+  Future<void> setKanaExamPassed() => _set('kanaExamPassed', true);
+
   bool get guideSeen => _get('guideSeen', false);
   Future<void> setGuideSeen() => _set('guideSeen', true);
 

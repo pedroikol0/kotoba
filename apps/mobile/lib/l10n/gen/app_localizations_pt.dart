@@ -1557,4 +1557,62 @@ class AppLocalizationsPt extends AppLocalizations {
   String kanaOrigin(String kanji) {
     return 'Nasceu do kanji $kanji';
   }
+
+  @override
+  String get kanaStrokes => 'Ordem dos traços';
+
+  @override
+  String get kanaReadTitle => 'Ler';
+
+  @override
+  String get kanaReadBlurb =>
+      'Textos curtos escritos só com kana. Leia e depois confira.';
+
+  @override
+  String get kanaReadSound => 'Sons';
+
+  @override
+  String get kanaReadMeaning => 'Significado';
+
+  @override
+  String get kanaExamTitle => 'Prova de kana';
+
+  @override
+  String get kanaExamBlurb =>
+      '24 perguntas de hiragana e katakana. Acerte 20 para se formar.';
+
+  @override
+  String get kanaExamAskSound => 'Que som é este?';
+
+  @override
+  String kanaExamAskKana(String sound) {
+    return 'Qual kana é “$sound”?';
+  }
+
+  @override
+  String get kanaExamAskWord => 'Como se lê esta palavra?';
+
+  @override
+  String kanaExamProgress(int n, int total) {
+    return 'Pergunta $n de $total';
+  }
+
+  @override
+  String kanaExamPassedText(int score, int total) {
+    return 'Aprovado: $score de $total. Você sabe ler kana!';
+  }
+
+  @override
+  String kanaExamFailedText(int score, int total, int need) {
+    return '$score de $total. Você precisa de $need para passar: revise as lições e tente de novo.';
+  }
+
+  @override
+  String get kanaExamRetry => 'Tentar de novo';
+
+  @override
+  String get kanaExamDone => 'Concluir';
+
+  @override
+  String get kanaExamPassedBadge => 'Aprovado';
 }

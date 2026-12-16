@@ -434,5 +434,21 @@
   "kanaMarkHandakuten": "छोटा गोला ゜ (मारु) h ध्वनि को p बना देता है।",
   "kanaSameAs": "{kana} के समान ध्वनि",
   "guideStudy": "कैसे पढ़ें",
-  "kanaOrigin": "कांजी {kanji} से बना"
+  "kanaOrigin": "कांजी {kanji} से बना",
+  "kanaStrokes": "लिखने का क्रम",
+  "kanaReadTitle": "पढ़ें",
+  "kanaReadBlurb": "सिर्फ़ काना में लिखे छोटे पाठ। पहले पढ़ें, फिर जाँचें।",
+  "kanaReadSound": "उच्चारण",
+  "kanaReadMeaning": "अर्थ",
+  "kanaExamTitle": "काना परीक्षा",
+  "kanaExamBlurb": "हिरागाना और काताकाना के 24 प्रश्न। पास होने के लिए 20 सही करें।",
+  "kanaExamAskSound": "यह कौन-सी ध्वनि है?",
+  "kanaExamAskKana": "“{sound}” कौन-सा काना है?",
+  "kanaExamAskWord": "इस शब्द को कैसे पढ़ते हैं?",
+  "kanaExamProgress": "प्रश्न {n} / {total}",
+  "kanaExamPassedText": "पास: {total} में से {score}। आप काना पढ़ सकते हैं!",
+  "kanaExamFailedText": "{total} में से {score}। पास होने के लिए {need} चाहिए: पाठ दोहराकर फिर कोशिश करें।",
+  "kanaExamRetry": "फिर से कोशिश करें",
+  "kanaExamDone": "पूरा",
+  "kanaExamPassedBadge": "पास"
 }

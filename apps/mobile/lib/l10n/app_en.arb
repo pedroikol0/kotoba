@@ -872,5 +872,61 @@
         "type": "String"
       }
     }
-  }
+  },
+  "kanaStrokes": "Stroke order",
+  "kanaReadTitle": "Read",
+  "kanaReadBlurb": "Short texts written only in kana. Read them, then check.",
+  "kanaReadSound": "Sounds",
+  "kanaReadMeaning": "Meaning",
+  "kanaExamTitle": "Kana exam",
+  "kanaExamBlurb": "24 questions on hiragana and katakana. Get 20 right to graduate.",
+  "kanaExamAskSound": "What sound is this?",
+  "kanaExamAskKana": "Which kana is “{sound}”?",
+  "@kanaExamAskKana": {
+    "placeholders": {
+      "sound": {
+        "type": "String"
+      }
+    }
+  },
+  "kanaExamAskWord": "How is this word read?",
+  "kanaExamProgress": "Question {n} of {total}",
+  "@kanaExamProgress": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "kanaExamPassedText": "Passed: {score} of {total}. You can read kana!",
+  "@kanaExamPassedText": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "kanaExamFailedText": "{score} of {total}. You need {need} to pass: go over the lessons and try again.",
+  "@kanaExamFailedText": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "need": {
+        "type": "int"
+      }
+    }
+  },
+  "kanaExamRetry": "Try again",
+  "kanaExamDone": "Done",
+  "kanaExamPassedBadge": "Passed"
 }

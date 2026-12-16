@@ -1539,4 +1539,61 @@ class AppLocalizationsAr extends AppLocalizations {
   String kanaOrigin(String kanji) {
     return 'نشأ من الكانجي $kanji';
   }
+
+  @override
+  String get kanaStrokes => 'ترتيب الخطوط';
+
+  @override
+  String get kanaReadTitle => 'القراءة';
+
+  @override
+  String get kanaReadBlurb => 'نصوص قصيرة مكتوبة بالكانا فقط. اقرأها ثم تحقق.';
+
+  @override
+  String get kanaReadSound => 'النطق';
+
+  @override
+  String get kanaReadMeaning => 'المعنى';
+
+  @override
+  String get kanaExamTitle => 'اختبار الكانا';
+
+  @override
+  String get kanaExamBlurb =>
+      '24 سؤالًا عن الهيراغانا والكاتاكانا. أجب عن 20 بشكل صحيح لتنجح.';
+
+  @override
+  String get kanaExamAskSound => 'ما هذا الصوت؟';
+
+  @override
+  String kanaExamAskKana(String sound) {
+    return 'أي كانا هو “$sound”؟';
+  }
+
+  @override
+  String get kanaExamAskWord => 'كيف تُقرأ هذه الكلمة؟';
+
+  @override
+  String kanaExamProgress(int n, int total) {
+    return 'السؤال $n من $total';
+  }
+
+  @override
+  String kanaExamPassedText(int score, int total) {
+    return 'نجحت: $score من $total. صرت تقرأ الكانا!';
+  }
+
+  @override
+  String kanaExamFailedText(int score, int total, int need) {
+    return '$score من $total. تحتاج إلى $need لتنجح: راجع الدروس وحاول مجددًا.';
+  }
+
+  @override
+  String get kanaExamRetry => 'حاول مجددًا';
+
+  @override
+  String get kanaExamDone => 'تم';
+
+  @override
+  String get kanaExamPassedBadge => 'ناجح';
 }

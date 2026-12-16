@@ -434,5 +434,21 @@
   "kanaMarkHandakuten": "الدائرة الصغيرة ゜ (مارو) تحوّل صوت h إلى p.",
   "kanaSameAs": "الصوت نفسه كما في {kana}",
   "guideStudy": "طريقة الدراسة",
-  "kanaOrigin": "نشأ من الكانجي {kanji}"
+  "kanaOrigin": "نشأ من الكانجي {kanji}",
+  "kanaStrokes": "ترتيب الخطوط",
+  "kanaReadTitle": "القراءة",
+  "kanaReadBlurb": "نصوص قصيرة مكتوبة بالكانا فقط. اقرأها ثم تحقق.",
+  "kanaReadSound": "النطق",
+  "kanaReadMeaning": "المعنى",
+  "kanaExamTitle": "اختبار الكانا",
+  "kanaExamBlurb": "24 سؤالًا عن الهيراغانا والكاتاكانا. أجب عن 20 بشكل صحيح لتنجح.",
+  "kanaExamAskSound": "ما هذا الصوت؟",
+  "kanaExamAskKana": "أي كانا هو “{sound}”؟",
+  "kanaExamAskWord": "كيف تُقرأ هذه الكلمة؟",
+  "kanaExamProgress": "السؤال {n} من {total}",
+  "kanaExamPassedText": "نجحت: {score} من {total}. صرت تقرأ الكانا!",
+  "kanaExamFailedText": "{score} من {total}. تحتاج إلى {need} لتنجح: راجع الدروس وحاول مجددًا.",
+  "kanaExamRetry": "حاول مجددًا",
+  "kanaExamDone": "تم",
+  "kanaExamPassedBadge": "ناجح"
 }

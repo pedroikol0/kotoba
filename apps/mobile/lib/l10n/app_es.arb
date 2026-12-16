@@ -434,5 +434,21 @@
   "kanaMarkHandakuten": "El circulito ゜ (maru) convierte el sonido h en p.",
   "kanaSameAs": "El mismo sonido que {kana}",
   "guideStudy": "Cómo estudiar",
-  "kanaOrigin": "Nació del kanji {kanji}"
+  "kanaOrigin": "Nació del kanji {kanji}",
+  "kanaStrokes": "Orden de los trazos",
+  "kanaReadTitle": "Leer",
+  "kanaReadBlurb": "Textos cortos escritos solo con kana. Léelos y luego comprueba.",
+  "kanaReadSound": "Sonidos",
+  "kanaReadMeaning": "Significado",
+  "kanaExamTitle": "Examen de kana",
+  "kanaExamBlurb": "24 preguntas de hiragana y katakana. Acierta 20 para graduarte.",
+  "kanaExamAskSound": "¿Qué sonido es este?",
+  "kanaExamAskKana": "¿Qué kana es “{sound}”?",
+  "kanaExamAskWord": "¿Cómo se lee esta palabra?",
+  "kanaExamProgress": "Pregunta {n} de {total}",
+  "kanaExamPassedText": "Aprobado: {score} de {total}. ¡Ya sabes leer kana!",
+  "kanaExamFailedText": "{score} de {total}. Necesitas {need} para aprobar: repasa las lecciones e inténtalo otra vez.",
+  "kanaExamRetry": "Intentar otra vez",
+  "kanaExamDone": "Terminar",
+  "kanaExamPassedBadge": "Aprobado"
 }
