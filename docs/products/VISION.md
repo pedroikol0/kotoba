@@ -3,7 +3,7 @@
 ## Our Mission
 Kippu exists to make learning Japanese a simple, elegant, and efficient experience.
 
-The app does not aim to convince anyone to study a language. It was created for people who have already decided to learn and are looking for a high-quality tool to turn daily effort into real progress.
+The app does not aim to convince anyone to study a language. It was created for people who have already decided to learn, even if they cannot read a single character yet, and are looking for a high-quality tool to turn daily effort into real progress.
 
 Kippu does not replace dedication. It amplifies dedication.
 
@@ -30,22 +30,19 @@ Kippu was not created for those looking to spend a few minutes in an educational
 It was created for those who want to master a language.
 
 ## What We Teach
-In the first version, Kippu will be fully dedicated to Japanese.
+Kippu is fully dedicated to Japanese.
 
-The content will cover:
+| Today | Still to come |
+| --- | --- |
+| Hiragana and katakana | Grammar lessons with exercises |
+| 2,211 kanji with ON and KUN readings | Vocabulary cards |
+| Words and example sentences | Listening |
+| Correct stroke order | Guided modules above N5 |
+| Pronunciation by the device's voices | |
+| Spaced repetition | |
+| Short notes on grammar, sounds and history | |
 
-- Hiragana
-- Katakana
-- Approximately 2,500 kanji
-- Vocabulary
-- ON and KUN readings
-- Correct stroke order
-- Grammar
-- Example sentences
-- Audio
-- Intelligent reviews
-
-All content will be organized following the JLPT progression, from N5 to N1.
+Content follows the JLPT progression, from N5 to N1.
 
 In the future, the architecture will allow the addition of new languages while maintaining the same experience.
 
@@ -53,7 +50,7 @@ In the future, the architecture will allow the addition of new languages while m
 Every element of the app must exist to improve learning.  
 If a feature does not help the user learn better, it does not belong in Kippu.
 
-Gamification will be used only to encourage consistency, never to replace knowledge.  
+Gamification is used only to encourage consistency, never to replace knowledge: a streak that forgives, and celebrations at milestones that can be turned off.  
 The priority will always be teaching.
 
 ## Principles

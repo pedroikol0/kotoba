@@ -2,6 +2,20 @@
 
 > Feita quando o app se chamava Kotoba. O nome foi atualizado para Kippu; o restante retrata aquele momento.
 
+## Situação dos 7 problemas mais urgentes (16/12/2026)
+
+Conferido lendo o código atual; o restante do relatório não foi revisto.
+
+| # | Problema | Situação |
+|---|---|---|
+| 1 | Toque duplo avaliava dois cartões | Corrigido: a resposta só vale para o cartão que estava na tela |
+| 2 | Modo de teste visível para todos | Corrigido: só existe na versão de desenvolvimento |
+| 3 | Backup inválido travava a tela inicial | Corrigido: o backup é validado antes de gravar |
+| 4 | Tela inicial prometia cartões que não vinham | Corrigido: início e sessão usam o mesmo planejador |
+| 5 | N4 a N1 abriam uma sessão vazia sem explicar | Corrigido: a tela explica o que falta |
+| 6 | Errar um kanji novo não deixava marca | Parcial: há os retornos de 1, 3 e 7 dias, mas o modelo de memória ainda recomeça na resposta seguinte |
+| 7 | Id de exemplo e chave de debug no Android | Corrigido: `com.visiote.kippu` com chave própria (o APK do GitHub Actions ainda usa a de debug) |
+
 **Data:** 13/12/2026 · **Versão auditada:** `master` em `4afedd2` (depois do merge do PR 2)
 
 ## Como esta auditoria foi feita
