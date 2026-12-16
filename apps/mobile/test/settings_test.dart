@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui';
@@ -27,6 +28,19 @@ void main() {
   });
 
   group('AppSettings', () {
+    test(
+      'a write the browser never finishes does not hold the app back',
+      () async {
+        final s = AppSettings(_StuckBox());
+        expect(s.tutorialSeen, isFalse);
+        final saved = s.setTutorialSeen();
+        // The value is in use at once, before the write ends.
+        expect(s.tutorialSeen, isTrue);
+        await saved;
+        expect(s.tutorialSeen, isTrue);
+      },
+    );
+
     test('a fresh install uses the defaults', () {
       final s = AppSettings(meta);
       expect(s.newPerDay, 5);
@@ -266,4 +280,17 @@ void main() {
     const old = '{"kotoba":1,"cards":{},"meta":{"new_count":3}}';
     expect(ProgressBackup.check(old)['meta'], {'new_count': 3});
   });
+}
+
+/// A box whose writes never finish, as the database of Safari on an iPhone
+/// can behave.
+class _StuckBox implements Box {
+  @override
+  dynamic get(dynamic key, {dynamic defaultValue}) => defaultValue;
+
+  @override
+  Future<void> put(dynamic key, dynamic value) => Completer<void>().future;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
