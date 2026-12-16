@@ -27,6 +27,10 @@ class AppSettings extends ChangeNotifier {
   static AppSettings get instance =>
       _instance ??= AppSettings(Hive.box('srs_meta'));
 
+  /// Forgets the shared settings, so a test can open its own box.
+  @visibleForTesting
+  static void forget() => _instance = null;
+
   final Box _box;
 
   static const newPerDayOptions = [3, 5, 10, 15, 20, 30, 50];

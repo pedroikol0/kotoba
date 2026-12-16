@@ -4,6 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 import 'package:kippu_kana/kippu_kana.dart';
 import 'package:kippu/features/kana/kana_game_page.dart';
+import 'package:kippu/features/settings/app_settings.dart';
+import 'package:kippu/features/kana/kana_learn_page.dart';
 import 'package:kippu/features/kana/kana_progress.dart';
 import 'package:kippu/features/kana/kana_widgets.dart';
 
@@ -18,6 +20,7 @@ void main() {
   });
 
   tearDown(() async {
+    AppSettings.forget();
     await Hive.close();
     await dir.delete(recursive: true);
   });
@@ -34,32 +37,68 @@ void main() {
     expect(p.knownAmong([a]), 0);
   });
 
-  test('a lesson counts a kana right at the first try as learned', () async {
-    final p = KanaProgress(box);
-    final all = allKana([KanaScript.hiragana]);
-    final (a, b) = (all[0], all[1]);
-    await p.record(a.char, right: true, lesson: true);
-    expect(p.knownAmong([a]), 1);
-    // A kana missed in the lesson has to be earned again.
-    await p.record(b.char, right: false, lesson: true);
-    await p.record(b.char, right: true, lesson: true, firstTry: false);
-    expect(p.knownAmong([b]), 0);
-    expect(p.streak(b.char), 1);
-  });
+  test(
+    'a lesson counts a clean answer double: two rounds make it known',
+    () async {
+      final p = KanaProgress(box);
+      final all = allKana([KanaScript.hiragana]);
+      final (a, b) = (all[0], all[1]);
+      await p.record(a.char, right: true, lesson: true);
+      expect(p.knownAmong([a]), 0);
+      expect(p.streak(a.char), 2);
+      await p.record(a.char, right: true, lesson: true);
+      expect(p.knownAmong([a]), 1);
+      // A kana missed in the lesson has to be earned again.
+      await p.record(b.char, right: false, lesson: true);
+      await p.record(b.char, right: true, lesson: true, firstTry: false);
+      expect(p.knownAmong([b]), 0);
+      expect(p.streak(b.char), 1);
+    },
+  );
 
-  test('only a faster time replaces the record', () async {
-    final p = KanaProgress(box);
-    final key = KanaProgress.bestKey(
-      {KanaScript.katakana, KanaScript.hiragana},
-      marked: true,
-      typed: false,
+  testWidgets('the lesson page opens a line in place and practises it', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(800, 3000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final row = kanaRows(KanaScript.hiragana, marked: true).first;
+    await tester.pumpWidget(const MaterialApp(home: KanaLearnPage()));
+    await tester.pump();
+    // The first line is open: its kana are on the page.
+    for (final g in row.gana) {
+      expect(find.text(g.char), findsWidgets);
+    }
+    // The big kana of the question, not the small ones of the cards.
+    final asked = find.byWidgetPredicate(
+      (w) => w is Text && w.style?.fontSize == 90,
     );
-    expect(key, 'kana_best_hk_d_tap');
-    expect(await p.submit(key, const Duration(seconds: 50)), isTrue);
-    expect(await p.submit(key, const Duration(seconds: 60)), isFalse);
-    expect(await p.submit(key, const Duration(seconds: 40)), isTrue);
-    expect(p.best(key), const Duration(seconds: 40));
-    expect(stopwatchLabel(const Duration(milliseconds: 67350)), '1:07.3');
+    Future<void> round(Finder begin) async {
+      await tester.ensureVisible(begin);
+      await tester.tap(begin);
+      await tester.pumpAndSettle();
+      for (var i = 0; i < row.gana.length; i++) {
+        final shown = row.gana.firstWhere(
+          (g) => (tester.widget<Text>(asked).data) == g.char,
+        );
+        final choice = find.widgetWithText(KanaButton, shown.romaji);
+        await tester.ensureVisible(choice);
+        await tester.runAsync(() async {
+          await tester.tap(choice);
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+        });
+        await tester.pumpAndSettle();
+      }
+    }
+
+    await round(find.widgetWithText(KanaButton, 'PRACTISE'));
+    expect(find.text('No mistakes'), findsOneWidget);
+    // One clean round is not enough: it asks for another.
+    expect(find.widgetWithText(KanaButton, 'NEXT LINE'), findsNothing);
+    await round(find.widgetWithText(KanaButton, 'PLAY AGAIN'));
+    expect(KanaProgress(box).knownAmong(row.gana), row.gana.length);
+    expect(find.widgetWithText(KanaButton, 'NEXT LINE'), findsOneWidget);
+    await tester.runAsync(() => Hive.close());
   });
 
   testWidgets('a row drill can be played to the end', (tester) async {

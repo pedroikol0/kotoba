@@ -850,7 +850,28 @@ class AppLocalizationsAr extends AppLocalizations {
   String get kanaLearnBlurb => 'صفًا بصف: انظر واستمع ثم تدرّب.';
 
   @override
-  String get kanaLearnHint => 'تظل الكانا مخفية حتى تفتح درسًا.';
+  String get kanaPracticeMix =>
+      'تتضمن بعض رموز الكانا من أسطر سابقة ما زالت تحتاج إلى تثبيت.';
+
+  @override
+  String get kanaLineKnown => 'أنت تعرف هذا السطر. عُد إليه غدًا ليبقى حاضرًا.';
+
+  @override
+  String get kanaLineNotYet => 'لم يثبت بعد. جولة أخرى بلا أخطاء ويصبح لك.';
+
+  @override
+  String get kanaMore => 'المزيد';
+
+  @override
+  String get kanaLess => 'أقل';
+
+  @override
+  String kanaKnownOf(int known, int total) {
+    return '$known من $total معروف';
+  }
+
+  @override
+  String get kanaLearnHint => 'المس سطرًا لفتحه. كل شيء في هذه الصفحة.';
 
   @override
   String get kanaShowTable => 'إظهار جدول الكانا';

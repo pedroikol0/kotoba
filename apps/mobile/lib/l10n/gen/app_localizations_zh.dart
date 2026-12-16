@@ -825,7 +825,27 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kanaLearnBlurb => '一次一行：先看、先听，再练习。';
 
   @override
-  String get kanaLearnHint => '打开课程后才显示假名。';
+  String get kanaPracticeMix => '其中包含前几行中仍不稳的几个假名。';
+
+  @override
+  String get kanaLineKnown => '这一行你已经掌握了。明天再来看看，保持新鲜。';
+
+  @override
+  String get kanaLineNotYet => '还不够牢。再无错完成一轮就掌握了。';
+
+  @override
+  String get kanaMore => '更多';
+
+  @override
+  String get kanaLess => '收起';
+
+  @override
+  String kanaKnownOf(int known, int total) {
+    return '已掌握 $known / $total';
+  }
+
+  @override
+  String get kanaLearnHint => '点一行即可展开，所有内容都在这一页。';
 
   @override
   String get kanaShowTable => '显示假名表';

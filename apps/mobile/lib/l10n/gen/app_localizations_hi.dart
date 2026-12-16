@@ -856,7 +856,31 @@ class AppLocalizationsHi extends AppLocalizations {
       'एक बार में एक पंक्ति: देखें, सुनें, फिर अभ्यास करें।';
 
   @override
-  String get kanaLearnHint => 'पाठ खोलने तक काना छिपे रहते हैं।';
+  String get kanaPracticeMix =>
+      'इसमें पिछली पंक्तियों के कुछ ऐसे काना भी हैं जिन्हें अभी और अभ्यास चाहिए।';
+
+  @override
+  String get kanaLineKnown =>
+      'आप यह पंक्ति जानते हैं। ताज़ा रखने के लिए कल फिर आएँ।';
+
+  @override
+  String get kanaLineNotYet =>
+      'अभी पक्की नहीं हुई। बिना गलती एक और दौर और यह आपकी है।';
+
+  @override
+  String get kanaMore => 'और';
+
+  @override
+  String get kanaLess => 'कम';
+
+  @override
+  String kanaKnownOf(int known, int total) {
+    return '$total में से $known याद';
+  }
+
+  @override
+  String get kanaLearnHint =>
+      'किसी पंक्ति पर टैप करके उसे खोलें। सब कुछ इसी पेज पर है।';
 
   @override
   String get kanaShowTable => 'काना तालिका दिखाएँ';

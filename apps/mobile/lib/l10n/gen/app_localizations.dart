@@ -1540,10 +1540,46 @@ abstract class AppLocalizations {
   /// **'One line at a time: see it, hear it, then practise.'**
   String get kanaLearnBlurb;
 
+  /// No description provided for @kanaPracticeMix.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes a few kana from earlier lines that still need work.'**
+  String get kanaPracticeMix;
+
+  /// No description provided for @kanaLineKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'You know this line. Come back to it tomorrow to keep it fresh.'**
+  String get kanaLineKnown;
+
+  /// No description provided for @kanaLineNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not firm yet. One more round with no mistakes and it is yours.'**
+  String get kanaLineNotYet;
+
+  /// No description provided for @kanaMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get kanaMore;
+
+  /// No description provided for @kanaLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Less'**
+  String get kanaLess;
+
+  /// No description provided for @kanaKnownOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{known} of {total} known'**
+  String kanaKnownOf(int known, int total);
+
   /// No description provided for @kanaLearnHint.
   ///
   /// In en, this message translates to:
-  /// **'The kana stay hidden until you open a lesson.'**
+  /// **'Tap a line to open it. Everything is on this page.'**
   String get kanaLearnHint;
 
   /// No description provided for @kanaShowTable.

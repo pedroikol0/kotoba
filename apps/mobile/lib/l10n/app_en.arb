@@ -475,7 +475,19 @@
   "kanaBackToDojo": "Back to dojo",
   "kanaLearn": "Learn",
   "kanaLearnBlurb": "One line at a time: see it, hear it, then practise.",
-  "kanaLearnHint": "The kana stay hidden until you open a lesson.",
+  "kanaPracticeMix": "Includes a few kana from earlier lines that still need work.",
+  "kanaLineKnown": "You know this line. Come back to it tomorrow to keep it fresh.",
+  "kanaLineNotYet": "Not firm yet. One more round with no mistakes and it is yours.",
+  "kanaMore": "More",
+  "kanaLess": "Less",
+  "kanaKnownOf": "{known} of {total} known",
+  "@kanaKnownOf": {
+    "placeholders": {
+      "known": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "kanaLearnHint": "Tap a line to open it. Everything is on this page.",
   "kanaShowTable": "Show the kana table",
   "kanaHideTable": "Hide the table",
   "kanaNext": "Next",

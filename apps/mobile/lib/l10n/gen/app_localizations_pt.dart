@@ -856,7 +856,31 @@ class AppLocalizationsPt extends AppLocalizations {
       'Uma linha por vez: veja, ouça e depois pratique.';
 
   @override
-  String get kanaLearnHint => 'Os kana ficam ocultos até você abrir uma lição.';
+  String get kanaPracticeMix =>
+      'Inclui alguns kana de linhas anteriores que ainda precisam de reforço.';
+
+  @override
+  String get kanaLineKnown =>
+      'Você já sabe esta linha. Volte amanhã para ela não esfriar.';
+
+  @override
+  String get kanaLineNotYet =>
+      'Ainda não firmou. Mais uma rodada sem erros e ela é sua.';
+
+  @override
+  String get kanaMore => 'Mais';
+
+  @override
+  String get kanaLess => 'Menos';
+
+  @override
+  String kanaKnownOf(int known, int total) {
+    return '$known de $total conhecidos';
+  }
+
+  @override
+  String get kanaLearnHint =>
+      'Toque numa linha para abri-la. Tudo fica nesta página.';
 
   @override
   String get kanaShowTable => 'Ver a tabela de kana';
