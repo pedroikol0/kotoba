@@ -7,6 +7,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hive/hive.dart';
 import 'package:kippu/brand/brand_colors.dart';
 import 'package:kippu/theme/app_theme.dart';
 
@@ -38,6 +39,10 @@ const artTheme = KTheme(
 );
 
 Future<void> loadFonts() async {
+  // The app's theme reads its settings. In memory: a file write would never
+  // finish inside a widget test.
+  await Hive.openBox('srs_meta', bytes: Uint8List(0));
+
   Future<void> load(String family, List<String> files) async {
     final loader = FontLoader(family);
     for (final f in files) {

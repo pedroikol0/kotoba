@@ -70,11 +70,11 @@ Widget _card(String kanji, String meaning, String reading, {double s = 1}) =>
       ),
     );
 
-/// The four answers of the app.
+/// The two answers of the app.
 Widget _answers({double size = 11}) => Row(
   mainAxisSize: MainAxisSize.min,
   children: [
-    for (final (i, label) in const ['ERREI', 'DIFÍCIL', 'BOM', 'FÁCIL'].indexed)
+    for (final (i, label) in const ['DE NOVO', 'BOM'].indexed)
       Padding(
         padding: EdgeInsets.only(left: i == 0 ? 0 : 8),
         child: Container(
@@ -132,7 +132,7 @@ Widget _post() => Padding(
                   alignment: WrapAlignment.center,
                   children: [
                     Stamp('Revisão espaçada'),
-                    Stamp('Funciona offline'),
+                    Stamp('Sem cadastro'),
                   ],
                 ),
               ],
@@ -273,15 +273,15 @@ Widget _storeFeature() => ColoredBox(
                 alignment: Alignment.center,
                 children: [
                   for (final (dx, dy, turn, k, m, r) in const [
-                    (-84.0, 16.0, -0.14, '日', 'sol', 'にち'),
-                    (84.0, 16.0, 0.14, '学', 'estudo', 'がく'),
+                    (-99.0, 16.0, -0.14, '日', 'sol', 'にち'),
+                    (99.0, 16.0, 0.14, '学', 'estudo', 'がく'),
                     (0.0, -6.0, 0.0, '本', 'livro', 'ほん'),
                   ])
                     Transform.translate(
                       offset: Offset(dx, dy),
                       child: Transform.rotate(
                         angle: turn,
-                        child: _card(k, m, r, s: 0.9),
+                        child: _card(k, m, r, s: 0.82),
                       ),
                     ),
                 ],
@@ -353,11 +353,11 @@ Widget _howItWorks() {
         step(
           '3',
           'Ele volta na hora certa',
-          'O que é difícil volta logo; o que é fácil, bem depois.',
+          'O que você erra volta logo; o que acerta, mais tarde.',
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              for (final d in const ['1 dia', '4 dias', '12 dias'])
+              for (final d in const ['1 dia', '3 dias', '7 dias'])
                 Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 6,
