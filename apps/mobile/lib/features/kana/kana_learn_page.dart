@@ -68,6 +68,12 @@ class _KanaLearnPageState extends State<KanaLearnPage> {
   @override
   Widget build(BuildContext context) {
     final rows = kanaRows(_script, marked: true);
+    _open ??= _firstUnfinished(rows, KanaProgress());
+    final topic = _open! >= 0 && _open! < rows.length
+        ? rows[_open!].gana
+              .map((g) => hintTopicFor(g.char))
+              .firstWhere((t) => t != null, orElse: () => null)
+        : null;
     return Scaffold(
       backgroundColor: Colors.transparent,
       appBar: AppBar(
@@ -79,6 +85,17 @@ class _KanaLearnPageState extends State<KanaLearnPage> {
           icon: Icons.arrow_back,
           onPressed: () => Navigator.of(context).pop(),
         ),
+        // The (!) of the open line: it pulses when the guide has a note on
+        // something in it. Without one it explains the method.
+        actions: [
+          GuideButton(
+            key: ValueKey('help-$topic-$_script'),
+            topic:
+                topic ??
+                (_script == KanaScript.katakana ? 'gairaigo' : 'kanamethod'),
+            hint: topic != null,
+          ),
+        ],
       ),
       body: SafeArea(
         child: Center(
@@ -90,7 +107,6 @@ class _KanaLearnPageState extends State<KanaLearnPage> {
               ).listenable(keys: [KanaProgress.masteryKey]),
               builder: (context, box, _) {
                 final progress = KanaProgress(box);
-                _open ??= _firstUnfinished(rows, progress);
                 final total = rows.fold<int>(0, (n, r) => n + r.gana.length);
                 final known = rows.fold<int>(
                   0,
@@ -243,19 +259,11 @@ class _KanaLearnPageState extends State<KanaLearnPage> {
   /// The line's own kana, then practice.
   Widget _body(List<KanaRow> rows, int i, KanaProgress progress) {
     final line = rows[i];
-    final topic = line.gana
-        .map((g) => hintTopicFor(g.char))
-        .firstWhere((t) => t != null, orElse: () => null);
     return Padding(
       padding: const EdgeInsets.only(top: 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (topic != null)
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: GuideButton(topic: topic, hint: true),
-            ),
           for (final g in line.gana) _kanaCard(g, progress),
           const SizedBox(height: 6),
           Container(

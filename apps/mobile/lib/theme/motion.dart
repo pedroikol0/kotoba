@@ -55,6 +55,16 @@ class _PressableState extends State<Pressable>
   bool _held = false;
 
   @override
+  void initState() {
+    super.initState();
+    // A quick tap must still be seen going all the way down: once there, it
+    // comes back unless the finger is still on it.
+    _press.addStatusListener((status) {
+      if (status == AnimationStatus.completed && !_held) _press.reverse();
+    });
+  }
+
+  @override
   void dispose() {
     _depth.dispose();
     _press.dispose();
@@ -64,10 +74,7 @@ class _PressableState extends State<Pressable>
   void _down() {
     _held = true;
     if (stillness(context)) return;
-    // A quick tap must still be seen going all the way down.
-    _press.forward().whenComplete(() {
-      if (mounted && !_held) _press.reverse();
-    });
+    _press.forward();
   }
 
   void _up() {
